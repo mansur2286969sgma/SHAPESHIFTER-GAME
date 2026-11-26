@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/hub_village.gd" id="1_hub"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/level_door.tscn" id="4_door"]
+[ext_resource type="PackedScene" path="res://scenes/objects/village_npc.tscn" id="5_npc"]
+[ext_resource type="PackedScene" path="res://scenes/objects/collectibles_board.tscn" id="6_board"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1500, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[node name="HubVillage" type="Node2D"]
+script = ExtResource("1_hub")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Sky" type="ColorRect" parent="Environment"]
+z_index = -20
+offset_left = -600.0
+offset_top = -500.0
+offset_right = 1500.0
+offset_bottom = 700.0
+color = Color(0.11, 0.15, 0.18, 1)
+
+[node name="House1" type="ColorRect" parent="Environment"]
+z_index = -10
+offset_left = -220.0
+offset_top = 180.0
+offset_right = -80.0
+offset_bottom = 340.0
+color = Color(0.22, 0.2, 0.19, 1)
+
+[node name="Roof1" type="ColorRect" parent="Environment"]
+z_index = -10
+offset_left = -235.0
+offset_top = 150.0
+offset_right = -65.0
+offset_bottom = 185.0
+color = Color(0.45, 0.22, 0.18, 1)
+
+[node name="House2" type="ColorRect" parent="Environment"]
+z_index = -10
+offset_left = 180.0
+offset_top = 200.0
+offset_right = 330.0
+offset_bottom = 340.0
+color = Color(0.2, 0.22, 0.24, 1)
+
+[node name="Roof2" type="ColorRect" parent="Environment"]
+z_index = -10
+offset_left = 165.0
+offset_top = 170.0
+offset_right = 345.0
+offset_bottom = 205.0
+color = Color(0.35, 0.28, 0.2, 1)
+
+[node name="VillageTitle" type="Label" parent="Environment"]
+offset_left = -100.0
+offset_top = 60.0
+offset_right = 100.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "VILLAGE HUB"
+horizontal_alignment = 1
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Terrain"]
+position = Vector2(420, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground"]
+offset_left = -750.0
+offset_top = -20.0
+offset_right = 750.0
+offset_bottom = 20.0
+color = Color(0.22, 0.2, 0.18, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/Ground"]
+offset_left = -750.0
+offset_top = -20.0
+offset_right = 750.0
+offset_bottom = -14.0
+color = Color(0.32, 0.55, 0.32, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-320, 100)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallLeft"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1150, 100)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallRight"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, 316)
+
+[node name="CollectiblesBoard" parent="." instance=ExtResource("6_board")]
+position = Vector2(120, 314)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="NPC_Elder" parent="NPCs" instance=ExtResource("5_npc")]
+position = Vector2(-140, 320)
+npc_name = "Elder"
+npc_color = Color(0.55, 0.75, 0.9, 1)
+dialogue_line = "The Forest is open! Use [1-4] to shift forms and reach the goal."
+
+[node name="NPC_Scout" parent="NPCs" instance=ExtResource("5_npc")]
+position = Vector2(240, 320)
+npc_name = "Scout"
+npc_color = Color(0.85, 0.65, 0.35, 1)
+dialogue_line = "I spotted 5 shiny crystals hidden across the Forest branches!"
+
+[node name="NPC_Smith" parent="NPCs" instance=ExtResource("5_npc")]
+position = Vector2(360, 320)
+npc_name = "Mason"
+npc_color = Color(0.7, 0.5, 0.75, 1)
+dialogue_line = "Check the Board nearby to track your best times and collectibles."
+
+[node name="Doors" type="Node2D" parent="."]
+
+[node name="Door_Forest" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(540, 298)
+level_id = "forest"
+door_title = "1. Forest"
+
+[node name="Door_Level2" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(740, 298)
+level_id = "level_2"
+door_title = "2. Cavern"
+
+[node name="Door_Level3" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(940, 298)
+level_id = "level_3"
+door_title = "3. Peak"
+
+[node name="Door_WaterClimb" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(-240, 298)
+level_id = "water_climb"
+door_title = "Water & Climb (Test)"
+unlocked_color = Color(0.2, 0.75, 0.85, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 316)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="DialogueCanvas" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="DialoguePanel" type="PanelContainer" parent="DialogueCanvas"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="DialogueCanvas/DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="DialogueCanvas/DialoguePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "Name"
+
+[node name="Body" type="Label" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Dialogue text"
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
+custom_minimum_size = Vector2(80, 28)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Close"

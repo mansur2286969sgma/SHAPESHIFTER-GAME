@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/patrol_enemy.gd" id="1_enemy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enemy"]
+size = Vector2(28, 28)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.2, 0.2, 0.2, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fg"]
+bg_color = Color(0.9, 0.25, 0.35, 1)
+
+[node name="PatrolEnemy" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_enemy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+color = Color(0.85, 0.22, 0.38, 1)
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = -18.0
+offset_top = -24.0
+offset_right = 18.0
+offset_bottom = -19.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fg")
+max_value = 4.0
+value = 4.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="."]
+offset_left = -30.0
+offset_top = -38.0
+offset_right = 30.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+text = "4/4"
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="."]
+visible = false
+offset_left = -55.0
+offset_top = -54.0
+offset_right = 55.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = "-1"
+horizontal_alignment = 1
+
+[node name="LedgeRay" type="RayCast2D" parent="."]
+position = Vector2(16, 0)
+target_position = Vector2(0, 22)
+collision_mask = 2

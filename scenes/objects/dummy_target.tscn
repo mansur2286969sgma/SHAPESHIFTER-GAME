@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/dummy_target.gd" id="1_dummy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(28, 48)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.2, 0.2, 0.2, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fg"]
+bg_color = Color(0.85, 0.25, 0.25, 1)
+
+[node name="DummyTarget" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -24.0
+offset_right = 14.0
+offset_bottom = 24.0
+color = Color(0.7, 0.3, 0.3, 1)
+
+[node name="HPBar" type="ProgressBar" parent="."]
+offset_left = -22.0
+offset_top = -34.0
+offset_right = 22.0
+offset_bottom = -28.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fg")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -48.0
+offset_right = 40.0
+offset_bottom = -34.0
+theme_override_font_sizes/font_size = 10
+text = "10 / 10"
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -68.0
+offset_right = 60.0
+offset_bottom = -50.0
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "-1"
+horizontal_alignment = 1
+
+[node name="RespawnTimer" type="Timer" parent="."]
+one_shot = true

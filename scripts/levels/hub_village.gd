@@ -1,0 +1,72 @@
+class_name HubVillage
+extends Node2D
+
+## Hub (Village) scene: player walks freely, talks to NPCs, checks the progress board,
+## and enters unlocked level doors.
+
+@export var fall_death_y: float = 600.0
+@export var camera_limit_left: int = -350
+@export var camera_limit_top: int = -400
+@export var camera_limit_right: int = 1200
+@export var camera_limit_bottom: int = 550
+
+@onready var player: Node2D = $Player
+@onready var hud: CanvasLayer = $HUD
+@onready var spawn_point: Marker2D = $SpawnPoint
+@onready var dialogue_panel: PanelContainer = $DialogueCanvas/DialoguePanel
+@onready var dialogue_title: Label = $DialogueCanvas/DialoguePanel/Margin/VBox/Title
+@onready var dialogue_body: Label = $DialogueCanvas/DialoguePanel/Margin/VBox/Body
+@onready var close_btn: Button = $DialogueCanvas/DialoguePanel/Margin/VBox/CloseButton
+
+func _ready() -> void:
+	GameState.current_level_id = ""
+	
+	if player and spawn_point:
+		player.global_position = spawn_point.global_position
+		if player.has_method("set_camera_limits"):
+			player.set_camera_limits(camera_limit_left, camera_limit_top, camera_limit_right, camera_limit_bottom)
+	
+	if hud and player and hud.has_method("setup_player"):
+		hud.setup_player(player)
+	
+	if dialogue_panel:
+		dialogue_panel.visible = false
+	if close_btn:
+		close_btn.pressed.connect(func(): dialogue_panel.visible = false)
+	
+	# Connect NPCs
+	var npcs = get_node_or_null("NPCs")
+	if npcs:
+		for npc in npcs.get_children():
+			if npc.has_signal("dialogue_requested"):
+				npc.dialogue_requested.connect(_on_dialogue_requested)
+	
+	# Connect Board
+	var board = get_node_or_null("CollectiblesBoard")
+	if board and board.has_signal("board_opened"):
+		board.board_opened.connect(_on_board_opened)
+	
+	refresh_doors()
+
+func _physics_process(_delta: float) -> void:
+	if player and player.global_position.y > fall_death_y and spawn_point:
+		player.respawn_at(spawn_point.global_position)
+
+func refresh_doors() -> void:
+	var doors = get_node_or_null("Doors")
+	if doors:
+		for door in doors.get_children():
+			if door.has_method("refresh_state"):
+				door.refresh_state()
+
+func _on_dialogue_requested(npc_name: String, line: String) -> void:
+	if dialogue_panel and dialogue_title and dialogue_body:
+		dialogue_title.text = npc_name
+		dialogue_body.text = line
+		dialogue_panel.visible = true
+
+func _on_board_opened(summary_text: String) -> void:
+	if dialogue_panel and dialogue_title and dialogue_body:
+		dialogue_title.text = "Progress Board"
+		dialogue_body.text = summary_text
+		dialogue_panel.visible = true

@@ -1,0 +1,316 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/water_climb_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/water_zone.tscn" id="4_water"]
+[ext_resource type="PackedScene" path="res://scenes/objects/underwater_gate.tscn" id="5_ugate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gate_door.tscn" id="6_gdoor"]
+[ext_resource type="PackedScene" path="res://scenes/objects/cuttable.tscn" id="7_cut"]
+[ext_resource type="PackedScene" path="res://scenes/objects/climbable_wall.tscn" id="8_climb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/heavy_box.tscn" id="9_box"]
+[ext_resource type="PackedScene" path="res://scenes/objects/patrol_enemy.tscn" id="10_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/objects/collectible.tscn" id="11_col"]
+[ext_resource type="PackedScene" path="res://scenes/objects/free_switch_zone.tscn" id="12_freesw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/situation_trigger_zone.tscn" id="13_trig"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="14_goal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_left"]
+size = Vector2(540, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pond_floor"]
+size = Vector2(500, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uw_ceil"]
+size = Vector2(180, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_mid"]
+size = Vector2(820, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_normal_wall"]
+size = Vector2(28, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge_plat"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_right"]
+size = Vector2(720, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fox_ceil"]
+size = Vector2(160, 100)
+
+[node name="WaterClimbRoom" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Sky" type="ColorRect" parent="Environment"]
+z_index = -20
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 2800.0
+offset_bottom = 800.0
+color = Color(0.09, 0.13, 0.16, 1)
+
+[node name="RoomTitle" type="Label" parent="Environment"]
+offset_left = -120.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "TEST ROOM: WATER & CLIMB (Hold Q for Wheel)"
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="FloorLeft" type="StaticBody2D" parent="Terrain"]
+position = Vector2(70, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FloorLeft"]
+shape = SubResource("RectangleShape2D_floor_left")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/FloorLeft"]
+offset_left = -270.0
+offset_top = -20.0
+offset_right = 270.0
+offset_bottom = 20.0
+color = Color(0.22, 0.25, 0.28, 1)
+
+[node name="PondFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(550, 510)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/PondFloor"]
+shape = SubResource("RectangleShape2D_pond_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/PondFloor"]
+offset_left = -250.0
+offset_top = -20.0
+offset_right = 250.0
+offset_bottom = 20.0
+color = Color(0.18, 0.22, 0.28, 1)
+
+[node name="UnderwaterTunnelCeil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(540, 445)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/UnderwaterTunnelCeil"]
+shape = SubResource("RectangleShape2D_uw_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/UnderwaterTunnelCeil"]
+offset_left = -90.0
+offset_top = -20.0
+offset_right = 90.0
+offset_bottom = 20.0
+color = Color(0.2, 0.26, 0.3, 1)
+
+[node name="FloorMid" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1170, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FloorMid"]
+shape = SubResource("RectangleShape2D_floor_mid")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/FloorMid"]
+offset_left = -410.0
+offset_top = -20.0
+offset_right = 410.0
+offset_bottom = 20.0
+color = Color(0.22, 0.25, 0.28, 1)
+
+[node name="NormalWall" type="StaticBody2D" parent="Terrain"]
+position = Vector2(960, 240)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/NormalWall"]
+shape = SubResource("RectangleShape2D_normal_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/NormalWall"]
+offset_left = -14.0
+offset_top = -100.0
+offset_right = 14.0
+offset_bottom = 100.0
+color = Color(0.32, 0.32, 0.36, 1)
+
+[node name="Label" type="Label" parent="Terrain/NormalWall"]
+offset_left = -45.0
+offset_top = -122.0
+offset_right = 45.0
+offset_bottom = -104.0
+theme_override_font_sizes/font_size = 10
+text = "Normal (No Climb)"
+horizontal_alignment = 1
+
+[node name="ClimbLedge" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1134, 150)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ClimbLedge"]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ClimbLedge"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.25, 0.3, 0.26, 1)
+
+[node name="RopePlatform" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1280, 230)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/RopePlatform"]
+shape = SubResource("RectangleShape2D_bridge_plat")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/RopePlatform"]
+offset_left = -70.0
+offset_top = -10.0
+offset_right = 70.0
+offset_bottom = 10.0
+color = Color(0.25, 0.28, 0.32, 1)
+
+[node name="FloorRight" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2120, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FloorRight"]
+shape = SubResource("RectangleShape2D_floor_right")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/FloorRight"]
+offset_left = -360.0
+offset_top = -20.0
+offset_right = 360.0
+offset_bottom = 20.0
+color = Color(0.22, 0.25, 0.28, 1)
+
+[node name="ChainLedge" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2040, 150)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ChainLedge"]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ChainLedge"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.25, 0.3, 0.26, 1)
+
+[node name="FoxChainCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2040, 64)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FoxChainCeiling"]
+shape = SubResource("RectangleShape2D_fox_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/FoxChainCeiling"]
+offset_left = -80.0
+offset_top = -50.0
+offset_right = 80.0
+offset_bottom = 50.0
+color = Color(0.2, 0.22, 0.25, 1)
+
+[node name="TwoWayHighLedge" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2260, 150)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TwoWayHighLedge"]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/TwoWayHighLedge"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.28, 0.32, 0.28, 1)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(-60, 316)
+
+[node name="FreeSwitchZone" parent="." instance=ExtResource("12_freesw")]
+position = Vector2(-40, 270)
+zone_size = Vector2(180, 140)
+
+[node name="ShallowWater" parent="." instance=ExtResource("4_water")]
+position = Vector2(270, 330)
+is_deep = false
+zone_size = Vector2(140, 40)
+
+[node name="DeepWaterPond" parent="." instance=ExtResource("4_water")]
+position = Vector2(550, 415)
+is_deep = true
+zone_size = Vector2(460, 150)
+
+[node name="UnderwaterGate" parent="." instance=ExtResource("5_ugate")]
+position = Vector2(710, 470)
+target_door_path = NodePath("../GateDoor")
+
+[node name="GateDoor" parent="." instance=ExtResource("6_gdoor")]
+position = Vector2(860, 292)
+
+[node name="HeavyBox_WaterChain" parent="." instance=ExtResource("9_box")]
+position = Vector2(800, 318)
+
+[node name="ClimbableWall_Tall" parent="." instance=ExtResource("8_climb")]
+position = Vector2(1040, 240)
+wall_size = Vector2(28, 200)
+
+[node name="ThornyBush" parent="." instance=ExtResource("7_cut")]
+position = Vector2(1180, 304)
+cuttable_type = 0
+object_size = Vector2(28, 72)
+
+[node name="HeavyBox_Rope" parent="." instance=ExtResource("9_box")]
+position = Vector2(1380, 230)
+is_hanging = true
+
+[node name="Rope_1" parent="." instance=ExtResource("7_cut")]
+position = Vector2(1380, 175)
+cuttable_type = 1
+object_size = Vector2(12, 66)
+target_object_path = NodePath("../HeavyBox_Rope")
+
+[node name="ClimbableWall_Chain" parent="." instance=ExtResource("8_climb")]
+position = Vector2(1940, 240)
+wall_size = Vector2(28, 200)
+
+[node name="ClimbableWall_TwoWay" parent="." instance=ExtResource("8_climb")]
+position = Vector2(2165, 240)
+wall_size = Vector2(28, 200)
+
+[node name="Enemy_WaterEdge" parent="." instance=ExtResource("10_enemy")]
+position = Vector2(180, 325)
+patrol_distance = 60.0
+
+[node name="Collectible_Underwater" parent="." instance=ExtResource("11_col")]
+position = Vector2(540, 476)
+
+[node name="Collectible_Climb" parent="." instance=ExtResource("11_col")]
+position = Vector2(1150, 120)
+
+[node name="Trigger_UWTunnel" parent="." instance=ExtResource("13_trig")]
+position = Vector2(640, 476)
+required_form_id = "fish"
+source_name = "fish_underwater_tunnel"
+
+[node name="Trigger_ClimbLedge" parent="." instance=ExtResource("13_trig")]
+position = Vector2(1120, 120)
+required_form_id = "tiger"
+source_name = "tiger_climb_ledge"
+
+[node name="GoalFlag" parent="." instance=ExtResource("14_goal")]
+position = Vector2(2400, 304)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-60, 316)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

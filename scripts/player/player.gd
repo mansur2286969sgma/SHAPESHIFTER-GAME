@@ -1,0 +1,922 @@
+class_name Player
+extends CharacterBody2D
+
+## Player controller for the Shapeshifter prototype.
+## Handles forms, stamina, transformation checks, platforming physics, combat, and refunds.
+
+const BaseFormClass = preload("res://scripts/forms/base_form.gd")
+const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
+const PickupItemClass = preload("res://scripts/objects/pickup_item.gd")
+const HeavyBoxClass = preload("res://scripts/objects/heavy_box.gd")
+const InteractableClass = preload("res://scripts/objects/interactable.gd")
+
+signal form_changed(new_form: Resource)
+signal hp_changed(current: int, max_val: int)
+signal player_died()
+signal stamina_changed(current: float, max_val: float)
+signal free_switching_changed(enabled: bool)
+signal flight_status_changed(is_bird: bool, is_limited: bool, time_left: float, max_time: float, in_no_fly: bool)
+signal chain_window_updated(active: bool, remaining_time: float, max_time: float)
+signal refund_triggered(amount: float, source: String)
+signal transformation_refused(reason: String)
+signal attacked(attack_name: String, damage: int)
+signal situation_changed(source: String)
+
+@export_group("Physics Tuning")
+@export var gravity: float = 1200.0
+@export var fall_gravity_multiplier: float = 1.35
+@export var coyote_time_duration: float = 0.12
+@export var jump_buffer_duration: float = 0.12
+
+@export_group("Stamina & Refund")
+@export var max_stamina: float = 100.0
+@export var stamina_regen_rate: float = 15.0
+@export var free_switching: bool = false
+@export var chain_window_duration: float = 2.0
+@export var transform_cooldown: float = 0.2
+
+@export_group("Combat & Health Tuning")
+@export var max_hp: int = 5
+@export var base_punch_cooldown: float = 0.25
+@export var dive_stun_duration: float = 0.25
+
+@export_group("Fox Dash Tuning")
+@export var fox_dash_speed: float = 680.0
+@export var fox_dash_duration: float = 0.34
+@export var fox_dash_cooldown: float = 0.55
+@export var fox_dash_damage: int = 1
+
+@export_group("Water Tuning")
+@export var deep_water_sink_speed: float = 45.0
+@export var deep_water_return_time: float = 3.0
+
+# Form system state
+var available_forms: Dictionary = {}
+var current_form: Resource = null
+var transform_cooldown_timer: float = 0.0
+
+# Stamina, Health & Refund state
+var current_hp: int = 5
+var current_stamina: float = 100.0
+var chain_window_active: bool = false
+var chain_window_timer: float = 0.0
+var last_transformation_cost: float = 0.0
+var pending_refund_eligible: bool = false
+
+# Movement & Combat state
+var facing_direction: float = 1.0 # 1.0 = right, -1.0 = left
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+var attack_cooldown_timer: float = 0.0
+var held_item: Node = null
+
+# Dash state
+var is_dashing: bool = false
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+var dash_hit_enemies: Array = []
+var dash_tracking_gap: bool = false
+var dash_crossed_gap: bool = false
+var dash_start_floor_rid: RID
+
+# Bird flight & dive state
+var in_no_fly_zone: bool = false
+var no_fly_zone_count: int = 0
+var flight_time_remaining: float = 0.0
+var flight_start_y: float = 0.0
+var is_aiming_dive: bool = false
+var is_diving: bool = false
+var dive_timer: float = 0.0
+var dive_cooldown_timer: float = 0.0
+var dive_stun_timer: float = 0.0
+var dive_direction: Vector2 = Vector2.DOWN
+var aimed_target: Node2D = null
+
+# Water state
+var in_deep_water: bool = false
+var deep_water_count: int = 0
+var deep_water_timer: float = 0.0
+var last_safe_ground_pos: Vector2 = Vector2.ZERO
+var water_entry_safe_pos: Vector2 = Vector2.ZERO
+
+# Tiger climb state
+var is_climbing: bool = false
+var climb_detach_timer: float = 0.0
+
+# Node references
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var shape_resource: RectangleShape2D = $CollisionShape2D.shape as RectangleShape2D
+@onready var body_visual: ColorRect = $Visuals/BodyVisual
+@onready var eye_visual: ColorRect = $Visuals/EyeVisual
+@onready var held_item_visual: ColorRect = $Visuals/HeldItemVisual
+@onready var attack_area: Area2D = $PunchArea
+@onready var attack_collision: CollisionShape2D = $PunchArea/CollisionShape2D
+@onready var attack_visual: ColorRect = $PunchArea/PunchVisual
+@onready var pickup_detector: Area2D = $PickupDetector
+@onready var dash_hitbox: Area2D = $DashHitbox
+@onready var dive_hitbox: Area2D = $DiveHitbox
+@onready var climb_detector: Area2D = $ClimbDetector
+@onready var dive_target_marker: Node2D = $DiveTargetMarker
+@onready var camera: Camera2D = $Camera2D
+@onready var state_label: Label = $StateLabel
+@onready var feedback_label: Label = $FeedbackLabel
+
+func _init() -> void:
+	available_forms = FormRegistryClass.create_all_forms()
+	current_form = available_forms["human"] # Start as Human
+
+func _ready() -> void:
+	add_to_group("player")
+	current_hp = max_hp
+	current_stamina = max_stamina
+	
+	apply_form(current_form, false)
+	
+	# Setup attack area signals
+	attack_area.monitoring = false
+	attack_visual.visible = false
+	attack_area.body_entered.connect(_on_attack_body_entered)
+	
+	# Setup dash hitbox signals
+	if dash_hitbox:
+		dash_hitbox.monitoring = false
+		dash_hitbox.body_entered.connect(_on_dash_body_entered)
+	
+	# Setup dive hitbox signals
+	if dive_hitbox:
+		dive_hitbox.monitoring = false
+		dive_hitbox.body_entered.connect(_on_dive_body_entered)
+	if dive_target_marker:
+		dive_target_marker.visible = false
+	
+	# Listen to internal situation_changed signal for stamina refunds
+	situation_changed.connect(on_situation_changed)
+	
+	if feedback_label:
+		feedback_label.visible = false
+	
+	update_held_item_visual()
+	hp_changed.emit(current_hp, max_hp)
+	stamina_changed.emit(current_stamina, max_stamina)
+
+func _physics_process(delta: float) -> void:
+	if current_form == null:
+		return
+	
+	# Timers
+	if transform_cooldown_timer > 0.0:
+		transform_cooldown_timer -= delta
+	if attack_cooldown_timer > 0.0:
+		attack_cooldown_timer -= delta
+	if dash_cooldown_timer > 0.0:
+		dash_cooldown_timer -= delta
+	if dive_cooldown_timer > 0.0:
+		dive_cooldown_timer -= delta
+	if dive_stun_timer > 0.0:
+		dive_stun_timer -= delta
+	if climb_detach_timer > 0.0:
+		climb_detach_timer -= delta
+	
+	# Stamina regeneration
+	if current_stamina < max_stamina:
+		current_stamina = minf(max_stamina, current_stamina + stamina_regen_rate * delta)
+		stamina_changed.emit(current_stamina, max_stamina)
+	
+	# Chain window countdown
+	if chain_window_active:
+		chain_window_timer -= delta
+		chain_window_updated.emit(true, chain_window_timer, chain_window_duration)
+		if chain_window_timer <= 0.0:
+			chain_window_active = false
+			pending_refund_eligible = false
+			chain_window_updated.emit(false, 0.0, chain_window_duration)
+	
+	# Coyote time & jump buffer timers
+	if is_on_floor():
+		coyote_timer = coyote_time_duration
+		if not in_deep_water:
+			last_safe_ground_pos = global_position
+	else:
+		coyote_timer = maxf(0.0, coyote_timer - delta)
+	
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_duration
+	else:
+		jump_buffer_timer = maxf(0.0, jump_buffer_timer - delta)
+	
+	# Quick-access transformations (Keys 1, 2, 3, 4) — disabled while radial wheel is open
+	var wheel_open = Input.is_action_pressed("form_wheel")
+	if not wheel_open:
+		if Input.is_action_just_pressed("transform_1"):
+			request_transformation(1)
+		elif Input.is_action_just_pressed("transform_2"):
+			request_transformation(2)
+		elif Input.is_action_just_pressed("transform_3"):
+			request_transformation(3)
+		elif Input.is_action_just_pressed("transform_4"):
+			request_transformation(4)
+	
+	# Deep water rules for non-Fish forms
+	if in_deep_water and current_form.form_id != "fish":
+		if current_form.form_id == "bird" and is_diving:
+			_finish_dive(false)
+			if current_hp > 0:
+				_return_from_water()
+				return
+		elif current_form.form_id == "bird" and not is_diving:
+			# Bird can fly over water; if submerged while not diving, allow flying up or sinking if in no-fly
+			if in_no_fly_zone:
+				deep_water_timer += delta
+				velocity.y = move_toward(velocity.y, deep_water_sink_speed, 300.0 * delta)
+				if deep_water_timer >= deep_water_return_time:
+					_return_from_water()
+					return
+		else:
+			# Human, Bear, Fox, Tiger sink slowly, cannot jump or attack, return after timeout
+			deep_water_timer += delta
+			jump_buffer_timer = 0.0
+			var input_axis := Input.get_axis("move_left", "move_right")
+			velocity.x = move_toward(velocity.x, input_axis * (current_form.move_speed * 0.45), 600.0 * delta)
+			velocity.y = move_toward(velocity.y, deep_water_sink_speed, 300.0 * delta)
+			if deep_water_timer >= deep_water_return_time:
+				_return_from_water()
+				return
+			move_and_slide()
+			if Input.is_action_just_pressed("restart"):
+				get_tree().reload_current_scene()
+			return
+	else:
+		deep_water_timer = 0.0
+	
+	# Horizontal Movement & Dash / Flight / Dive / Swim
+	if is_diving:
+		dive_timer -= delta
+		if aimed_target != null and is_instance_valid(aimed_target):
+			dive_direction = (aimed_target.global_position - global_position).normalized()
+		var d_speed = current_form.dive_speed if "dive_speed" in current_form else 750.0
+		velocity = dive_direction * d_speed
+	elif dive_stun_timer > 0.0:
+		velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+		if not is_on_floor():
+			velocity.y += gravity * delta
+	elif is_dashing:
+		dash_timer -= delta
+		velocity.x = facing_direction * fox_dash_speed
+		velocity.y = 0.0
+		_check_dash_over_gap()
+		if dash_timer <= 0.0:
+			_end_dash()
+	elif current_form.handle_movement(self, delta):
+		if is_aiming_dive:
+			velocity *= 0.85
+			_update_dive_aim()
+	else:
+		if current_form.form_id == "bird" and in_no_fly_zone:
+			jump_buffer_timer = 0.0
+		
+		var input_axis := Input.get_axis("move_left", "move_right")
+		if input_axis != 0.0:
+			facing_direction = signf(input_axis)
+			update_facing_visuals()
+			velocity.x = move_toward(velocity.x, input_axis * current_form.move_speed, current_form.acceleration * delta)
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, current_form.friction * delta)
+		
+		# Jump execution
+		if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
+			velocity.y = current_form.jump_velocity
+			jump_buffer_timer = 0.0
+			coyote_timer = 0.0
+		
+		# Variable jump height: release early to cut jump short
+		if Input.is_action_just_released("jump") and velocity.y < 0.0:
+			velocity.y *= 0.55
+		
+		# Gravity
+		if not is_on_floor():
+			var effective_gravity = gravity
+			if velocity.y > 0.0:
+				effective_gravity *= fall_gravity_multiplier
+			velocity.y += effective_gravity * delta
+			if dash_tracking_gap:
+				_check_dash_over_gap()
+	
+	# Physics move
+	move_and_slide()
+	
+	# Check if active dive hit terrain or timed out
+	if is_diving and (is_on_floor() or is_on_wall() or is_on_ceiling() or dive_timer <= 0.0):
+		_finish_dive(false)
+	
+	# Check heavy box pushing
+	_handle_pushing()
+	
+	# Check if Fox dash crossed a gap and landed on a new platform
+	if dash_tracking_gap and is_on_floor():
+		if dash_crossed_gap:
+			var landed_rid = _get_current_floor_rid()
+			if landed_rid != dash_start_floor_rid or not dash_start_floor_rid.is_valid():
+				situation_changed.emit("fox_dash_gap")
+			dash_tracking_gap = false
+			dash_crossed_gap = false
+		elif not is_dashing:
+			dash_tracking_gap = false
+			dash_crossed_gap = false
+	
+	# Actions
+	if Input.is_action_just_pressed("attack"):
+		current_form.attack(self)
+	
+	if Input.is_action_just_pressed("dash"):
+		current_form.special_action(self)
+	
+	if current_form.form_id == "bird":
+		if Input.is_action_just_pressed("dive_attack"):
+			_begin_dive_aim()
+		elif Input.is_action_just_released("dive_attack") and is_aiming_dive:
+			_launch_dive()
+	
+	if Input.is_action_just_pressed("interact"):
+		handle_interact()
+	
+	if Input.is_action_just_pressed("restart"):
+		get_tree().reload_current_scene()
+
+func set_free_switching(enabled: bool) -> void:
+	free_switching = enabled
+	free_switching_changed.emit(enabled)
+
+func set_camera_limits(left: int, top: int, right: int, bottom: int) -> void:
+	if camera:
+		camera.limit_left = left
+		camera.limit_top = top
+		camera.limit_right = right
+		camera.limit_bottom = bottom
+
+func set_in_no_fly_zone(entered: bool) -> void:
+	if entered:
+		no_fly_zone_count += 1
+	else:
+		no_fly_zone_count = maxi(0, no_fly_zone_count - 1)
+	in_no_fly_zone = no_fly_zone_count > 0
+	emit_flight_status()
+
+func set_in_deep_water(entered: bool) -> void:
+	if entered:
+		if deep_water_count == 0:
+			water_entry_safe_pos = last_safe_ground_pos if last_safe_ground_pos != Vector2.ZERO else global_position
+			deep_water_timer = 0.0
+		deep_water_count += 1
+	else:
+		deep_water_count = maxi(0, deep_water_count - 1)
+		if deep_water_count == 0:
+			deep_water_timer = 0.0
+	in_deep_water = deep_water_count > 0
+
+func _return_from_water() -> void:
+	deep_water_timer = 0.0
+	velocity = Vector2.ZERO
+	global_position = water_entry_safe_pos
+	_show_feedback("Returned to shore!", Color(0.4, 0.85, 1.0))
+
+func emit_flight_status() -> void:
+	var is_bird = (current_form != null and current_form.form_id == "bird")
+	var is_limited = false
+	var max_t = 0.0
+	if is_bird and "flight_time_limited" in current_form:
+		is_limited = current_form.flight_time_limited
+		max_t = current_form.max_flight_time
+	flight_status_changed.emit(is_bird, is_limited, flight_time_remaining, max_t, in_no_fly_zone)
+
+func respawn_at(pos: Vector2) -> void:
+	if is_dashing:
+		_end_dash()
+	_cancel_dive_state()
+	dash_tracking_gap = false
+	dash_crossed_gap = false
+	velocity = Vector2.ZERO
+	global_position = pos
+	current_hp = max_hp
+	hp_changed.emit(current_hp, max_hp)
+	current_stamina = max_stamina
+	stamina_changed.emit(current_stamina, max_stamina)
+	_show_feedback("RESPAWNED", Color(0.4, 0.9, 1.0))
+
+func heal_full() -> void:
+	if current_hp < max_hp:
+		current_hp = max_hp
+		hp_changed.emit(current_hp, max_hp)
+		_show_feedback("HP FULL!", Color(0.3, 1.0, 0.5))
+
+func take_player_damage(amount: int, _source: String = "") -> void:
+	current_hp = maxi(0, current_hp - amount)
+	hp_changed.emit(current_hp, max_hp)
+	_flash_damage()
+	if current_hp <= 0:
+		player_died.emit()
+
+func _flash_damage() -> void:
+	if not body_visual or not current_form:
+		return
+	var orig_color = current_form.form_color
+	body_visual.color = Color(1.0, 0.25, 0.25)
+	var tween = create_tween()
+	tween.tween_property(body_visual, "color", orig_color, 0.2)
+
+## Transformation Request via Quick Slot (1..4)
+func request_transformation(slot_index: int) -> bool:
+	var form_id = GameState.get_slot_form_id(slot_index)
+	if form_id.is_empty():
+		return false
+	return request_transformation_by_id(form_id)
+
+## Transformation Request by Form ID with Stamina & Collision Overlap checks
+func request_transformation_by_id(form_id: String) -> bool:
+	if not available_forms.has(form_id):
+		return false
+	
+	var target_form: Resource = available_forms[form_id]
+	if "unlocked" in target_form and not target_form.unlocked:
+		return false
+	if target_form == current_form:
+		return false # Already in this form
+	
+	if transform_cooldown_timer > 0.0:
+		return false
+	
+	# 1. Stamina Check
+	var cost = 0.0 if free_switching else target_form.stamina_cost
+	if current_stamina < cost:
+		_show_feedback("NOT ENOUGH STAMINA!", Color(1.0, 0.3, 0.3))
+		transformation_refused.emit("NOT ENOUGH STAMINA (%d needed)" % int(cost))
+		return false
+	
+	# 2. Collision Check: Does target collider fit without overlapping solid geometry?
+	var current_bottom_y = global_position.y + (current_form.collider_size.y / 2.0)
+	var target_center_y = current_bottom_y - (target_form.collider_size.y / 2.0)
+	var test_position = Vector2(global_position.x, target_center_y)
+	
+	if not can_fit_form_at(target_form, test_position):
+		_show_feedback("CANNOT TRANSFORM: BLOCKED!", Color(1.0, 0.25, 0.25))
+		transformation_refused.emit("BLOCKED: NOT ENOUGH SPACE")
+		return false
+	
+	# Checks passed: Deduct stamina and apply transformation
+	current_stamina -= cost
+	stamina_changed.emit(current_stamina, max_stamina)
+	transform_cooldown_timer = transform_cooldown
+	
+	# Reposition so feet stay at the exact same ground level
+	global_position = test_position
+	
+	# Apply form
+	apply_form(target_form, true)
+	
+	# If transformed away from Human while holding an item, drop it
+	if held_item and not current_form.can_pick_up:
+		var drop_pos = global_position + Vector2(facing_direction * 24.0, 0.0)
+		held_item.on_drop(drop_pos)
+		held_item = null
+		update_held_item_visual()
+	
+	# Start Chain Window for Stamina Refund
+	if cost > 0.0:
+		chain_window_active = true
+		chain_window_timer = chain_window_duration
+		last_transformation_cost = cost
+		pending_refund_eligible = true
+		chain_window_updated.emit(true, chain_window_timer, chain_window_duration)
+	
+	return true
+
+func can_fit_form_at(form: Resource, test_pos: Vector2) -> bool:
+	var space_state = get_world_2d().direct_space_state
+	var test_shape = RectangleShape2D.new()
+	# Inset slightly (1 px) to avoid false positives against the floor we are standing on
+	test_shape.size = form.collider_size - Vector2(2.0, 2.0)
+	
+	var query = PhysicsShapeQueryParameters2D.new()
+	query.shape = test_shape
+	query.transform = Transform2D(0.0, test_pos)
+	query.collision_mask = collision_mask # Solid platforms/walls (layer 2)
+	query.exclude = [get_rid()]
+	
+	var results = space_state.intersect_shape(query, 1)
+	return results.is_empty()
+
+func apply_form(form: Resource, is_transform: bool = false) -> void:
+	if current_form and current_form.has_method("on_exit"):
+		current_form.on_exit(self)
+	
+	# Cancel active dash if transforming out of Fox
+	if is_dashing and form.form_id != "fox":
+		_end_dash()
+		dash_tracking_gap = false
+		dash_crossed_gap = false
+	
+	# Cancel active dive/aim if transforming out of Bird
+	if (is_aiming_dive or is_diving) and form.form_id != "bird":
+		_cancel_dive_state()
+	if is_climbing and form.form_id != "tiger":
+		is_climbing = false
+	
+	current_form = form
+	if current_form.has_method("on_enter"):
+		current_form.on_enter(self)
+	
+	# Update collider and body visuals
+	if shape_resource:
+		shape_resource.size = current_form.collider_size
+	
+	if body_visual:
+		body_visual.size = current_form.collider_size
+		body_visual.position = -current_form.collider_size / 2.0
+		body_visual.color = current_form.form_color
+	
+	update_facing_visuals()
+	update_state_label()
+	
+	if is_transform:
+		_flash_transformation()
+	
+	emit_flight_status()
+	form_changed.emit(current_form)
+
+## Situation Changed event handling for Refund Mechanic
+func on_situation_changed(source: String) -> void:
+	if chain_window_active and pending_refund_eligible and last_transformation_cost > 0.0:
+		# Refund stamina in full!
+		current_stamina = minf(max_stamina, current_stamina + last_transformation_cost)
+		pending_refund_eligible = false
+		stamina_changed.emit(current_stamina, max_stamina)
+		
+		# Visual cues
+		refund_triggered.emit(last_transformation_cost, source)
+		_show_feedback("+REFUND! (+%d)" % int(last_transformation_cost), Color(0.2, 1.0, 0.4))
+		_flash_refund()
+
+func _flash_transformation() -> void:
+	if not body_visual or not current_form:
+		return
+	var orig_color = current_form.form_color
+	body_visual.color = Color.WHITE
+	var tween = create_tween()
+	tween.tween_property(body_visual, "color", orig_color, 0.12)
+
+func _flash_refund() -> void:
+	if not body_visual or not current_form:
+		return
+	var orig_color = current_form.form_color
+	body_visual.color = Color(0.3, 1.0, 0.5)
+	var tween = create_tween()
+	tween.tween_property(body_visual, "color", orig_color, 0.25)
+
+func _show_feedback(text: String, text_color: Color) -> void:
+	if not feedback_label:
+		return
+	feedback_label.text = text
+	feedback_label.add_theme_color_override("font_color", text_color)
+	feedback_label.visible = true
+	feedback_label.position = Vector2(-80.0, -current_form.collider_size.y / 2.0 - 32.0)
+	var tween = create_tween()
+	tween.tween_property(feedback_label, "position:y", feedback_label.position.y - 20.0, 0.8)
+	tween.parallel().tween_property(feedback_label, "modulate:a", 0.0, 0.8).from(1.0)
+	tween.tween_callback(func(): feedback_label.visible = false)
+
+func update_facing_visuals() -> void:
+	if eye_visual and current_form:
+		var eye_size = Vector2(4, 4)
+		eye_visual.size = eye_size
+		var half_w = current_form.collider_size.x / 2.0
+		var eye_x = (half_w - 6.0) if facing_direction > 0.0 else (-half_w + 2.0)
+		eye_visual.position = Vector2(eye_x, -current_form.collider_size.y / 2.0 + 8.0)
+	
+	update_held_item_visual()
+
+func update_held_item_visual() -> void:
+	if not held_item_visual:
+		return
+	
+	if held_item != null and current_form != null and current_form.can_pick_up:
+		held_item_visual.visible = true
+		held_item_visual.color = held_item.item_color
+		held_item_visual.size = held_item.item_size
+		var x_offset = (current_form.collider_size.x / 2.0 + 4.0) * facing_direction
+		if facing_direction < 0.0:
+			x_offset -= held_item.item_size.x
+		held_item_visual.position = Vector2(x_offset, -held_item.item_size.y / 2.0)
+	else:
+		held_item_visual.visible = false
+
+func update_state_label() -> void:
+	if not state_label or current_form == null:
+		return
+	var item_str = "None"
+	if held_item and current_form.can_pick_up:
+		item_str = "%s (+%d)" % [held_item.item_name, held_item.damage_bonus]
+	state_label.text = "[%s]\nHeld: %s" % [current_form.display_name, item_str]
+
+## Human Form: Melee Punch
+func perform_human_punch() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	
+	attack_cooldown_timer = base_punch_cooldown
+	
+	var damage = 1
+	var reach = 26.0
+	var hit_name = "Fist Punch"
+	
+	if held_item:
+		damage += held_item.damage_bonus
+		reach += held_item.reach_bonus
+		hit_name = held_item.item_name + " Strike"
+	
+	_trigger_attack_hitbox(reach, current_form.collider_size.y * 0.75, damage, hit_name, Color(1.0, 0.9, 0.4, 0.8))
+
+## Bear Form: Strong Smash
+func perform_bear_smash() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	
+	attack_cooldown_timer = 0.45
+	_trigger_attack_hitbox(36.0, current_form.collider_size.y * 0.9, 3, "Bear Smash", Color(0.9, 0.5, 0.2, 0.85))
+
+## Fox Form: Quick Bite
+func perform_fox_bite() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	
+	attack_cooldown_timer = 0.2
+	_trigger_attack_hitbox(22.0, current_form.collider_size.y, 1, "Fox Bite", Color(1.0, 0.6, 0.2, 0.85))
+
+## Tiger Form: Fast Claw Attack & Wall Climb Helper
+func perform_tiger_claw() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	var cd = current_form.claw_cooldown if "claw_cooldown" in current_form else 0.22
+	var dmg = current_form.claw_damage if "claw_damage" in current_form else 2
+	var reach = current_form.claw_reach if "claw_reach" in current_form else 30.0
+	attack_cooldown_timer = cd
+	_trigger_attack_hitbox(reach, current_form.collider_size.y * 0.9, dmg, "Tiger Claw", Color(1.0, 0.7, 0.2, 0.85))
+
+func get_adjacent_climbable_wall_dir() -> int:
+	if not climb_detector:
+		return 0
+	for body in climb_detector.get_overlapping_bodies():
+		if body.is_in_group("climbable_walls"):
+			return 1 if body.global_position.x > global_position.x else -1
+	return 0
+
+## Bird Form: Weak Peck
+func perform_bird_peck() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	var cd = current_form.peck_cooldown if "peck_cooldown" in current_form else 0.2
+	var dmg = current_form.peck_damage if "peck_damage" in current_form else 1
+	var reach = current_form.peck_reach if "peck_reach" in current_form else 20.0
+	attack_cooldown_timer = cd
+	_trigger_attack_hitbox(reach, current_form.collider_size.y, dmg, "Bird Peck", Color(1.0, 0.95, 0.4, 0.85))
+
+## Bird Form: Dive Attack (Hold L to aim, release L to dive)
+func _begin_dive_aim() -> void:
+	if is_on_floor() or is_diving or dive_cooldown_timer > 0.0 or dive_stun_timer > 0.0:
+		return
+	is_aiming_dive = true
+	_update_dive_aim()
+
+func _update_dive_aim() -> void:
+	var aim_range = current_form.dive_aim_range if "dive_aim_range" in current_form else 280.0
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	var best_target: Node2D = null
+	var best_score: float = 999999.0
+	
+	for enemy in enemies:
+		if not is_instance_valid(enemy) or not (enemy is Node2D):
+			continue
+		if "is_dead" in enemy and enemy.is_dead:
+			continue
+		var to_enemy = enemy.global_position - global_position
+		var dist = to_enemy.length()
+		if dist > aim_range:
+			continue
+		# Prefer enemies in facing direction
+		var facing_bonus = 0.0 if signf(to_enemy.x) == facing_direction or absf(to_enemy.x) < 20.0 else 80.0
+		var score = dist + facing_bonus
+		if score < best_score:
+			best_score = score
+			best_target = enemy
+	
+	aimed_target = best_target
+	if dive_target_marker:
+		if aimed_target != null:
+			dive_target_marker.visible = true
+			dive_target_marker.global_position = aimed_target.global_position
+		else:
+			dive_target_marker.visible = false
+
+func _launch_dive() -> void:
+	is_aiming_dive = false
+	if dive_target_marker:
+		dive_target_marker.visible = false
+	
+	if aimed_target != null and is_instance_valid(aimed_target):
+		dive_direction = (aimed_target.global_position - global_position).normalized()
+	else:
+		dive_direction = Vector2.DOWN
+	
+	is_diving = true
+	dive_timer = 0.45
+	dive_cooldown_timer = current_form.dive_cooldown if "dive_cooldown" in current_form else 1.0
+	if dive_hitbox:
+		dive_hitbox.set_deferred("monitoring", true)
+	if body_visual:
+		body_visual.color = Color(1.0, 0.5, 0.2)
+
+func _on_dive_body_entered(body: Node2D) -> void:
+	if not is_diving or body == self:
+		return
+	if body.has_method("take_damage"):
+		var dmg = current_form.dive_damage if "dive_damage" in current_form else 3
+		body.take_damage(dmg, "Bird Dive!")
+		situation_changed.emit("damaged_enemy")
+		_finish_dive(true)
+
+func _finish_dive(hit_enemy: bool) -> void:
+	if not is_diving:
+		return
+	is_diving = false
+	aimed_target = null
+	if dive_hitbox:
+		dive_hitbox.set_deferred("monitoring", false)
+	if body_visual and current_form:
+		body_visual.color = current_form.form_color
+	
+	# Bird ALWAYS takes self-damage after a dive (hit or miss)
+	var self_dmg = current_form.dive_self_damage if "dive_self_damage" in current_form else 1
+	velocity = Vector2(-facing_direction * 140.0, -210.0)
+	dive_stun_timer = dive_stun_duration
+	var msg = "Dive Hit! -%d HP" % self_dmg if hit_enemy else "Dive Recoil! -%d HP" % self_dmg
+	_show_feedback(msg, Color(1.0, 0.4, 0.3))
+	take_player_damage(self_dmg, "Dive Recoil")
+
+func _cancel_dive_state() -> void:
+	is_aiming_dive = false
+	is_diving = false
+	aimed_target = null
+	if dive_target_marker:
+		dive_target_marker.visible = false
+	if dive_hitbox:
+		dive_hitbox.set_deferred("monitoring", false)
+
+## Fox Form: Horizontal Dash
+func perform_fox_dash() -> void:
+	if is_dashing or dash_cooldown_timer > 0.0:
+		return
+	
+	is_dashing = true
+	dash_timer = fox_dash_duration
+	dash_cooldown_timer = fox_dash_cooldown
+	dash_hit_enemies.clear()
+	dash_tracking_gap = true
+	dash_crossed_gap = false
+	dash_start_floor_rid = _get_current_floor_rid() if is_on_floor() else RID()
+	
+	if dash_hitbox:
+		dash_hitbox.set_deferred("monitoring", true)
+	
+	if body_visual:
+		body_visual.color = Color(1.0, 0.8, 0.35)
+
+func _end_dash() -> void:
+	is_dashing = false
+	if dash_hitbox:
+		dash_hitbox.set_deferred("monitoring", false)
+	if body_visual and current_form:
+		body_visual.color = current_form.form_color
+	velocity.x *= 0.6
+
+func _check_dash_over_gap() -> void:
+	if dash_crossed_gap:
+		return
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0.0, 120.0))
+	query.collision_mask = collision_mask # Solid platforms (layer 2)
+	query.exclude = [get_rid()]
+	var result = space_state.intersect_ray(query)
+	if result.is_empty():
+		dash_crossed_gap = true
+
+func _get_current_floor_rid() -> RID:
+	for i in get_slide_collision_count():
+		var col = get_slide_collision(i)
+		if col.get_normal().y < -0.7:
+			return col.get_collider_rid()
+	return RID()
+
+func _handle_pushing() -> void:
+	for i in get_slide_collision_count():
+		var col = get_slide_collision(i)
+		var collider = col.get_collider()
+		if collider is HeavyBoxClass and absf(col.get_normal().x) > 0.7:
+			var push_dir = -signf(col.get_normal().x)
+			collider.try_push(push_dir, current_form.push_force, self)
+
+func _on_dash_body_entered(body: Node2D) -> void:
+	if not is_dashing or body == self or body in dash_hit_enemies:
+		return
+	if body.has_method("take_damage"):
+		dash_hit_enemies.append(body)
+		body.take_damage(fox_dash_damage, "Fox Dash")
+		situation_changed.emit("damaged_enemy")
+
+func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: String, col: Color) -> void:
+	var shape = attack_collision.shape as RectangleShape2D
+	if shape:
+		shape.size = Vector2(reach, height)
+		attack_collision.position = Vector2((current_form.collider_size.x / 2.0 + reach / 2.0) * facing_direction, 0.0)
+	
+	attack_visual.size = shape.size
+	attack_visual.position = attack_collision.position - (shape.size / 2.0)
+	attack_visual.color = col
+	attack_visual.visible = true
+	
+	attack_area.set_meta("damage", damage)
+	attack_area.set_meta("hit_name", hit_name)
+	attack_area.set_deferred("monitoring", true)
+	
+	var tween = create_tween()
+	tween.tween_interval(0.12)
+	tween.tween_callback(func():
+		attack_area.set_deferred("monitoring", false)
+		attack_visual.visible = false
+	)
+	
+	attacked.emit(hit_name, damage)
+
+func _on_attack_body_entered(body: Node2D) -> void:
+	if body == self:
+		return
+	
+	var damage = attack_area.get_meta("damage", 1)
+	var hit_name = attack_area.get_meta("hit_name", "Attack")
+	
+	if body.has_method("try_break"):
+		var can_break = (current_form != null and current_form.form_id == "bear")
+		if body.try_break(can_break):
+			situation_changed.emit("broke_wall")
+		return
+	
+	if body.has_method("try_cut"):
+		var can_cut = (current_form != null and current_form.form_id == "tiger")
+		if body.try_cut(can_cut):
+			situation_changed.emit("cut_object")
+		return
+	
+	if body.has_method("take_damage"):
+		body.take_damage(damage, hit_name)
+		situation_changed.emit("damaged_enemy")
+
+## Pick up, Drop, and Interactable handling
+func handle_interact() -> void:
+	# First check for Hub Interactables (doors, NPCs, board) — works in any form
+	if pickup_detector:
+		var areas = pickup_detector.get_overlapping_areas()
+		var nearest_interactable: Node = null
+		var nearest_dist: float = 999999.0
+		for area in areas:
+			if area is InteractableClass:
+				var d = global_position.distance_to(area.global_position)
+				if d < nearest_dist:
+					nearest_dist = d
+					nearest_interactable = area
+		if nearest_interactable != null:
+			nearest_interactable.interact(self)
+			return
+	
+	if not current_form.can_pick_up:
+		return
+	
+	if held_item != null:
+		var drop_pos = global_position + Vector2(facing_direction * 24.0, 0.0)
+		held_item.on_drop(drop_pos)
+		held_item = null
+		update_held_item_visual()
+		update_state_label()
+	else:
+		var overlapping_areas = pickup_detector.get_overlapping_areas()
+		var candidate: Node = null
+		var min_dist: float = 999999.0
+		
+		for area in overlapping_areas:
+			if area is PickupItemClass and not area.is_held:
+				var dist = global_position.distance_to(area.global_position)
+				if dist < min_dist:
+					min_dist = dist
+					candidate = area
+		
+		if candidate != null:
+			held_item = candidate
+			held_item.on_pickup(self)
+			update_held_item_visual()
+			update_state_label()

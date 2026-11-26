@@ -1,0 +1,103 @@
+extends Node
+
+## Autoload singleton for JSON save/load operations in user://.
+## Safely handles missing or corrupted save files by falling back to defaults.
+
+const SAVE_PATH: String = "user://save_data.json"
+
+func get_default_data() -> Dictionary:
+	return {
+		"unlocked_levels": ["forest"],
+		"completed_levels": [],
+		"collected_ids": {},
+		"best_times": {},
+		"quick_slots": ["human", "bear", "fox", "bird"],
+	}
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+func save_game(data: Dictionary) -> bool:
+	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		printerr("[SaveManager] Failed to open save file for writing: ", SAVE_PATH)
+		return false
+	
+	var json_str = JSON.stringify(data, "\t")
+	file.store_string(json_str)
+	file.close()
+	return true
+
+func load_game() -> Dictionary:
+	if not has_save():
+		return get_default_data()
+	
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		printerr("[SaveManager] Failed to open save file; starting fresh.")
+		return get_default_data()
+	
+	var text = file.get_as_text()
+	file.close()
+	
+	var json = JSON.new()
+	var err = json.parse(text)
+	if err != OK or not (json.data is Dictionary):
+		printerr("[SaveManager] Corrupted save file detected; starting fresh.")
+		return get_default_data()
+	
+	var raw: Dictionary = json.data
+	var clean: Dictionary = get_default_data()
+	
+	if raw.get("unlocked_levels") is Array:
+		var arr: Array = []
+		for item in raw["unlocked_levels"]:
+			if item is String and not item in arr:
+				arr.append(item)
+		if not ("forest" in arr):
+			arr.insert(0, "forest")
+		clean["unlocked_levels"] = arr
+	
+	if raw.get("completed_levels") is Array:
+		var comp: Array = []
+		for item in raw["completed_levels"]:
+			if item is String and not item in comp:
+				comp.append(item)
+		clean["completed_levels"] = comp
+	
+	if raw.get("collected_ids") is Dictionary:
+		var col_dict: Dictionary = {}
+		for lvl_id in raw["collected_ids"]:
+			if lvl_id is String and raw["collected_ids"][lvl_id] is Array:
+				var ids: Array = []
+				for cid in raw["collected_ids"][lvl_id]:
+					if cid is String and not cid in ids:
+						ids.append(cid)
+				col_dict[lvl_id] = ids
+		clean["collected_ids"] = col_dict
+	
+	if raw.get("best_times") is Dictionary:
+		var times_dict: Dictionary = {}
+		for lvl_id in raw["best_times"]:
+			var val = raw["best_times"][lvl_id]
+			if lvl_id is String and (val is float or val is int):
+				times_dict[lvl_id] = float(val)
+		clean["best_times"] = times_dict
+	
+	if raw.get("quick_slots") is Array and raw["quick_slots"].size() == 4:
+		var slots_arr: Array = []
+		var valid = true
+		for s in raw["quick_slots"]:
+			if s is String and not s.is_empty():
+				slots_arr.append(s)
+			else:
+				valid = false
+				break
+		if valid:
+			clean["quick_slots"] = slots_arr
+	
+	return clean
+
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))

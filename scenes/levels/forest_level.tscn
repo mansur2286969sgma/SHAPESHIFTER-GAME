@@ -1,0 +1,682 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/forest_level.gd" id="1_forest"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="5_sign"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pickup_item.tscn" id="6_item"]
+[ext_resource type="PackedScene" path="res://scenes/objects/breakable_wall.tscn" id="7_wall"]
+[ext_resource type="PackedScene" path="res://scenes/objects/heavy_box.tscn" id="8_box"]
+[ext_resource type="PackedScene" path="res://scenes/objects/flight_landing_zone.tscn" id="9_flz"]
+[ext_resource type="PackedScene" path="res://scenes/objects/patrol_enemy.tscn" id="10_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="11_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/free_switch_zone.tscn" id="12_freesw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/collectible.tscn" id="13_col"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="14_goal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_start_floor"]
+size = Vector2(1160, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_left"]
+size = Vector2(40, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_intro_ceil"]
+size = Vector2(140, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fox_land"]
+size = Vector2(360, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cliff"]
+size = Vector2(880, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box_ceil"]
+size = Vector2(220, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_combo_floor1"]
+size = Vector2(520, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_combo_ceil1"]
+size = Vector2(320, 110)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_combo_floor2"]
+size = Vector2(200, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_combo_floor3"]
+size = Vector2(340, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tw_floor1"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tw_ledge"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tw_floor2"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dive_pit"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opt1_floor"]
+size = Vector2(240, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opt1_ceil"]
+size = Vector2(140, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opt2_floor"]
+size = Vector2(320, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opt2_ceil"]
+size = Vector2(220, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_ceil"]
+size = Vector2(120, 70)
+
+[node name="ForestLevel" type="Node2D"]
+script = ExtResource("1_forest")
+camera_limit_right = 5600
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = -800.0
+offset_top = -800.0
+offset_right = 2400.0
+offset_bottom = 1200.0
+color = Color(0.06, 0.11, 0.09, 1)
+
+[node name="FarTreesLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.25, 0.15)
+motion_mirroring = Vector2(900, 0)
+
+[node name="FarTree1Trunk" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 80.0
+offset_top = 80.0
+offset_right = 110.0
+offset_bottom = 500.0
+color = Color(0.11, 0.14, 0.11, 1)
+
+[node name="FarTree1Top" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 35.0
+offset_top = -40.0
+offset_right = 155.0
+offset_bottom = 120.0
+color = Color(0.09, 0.2, 0.14, 1)
+
+[node name="FarTree2Trunk" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 360.0
+offset_top = 40.0
+offset_right = 396.0
+offset_bottom = 500.0
+color = Color(0.11, 0.14, 0.11, 1)
+
+[node name="FarTree2Top" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 300.0
+offset_top = -90.0
+offset_right = 456.0
+offset_bottom = 90.0
+color = Color(0.08, 0.18, 0.13, 1)
+
+[node name="FarTree3Trunk" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 680.0
+offset_top = 100.0
+offset_right = 710.0
+offset_bottom = 500.0
+color = Color(0.11, 0.14, 0.11, 1)
+
+[node name="FarTree3Top" type="ColorRect" parent="ParallaxBackground/FarTreesLayer"]
+offset_left = 635.0
+offset_top = -20.0
+offset_right = 755.0
+offset_bottom = 130.0
+color = Color(0.1, 0.22, 0.15, 1)
+
+[node name="MidTreesLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.5, 0.3)
+motion_mirroring = Vector2(1000, 0)
+
+[node name="MidTree1Trunk" type="ColorRect" parent="ParallaxBackground/MidTreesLayer"]
+offset_left = 200.0
+offset_top = 120.0
+offset_right = 228.0
+offset_bottom = 520.0
+color = Color(0.15, 0.12, 0.09, 1)
+
+[node name="MidTree1Top" type="ColorRect" parent="ParallaxBackground/MidTreesLayer"]
+offset_left = 150.0
+offset_top = 10.0
+offset_right = 278.0
+offset_bottom = 150.0
+color = Color(0.12, 0.26, 0.17, 1)
+
+[node name="MidTree2Trunk" type="ColorRect" parent="ParallaxBackground/MidTreesLayer"]
+offset_left = 620.0
+offset_top = 90.0
+offset_right = 656.0
+offset_bottom = 520.0
+color = Color(0.15, 0.12, 0.09, 1)
+
+[node name="MidTree2Top" type="ColorRect" parent="ParallaxBackground/MidTreesLayer"]
+offset_left = 560.0
+offset_top = -30.0
+offset_right = 716.0
+offset_bottom = 120.0
+color = Color(0.11, 0.24, 0.16, 1)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="WallLeftBound" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-280, 50)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallLeftBound"]
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/WallLeftBound"]
+offset_left = -20.0
+offset_top = -450.0
+offset_right = 20.0
+offset_bottom = 450.0
+color = Color(0.14, 0.18, 0.15, 1)
+
+[node name="StartFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(320, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/StartFloor"]
+shape = SubResource("RectangleShape2D_start_floor")
+
+[node name="Body" type="ColorRect" parent="Terrain/StartFloor"]
+offset_left = -580.0
+offset_top = -20.0
+offset_right = 580.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/StartFloor"]
+offset_left = -580.0
+offset_top = -20.0
+offset_right = 580.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="IntroBearCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(640, 184)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/IntroBearCeiling"]
+shape = SubResource("RectangleShape2D_intro_ceil")
+
+[node name="Body" type="ColorRect" parent="Terrain/IntroBearCeiling"]
+offset_left = -70.0
+offset_top = -60.0
+offset_right = 70.0
+offset_bottom = 60.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="FoxLandingFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1290, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/FoxLandingFloor"]
+shape = SubResource("RectangleShape2D_fox_land")
+
+[node name="Body" type="ColorRect" parent="Terrain/FoxLandingFloor"]
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/FoxLandingFloor"]
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="BirdCliff" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2010, 260)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/BirdCliff"]
+shape = SubResource("RectangleShape2D_cliff")
+
+[node name="Body" type="ColorRect" parent="Terrain/BirdCliff"]
+offset_left = -440.0
+offset_top = -120.0
+offset_right = 440.0
+offset_bottom = 120.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/BirdCliff"]
+offset_left = -440.0
+offset_top = -120.0
+offset_right = 440.0
+offset_bottom = -114.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="IntroBoxCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2110, 35)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/IntroBoxCeiling"]
+shape = SubResource("RectangleShape2D_box_ceil")
+
+[node name="Body" type="ColorRect" parent="Terrain/IntroBoxCeiling"]
+offset_left = -110.0
+offset_top = -55.0
+offset_right = 110.0
+offset_bottom = 55.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="ComboFloor1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2960, 160)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ComboFloor1"]
+shape = SubResource("RectangleShape2D_combo_floor1")
+
+[node name="Body" type="ColorRect" parent="Terrain/ComboFloor1"]
+offset_left = -260.0
+offset_top = -20.0
+offset_right = 260.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/ComboFloor1"]
+offset_left = -260.0
+offset_top = -20.0
+offset_right = 260.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="ComboCeiling1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2980, 59)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ComboCeiling1"]
+shape = SubResource("RectangleShape2D_combo_ceil1")
+
+[node name="Body" type="ColorRect" parent="Terrain/ComboCeiling1"]
+offset_left = -160.0
+offset_top = -55.0
+offset_right = 160.0
+offset_bottom = 55.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="ComboFloor2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3350, 280)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ComboFloor2"]
+shape = SubResource("RectangleShape2D_combo_floor2")
+
+[node name="Body" type="ColorRect" parent="Terrain/ComboFloor2"]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/ComboFloor2"]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="ComboFloor3" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3820, 280)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ComboFloor3"]
+shape = SubResource("RectangleShape2D_combo_floor3")
+
+[node name="Body" type="ColorRect" parent="Terrain/ComboFloor3"]
+offset_left = -170.0
+offset_top = -20.0
+offset_right = 170.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/ComboFloor3"]
+offset_left = -170.0
+offset_top = -20.0
+offset_right = 170.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="TwoWayFloor1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4470, 280)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TwoWayFloor1"]
+shape = SubResource("RectangleShape2D_tw_floor1")
+
+[node name="Body" type="ColorRect" parent="Terrain/TwoWayFloor1"]
+offset_left = -280.0
+offset_top = -20.0
+offset_right = 280.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/TwoWayFloor1"]
+offset_left = -280.0
+offset_top = -20.0
+offset_right = 280.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="TwoWayLedge" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4550, 170)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TwoWayLedge"]
+shape = SubResource("RectangleShape2D_tw_ledge")
+
+[node name="Body" type="ColorRect" parent="Terrain/TwoWayLedge"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.2, 0.28, 0.22, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/TwoWayLedge"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = -7.0
+color = Color(0.32, 0.58, 0.34, 1)
+
+[node name="TwoWayFloor2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5230, 280)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TwoWayFloor2"]
+shape = SubResource("RectangleShape2D_tw_floor2")
+
+[node name="Body" type="ColorRect" parent="Terrain/TwoWayFloor2"]
+offset_left = -280.0
+offset_top = -20.0
+offset_right = 280.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/TwoWayFloor2"]
+offset_left = -280.0
+offset_top = -20.0
+offset_right = 280.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
+[node name="DivePitPlatform" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4850, 380)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/DivePitPlatform"]
+shape = SubResource("RectangleShape2D_dive_pit")
+
+[node name="Body" type="ColorRect" parent="Terrain/DivePitPlatform"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.2, 0.24, 0.2, 1)
+
+[node name="WallRightBound" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5530, 50)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallRightBound"]
+shape = SubResource("RectangleShape2D_wall_left")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/WallRightBound"]
+offset_left = -20.0
+offset_top = -450.0
+offset_right = 20.0
+offset_bottom = 450.0
+color = Color(0.14, 0.18, 0.15, 1)
+
+[node name="SecretCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-200, 210)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SecretCeiling"]
+shape = SubResource("RectangleShape2D_secret_ceil")
+
+[node name="Body" type="ColorRect" parent="Terrain/SecretCeiling"]
+offset_left = -60.0
+offset_top = -35.0
+offset_right = 60.0
+offset_bottom = 35.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="Opt1_Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1260, 120)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Opt1_Floor"]
+shape = SubResource("RectangleShape2D_opt1_floor")
+
+[node name="Body" type="ColorRect" parent="Terrain/Opt1_Floor"]
+offset_left = -120.0
+offset_top = -10.0
+offset_right = 120.0
+offset_bottom = 10.0
+color = Color(0.2, 0.28, 0.22, 1)
+
+[node name="Opt1_Ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1310, 15)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Opt1_Ceil"]
+shape = SubResource("RectangleShape2D_opt1_ceil")
+
+[node name="Body" type="ColorRect" parent="Terrain/Opt1_Ceil"]
+offset_left = -70.0
+offset_top = -35.0
+offset_right = 70.0
+offset_bottom = 35.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="Opt2_Floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3680, 20)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Opt2_Floor"]
+shape = SubResource("RectangleShape2D_opt2_floor")
+
+[node name="Body" type="ColorRect" parent="Terrain/Opt2_Floor"]
+offset_left = -160.0
+offset_top = -10.0
+offset_right = 160.0
+offset_bottom = 10.0
+color = Color(0.2, 0.28, 0.22, 1)
+
+[node name="Opt2_Ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3730, -66)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Opt2_Ceil"]
+shape = SubResource("RectangleShape2D_opt2_ceil")
+
+[node name="Body" type="ColorRect" parent="Terrain/Opt2_Ceil"]
+offset_left = -110.0
+offset_top = -50.0
+offset_right = 110.0
+offset_bottom = 50.0
+color = Color(0.15, 0.2, 0.16, 1)
+
+[node name="StartSpawn" type="Marker2D" parent="."]
+position = Vector2(0, 316)
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="CP_Start" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(0, 316)
+is_active = true
+
+[node name="CP_AfterBear" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(760, 316)
+
+[node name="CP_AfterFox" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(1200, 316)
+
+[node name="CP_AfterBird" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(1800, 116)
+
+[node name="CP_AfterBox" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(2360, 116)
+
+[node name="CP_AfterCombo" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(3920, 236)
+
+[node name="CP_AfterTwoWay" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(5060, 236)
+
+[node name="Hints" type="Node2D" parent="."]
+
+[node name="Hint_Start" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(90, 320)
+hint_text = "Move: A/D or Arrows | Jump: Space
+Punch: J | Pick up Stick: E"
+always_visible = true
+
+[node name="Hint_BearWall" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(520, 320)
+hint_text = "Cracked wall! Press [2] for Bear, then [J] to smash!"
+always_visible = true
+
+[node name="Hint_FoxGap" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(840, 320)
+hint_text = "Wide gap! Press [3] for Fox, then [K] to Dash!"
+always_visible = true
+
+[node name="Hint_BirdCliff" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(1420, 320)
+hint_text = "High cliff! Press [4] for Bird and fly up with [W]/[Space]!"
+always_visible = true
+
+[node name="Hint_BearBox" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(1910, 120)
+hint_text = "Heavy crate! Press [2] for Bear and push it right!"
+always_visible = true
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="IntroBreakableWall" parent="Obstacles" instance=ExtResource("7_wall")]
+position = Vector2(640, 292)
+
+[node name="IntroHeavyBox" parent="Obstacles" instance=ExtResource("8_box")]
+position = Vector2(2090, 118)
+
+[node name="ComboBreakableWall" parent="Obstacles" instance=ExtResource("7_wall")]
+position = Vector2(2860, 92)
+
+[node name="TwoWayHeavyBox" parent="Obstacles" instance=ExtResource("8_box")]
+position = Vector2(4360, 238)
+
+[node name="SecretWall" parent="Obstacles" instance=ExtResource("7_wall")]
+position = Vector2(-170, 292)
+
+[node name="Opt1_Wall" parent="Obstacles" instance=ExtResource("7_wall")]
+position = Vector2(1260, 62)
+
+[node name="Opt2_Wall" parent="Obstacles" instance=ExtResource("7_wall")]
+position = Vector2(3620, -38)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy1_FoxFloor" parent="Enemies" instance=ExtResource("10_enemy")]
+position = Vector2(1340, 325)
+patrol_distance = 70.0
+
+[node name="Enemy2_Combo" parent="Enemies" instance=ExtResource("10_enemy")]
+position = Vector2(3160, 125)
+patrol_distance = 35.0
+
+[node name="Enemy3_UnderLedge" parent="Enemies" instance=ExtResource("10_enemy")]
+position = Vector2(4580, 245)
+patrol_distance = 110.0
+
+[node name="Enemy4_DivePit" parent="Enemies" instance=ExtResource("10_enemy")]
+position = Vector2(4850, 355)
+patrol_distance = 55.0
+
+[node name="Enemy5_FinalApproach" parent="Enemies" instance=ExtResource("10_enemy")]
+position = Vector2(5300, 245)
+patrol_distance = 120.0
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="FLZ_IntroBird" parent="Zones" instance=ExtResource("9_flz")]
+position = Vector2(1660, 124)
+zone_size = Vector2(160, 32)
+
+[node name="FLZ_Combo1" parent="Zones" instance=ExtResource("9_flz")]
+position = Vector2(2760, 124)
+zone_size = Vector2(120, 32)
+
+[node name="NoFly_ComboCorridor" parent="Zones" instance=ExtResource("11_nofly")]
+position = Vector2(3020, 120)
+zone_size = Vector2(220, 80)
+
+[node name="NoFly_ComboFoxBear" parent="Zones" instance=ExtResource("11_nofly")]
+position = Vector2(3540, 200)
+zone_size = Vector2(560, 220)
+
+[node name="FreeSwitch_ComboFoxBear" parent="Zones" instance=ExtResource("12_freesw")]
+position = Vector2(3350, 210)
+zone_size = Vector2(180, 120)
+
+[node name="FreeSwitch_TwoWay" parent="Zones" instance=ExtResource("12_freesw")]
+position = Vector2(4260, 210)
+zone_size = Vector2(160, 120)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Collectible_Main1" parent="Collectibles" instance=ExtResource("13_col")]
+position = Vector2(3100, 118)
+
+[node name="Collectible_Main2" parent="Collectibles" instance=ExtResource("13_col")]
+position = Vector2(4550, 138)
+
+[node name="Collectible_Opt1" parent="Collectibles" instance=ExtResource("13_col")]
+position = Vector2(1350, 90)
+
+[node name="Collectible_Opt2" parent="Collectibles" instance=ExtResource("13_col")]
+position = Vector2(3810, -4)
+
+[node name="Collectible_Secret" parent="Collectibles" instance=ExtResource("13_col")]
+position = Vector2(-230, 320)
+
+[node name="GoalFlag" parent="." instance=ExtResource("14_goal")]
+position = Vector2(5440, 224)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="StartStick" parent="Items" instance=ExtResource("6_item")]
+position = Vector2(220, 325)
+item_type = "stick"
+item_name = "Stick"
+damage_bonus = 1
+reach_bonus = 14.0
+item_color = Color(0.65, 0.42, 0.22, 1)
+item_size = Vector2(22, 6)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 316)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

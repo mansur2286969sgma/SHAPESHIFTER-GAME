@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/climbable_wall.gd" id="1_climb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_climb"]
+size = Vector2(28, 180)
+
+[node name="ClimbableWall" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_climb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_climb")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -14.0
+offset_top = -90.0
+offset_right = 14.0
+offset_bottom = 90.0
+color = Color(0.22, 0.45, 0.25, 1)
+
+[node name="GripStripe" type="ColorRect" parent="."]
+offset_left = -3.0
+offset_top = -90.0
+offset_right = 3.0
+offset_bottom = 90.0
+color = Color(0.4, 0.75, 0.35, 1)
