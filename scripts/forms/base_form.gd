@@ -9,6 +9,8 @@ extends Resource
 @export var display_name: String = "Base"
 @export var form_color: Color = Color.WHITE
 @export var collider_size: Vector2 = Vector2(24, 48)
+@export var frame_size: Vector2i = Vector2i(24, 32)
+@export var animations: Dictionary = {}
 
 @export_group("Movement Stats")
 @export var move_speed: float = 240.0

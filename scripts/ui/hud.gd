@@ -22,12 +22,16 @@ extends CanvasLayer
 @onready var flight_bar: ProgressBar = $Margin/VBox/FlightBar
 @onready var goal_banner: Label = $GoalBanner
 @onready var collectible_label: Label = $CollectibleLabel
+@onready var token_label: Label = $TokenLabel
 @onready var end_screen: PanelContainer = $EndScreen
 @onready var end_time_label: Label = $EndScreen/Margin/VBox/EndTime
 @onready var end_collectibles_label: Label = $EndScreen/Margin/VBox/EndCollectibles
 @onready var restart_button: Button = $EndScreen/Margin/VBox/RestartButton
 @onready var return_village_button: Button = $EndScreen/Margin/VBox/ReturnToVillageButton
 @onready var pause_menu: PanelContainer = $PauseMenu
+@onready var music_slider: HSlider = get_node_or_null("PauseMenu/Margin/VBox/MusicBox/MusicSlider")
+@onready var sfx_slider: HSlider = get_node_or_null("PauseMenu/Margin/VBox/SFXBox/SFXSlider")
+@onready var reduce_shake_check: CheckBox = get_node_or_null("PauseMenu/Margin/VBox/ReduceShakeCheck")
 @onready var resume_button: Button = $PauseMenu/Margin/VBox/ResumeButton
 @onready var pause_return_village_button: Button = $PauseMenu/Margin/VBox/PauseReturnVillageButton
 @onready var pause_main_menu_button: Button = $PauseMenu/Margin/VBox/PauseMainMenuButton
@@ -64,6 +68,15 @@ func _ready() -> void:
 	
 	if pause_menu:
 		pause_menu.visible = false
+	if music_slider:
+		music_slider.value = GameState.music_volume
+		music_slider.value_changed.connect(func(v: float): GameState.set_music_volume(v))
+	if sfx_slider:
+		sfx_slider.value = GameState.sfx_volume
+		sfx_slider.value_changed.connect(func(v: float): GameState.set_sfx_volume(v))
+	if reduce_shake_check:
+		reduce_shake_check.button_pressed = GameState.reduce_screen_shake
+		reduce_shake_check.toggled.connect(func(val: bool): GameState.set_reduce_screen_shake(val))
 	if resume_button:
 		resume_button.pressed.connect(_toggle_pause)
 	if pause_return_village_button:
@@ -90,6 +103,12 @@ func _toggle_pause() -> void:
 	get_tree().paused = will_pause
 	if pause_menu:
 		pause_menu.visible = will_pause
+	if music_slider:
+		music_slider.value = GameState.music_volume
+	if sfx_slider:
+		sfx_slider.value = GameState.sfx_volume
+	if reduce_shake_check:
+		reduce_shake_check.button_pressed = GameState.reduce_screen_shake
 	if pause_return_village_button:
 		pause_return_village_button.visible = (GameState.current_level_id != "")
 
@@ -101,6 +120,8 @@ func setup_player(player: CharacterBody2D) -> void:
 		form_wheel.setup_player(player)
 	if not GameState.quick_slots_changed.is_connected(_on_quick_slots_changed):
 		GameState.quick_slots_changed.connect(_on_quick_slots_changed)
+	if not GameState.tokens_changed.is_connected(update_tokens):
+		GameState.tokens_changed.connect(update_tokens)
 	
 	if player.has_signal("hp_changed"):
 		player.hp_changed.connect(update_hp)
@@ -125,6 +146,7 @@ func setup_player(player: CharacterBody2D) -> void:
 	if "current_stamina" in player and "max_stamina" in player:
 		update_stamina(player.current_stamina, player.max_stamina)
 	refresh_quick_slots()
+	update_tokens(GameState.tokens)
 	if "current_form" in player and player.current_form != null:
 		update_form(player.current_form)
 
@@ -265,6 +287,10 @@ func update_collectibles(found: int, total: int) -> void:
 	if collectible_label:
 		collectible_label.visible = total > 0
 		collectible_label.text = "★ %d / %d" % [found, total]
+
+func update_tokens(amount: int) -> void:
+	if token_label:
+		token_label.text = "Tokens: %d" % amount
 
 func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_screen:

@@ -4,6 +4,8 @@ extends StaticBody2D
 ## Training dummy for testing melee combat and weapon strikes.
 ## Shows floating damage numbers and respawns when defeated.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 signal took_damage(amount: int, source: String)
 
 @export_group("Stats")
@@ -39,6 +41,20 @@ func _ready() -> void:
 		hp_label.text = "%d / %d" % [current_health, max_health]
 	if feedback_label:
 		feedback_label.visible = false
+	
+	var sf = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/dummy_target", Vector2i(28, 48), {
+		"idle": {"frames": 4, "fps": 5.0, "loop": true},
+		"hurt": {"frames": 3, "fps": 10.0, "loop": false},
+	})
+	if sf != null:
+		var aspr = AnimatedSprite2D.new()
+		aspr.name = "AnimSprite"
+		aspr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		aspr.sprite_frames = sf
+		add_child(aspr)
+		aspr.play("idle")
+		if color_rect:
+			color_rect.visible = false
 	
 	respawn_timer.timeout.connect(_on_respawn)
 

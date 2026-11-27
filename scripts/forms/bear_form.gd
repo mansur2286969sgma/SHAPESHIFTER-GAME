@@ -14,6 +14,19 @@ func _init() -> void:
 	display_name = "Bear"
 	form_color = Color(0.55, 0.35, 0.18) # Brown
 	collider_size = Vector2(44, 44)
+	frame_size = Vector2i(40, 36)
+	animations = {
+		"idle": {"frames": 4, "fps": 5.0, "loop": true},
+		"run": {"frames": 6, "fps": 8.0, "loop": true},
+		"jump": {"frames": 4, "fps": 8.0, "loop": false},
+		"fall": {"frames": 4, "fps": 8.0, "loop": true},
+		"land": {"frames": 4, "fps": 10.0, "loop": false},
+		"attack": {"frames": 4, "fps": 10.0, "loop": false},
+		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
+		"smash": {"frames": 5, "fps": 12.0, "loop": false},
+		"push": {"frames": 4, "fps": 7.0, "loop": true},
+		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+	}
 	move_speed = 150.0
 	acceleration = 900.0
 	friction = 1200.0

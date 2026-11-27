@@ -18,6 +18,19 @@ func _init() -> void:
 	display_name = "Fish"
 	form_color = Color(0.2, 0.85, 0.8) # Teal
 	collider_size = Vector2(26, 16)
+	frame_size = Vector2i(28, 16)
+	animations = {
+		"idle": {"frames": 4, "fps": 6.0, "loop": true},
+		"run": {"frames": 4, "fps": 8.0, "loop": true},
+		"jump": {"frames": 4, "fps": 8.0, "loop": false},
+		"fall": {"frames": 4, "fps": 8.0, "loop": true},
+		"land": {"frames": 4, "fps": 10.0, "loop": false},
+		"attack": {"frames": 4, "fps": 10.0, "loop": false},
+		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
+		"swim": {"frames": 6, "fps": 10.0, "loop": true},
+		"flop": {"frames": 4, "fps": 8.0, "loop": true},
+		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+	}
 	move_speed = 70.0
 	acceleration = 600.0
 	friction = 1200.0

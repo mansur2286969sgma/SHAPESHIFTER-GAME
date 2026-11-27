@@ -5,6 +5,7 @@ extends "res://scripts/forms/base_form.gd"
 ## Balanced platforming, melee punch, and ability to pick up sticks and stones.
 
 @export_group("Human Combat")
+@export var use_female_variant: bool = false
 @export var punch_damage_unarmed: int = 1
 @export var punch_reach_unarmed: float = 26.0
 @export var punch_cooldown: float = 0.25
@@ -14,6 +15,20 @@ func _init() -> void:
 	display_name = "Human"
 	form_color = Color(0.25, 0.65, 0.95) # Cyan / Blue
 	collider_size = Vector2(24, 48)
+	frame_size = Vector2i(24, 32)
+	animations = {
+		"idle": {"frames": 4, "fps": 6.0, "loop": true},
+		"run": {"frames": 6, "fps": 10.0, "loop": true},
+		"jump": {"frames": 4, "fps": 8.0, "loop": false},
+		"fall": {"frames": 4, "fps": 8.0, "loop": true},
+		"land": {"frames": 4, "fps": 12.0, "loop": false},
+		"attack": {"frames": 4, "fps": 12.0, "loop": false},
+		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
+		"punch": {"frames": 4, "fps": 12.0, "loop": false},
+		"pickup": {"frames": 4, "fps": 10.0, "loop": false},
+		"throw": {"frames": 4, "fps": 12.0, "loop": false},
+		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+	}
 	move_speed = 240.0
 	acceleration = 1400.0
 	friction = 1600.0

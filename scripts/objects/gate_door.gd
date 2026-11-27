@@ -3,6 +3,8 @@ extends StaticBody2D
 
 ## Solid door on land opened by an UnderwaterGate.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export var door_size: Vector2 = Vector2(24, 96)
 @export var door_color: Color = Color(0.25, 0.55, 0.75)
 
@@ -19,6 +21,7 @@ func _ready() -> void:
 	if collision_shape and collision_shape.shape is RectangleShape2D:
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = door_size
+	SpriteLoaderClass.apply_object_sprite(self, "gate_door", [color_rect], door_size, true)
 
 func open() -> void:
 	if is_open:

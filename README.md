@@ -73,7 +73,7 @@ The project is split into modular folders under `scenes/` and `scripts/`:
   - `free_switch_zone.gd` / `.tscn` (`free_switching = true` puzzle zone)
   - `no_fly_zone.gd` / `.tscn` (blocks Bird upward flight)
   - `flight_landing_zone.gd` / `.tscn` (refund trigger for Bird flight landings)
-  - `checkpoint.gd` / `.tscn` & `goal_flag.gd` / `.tscn`
+  - `checkpoint.gd` / `.tscn`, `goal_flag.gd` / `.tscn`, & `puzzle_reset_button.gd` / `.tscn` (resets movable boxes & cut ropes on `[E]`)
 - `scripts/ui/hud.gd` & `scenes/ui/hud.tscn` — Minimal HUD (HP bar, stamina bar, form name, slots 1–4, flight indicator, chain window timer, refund/warning feedback, goal banner).
 - `scripts/levels/test_level.gd` & `scenes/levels/test_level.tscn` — Single-room test playground.
 
@@ -94,6 +94,34 @@ The project is split into modular folders under `scenes/` and `scripts/`:
 - **Fish & Tiger**: `scripts/forms/fish_form.gd` (`swim_speed`, `flop_speed`), `scripts/forms/tiger_form.gd` (`claw_damage`, `climb_speed`, `wall_jump_velocity`).
 - **Water Rules**: `scripts/player/player.gd` (`deep_water_sink_speed`, `deep_water_return_time`).
 - **Radial Wheel**: `scripts/ui/form_wheel.gd` (`slow_mo_scale`, `wheel_radius`, `deadzone_radius`).
+- **Coast Bounds**: `scripts/levels/coast_level.gd` (`fall_death_y`, `camera_limit_*`).
+
+---
+
+## Level 2: "Coast" Map & Guide (`scenes/levels/coast_level.tscn`)
+
+Left-to-right progression (`X = -320` to `6730`), with 6 total Collectibles (`4` optional/secret, `2` main route):
+
+1. **Start Area (`X = -300..360`)**:
+   - Sandy beach, `CP_Start`, radial wheel (`Q`) hint sign, `Enemy1_WaterEdge` (Tiger claws).
+2. **Introductions (`X = 360..2400`)**:
+   - **a. Deep Water + Tunnel (`X = 360..1150`)**: `NoFly_IntroWater` blocks Bird. Swim as **Fish** through the underwater tunnel (`Trigger_IntroFish` refund) and hit `UnderwaterGate_Intro` to open `GateDoor_Intro` on land → `CP_AfterFish`.
+     - **Secret Underwater Cave (`X = 460, Y = 578`)**: Swim down below the pond entrance as **Fish** → **Collectible #5 (Secret)**.
+   - **b. Tall Cliff (`X = 1150..1650`)**: `NoFly_IntroClimb` blocks Bird. Climb `ClimbableWall_Intro` as **Tiger** (`Trigger_IntroTiger` refund) → `CP_AfterTigerClimb`.
+     - **Optional Branch #1 (2 forms, `X = 1660, Y = -40`)**: Fly up as **Bird**, break `Opt1_BreakWall` as **Bear** → **Collectible #3**.
+   - **c. Rope Bridge (`X = 1650..2400`)**: Cut `Rope_Intro` as **Tiger (`J`)** to drop `HangingBridge_Intro` onto `RopeBridgePedestal` (`ResetBtn_IntroRope` resets it) → `Enemy2_Cliff` → `CP_AfterRope`.
+3. **Mixed Section (No Hints, `X = 2400..4180`)**:
+   - **Chain 1 (Fish → Bear → Tiger)**: Swim `DeepWater_Mix1` as **Fish** to open `GateDoor_Mix1` → push `HeavyBox_Mix1` as **Bear** (`FreeSwitch_Mix1` + `ResetBtn_Mix1`) → climb `ClimbableWall_Mix1` as **Tiger**.
+   - **Chain 2 (Bird → Tiger → Fox)**: Fly gap as **Bird** → cut `Rope_Mix2` as **Tiger** to drop `HangingBox_Mix2` → dash/run through `26px` `NoFly_Mix2` corridor as **Fox** → **Collectible #1 (Main Route)** → `CP_AfterMix`.
+4. **Two-Ways Section & Dive Pit (`X = 4180..6050`)**:
+   - **Two-Way #1 (`X = 4330..4510`)**: Cross gap by **Fox Dash (`K`)** OR **Bird Flight** (`Enemy3_DivePit` below for **Bird Dive `L`**).
+   - **Two-Way #2 (`X = 4640..4900`)**: Reach `TW_Ledge2` by **Tiger Climbing** `ClimbableWall_TW2` OR **Bird Flight** → **Collectible #2 (Main Route)**.
+   - **Two-Way #3 (`X = 4970..5350`)**: Cross `DeepWater_TW3` by **Fish** swimming OR **Tiger** cutting `Rope_TW3` to drop `HangingBox_TW3` bridge (`FreeSwitch_TW` + `ResetBtn_TW3`).
+     - **Optional Branch #2 (3 forms, `X = 5026, Y = -20`)**: Fly/climb up as **Bird**, climb `ClimbableWall_Opt2` as **Tiger**, pass `26px` `Opt2_Ceil` tunnel as **Fox** → **Collectible #4**.
+   - **Two-Way #4 (`X = 5500..5950`)**: Pass `BreakableWall_TW4` by **Bear (`J`)** OR climb over via `ClimbableWall_TW4` as **Tiger** → `Enemy4_TW4` → `CP_BeforeEnd`.
+5. **Final Beach, Secret Cliff & Goal (`X = 6050..6730`)**:
+   - `Enemy5_EndBeach` & `Enemy6_GoalGuard` before `GoalFlag` (`X = 6640`).
+   - **Hidden Cliff-Top (`X = 6360, Y = -60`, 2 forms)**: Climb `ClimbableWall_Secret` as **Tiger** (or fly as **Bird**) and cut `Secret_Bush` as **Tiger** → **Collectible #6 (Secret)**.
 
 ---
 
@@ -177,3 +205,79 @@ Left-to-right progression (`X = -280` to `5530`), with 5 total Collectibles (`3`
    - Add its display name to `LEVEL_NAMES`
    - Add its collectible count to `LEVEL_TOTAL_COLLECTIBLES`
 3. In `scenes/levels/hub_village.tscn`, instance `scenes/objects/level_door.tscn` under `Doors/` and set its `@export var level_id = "level_4"` and `door_title`.
+
+---
+
+## ASSET GUIDE (Art, Animation & Audio Pipeline)
+
+### 1. Resolution & Pixel Art Display Settings
+- **Single source of truth**: `scripts/core/pixel_settings.gd` (`INTERNAL_RESOLUTION = Vector2i(480, 270)`, `OUTPUT_RESOLUTION = Vector2i(1920, 1080)`, `INTEGER_SCALE_FACTOR = 4`).
+- **`project.godot` settings**:
+  - `window/size/viewport_width = 480`, `window/size/viewport_height = 270`
+  - `window/size/window_width_override = 1920`, `window/size/window_height_override = 1080`
+  - `window/stretch/mode = "canvas_items"`, `window/stretch/scale_mode = "integer"` (keeps pixel art crisp with nearest-neighbor filtering while rendering UI and world-space sign labels at sharp 1080p resolution; letterboxes with integer scaling on other window sizes).
+  - `rendering/textures/canvas_textures/default_texture_filter = 0` (`Nearest`)
+  - `rendering/2d/snap/snap_2d_transforms_to_pixel = true`, `snap_2d_vertices_to_pixel = true`
+
+### 2. Folder Tree & Naming Convention
+```text
+assets/
+├── palette.json                          # Shared 28-color pixel art palette (1px outline #141013)
+├── sprites/
+│   ├── human/                            # 24x32 px per frame (horizontal spritesheets)
+│   ├── human_female/                     # 24x32 px per frame (female variant)
+│   ├── bear/                             # 40x36 px per frame
+│   ├── fox/                              # 32x24 px per frame
+│   ├── bird/                             # 24x24 px per frame
+│   ├── fish/                             # 28x16 px per frame
+│   ├── tiger/                            # 36x28 px per frame
+│   ├── enemies/
+│   │   ├── patrol_enemy/                 # 28x28 px per frame (idle, run, hurt)
+│   │   └── dummy_target/                 # 28x48 px per frame (idle, hurt)
+│   ├── npcs/
+│   │   ├── villager/                     # 24x32 px per frame (idle)
+│   │   └── upgrade_keeper/               # 24x32 px per frame (idle)
+│   ├── objects/                          # Static / tiled object PNGs (collectible.png, breakable_wall.png, etc.)
+│   └── tilesets/
+│       ├── forest_tileset.png            # 64x64 (16x16 tiles)
+│       └── coast_tileset.png             # 64x64 (16x16 tiles)
+├── backgrounds/
+│   ├── forest/                           # layer1.png, layer2.png, layer3.png (320x240)
+│   └── coast/                            # layer1.png, layer2.png, layer3.png (320x240)
+└── audio/
+    ├── sfx/                              # 24 generated 8-bit chiptune .wav files (or .ogg replacements)
+    └── music/                            # Adaptive music tracks (.ogg or .wav, optional)
+```
+
+### 3. Form Animation Reference (Frame Sizes, Counts & FPS)
+All form spritesheets are horizontal strips (`1` row of equal-size frames) stored at `res://assets/sprites/<form>/<animation>.png`. Frame sizes and animation configs live in each form script (`scripts/forms/<form>_form.gd`):
+
+| Form | Frame Size | Animations (`name: frames @ fps`) |
+| :--- | :--- | :--- |
+| **`human`** & **`human_female`** | `24x32` | `idle` (4 @ 6), `run` (6 @ 10), `jump` (2 @ 8), `fall` (2 @ 8), `land` (2 @ 12), `attack` (4 @ 14), `punch` (4 @ 14), `pickup` (3 @ 10), `carry_idle` (4 @ 6), `carry_run` (6 @ 10), `throw` (3 @ 12), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+| **`bear`** | `40x36` | `idle` (4 @ 5), `run` (6 @ 8), `jump` (2 @ 8), `fall` (2 @ 8), `land` (2 @ 10), `attack` (5 @ 12), `smash` (5 @ 12), `push` (4 @ 8), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+| **`fox`** | `32x24` | `idle` (4 @ 6), `run` (6 @ 12), `jump` (2 @ 10), `fall` (2 @ 10), `land` (2 @ 12), `dash` (4 @ 16), `attack` (4 @ 14), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+| **`bird`** | `24x24` | `idle` (4 @ 6), `run` (4 @ 10), `fly` (6 @ 12), `glide` (3 @ 8), `dive_aim` (3 @ 8), `dive` (4 @ 16), `dive_hit` (3 @ 12), `attack` (4 @ 14), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+| **`fish`** | `28x16` | `idle` (4 @ 6), `swim_idle` (4 @ 6), `swim` (6 @ 12), `swim_burst` (4 @ 16), `flop` (4 @ 10), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+| **`tiger`** | `36x28` | `idle` (4 @ 6), `run` (6 @ 12), `jump` (2 @ 10), `fall` (2 @ 10), `land` (2 @ 12), `attack` (4 @ 14), `cut` (4 @ 14), `claw_attack` (4 @ 14), `climb` (4 @ 8), `climb_idle` (4 @ 6), `climb_move` (4 @ 10), `wall_jump` (3 @ 12), `hurt` (2 @ 10), `transform_intro` (6 @ 10) |
+
+### 4. Audio Events & Adaptive Music States (`AudioManager`)
+- **SFX Events (`res://assets/audio/sfx/<event>.ogg` or `.wav`)**:
+  `jump`, `land`, `attack_hit`, `human_punch`, `human_pickup`, `human_throw`, `bear_smash`, `bear_push`, `fox_dash`, `bird_fly`, `bird_dive`, `fish_swim`, `fish_swim_burst`, `tiger_cut`, `tiger_climb`, `transform_first`, `transform_short`, `refund`, `collect`, `hurt`, `water_splash`, `gate_open`, `level_complete`, `checkpoint`.
+- **Adaptive Music States (`res://assets/audio/music/<state>.ogg` or `<level>_<state>.ogg`)**:
+  - `village` — played in `hub_village.tscn`.
+  - `exploration` (or `forest_exploration`, `coast_exploration`) — default level state.
+  - `combat` — automatically crossfades in (`music_crossfade_duration = 1.2s`) when a `PatrolEnemy` is within `combat_detection_range` (`220px`), and fades back to `exploration` after `combat_music_timeout` (`4.0s`) out of range.
+  - `level_complete` — triggered on touching `GoalFlag`.
+
+### 5. How to Regenerate Art & Audio or Replace Any File
+- **Regenerate all pixel art PNGs**:
+  ```bash
+  python tools/art/generate_art.py
+  ```
+- **Regenerate all 8-bit chiptune WAV sound effects**:
+  ```bash
+  python tools/audio/generate_sfx.py
+  ```
+- **How to change the shared palette**: Edit hex colors in `assets/palette.json` (and `scripts/core/palette.gd` if used by GDScript) and re-run `python tools/art/generate_art.py`.
+- **How to replace any sprite or audio file manually**: Simply drop a new `.png` (matching `frame_size.x * frames` width and `frame_size.y` height) into `assets/sprites/...` or a `.wav`/`.ogg` file into `assets/audio/sfx/` or `assets/audio/music/`. `SpriteLoader` and `AudioManager` load directly from disk and fall back silently if a file is removed.

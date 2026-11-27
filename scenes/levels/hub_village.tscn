@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/level_door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/objects/village_npc.tscn" id="5_npc"]
 [ext_resource type="PackedScene" path="res://scenes/objects/collectibles_board.tscn" id="6_board"]
+[ext_resource type="Script" path="res://scripts/objects/upgrade_keeper_npc.gd" id="7_upgnpc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="8_upgpanel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1500, 40)
@@ -128,9 +130,9 @@ dialogue_line = "I spotted 5 shiny crystals hidden across the Forest branches!"
 
 [node name="NPC_Smith" parent="NPCs" instance=ExtResource("5_npc")]
 position = Vector2(360, 320)
-npc_name = "Mason"
-npc_color = Color(0.7, 0.5, 0.75, 1)
-dialogue_line = "Check the Board nearby to track your best times and collectibles."
+script = ExtResource("7_upgnpc")
+npc_name = "Upgrade Keeper"
+npc_color = Color(0.85, 0.72, 0.3, 1)
 
 [node name="Doors" type="Node2D" parent="."]
 
@@ -142,7 +144,7 @@ door_title = "1. Forest"
 [node name="Door_Level2" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(740, 298)
 level_id = "level_2"
-door_title = "2. Cavern"
+door_title = "2. Coast"
 
 [node name="Door_Level3" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(940, 298)
@@ -160,6 +162,8 @@ position = Vector2(0, 316)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
 
+[node name="UpgradePanel" parent="." instance=ExtResource("8_upgpanel")]
+
 [node name="DialogueCanvas" type="CanvasLayer" parent="."]
 layer = 10
 
@@ -170,38 +174,39 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -260.0
-offset_top = -150.0
-offset_right = 260.0
-offset_bottom = -24.0
+offset_left = -160.0
+offset_top = -84.0
+offset_right = 160.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 
 [node name="Margin" type="MarginContainer" parent="DialogueCanvas/DialoguePanel"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
 
 [node name="VBox" type="VBoxContainer" parent="DialogueCanvas/DialoguePanel/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.4, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
 text = "Name"
 
 [node name="Body" type="Label" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 7
 text = "Dialogue text"
 autowrap_mode = 2
 
 [node name="CloseButton" type="Button" parent="DialogueCanvas/DialoguePanel/Margin/VBox"]
-custom_minimum_size = Vector2(80, 28)
+custom_minimum_size = Vector2(44, 16)
 layout_mode = 2
 size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 7
 text = "Close"

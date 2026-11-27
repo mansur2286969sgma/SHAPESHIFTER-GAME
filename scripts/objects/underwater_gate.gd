@@ -4,6 +4,8 @@ extends Area2D
 ## Underwater lever/gate that only the Fish form can activate on touch.
 ## Opens a linked GateDoor on land and emits situation_changed("underwater_gate").
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 signal gate_activated(by_player: Node2D)
 
 @export var target_door_path: NodePath
@@ -16,6 +18,7 @@ var is_activated: bool = false
 func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 1
+	SpriteLoaderClass.apply_object_sprite(self, "underwater_gate", [color_rect], Vector2(28, 28))
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body: Node2D) -> void:
@@ -33,6 +36,9 @@ func _on_body_entered(body: Node2D) -> void:
 				var door = get_node_or_null(target_door_path)
 				if door and door.has_method("open"):
 					door.open()
+			var am = get_node_or_null("/root/AudioManager")
+			if am and am.has_method("play_sfx"):
+				am.play_sfx("gate_open")
 			
 			if body.has_signal("situation_changed"):
 				body.situation_changed.emit("underwater_gate")

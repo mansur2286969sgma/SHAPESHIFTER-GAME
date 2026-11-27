@@ -4,6 +4,8 @@ extends CharacterBody2D
 ## A heavy crate that only the Bear form can push.
 ## Emits situation_changed("pushed_box") on the pusher once moved past a threshold.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export_group("Box Properties")
 @export var box_size: Vector2 = Vector2(44, 44)
 @export var box_color: Color = Color(0.42, 0.34, 0.24)
@@ -35,6 +37,7 @@ func _ready() -> void:
 		rect.size = box_size
 	if hint_label:
 		hint_label.visible = false
+	SpriteLoaderClass.apply_object_sprite(self, "heavy_box", [color_rect, inner_rect], box_size)
 
 func _physics_process(delta: float) -> void:
 	if is_hanging:
@@ -52,6 +55,9 @@ func _physics_process(delta: float) -> void:
 	
 	if last_pusher and absf(global_position.x - push_anchor_x) >= push_threshold_for_refund:
 		push_anchor_x = global_position.x
+		var am = get_node_or_null("/root/AudioManager")
+		if am and am.has_method("play_sfx"):
+			am.play_sfx("bear_push")
 		if last_pusher.has_signal("situation_changed"):
 			last_pusher.situation_changed.emit("pushed_box")
 

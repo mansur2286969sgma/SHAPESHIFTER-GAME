@@ -29,41 +29,50 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(260, 0)
+custom_minimum_size = Vector2(115, 0)
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="Center/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 13
 text = "SHAPESHIFTER"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="Center/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.7, 0.75, 1)
-theme_override_font_sizes/font_size = 13
-text = "Gray-Box Prototype"
+theme_override_font_sizes/font_size = 7
+text = "Pixel Art Prototype"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 12)
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 
 [node name="NewGameButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 17)
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "New Game"
 
 [node name="ContinueButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(0, 17)
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "Continue"
 
-[node name="QuitButton" type="Button" parent="Center/VBox"]
-custom_minimum_size = Vector2(0, 40)
+[node name="AnimViewerButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 17)
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "Animation Viewer"
+
+[node name="QuitButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "Quit"
 
 [node name="ConfirmDialog" type="PanelContainer" parent="."]
@@ -74,42 +83,44 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -70.0
-offset_right = 170.0
-offset_bottom = 70.0
+offset_left = -95.0
+offset_top = -42.0
+offset_right = 95.0
+offset_bottom = 42.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="ConfirmDialog"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 18
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="VBox" type="VBoxContainer" parent="ConfirmDialog/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="Message" type="Label" parent="ConfirmDialog/Margin/VBox"]
 layout_mode = 2
-text = "Save data already exists.
-Start a New Game and overwrite it?"
+theme_override_font_sizes/font_size = 8
+text = "Save exists. Overwrite?"
 horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="ConfirmDialog/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="YesButton" type="Button" parent="ConfirmDialog/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(100, 34)
+custom_minimum_size = Vector2(56, 20)
 layout_mode = 2
+theme_override_font_sizes/font_size = 8
 text = "Overwrite"
 
 [node name="NoButton" type="Button" parent="ConfirmDialog/Margin/VBox/Buttons"]
-custom_minimum_size = Vector2(100, 34)
+custom_minimum_size = Vector2(56, 20)
 layout_mode = 2
+theme_override_font_sizes/font_size = 8
 text = "Cancel"

@@ -18,6 +18,19 @@ func _init() -> void:
 	display_name = "Tiger"
 	form_color = Color(0.95, 0.6, 0.1) # Amber / Gold-Orange
 	collider_size = Vector2(34, 28)
+	frame_size = Vector2i(36, 28)
+	animations = {
+		"idle": {"frames": 4, "fps": 6.0, "loop": true},
+		"run": {"frames": 6, "fps": 12.0, "loop": true},
+		"jump": {"frames": 4, "fps": 10.0, "loop": false},
+		"fall": {"frames": 4, "fps": 10.0, "loop": true},
+		"land": {"frames": 4, "fps": 12.0, "loop": false},
+		"attack": {"frames": 4, "fps": 14.0, "loop": false},
+		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
+		"climb": {"frames": 4, "fps": 9.0, "loop": true},
+		"cut": {"frames": 4, "fps": 14.0, "loop": false},
+		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+	}
 	move_speed = 290.0
 	acceleration = 1800.0
 	friction = 1700.0

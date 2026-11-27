@@ -5,24 +5,32 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_bg"]
 bg_color = Color(0.12, 0.15, 0.2, 0.85)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fg"]
-bg_color = Color(0.2, 0.65, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fg"]
 bg_color = Color(0.9, 0.25, 0.3, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fg"]
+bg_color = Color(0.2, 0.65, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+bg_color = Color(0.15, 0.18, 0.22, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.45, 0.55, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chain_bg"]
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
@@ -30,49 +38,34 @@ bg_color = Color(0.1, 0.1, 0.1, 0.6)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chain_fg"]
 bg_color = Color(0.2, 1, 0.4, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
-bg_color = Color(0.15, 0.18, 0.22, 0.9)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.45, 0.55, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="HUD" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_hud")
 
 [node name="Margin" type="MarginContainer" parent="."]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 340.0
-offset_bottom = 220.0
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 130.0
+offset_bottom = 80.0
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 1
 
 [node name="HPContainer" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 3
 
 [node name="HPLabel" type="Label" parent="Margin/VBox/HPContainer"]
-custom_minimum_size = Vector2(54, 0)
+custom_minimum_size = Vector2(18, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 6
 text = "HP"
 
 [node name="HPBar" type="ProgressBar" parent="Margin/VBox/HPContainer"]
-custom_minimum_size = Vector2(160, 14)
+custom_minimum_size = Vector2(54, 4)
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_stamina_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fg")
 max_value = 5.0
@@ -81,21 +74,23 @@ show_percentage = false
 
 [node name="HPValLabel" type="Label" parent="Margin/VBox/HPContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "5 / 5"
+theme_override_font_sizes/font_size = 6
+text = "5/5"
 
 [node name="StaminaContainer" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 3
 
 [node name="StaminaLabel" type="Label" parent="Margin/VBox/StaminaContainer"]
+custom_minimum_size = Vector2(18, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Stamina"
+theme_override_font_sizes/font_size = 6
+text = "STM"
 
 [node name="StaminaBar" type="ProgressBar" parent="Margin/VBox/StaminaContainer"]
-custom_minimum_size = Vector2(160, 16)
+custom_minimum_size = Vector2(54, 4)
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_stamina_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fg")
 value = 100.0
@@ -103,21 +98,21 @@ show_percentage = false
 
 [node name="StaminaValLabel" type="Label" parent="Margin/VBox/StaminaContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
-text = "100 / 100"
+theme_override_font_sizes/font_size = 6
+text = "100/100"
 
 [node name="FormLabel" type="Label" parent="Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 13
-text = "Form: Human (Cost: 15)"
+theme_override_font_sizes/font_size = 6
+text = "Form: Human"
 
 [node name="SlotsHBox" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 2
 
 [node name="Slot1" type="PanelContainer" parent="Margin/VBox/SlotsHBox"]
-custom_minimum_size = Vector2(48, 42)
+custom_minimum_size = Vector2(21, 15)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
 
@@ -129,14 +124,15 @@ color = Color(0.25, 0.65, 0.95, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 12
-text = "1"
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 5
+text = "1
+Human"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slot2" type="PanelContainer" parent="Margin/VBox/SlotsHBox"]
-custom_minimum_size = Vector2(48, 42)
+custom_minimum_size = Vector2(21, 15)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
 
@@ -148,14 +144,15 @@ color = Color(0.55, 0.35, 0.18, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 12
-text = "2"
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 5
+text = "2
+Bear"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slot3" type="PanelContainer" parent="Margin/VBox/SlotsHBox"]
-custom_minimum_size = Vector2(48, 42)
+custom_minimum_size = Vector2(21, 15)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
 
@@ -167,14 +164,15 @@ color = Color(0.95, 0.45, 0.12, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 12
-text = "3"
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 5
+text = "3
+Fox"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Slot4" type="PanelContainer" parent="Margin/VBox/SlotsHBox"]
-custom_minimum_size = Vector2(48, 42)
+custom_minimum_size = Vector2(21, 15)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot")
 
@@ -186,20 +184,21 @@ color = Color(0.95, 0.85, 0.25, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 12
-text = "4"
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 5
+text = "4
+Bird"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ChainStatusLabel" type="Label" parent="Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
-theme_override_font_sizes/font_size = 11
-text = "Chain Window: INACTIVE"
+theme_override_font_sizes/font_size = 5
+text = "Chain: INACTIVE"
 
 [node name="ChainProgressBar" type="ProgressBar" parent="Margin/VBox"]
-custom_minimum_size = Vector2(160, 4)
+custom_minimum_size = Vector2(54, 2)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_chain_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_chain_fg")
@@ -209,33 +208,33 @@ show_percentage = false
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.2, 1, 0.4, 1)
-theme_override_font_sizes/font_size = 12
-text = "★ REFUND! +25 STAMINA ★"
+theme_override_font_sizes/font_size = 6
+text = "REFUND!"
 
 [node name="WarningLabel" type="Label" parent="Margin/VBox"]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 12
-text = "⚠ NOT ENOUGH STAMINA! ⚠"
+theme_override_font_sizes/font_size = 6
+text = "BLOCKED"
 
 [node name="FreeSwitchLabel" type="Label" parent="Margin/VBox"]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 12
-text = "⚡ FREE SWITCHING ZONE (0 COST)"
+theme_override_font_sizes/font_size = 6
+text = "FREE SWITCH"
 
 [node name="FlightLabel" type="Label" parent="Margin/VBox"]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.85, 0.25, 1)
-theme_override_font_sizes/font_size = 11
-text = "Flight: UNLIMITED (∞)"
+theme_override_font_sizes/font_size = 6
+text = "Flight: ∞"
 
 [node name="FlightBar" type="ProgressBar" parent="Margin/VBox"]
 visible = false
-custom_minimum_size = Vector2(160, 4)
+custom_minimum_size = Vector2(54, 2)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_chain_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fg")
@@ -246,17 +245,16 @@ visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -160.0
-offset_top = 40.0
-offset_right = 160.0
-offset_bottom = 96.0
+offset_left = -80.0
+offset_top = 12.0
+offset_right = 80.0
+offset_bottom = 36.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.2, 1, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-text = "★ GOAL REACHED! ★
-Press [R] to Restart"
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "GOAL REACHED!"
 horizontal_alignment = 1
 
 [node name="CollectibleLabel" type="Label" parent="."]
@@ -264,16 +262,32 @@ visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -150.0
-offset_top = 16.0
-offset_right = -20.0
-offset_bottom = 44.0
+offset_left = -70.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 16.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0.35, 1, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 16
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 6
 text = "★ 0 / 5"
+horizontal_alignment = 2
+
+[node name="TokenLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_top = 14.0
+offset_right = -6.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 6
+text = "Tokens: 0"
 horizontal_alignment = 2
 
 [node name="EndScreen" type="PanelContainer" parent="."]
@@ -283,51 +297,53 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -100.0
-offset_right = 160.0
-offset_bottom = 100.0
+offset_left = -95.0
+offset_top = -65.0
+offset_right = 95.0
+offset_bottom = 65.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="EndScreen"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="VBox" type="VBoxContainer" parent="EndScreen/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 5
 alignment = 1
 
 [node name="EndTitle" type="Label" parent="EndScreen/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
-theme_override_font_sizes/font_size = 20
-text = "★ LEVEL COMPLETE! ★"
+theme_override_font_sizes/font_size = 10
+text = "LEVEL COMPLETE!"
 horizontal_alignment = 1
 
 [node name="EndTime" type="Label" parent="EndScreen/Margin/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
 text = "Time: 00:00.0"
 horizontal_alignment = 1
 
 [node name="EndCollectibles" type="Label" parent="EndScreen/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 1, 0.8, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 8
 text = "Collectibles: 0 / 5"
 horizontal_alignment = 1
 
 [node name="RestartButton" type="Button" parent="EndScreen/Margin/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 8
 text = "Restart"
 
 [node name="ReturnToVillageButton" type="Button" parent="EndScreen/Margin/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 8
 text = "Return to Village"
 
 [node name="PauseMenu" type="PanelContainer" parent="."]
@@ -337,42 +353,84 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -100.0
-offset_right = 140.0
-offset_bottom = 100.0
+offset_left = -90.0
+offset_top = -92.0
+offset_right = 90.0
+offset_bottom = 92.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="PauseMenu"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
 
 [node name="VBox" type="VBoxContainer" parent="PauseMenu/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 3
 alignment = 1
 
 [node name="PauseTitle" type="Label" parent="PauseMenu/Margin/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 9
 text = "PAUSED"
 horizontal_alignment = 1
 
+[node name="MusicBox" type="HBoxContainer" parent="PauseMenu/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MusicLabel" type="Label" parent="PauseMenu/Margin/VBox/MusicBox"]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="PauseMenu/Margin/VBox/MusicBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SFXBox" type="HBoxContainer" parent="PauseMenu/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SFXLabel" type="Label" parent="PauseMenu/Margin/VBox/SFXBox"]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="PauseMenu/Margin/VBox/SFXBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="ReduceShakeCheck" type="CheckBox" parent="PauseMenu/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Reduce screen shake"
+
 [node name="ResumeButton" type="Button" parent="PauseMenu/Margin/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "Resume"
 
 [node name="PauseReturnVillageButton" type="Button" parent="PauseMenu/Margin/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "Return to Village"
 
 [node name="PauseMainMenuButton" type="Button" parent="PauseMenu/Margin/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 7
 text = "Main Menu"
 
 [node name="FormWheel" parent="." instance=ExtResource("2_wheel")]

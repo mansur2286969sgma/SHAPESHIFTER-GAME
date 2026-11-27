@@ -9,6 +9,8 @@ const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
 const PickupItemClass = preload("res://scripts/objects/pickup_item.gd")
 const HeavyBoxClass = preload("res://scripts/objects/heavy_box.gd")
 const InteractableClass = preload("res://scripts/objects/interactable.gd")
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
 
 signal form_changed(new_form: Resource)
 signal hp_changed(current: int, max_val: int)
@@ -34,6 +36,23 @@ signal situation_changed(source: String)
 @export var free_switching: bool = false
 @export var chain_window_duration: float = 2.0
 @export var transform_cooldown: float = 0.2
+
+@export_group("Transformation Animation")
+@export var first_transform_duration: float = 1.2
+@export var first_transform_slowmo_scale: float = 0.35
+@export var first_transform_slowmo_time: float = 0.25
+@export var short_transform_duration: float = 0.18
+
+@export_group("Game Feel & Juice Toggles")
+@export var enable_dust_particles: bool = true
+@export var enable_break_particles: bool = true
+@export var enable_water_splash_particles: bool = true
+@export var enable_refund_sparkles: bool = true
+@export var enable_hitstop: bool = true
+@export var hitstop_duration: float = 0.055
+@export var enable_screen_shake: bool = true
+@export var screen_shake_intensity: float = 4.5
+@export var screen_shake_duration: float = 0.16
 
 @export_group("Combat & Health Tuning")
 @export var max_hp: int = 5
@@ -103,9 +122,29 @@ var water_entry_safe_pos: Vector2 = Vector2.ZERO
 var is_climbing: bool = false
 var climb_detach_timer: float = 0.0
 
+# Animation & procedural fallback state
+var _sprite_frames_cache: Dictionary = {}
+var _using_sprites: bool = false
+var _was_on_floor: bool = true
+var _anim_attack_timer: float = 0.0
+var _anim_attack_name: String = "attack"
+var _anim_hurt_timer: float = 0.0
+var _anim_land_timer: float = 0.0
+var _idle_bob_time: float = 0.0
+var is_transform_intro: bool = false
+var transform_intro_timer: float = 0.0
+var _intro_slowmo_timer: float = 0.0
+var _short_transform_timer: float = 0.0
+var _was_running_on_floor: bool = false
+var _shake_timer: float = 0.0
+var _shake_strength: float = 0.0
+var _hitstop_timer: float = 0.0
+
 # Node references
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var shape_resource: RectangleShape2D = $CollisionShape2D.shape as RectangleShape2D
+@onready var visuals_node: Node2D = $Visuals
+@onready var anim_sprite: AnimatedSprite2D = $Visuals/AnimatedSprite2D
 @onready var body_visual: ColorRect = $Visuals/BodyVisual
 @onready var eye_visual: ColorRect = $Visuals/EyeVisual
 @onready var held_item_visual: ColorRect = $Visuals/HeldItemVisual
@@ -176,6 +215,50 @@ func _physics_process(delta: float) -> void:
 		dive_stun_timer -= delta
 	if climb_detach_timer > 0.0:
 		climb_detach_timer -= delta
+	if _anim_attack_timer > 0.0:
+		_anim_attack_timer -= delta
+	if _anim_hurt_timer > 0.0:
+		_anim_hurt_timer -= delta
+	if _anim_land_timer > 0.0:
+		_anim_land_timer -= delta
+	if _short_transform_timer > 0.0:
+		_short_transform_timer -= delta
+	
+	# Screen shake & hit-stop timers (run on unscaled delta)
+	var unscaled_delta: float = delta / maxf(0.05, Engine.time_scale)
+	if _hitstop_timer > 0.0:
+		_hitstop_timer -= unscaled_delta
+		if _hitstop_timer <= 0.0 and not is_transform_intro and not Input.is_action_pressed("form_wheel"):
+			Engine.time_scale = 1.0
+	if _shake_timer > 0.0:
+		_shake_timer -= unscaled_delta
+		if camera:
+			if _shake_timer > 0.0:
+				camera.offset = Vector2(randf_range(-_shake_strength, _shake_strength), randf_range(-_shake_strength, _shake_strength))
+			else:
+				camera.offset = Vector2.ZERO
+	
+	# First-time transformation intro state (invulnerable, brief slow-mo, skippable)
+	if is_transform_intro:
+		var unscaled_dt: float = delta / maxf(0.05, Engine.time_scale)
+		transform_intro_timer -= unscaled_dt
+		if _intro_slowmo_timer > 0.0:
+			_intro_slowmo_timer -= unscaled_dt
+			if _intro_slowmo_timer <= 0.0 and not Input.is_action_pressed("form_wheel"):
+				Engine.time_scale = 1.0
+		var skip_pressed: bool = (
+			Input.is_action_just_pressed("jump") or
+			Input.is_action_just_pressed("transform_1") or
+			Input.is_action_just_pressed("transform_2") or
+			Input.is_action_just_pressed("transform_3") or
+			Input.is_action_just_pressed("transform_4")
+		)
+		if skip_pressed or transform_intro_timer <= 0.0:
+			_end_transform_intro()
+		else:
+			velocity = Vector2.ZERO
+			_update_animation(unscaled_dt)
+			return
 	
 	# Stamina regeneration
 	if current_stamina < max_stamina:
@@ -287,6 +370,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = current_form.jump_velocity
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
+			_play_sfx("jump")
 		
 		# Variable jump height: release early to cut jump short
 		if Input.is_action_just_released("jump") and velocity.y < 0.0:
@@ -303,6 +387,25 @@ func _physics_process(delta: float) -> void:
 	
 	# Physics move
 	move_and_slide()
+	
+	# Landing & run-start detection for animation, dust particles & squash/stretch
+	if is_on_floor() and not _was_on_floor:
+		_anim_land_timer = 0.14
+		if not _using_sprites and visuals_node:
+			visuals_node.scale = Vector2(1.2, 0.8)
+		_spawn_dust_puff(6)
+		_play_sfx("land")
+	elif not is_on_floor() and _was_on_floor and velocity.y < 0.0:
+		if not _using_sprites and visuals_node:
+			visuals_node.scale = Vector2(0.85, 1.2)
+	
+	var is_running_now: bool = is_on_floor() and absf(velocity.x) > 35.0
+	if is_running_now and not _was_running_on_floor and _was_on_floor:
+		_spawn_dust_puff(4)
+	_was_running_on_floor = is_running_now
+	_was_on_floor = is_on_floor()
+	
+	_update_animation(delta)
 	
 	# Check if active dive hit terrain or timed out
 	if is_diving and (is_on_floor() or is_on_wall() or is_on_ceiling() or dive_timer <= 0.0):
@@ -366,11 +469,15 @@ func set_in_deep_water(entered: bool) -> void:
 		if deep_water_count == 0:
 			water_entry_safe_pos = last_safe_ground_pos if last_safe_ground_pos != Vector2.ZERO else global_position
 			deep_water_timer = 0.0
+			_spawn_water_splash()
+			_play_sfx("water_splash")
 		deep_water_count += 1
 	else:
 		deep_water_count = maxi(0, deep_water_count - 1)
 		if deep_water_count == 0:
 			deep_water_timer = 0.0
+			_spawn_water_splash()
+			_play_sfx("water_splash")
 	in_deep_water = deep_water_count > 0
 
 func _return_from_water() -> void:
@@ -409,6 +516,10 @@ func heal_full() -> void:
 		_show_feedback("HP FULL!", Color(0.3, 1.0, 0.5))
 
 func take_player_damage(amount: int, _source: String = "") -> void:
+	if is_transform_intro:
+		return
+	_anim_hurt_timer = 0.25
+	_play_sfx("hurt")
 	current_hp = maxi(0, current_hp - amount)
 	hp_changed.emit(current_hp, max_hp)
 	_flash_damage()
@@ -533,11 +644,19 @@ func apply_form(form: Resource, is_transform: bool = false) -> void:
 		body_visual.position = -current_form.collider_size / 2.0
 		body_visual.color = current_form.form_color
 	
+	# Load SpriteFrames for this form (cached) or fall back to placeholder
+	_load_form_sprites(current_form)
+	
 	update_facing_visuals()
 	update_state_label()
 	
 	if is_transform:
-		_flash_transformation()
+		var is_first_time: bool = not GameState.has_seen_form(current_form.form_id)
+		if is_first_time:
+			GameState.mark_form_seen(current_form.form_id)
+			_start_first_transform_intro()
+		else:
+			_start_short_transform()
 	
 	emit_flight_status()
 	form_changed.emit(current_form)
@@ -554,6 +673,153 @@ func on_situation_changed(source: String) -> void:
 		refund_triggered.emit(last_transformation_cost, source)
 		_show_feedback("+REFUND! (+%d)" % int(last_transformation_cost), Color(0.2, 1.0, 0.4))
 		_flash_refund()
+		_play_sfx("refund")
+		if enable_refund_sparkles and get_parent():
+			ParticleBurstClass.spawn_at(get_parent(), global_position, 12, Color(0.25, 1.0, 0.55), Color(0.95, 1.0, 0.5), 40.0, 115.0, 0.4, 3, -40.0)
+
+func _load_form_sprites(form: Resource) -> void:
+	if not anim_sprite or form == null:
+		return
+	var fid = form.form_id
+	if fid == "human" and "use_female_variant" in form and form.use_female_variant:
+		fid = "human_female"
+	if not _sprite_frames_cache.has(fid):
+		var folder = "res://assets/sprites/" + fid
+		_sprite_frames_cache[fid] = SpriteLoaderClass.build_sprite_frames(folder, form.frame_size, form.animations)
+	
+	var sf: SpriteFrames = _sprite_frames_cache[fid]
+	if sf != null:
+		_using_sprites = true
+		anim_sprite.sprite_frames = sf
+		anim_sprite.visible = true
+		# Align bottom of sprite with bottom of collider
+		anim_sprite.position = Vector2(0.0, (form.collider_size.y / 2.0) - (form.frame_size.y / 2.0))
+		if body_visual:
+			body_visual.visible = false
+		if eye_visual:
+			eye_visual.visible = false
+	else:
+		_using_sprites = false
+		anim_sprite.visible = false
+		if body_visual:
+			body_visual.visible = true
+		if eye_visual:
+			eye_visual.visible = true
+
+func _update_animation(delta: float) -> void:
+	if current_form == null:
+		return
+	
+	var target_anim: String = "idle"
+	if is_transform_intro:
+		target_anim = "transform_intro"
+	elif is_dashing:
+		target_anim = "dash"
+	elif is_diving:
+		target_anim = "dive"
+	elif is_climbing:
+		target_anim = "climb"
+	elif _anim_attack_timer > 0.0:
+		target_anim = _anim_attack_name
+	elif _anim_hurt_timer > 0.0:
+		target_anim = "hurt"
+	elif _anim_land_timer > 0.0:
+		target_anim = "land"
+	elif current_form.form_id == "bird" and not is_on_floor():
+		target_anim = "fly"
+	elif current_form.form_id == "fish":
+		if in_deep_water:
+			target_anim = "swim"
+		elif absf(velocity.x) > 5.0 or not is_on_floor():
+			target_anim = "flop"
+	elif not is_on_floor():
+		target_anim = "jump" if velocity.y < 0.0 else "fall"
+	elif absf(velocity.x) > 10.0:
+		target_anim = "run"
+	
+	if _using_sprites and anim_sprite and anim_sprite.sprite_frames:
+		anim_sprite.flip_h = (facing_direction < 0.0)
+		var sf = anim_sprite.sprite_frames
+		var play_anim = target_anim if sf.has_animation(target_anim) else ("attack" if (target_anim in ["punch", "smash", "cut", "throw"] and sf.has_animation("attack")) else "idle")
+		if sf.has_animation(play_anim) and anim_sprite.animation != play_anim:
+			anim_sprite.play(play_anim)
+	elif visuals_node:
+		# Procedural fallback motion on placeholder ColorRect
+		visuals_node.scale = visuals_node.scale.lerp(Vector2.ONE, minf(1.0, 14.0 * delta))
+		if target_anim == "idle":
+			_idle_bob_time += delta * 4.0
+			visuals_node.position.y = sin(_idle_bob_time) * 1.2
+		else:
+			visuals_node.position.y = 0.0
+
+func _start_first_transform_intro() -> void:
+	is_transform_intro = true
+	transform_intro_timer = first_transform_duration
+	_intro_slowmo_timer = first_transform_slowmo_time
+	if not Input.is_action_pressed("form_wheel"):
+		Engine.time_scale = first_transform_slowmo_scale
+	_flash_transformation()
+	_play_sfx("transform_first")
+	if visuals_node:
+		visuals_node.scale = Vector2(1.35, 1.35)
+		var tw = create_tween()
+		tw.set_ignore_time_scale(true)
+		tw.tween_property(visuals_node, "scale", Vector2(0.92, 1.08), 0.18)
+		tw.tween_property(visuals_node, "scale", Vector2(1.12, 0.92), 0.18)
+		tw.tween_property(visuals_node, "scale", Vector2.ONE, 0.25)
+	if get_parent():
+		ParticleBurstClass.spawn_at(get_parent(), global_position, 18, current_form.form_color, Color.WHITE, 45.0, 150.0, 0.55, 4, 110.0)
+	_show_feedback("NEW FORM: %s!" % current_form.display_name.to_upper(), Color(1.0, 0.92, 0.45))
+	if _using_sprites and anim_sprite and anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation("transform_intro"):
+		anim_sprite.play("transform_intro")
+
+func _end_transform_intro() -> void:
+	is_transform_intro = false
+	transform_intro_timer = 0.0
+	_intro_slowmo_timer = 0.0
+	if not Input.is_action_pressed("form_wheel"):
+		Engine.time_scale = 1.0
+	if visuals_node:
+		visuals_node.scale = Vector2.ONE
+
+func _start_short_transform() -> void:
+	_short_transform_timer = short_transform_duration
+	_flash_transformation()
+	_play_sfx("transform_short")
+	if visuals_node:
+		visuals_node.scale = Vector2(1.18, 0.85)
+		var tw = create_tween()
+		tw.tween_property(visuals_node, "scale", Vector2.ONE, short_transform_duration)
+	if get_parent():
+		ParticleBurstClass.spawn_at(get_parent(), global_position, 7, current_form.form_color, Color.WHITE, 30.0, 85.0, 0.22, 3, 120.0)
+
+func _spawn_dust_puff(count: int = 5) -> void:
+	if not enable_dust_particles or get_parent() == null or current_form == null:
+		return
+	var feet_pos := global_position + Vector2(0.0, current_form.collider_size.y * 0.5 - 2.0)
+	ParticleBurstClass.spawn_at(get_parent(), feet_pos, count, Color(0.78, 0.74, 0.66, 0.9), Color(0.92, 0.9, 0.84, 0.85), 18.0, 55.0, 0.24, 2, -20.0, Vector2.UP, 140.0)
+
+func _spawn_water_splash() -> void:
+	if not enable_water_splash_particles or get_parent() == null:
+		return
+	ParticleBurstClass.spawn_at(get_parent(), global_position, 10, Color(0.4, 0.82, 1.0, 0.95), Color.WHITE, 35.0, 105.0, 0.35, 3, 220.0, Vector2.UP, 130.0)
+
+func trigger_hitstop(duration: float = 0.055) -> void:
+	if not enable_hitstop or is_transform_intro or Input.is_action_pressed("form_wheel"):
+		return
+	_hitstop_timer = duration
+	Engine.time_scale = 0.08
+
+func trigger_screen_shake(intensity: float = 4.5, duration: float = 0.16) -> void:
+	if not enable_screen_shake or GameState.reduce_screen_shake:
+		return
+	_shake_strength = intensity
+	_shake_timer = duration
+
+func _play_sfx(event_name: String) -> void:
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx(event_name)
 
 func _flash_transformation() -> void:
 	if not body_visual or not current_form:
@@ -622,6 +888,7 @@ func perform_human_punch() -> void:
 		return
 	
 	attack_cooldown_timer = base_punch_cooldown
+	_play_sfx("human_punch")
 	
 	var damage = 1
 	var reach = 26.0
@@ -640,6 +907,7 @@ func perform_bear_smash() -> void:
 		return
 	
 	attack_cooldown_timer = 0.45
+	_play_sfx("bear_smash")
 	_trigger_attack_hitbox(36.0, current_form.collider_size.y * 0.9, 3, "Bear Smash", Color(0.9, 0.5, 0.2, 0.85))
 
 ## Fox Form: Quick Bite
@@ -648,6 +916,7 @@ func perform_fox_bite() -> void:
 		return
 	
 	attack_cooldown_timer = 0.2
+	_play_sfx("human_punch")
 	_trigger_attack_hitbox(22.0, current_form.collider_size.y, 1, "Fox Bite", Color(1.0, 0.6, 0.2, 0.85))
 
 ## Tiger Form: Fast Claw Attack & Wall Climb Helper
@@ -658,6 +927,7 @@ func perform_tiger_claw() -> void:
 	var dmg = current_form.claw_damage if "claw_damage" in current_form else 2
 	var reach = current_form.claw_reach if "claw_reach" in current_form else 30.0
 	attack_cooldown_timer = cd
+	_play_sfx("tiger_cut")
 	_trigger_attack_hitbox(reach, current_form.collider_size.y * 0.9, dmg, "Tiger Claw", Color(1.0, 0.7, 0.2, 0.85))
 
 func get_adjacent_climbable_wall_dir() -> int:
@@ -676,6 +946,7 @@ func perform_bird_peck() -> void:
 	var dmg = current_form.peck_damage if "peck_damage" in current_form else 1
 	var reach = current_form.peck_reach if "peck_reach" in current_form else 20.0
 	attack_cooldown_timer = cd
+	_play_sfx("bird_fly")
 	_trigger_attack_hitbox(reach, current_form.collider_size.y, dmg, "Bird Peck", Color(1.0, 0.95, 0.4, 0.85))
 
 ## Bird Form: Dive Attack (Hold L to aim, release L to dive)
@@ -728,6 +999,7 @@ func _launch_dive() -> void:
 	is_diving = true
 	dive_timer = 0.45
 	dive_cooldown_timer = current_form.dive_cooldown if "dive_cooldown" in current_form else 1.0
+	_play_sfx("bird_dive")
 	if dive_hitbox:
 		dive_hitbox.set_deferred("monitoring", true)
 	if body_visual:
@@ -751,6 +1023,9 @@ func _finish_dive(hit_enemy: bool) -> void:
 		dive_hitbox.set_deferred("monitoring", false)
 	if body_visual and current_form:
 		body_visual.color = current_form.form_color
+	
+	trigger_hitstop(hitstop_duration)
+	trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
 	
 	# Bird ALWAYS takes self-damage after a dive (hit or miss)
 	var self_dmg = current_form.dive_self_damage if "dive_self_damage" in current_form else 1
@@ -777,6 +1052,7 @@ func perform_fox_dash() -> void:
 	is_dashing = true
 	dash_timer = fox_dash_duration
 	dash_cooldown_timer = fox_dash_cooldown
+	_play_sfx("fox_dash")
 	dash_hit_enemies.clear()
 	dash_tracking_gap = true
 	dash_crossed_gap = false
@@ -852,6 +1128,8 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 		attack_visual.visible = false
 	)
 	
+	_anim_attack_timer = 0.2
+	_anim_attack_name = "smash" if current_form.form_id == "bear" else ("cut" if current_form.form_id == "tiger" else ("punch" if current_form.form_id == "human" else "attack"))
 	attacked.emit(hit_name, damage)
 
 func _on_attack_body_entered(body: Node2D) -> void:
@@ -860,21 +1138,32 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	
 	var damage = attack_area.get_meta("damage", 1)
 	var hit_name = attack_area.get_meta("hit_name", "Attack")
+	var is_heavy_hit: bool = (current_form != null and current_form.form_id == "bear")
 	
 	if body.has_method("try_break"):
 		var can_break = (current_form != null and current_form.form_id == "bear")
 		if body.try_break(can_break):
+			if is_heavy_hit:
+				trigger_hitstop(hitstop_duration)
+				trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
 			situation_changed.emit("broke_wall")
 		return
 	
 	if body.has_method("try_cut"):
 		var can_cut = (current_form != null and current_form.form_id == "tiger")
 		if body.try_cut(can_cut):
+			trigger_screen_shake(screen_shake_intensity * 0.5, screen_shake_duration * 0.7)
 			situation_changed.emit("cut_object")
 		return
 	
 	if body.has_method("take_damage"):
 		body.take_damage(damage, hit_name)
+		_play_sfx("attack_hit")
+		if is_heavy_hit:
+			trigger_hitstop(hitstop_duration)
+			trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
+		else:
+			trigger_screen_shake(screen_shake_intensity * 0.45, screen_shake_duration * 0.65)
 		situation_changed.emit("damaged_enemy")
 
 ## Pick up, Drop, and Interactable handling
@@ -918,5 +1207,6 @@ func handle_interact() -> void:
 		if candidate != null:
 			held_item = candidate
 			held_item.on_pickup(self)
+			_play_sfx("human_pickup")
 			update_held_item_visual()
 			update_state_label()

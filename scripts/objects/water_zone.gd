@@ -3,6 +3,8 @@ extends Area2D
 
 ## Reusable water zone: deep water (sinking/swimming) or shallow water (walkable, no effect).
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export var is_deep: bool = true
 @export var zone_size: Vector2 = Vector2(300, 120)
 @export var deep_color: Color = Color(0.1, 0.32, 0.72, 0.48)
@@ -30,6 +32,10 @@ func _ready() -> void:
 	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	var spr = SpriteLoaderClass.apply_object_sprite(self, "water_deep" if is_deep else "water_shallow", [color_rect], zone_size, true)
+	if spr:
+		spr.modulate.a = 0.65
+		spr.z_index = 5
 
 func _on_body_entered(body: Node2D) -> void:
 	if is_deep and body.is_in_group("player") and body.has_method("set_in_deep_water"):

@@ -7,8 +7,8 @@ extends Control
 const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
 
 @export var slow_mo_scale: float = 0.15
-@export var wheel_radius: float = 130.0
-@export var deadzone_radius: float = 24.0
+@export var wheel_radius: float = 52.0
+@export var deadzone_radius: float = 10.0
 
 var is_open: bool = false
 var player_ref: CharacterBody2D = null
@@ -58,15 +58,15 @@ func _rebuild_wheel() -> void:
 		var pos = Vector2(cos(angle), sin(angle)) * wheel_radius
 		
 		var panel = PanelContainer.new()
-		panel.custom_minimum_size = Vector2(68, 56)
-		panel.position = pos - Vector2(34, 28)
+		panel.custom_minimum_size = Vector2(36, 26)
+		panel.position = pos - Vector2(18, 13)
 		
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 		panel.add_child(vbox)
 		
 		var swatch = ColorRect.new()
-		swatch.custom_minimum_size = Vector2(24, 24)
+		swatch.custom_minimum_size = Vector2(10, 10)
 		swatch.color = form.form_color
 		swatch.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		vbox.add_child(swatch)
@@ -75,7 +75,7 @@ func _rebuild_wheel() -> void:
 		lbl.name = "NameLabel"
 		lbl.text = form.display_name
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_font_size_override("font_size", 5)
 		vbox.add_child(lbl)
 		
 		items_container.add_child(panel)

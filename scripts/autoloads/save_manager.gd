@@ -12,6 +12,12 @@ func get_default_data() -> Dictionary:
 		"collected_ids": {},
 		"best_times": {},
 		"quick_slots": ["human", "bear", "fox", "bird"],
+		"tokens": 0,
+		"unlocked_upgrades": [],
+		"seen_forms": ["human"],
+		"reduce_screen_shake": false,
+		"music_volume": 0.8,
+		"sfx_volume": 0.85,
 	}
 
 func has_save() -> bool:
@@ -95,6 +101,37 @@ func load_game() -> Dictionary:
 				break
 		if valid:
 			clean["quick_slots"] = slots_arr
+	
+	if raw.get("unlocked_upgrades") is Array:
+		var upgs: Array = []
+		for u in raw["unlocked_upgrades"]:
+			if u is String and not (u in upgs):
+				upgs.append(u)
+		clean["unlocked_upgrades"] = upgs
+	
+	if raw.get("seen_forms") is Array:
+		var sforms: Array = ["human"]
+		for sf in raw["seen_forms"]:
+			if sf is String and not (sf in sforms):
+				sforms.append(sf)
+		clean["seen_forms"] = sforms
+	
+	if raw.get("reduce_screen_shake") is bool:
+		clean["reduce_screen_shake"] = bool(raw["reduce_screen_shake"])
+	
+	if raw.get("music_volume") is float or raw.get("music_volume") is int:
+		clean["music_volume"] = clampf(float(raw["music_volume"]), 0.0, 1.0)
+	if raw.get("sfx_volume") is float or raw.get("sfx_volume") is int:
+		clean["sfx_volume"] = clampf(float(raw["sfx_volume"]), 0.0, 1.0)
+	
+	# Migration for old saves: if tokens field is missing, grant 1 token per already-collected item
+	if raw.has("tokens") and (raw["tokens"] is int or raw["tokens"] is float):
+		clean["tokens"] = maxi(0, int(raw["tokens"]))
+	else:
+		var migrated_tokens: int = 0
+		for lvl_id in clean["collected_ids"]:
+			migrated_tokens += clean["collected_ids"][lvl_id].size()
+		clean["tokens"] = migrated_tokens
 	
 	return clean
 

@@ -3,6 +3,8 @@ extends StaticBody2D
 
 ## Wall surface that only the Tiger form can cling to and climb.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export var wall_size: Vector2 = Vector2(28, 180)
 @export var wall_color: Color = Color(0.22, 0.45, 0.25)
 @export var grip_color: Color = Color(0.4, 0.75, 0.35)
@@ -24,3 +26,4 @@ func _ready() -> void:
 	if collision_shape and collision_shape.shape is RectangleShape2D:
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = wall_size
+	SpriteLoaderClass.apply_object_sprite(self, "climbable_wall", [color_rect, grip_stripe], wall_size, true)

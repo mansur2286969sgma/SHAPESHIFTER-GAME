@@ -3,9 +3,13 @@ extends StaticBody2D
 
 ## A wall that blocks passages and can only be broken by the Bear's strong attack.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
+
 @export_group("Wall Properties")
 @export var wall_size: Vector2 = Vector2(24, 96)
 @export var wall_color: Color = Color(0.55, 0.28, 0.22)
+@export var enable_break_particles: bool = true
 
 var is_broken: bool = false
 
@@ -27,6 +31,7 @@ func _ready() -> void:
 		rect.size = wall_size
 	if hint_label:
 		hint_label.visible = false
+	SpriteLoaderClass.apply_object_sprite(self, "breakable_wall", [color_rect, crack_visual], wall_size, true)
 
 ## Called when an attack hits this wall. Returns true if the wall broke.
 func try_break(can_break_walls: bool) -> bool:
@@ -44,6 +49,8 @@ func _break_wall() -> void:
 	is_broken = true
 	if collision_shape:
 		collision_shape.set_deferred("disabled", true)
+	if enable_break_particles and get_parent():
+		ParticleBurstClass.spawn_at(get_parent(), global_position, 14, wall_color, Color(0.85, 0.65, 0.45), 45.0, 145.0, 0.45, 4, 240.0)
 	
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.2)

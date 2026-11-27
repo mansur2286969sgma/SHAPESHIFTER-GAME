@@ -3,6 +3,8 @@ extends "res://scripts/objects/interactable.gd"
 
 ## Portal door in the Hub village that loads a level if unlocked.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export var level_id: String = "forest"
 @export var door_title: String = "1. Forest"
 @export var unlocked_color: Color = Color(0.25, 0.75, 0.45)
@@ -36,6 +38,7 @@ func refresh_state() -> void:
 		else:
 			status_label.text = "Unlocked"
 			status_label.add_theme_color_override("font_color", Color(0.8, 0.95, 1.0))
+	SpriteLoaderClass.apply_object_sprite(self, "door_unlocked" if is_unlocked else "door_locked", [get_node_or_null("FrameRect"), door_rect], Vector2(56, 84))
 
 func get_prompt_text() -> String:
 	if is_unlocked:

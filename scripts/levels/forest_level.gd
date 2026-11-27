@@ -4,6 +4,8 @@ extends Node2D
 ## First real level: "Forest"
 ## Standalone level scene that emits level_completed when the goal flag is reached.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 signal level_completed(time_taken: float, collectibles_found: int, total_collectibles: int)
 
 @export_group("Level Rules")
@@ -29,6 +31,9 @@ var newly_collected_ids: Array = []
 @onready var goal_flag: Area2D = get_node_or_null("GoalFlag")
 
 func _ready() -> void:
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("set_music_state"):
+		am.set_music_state("exploration", "forest")
 	if start_spawn:
 		current_checkpoint_pos = start_spawn.global_position
 	
@@ -67,9 +72,20 @@ func _ready() -> void:
 		hud.setup_player(player)
 	if hud and hud.has_method("update_collectibles"):
 		hud.update_collectibles(collectibles_found, total_collectibles)
+	if hud and hud.has_method("update_tokens"):
+		hud.update_tokens(GameState.tokens + newly_collected_ids.size())
 	
 	if goal_flag and goal_flag.has_signal("goal_reached"):
 		goal_flag.goal_reached.connect(_on_goal_reached)
+	
+	SpriteLoaderClass.apply_parallax_backgrounds(get_node_or_null("ParallaxBackground"), "forest")
+	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
+	var ts = SpriteLoaderClass.build_tileset("res://assets/sprites/tilesets/forest_tileset.png")
+	if ts != null:
+		var tml = TileMapLayer.new()
+		tml.name = "ForestTileMapLayer"
+		tml.tile_set = ts
+		add_child(tml)
 	
 	print("[ForestLevel] Loaded. Collectibles: ", total_collectibles)
 
@@ -100,6 +116,8 @@ func _on_collectible_collected(item: Node2D) -> void:
 		newly_collected_ids.append(cid)
 	if hud and hud.has_method("update_collectibles"):
 		hud.update_collectibles(collectibles_found, total_collectibles)
+	if hud and hud.has_method("update_tokens"):
+		hud.update_tokens(GameState.tokens + newly_collected_ids.size())
 
 func _on_goal_reached() -> void:
 	if is_completed:

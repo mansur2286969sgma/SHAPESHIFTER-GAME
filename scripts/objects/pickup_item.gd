@@ -4,6 +4,8 @@ extends Area2D
 ## Pickup item (Stick or Stone) for Human form.
 ## Increases punch damage and changes melee reach.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 signal picked_up(by_player)
 signal dropped()
 
@@ -39,6 +41,7 @@ func update_visuals() -> void:
 	if collision_shape and collision_shape.shape is RectangleShape2D:
 		var rect_shape: RectangleShape2D = collision_shape.shape
 		rect_shape.size = item_size + Vector2(16, 16) # generous pickup trigger area
+	SpriteLoaderClass.apply_object_sprite(self, "pickup_" + item_type, [color_rect], item_size)
 
 func _physics_process(delta: float) -> void:
 	if is_held:

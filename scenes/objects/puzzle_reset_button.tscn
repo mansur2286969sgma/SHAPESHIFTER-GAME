@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/puzzle_reset_button.gd" id="1_reset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reset"]
+size = Vector2(40, 48)
+
+[node name="PuzzleResetButton" type="Area2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_reset")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_reset")
+
+[node name="BaseRect" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -12.0
+offset_top = 8.0
+offset_right = 12.0
+offset_bottom = 20.0
+color = Color(0.3, 0.32, 0.36, 1)
+
+[node name="BtnRect" type="ColorRect" parent="."]
+z_index = -1
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.2, 0.75, 0.95, 1)
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -60.0
+offset_top = -34.0
+offset_right = 60.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.4, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 10
+text = "[E] Reset Puzzle"
+horizontal_alignment = 1

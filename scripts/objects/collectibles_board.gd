@@ -3,7 +3,13 @@ extends "res://scripts/objects/interactable.gd"
 
 ## Village board showing collectibles found and best times per level.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 signal board_opened(summary_text: String)
+
+func _ready() -> void:
+	super._ready()
+	SpriteLoaderClass.apply_object_sprite(self, "hub_board", [get_node_or_null("Post"), get_node_or_null("BoardRect")], Vector2(56, 48))
 
 func get_prompt_text() -> String:
 	return "[E] Read Progress Board"

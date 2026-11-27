@@ -27,6 +27,19 @@ func _init() -> void:
 	display_name = "Bird"
 	form_color = Color(0.95, 0.85, 0.25) # Yellow / Gold
 	collider_size = Vector2(20, 20)
+	frame_size = Vector2i(24, 24)
+	animations = {
+		"idle": {"frames": 4, "fps": 7.0, "loop": true},
+		"run": {"frames": 4, "fps": 10.0, "loop": true},
+		"jump": {"frames": 4, "fps": 10.0, "loop": false},
+		"fall": {"frames": 4, "fps": 10.0, "loop": true},
+		"land": {"frames": 4, "fps": 12.0, "loop": false},
+		"attack": {"frames": 4, "fps": 12.0, "loop": false},
+		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
+		"fly": {"frames": 6, "fps": 12.0, "loop": true},
+		"dive": {"frames": 4, "fps": 16.0, "loop": true},
+		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+	}
 	move_speed = 310.0
 	acceleration = 1800.0
 	friction = 1400.0

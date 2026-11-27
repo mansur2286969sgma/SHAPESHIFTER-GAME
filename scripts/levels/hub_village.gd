@@ -4,6 +4,8 @@ extends Node2D
 ## Hub (Village) scene: player walks freely, talks to NPCs, checks the progress board,
 ## and enters unlocked level doors.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 @export var fall_death_y: float = 600.0
 @export var camera_limit_left: int = -350
 @export var camera_limit_top: int = -400
@@ -17,9 +19,13 @@ extends Node2D
 @onready var dialogue_title: Label = $DialogueCanvas/DialoguePanel/Margin/VBox/Title
 @onready var dialogue_body: Label = $DialogueCanvas/DialoguePanel/Margin/VBox/Body
 @onready var close_btn: Button = $DialogueCanvas/DialoguePanel/Margin/VBox/CloseButton
+@onready var upgrade_panel: CanvasLayer = get_node_or_null("UpgradePanel")
 
 func _ready() -> void:
 	GameState.current_level_id = ""
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("set_music_state"):
+		am.set_music_state("village")
 	
 	if player and spawn_point:
 		player.global_position = spawn_point.global_position
@@ -34,12 +40,14 @@ func _ready() -> void:
 	if close_btn:
 		close_btn.pressed.connect(func(): dialogue_panel.visible = false)
 	
-	# Connect NPCs
+	# Connect NPCs (including Upgrade Keeper)
 	var npcs = get_node_or_null("NPCs")
 	if npcs:
 		for npc in npcs.get_children():
 			if npc.has_signal("dialogue_requested"):
 				npc.dialogue_requested.connect(_on_dialogue_requested)
+			if npc.has_signal("upgrades_requested"):
+				npc.upgrades_requested.connect(_on_upgrades_requested)
 	
 	# Connect Board
 	var board = get_node_or_null("CollectiblesBoard")
@@ -47,6 +55,13 @@ func _ready() -> void:
 		board.board_opened.connect(_on_board_opened)
 	
 	refresh_doors()
+	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
+	var env = get_node_or_null("Environment")
+	if env:
+		var hs = SpriteLoaderClass.apply_object_sprite(env, "hub_house", [env.get_node_or_null("House1"), env.get_node_or_null("Roof1")], Vector2(140, 180))
+		if hs:
+			hs.position = Vector2(-150, 250)
+			hs.z_index = -10
 
 func _physics_process(_delta: float) -> void:
 	if player and player.global_position.y > fall_death_y and spawn_point:
@@ -70,3 +85,9 @@ func _on_board_opened(summary_text: String) -> void:
 		dialogue_title.text = "Progress Board"
 		dialogue_body.text = summary_text
 		dialogue_panel.visible = true
+
+func _on_upgrades_requested() -> void:
+	if dialogue_panel:
+		dialogue_panel.visible = false
+	if upgrade_panel and upgrade_panel.has_method("open_panel"):
+		upgrade_panel.open_panel()

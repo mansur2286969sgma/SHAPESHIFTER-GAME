@@ -1,0 +1,176 @@
+class_name SpriteLoader
+extends RefCounted
+
+## Loads spritesheets, single object sprites, TileSets, and parallax background layers.
+## Supports both imported resources and direct disk PNG loading (so newly generated or
+## replaced PNGs work immediately). Missing files fall back silently to placeholders,
+## logging one warning per missing path once.
+
+static var _warned_paths: Dictionary = {}
+static var _texture_cache: Dictionary = {}
+
+static func load_texture_safe(path: String) -> Texture2D:
+	if _texture_cache.has(path):
+		return _texture_cache[path]
+	
+	var tex: Texture2D = null
+	var global_path: String = ProjectSettings.globalize_path(path)
+	if FileAccess.file_exists(path) or FileAccess.file_exists(global_path):
+		var img = Image.new()
+		var err = img.load(global_path)
+		if err == OK and not img.is_empty():
+			tex = ImageTexture.create_from_image(img)
+	
+	if tex == null and ResourceLoader.exists(path):
+		tex = load(path) as Texture2D
+	
+	if tex == null:
+		if not _warned_paths.has(path):
+			_warned_paths[path] = true
+			print("[SpriteLoader] Missing asset (using placeholder fallback): ", path)
+		return null
+	
+	_texture_cache[path] = tex
+	return tex
+
+static func build_sprite_frames(folder_path: String, frame_size: Vector2i, anim_defs: Dictionary) -> SpriteFrames:
+	var sf = SpriteFrames.new()
+	var loaded_any: bool = false
+	
+	if sf.has_animation("default"):
+		sf.remove_animation("default")
+	
+	for anim_name in anim_defs:
+		var def: Dictionary = anim_defs[anim_name]
+		var path: String = "%s/%s.png" % [folder_path, anim_name]
+		var tex: Texture2D = load_texture_safe(path)
+		if tex == null:
+			continue
+		
+		var f_count: int = int(def.get("frames", 4))
+		var fps: float = float(def.get("fps", 8.0))
+		var loop: bool = bool(def.get("loop", true))
+		
+		sf.add_animation(anim_name)
+		sf.set_animation_speed(anim_name, fps)
+		sf.set_animation_loop(anim_name, loop)
+		
+		var tex_w = tex.get_width()
+		var max_frames = maxi(1, tex_w / maxi(1, frame_size.x))
+		var actual_frames = mini(f_count, max_frames)
+		
+		for i in range(actual_frames):
+			var atlas = AtlasTexture.new()
+			atlas.atlas = tex
+			atlas.region = Rect2(i * frame_size.x, 0, frame_size.x, frame_size.y)
+			sf.add_frame(anim_name, atlas)
+		
+		loaded_any = true
+	
+	return sf if loaded_any else null
+
+static func apply_object_sprite(parent: Node2D, object_name: String, fallback_nodes: Array = [], target_size: Vector2 = Vector2.ZERO, tile_repeat: bool = false) -> Sprite2D:
+	var path = "res://assets/sprites/objects/%s.png" % object_name
+	var tex = load_texture_safe(path)
+	if tex == null:
+		return null
+	
+	var spr = parent.get_node_or_null("AutoSprite2D") as Sprite2D
+	if spr == null:
+		spr = Sprite2D.new()
+		spr.name = "AutoSprite2D"
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		parent.add_child(spr)
+	
+	spr.texture = tex
+	if tile_repeat and target_size != Vector2.ZERO:
+		spr.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		spr.region_enabled = true
+		spr.region_rect = Rect2(Vector2.ZERO, target_size)
+		spr.scale = Vector2.ONE
+	elif target_size != Vector2.ZERO and tex.get_size() != Vector2.ZERO:
+		spr.region_enabled = false
+		spr.scale = Vector2(target_size.x / float(tex.get_width()), target_size.y / float(tex.get_height()))
+	
+	for fn in fallback_nodes:
+		if fn != null and is_instance_valid(fn) and "visible" in fn:
+			fn.visible = false
+	
+	return spr
+
+static func apply_parallax_backgrounds(parallax_bg: ParallaxBackground, level_folder: String) -> void:
+	if parallax_bg == null:
+		return
+	var layers = []
+	for child in parallax_bg.get_children():
+		if child is ParallaxLayer:
+			layers.append(child)
+	
+	for i in range(layers.size()):
+		var layer: ParallaxLayer = layers[i]
+		var path = "res://assets/backgrounds/%s/layer%d.png" % [level_folder, i + 1]
+		var tex = load_texture_safe(path)
+		if tex == null:
+			continue
+		
+		for c in layer.get_children():
+			if c is ColorRect:
+				c.visible = false
+		
+		# Disable scene mirroring when using wide tiled background strip so positioning aligns naturally
+		layer.motion_mirroring = Vector2.ZERO
+		
+		var spr = layer.get_node_or_null("BgSprite2D") as Sprite2D
+		if spr == null:
+			spr = Sprite2D.new()
+			spr.name = "BgSprite2D"
+			spr.centered = false
+			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			spr.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			spr.region_enabled = true
+			if i == 0:
+				# Sky layer (motion_scale 0,0) covers full screen and vertical span
+				spr.position = Vector2(-1200, -900)
+				spr.region_rect = Rect2(0, 0, 4800, 2400)
+				spr.scale = Vector2(2.0, 4.0)
+			else:
+				# Horizon / silhouette layers tile horizontally along the horizon (y = -120..360) and stay subtle
+				spr.position = Vector2(-1200, -100)
+				spr.region_rect = Rect2(0, 0, 6400, 240)
+				spr.scale = Vector2(2.0, 2.5)
+				spr.modulate = Color(1.0, 1.0, 1.0, 0.55)
+			layer.add_child(spr)
+		spr.texture = tex
+
+static func build_tileset(png_path: String, tile_size: Vector2i = Vector2i(16, 16)) -> TileSet:
+	var tex = load_texture_safe(png_path)
+	if tex == null:
+		return null
+	var ts = TileSet.new()
+	ts.tile_size = tile_size
+	var source = TileSetAtlasSource.new()
+	source.texture = tex
+	source.texture_region_size = tile_size
+	var cols = maxi(1, tex.get_width() / tile_size.x)
+	var rows = maxi(1, tex.get_height() / tile_size.y)
+	for y in range(rows):
+		for x in range(cols):
+			source.create_tile(Vector2i(x, y))
+	ts.add_source(source, 0)
+	return ts
+
+static func skin_terrain_platforms(terrain_node: Node2D, tile_object_name: String) -> void:
+	if terrain_node == null:
+		return
+	for body in terrain_node.get_children():
+		if not (body is StaticBody2D):
+			continue
+		var cshape = body.get_node_or_null("CollisionShape2D") as CollisionShape2D
+		if cshape == null or not (cshape.shape is RectangleShape2D):
+			continue
+		var rect_size: Vector2 = (cshape.shape as RectangleShape2D).size
+		var fallbacks: Array = []
+		for ch in body.get_children():
+			if ch is ColorRect:
+				fallbacks.append(ch)
+		apply_object_sprite(body, tile_object_name, fallbacks, rect_size, true)

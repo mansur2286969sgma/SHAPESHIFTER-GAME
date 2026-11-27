@@ -3,6 +3,9 @@ extends StaticBody2D
 
 ## Reusable cuttable object (Bush, Rope, Net) that only the Tiger's claws can cut.
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
+
 signal cut()
 
 enum CuttableType { BUSH, ROPE, NET }
@@ -10,6 +13,7 @@ enum CuttableType { BUSH, ROPE, NET }
 @export var cuttable_type: CuttableType = CuttableType.BUSH
 @export var object_size: Vector2 = Vector2(28, 72)
 @export var target_object_path: NodePath
+@export var enable_cut_particles: bool = true
 
 var is_cut: bool = false
 
@@ -40,6 +44,8 @@ func _ready() -> void:
 		rect.size = object_size
 	if hint_label:
 		hint_label.visible = false
+	var cname = ["cuttable_bush", "cuttable_rope", "cuttable_net"][int(cuttable_type)]
+	SpriteLoaderClass.apply_object_sprite(self, cname, [color_rect], object_size, true)
 
 func try_cut(can_cut: bool) -> bool:
 	if is_cut:
@@ -51,6 +57,9 @@ func try_cut(can_cut: bool) -> bool:
 	is_cut = true
 	if collision_shape:
 		collision_shape.set_deferred("disabled", true)
+	if enable_cut_particles and get_parent():
+		var pcol: Color = color_rect.color if color_rect else Color(0.75, 0.6, 0.35)
+		ParticleBurstClass.spawn_at(get_parent(), global_position, 10, pcol, Color(0.95, 0.9, 0.7), 35.0, 110.0, 0.35, 3, 200.0)
 	
 	if not target_object_path.is_empty():
 		var target = get_node_or_null(target_object_path)
