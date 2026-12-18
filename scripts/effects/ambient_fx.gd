@@ -43,6 +43,8 @@ func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam:
 		_center = cam.get_screen_center_position()
+	else:
+		_center = get_viewport_rect().size * 0.5 # menus without a camera
 	global_position = _center - BOX * 0.5
 	var origin: Vector2 = global_position
 	for q in _parts:

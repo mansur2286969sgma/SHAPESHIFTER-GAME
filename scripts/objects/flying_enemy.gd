@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	
 	if p:
 		_check_contact_damage(p)
-		if global_position.distance_to(p.global_position) <= 220.0:
+		if global_position.distance_to(p.global_position) <= 130.0:
 			var am = get_node_or_null("/root/AudioManager")
 			if am and am.has_method("notify_combat"):
 				am.notify_combat()
@@ -106,7 +106,7 @@ func _check_contact_damage(p: Node2D) -> void:
 	var e_half: Vector2 = enemy_size * 0.5
 	var d: Vector2 = (p.global_position - global_position).abs()
 	if d.x < p_half.x + e_half.x - 2.0 and d.y < p_half.y + e_half.y - 2.0:
-		if p.take_enemy_hit(contact_damage, global_position, "Bat"):
+		if p.take_enemy_hit(contact_damage, global_position, "Bat", self):
 			# Back off after a hit
 			_swoop = (global_position - p.global_position).normalized() * 40.0
 
@@ -136,6 +136,11 @@ func _show_feedback(text: String) -> void:
 
 func _die() -> void:
 	is_dead = true
+	if get_parent():
+		preload("res://scripts/effects/particle_burst.gd").spawn_at(get_parent(), global_position, 14, Color(0.6, 0.45, 0.85), Color(1.0, 0.95, 0.7), 50.0, 150.0, 0.45, 3, 260.0)
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx("bear_smash", 0.1)
 	if collision_shape:
 		collision_shape.set_deferred("disabled", true)
 	defeated.emit(self)

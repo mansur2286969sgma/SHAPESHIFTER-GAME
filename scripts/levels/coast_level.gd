@@ -82,6 +82,7 @@ func _ready() -> void:
 		tml.tile_set = ts
 		add_child(tml)
 	
+	Spark.populate.call_deferred(self)
 	AmbientFX.add_to(self, "spray", 50)
 	print("[CoastLevel] Loaded. Collectibles: ", total_collectibles)
 

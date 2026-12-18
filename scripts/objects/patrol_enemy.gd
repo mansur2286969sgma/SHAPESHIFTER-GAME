@@ -15,7 +15,7 @@ signal defeated(enemy: Node2D)
 @export var enemy_size: Vector2 = Vector2(28, 28)
 @export var enemy_color: Color = Color(0.85, 0.22, 0.38)
 @export var gravity: float = 1200.0
-@export var combat_detection_range: float = 220.0
+@export var combat_detection_range: float = 130.0
 ## Damage dealt to the player on touch (0 = harmless)
 @export var contact_damage: int = 1
 
@@ -156,6 +156,11 @@ func _show_feedback(text: String) -> void:
 
 func _die() -> void:
 	is_dead = true
+	if get_parent():
+		preload("res://scripts/effects/particle_burst.gd").spawn_at(get_parent(), global_position, 14, Color(0.85, 0.3, 0.4), Color(1.0, 0.95, 0.7), 50.0, 150.0, 0.45, 3, 260.0)
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx("bear_smash", 0.1)
 	if collision_shape:
 		collision_shape.set_deferred("disabled", true)
 	defeated.emit(self)
@@ -172,7 +177,7 @@ func _check_contact_damage(p: Node2D) -> void:
 	var e_half: Vector2 = enemy_size * 0.5
 	var d: Vector2 = (p.global_position - global_position).abs()
 	if d.x < p_half.x + e_half.x - 2.0 and d.y < p_half.y + e_half.y - 2.0:
-		if p.take_enemy_hit(contact_damage, global_position, "Enemy"):
+		if p.take_enemy_hit(contact_damage, global_position, "Enemy", self):
 			# Turn around after a hit so the enemy doesn't chase-pin the player
 			direction = signf(global_position.x - p.global_position.x) if global_position.x != p.global_position.x else -direction
 			_update_ledge_ray()

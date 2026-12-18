@@ -19,6 +19,8 @@ var _music_player_b: AudioStreamPlayer
 var _active_music_player: AudioStreamPlayer
 var _current_music_state: String = ""
 var _base_exploration_state: String = "exploration"
+var _base_prefix: String = ""
+var _current_prefix: String = ""
 var _combat_timer: float = 0.0
 var _crossfade_tween: Tween = null
 
@@ -82,7 +84,7 @@ func _process(delta: float) -> void:
 	if _combat_timer > 0.0:
 		_combat_timer -= delta
 		if _combat_timer <= 0.0 and _current_music_state == "combat":
-			set_music_state(_base_exploration_state)
+			set_music_state(_base_exploration_state, _base_prefix)
 
 ## Event-based SFX playback: looks up res://assets/audio/sfx/<event_name>.ogg or .wav.
 ## If missing, skips silently without errors.
@@ -105,15 +107,38 @@ func play_sfx(event_name: String, pitch_variance: float = 0.05) -> void:
 	player.pitch_scale = randf_range(1.0 - pitch_variance, 1.0 + pitch_variance) if pitch_variance > 0.0 else 1.0
 	player.play()
 
+## Plays an SFX at an exact pitch (used for rising "streak" sounds)
+func play_sfx_pitch(event_name: String, pitch: float, volume_db: float = 0.0) -> void:
+	var stream: AudioStream = _load_sfx_stream(event_name)
+	if stream == null:
+		return
+	var player: AudioStreamPlayer = null
+	for p in _sfx_players:
+		if not p.playing:
+			player = p
+			break
+	if player == null:
+		player = _sfx_players[0]
+	player.stream = stream
+	player.pitch_scale = pitch
+	player.volume_db = volume_db
+	player.play()
+	# reset volume for the next normal play_sfx on this player
+	player.finished.connect(func(): player.volume_db = 0.0, CONNECT_ONE_SHOT)
+
 ## Adaptive music state switch ("village", "exploration", "combat", "level_complete").
 ## Looks for res://assets/audio/music/<level>_<state>.ogg/.wav or res://assets/audio/music/<state>.ogg/.wav.
 ## If missing, fades out smoothly to silence.
 func set_music_state(state: String, level_prefix: String = "") -> void:
-	if state in ["village", "exploration"]:
+	if state in ["village", "exploration", "menu"]:
 		_base_exploration_state = state
-	if state == _current_music_state:
+		_base_prefix = level_prefix
+	elif level_prefix.is_empty() and state == "combat":
+		level_prefix = _base_prefix
+	if state == _current_music_state and level_prefix == _current_prefix:
 		return
 	_current_music_state = state
+	_current_prefix = level_prefix
 	
 	var stream: AudioStream = null
 	if not level_prefix.is_empty():
@@ -178,6 +203,14 @@ func _load_music_stream(track_name: String) -> AudioStream:
 	for path in candidates:
 		var s := _load_audio_file_safe(path)
 		if s != null:
+			# Music always loops seamlessly
+			if s is AudioStreamOggVorbis:
+				(s as AudioStreamOggVorbis).loop = true
+			elif s is AudioStreamWAV:
+				var w := s as AudioStreamWAV
+				w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+				w.loop_begin = 0
+				w.loop_end = w.data.size() / 2
 			_music_cache[track_name] = s
 			return s
 	_music_cache[track_name] = null

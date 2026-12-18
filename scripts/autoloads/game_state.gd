@@ -28,6 +28,13 @@ const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
 	"level_3": 8,
 }
 
+## Target times (seconds) for the third star
+const LEVEL_PAR_TIMES: Dictionary = {
+	"forest": 150.0,
+	"level_2": 210.0,
+	"level_3": 200.0,
+}
+
 signal quick_slots_changed(slots: Array)
 signal tokens_changed(new_amount: int)
 signal upgrades_changed()
@@ -36,6 +43,8 @@ var unlocked_levels: Array = ["forest"]
 var completed_levels: Array = []
 var collected_ids: Dictionary = {}
 var best_times: Dictionary = {}
+var best_stars: Dictionary = {}
+var last_stars: int = 0
 var quick_slots: Array = ["human", "bear", "fox", "bird"]
 var tokens: int = 0
 var unlocked_upgrades: Array = []
@@ -65,6 +74,7 @@ func reset_runtime_state() -> void:
 	completed_levels = defaults["completed_levels"].duplicate()
 	collected_ids = defaults["collected_ids"].duplicate(true)
 	best_times = defaults["best_times"].duplicate(true)
+	best_stars = defaults.get("best_stars", {}).duplicate(true)
 	quick_slots = defaults["quick_slots"].duplicate()
 	tokens = defaults["tokens"]
 	unlocked_upgrades = defaults["unlocked_upgrades"].duplicate()
@@ -87,6 +97,7 @@ func continue_game() -> void:
 	completed_levels = data["completed_levels"]
 	collected_ids = data["collected_ids"]
 	best_times = data["best_times"]
+	best_stars = data.get("best_stars", {}).duplicate(true)
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
 	tokens = int(data.get("tokens", 0))
 	unlocked_upgrades = data.get("unlocked_upgrades", []).duplicate()
@@ -107,6 +118,7 @@ func save_progress() -> void:
 		"completed_levels": completed_levels,
 		"collected_ids": collected_ids,
 		"best_times": best_times,
+		"best_stars": best_stars,
 		"quick_slots": quick_slots,
 		"tokens": tokens,
 		"unlocked_upgrades": unlocked_upgrades,
@@ -229,6 +241,17 @@ func record_level_completion(level_id: String, time_taken: float, newly_collecte
 	if not best_times.has(level_id) or time_taken < float(best_times[level_id]):
 		best_times[level_id] = time_taken
 	
+	# Stars: 1 for finishing, 1 for every collectible in the level, 1 for beating the par time
+	var stars := 1
+	var total: int = int(LEVEL_TOTAL_COLLECTIBLES.get(level_id, 0))
+	if total > 0 and existing.size() >= total:
+		stars += 1
+	if time_taken <= float(LEVEL_PAR_TIMES.get(level_id, 0.0)):
+		stars += 1
+	last_stars = stars
+	if stars > int(best_stars.get(level_id, 0)):
+		best_stars[level_id] = stars
+	
 	save_progress()
 
 func unlock_all_levels() -> void:
@@ -237,3 +260,9 @@ func unlock_all_levels() -> void:
 			unlocked_levels.append(lvl_id)
 	save_progress()
 	print("[GameState] DEBUG: All levels unlocked!")
+
+func get_best_stars(level_id: String) -> int:
+	return int(best_stars.get(level_id, 0))
+
+static func stars_text(n: int) -> String:
+	return "★".repeat(clampi(n, 0, 3)) + "☆".repeat(3 - clampi(n, 0, 3))

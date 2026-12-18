@@ -306,6 +306,29 @@ def small_props():
     save(outline(img), "assets/sprites/objects/underwater_gate.png")
 
 
+def mushroom_and_platform():
+    # Bounce mushroom (28x20)
+    img, d = new(28, 20)
+    d.rectangle([11, 10, 16, 19], fill=C(230, 220, 196))
+    d.line([11, 10, 11, 19], fill=C(200, 186, 160))
+    d.ellipse([1, 1, 26, 15], fill=C(70, 190, 200))
+    d.rectangle([1, 9, 26, 12], fill=C(70, 190, 200))
+    d.ellipse([4, 2, 16, 8], fill=C(140, 236, 240))
+    for (x, y) in [(7, 6), (15, 4), (21, 8), (11, 10)]:
+        d.ellipse([x - 1, y - 1, x + 2, y + 1], fill=C(240, 255, 250))
+    d.line([2, 12, 25, 12], fill=C(40, 130, 150))
+    save(outline(img), "assets/sprites/objects/bounce_mushroom.png")
+    # Moving platform plank tile (32x12)
+    img, d = new(32, 12)
+    d.rectangle([0, 0, 31, 11], fill=C(120, 84, 52))
+    d.line([0, 0, 31, 0], fill=C(170, 124, 80))
+    d.line([0, 11, 31, 11], fill=C(70, 48, 30))
+    d.line([15, 1, 15, 10], fill=C(84, 58, 36))
+    for x in (3, 28):
+        d.point((x, 5), fill=C(200, 200, 210))
+    save(img, "assets/sprites/objects/moving_platform.png")
+
+
 # ------------------------------------------------------------------ creatures
 def sheet(frames):
     w, h = frames[0].size
@@ -395,6 +418,33 @@ def npc_frame(i, kind):
     return outline(img)
 
 
+def frog_frame(i, anim):
+    # Hopping frog (24x20)
+    img, d = new(24, 20)
+    hurt = anim == "hurt" and i == 0
+    body, dk, belly = (C(250, 250, 250), C(220, 220, 220), C(255, 255, 255)) if hurt else (C(80, 170, 80), C(46, 116, 52), C(200, 230, 150))
+    if anim == "jump":
+        # stretched, legs trailing
+        d.ellipse([7, 4, 21, 14], fill=body)
+        d.ellipse([10, 9, 19, 14], fill=belly)
+        d.line([8, 12, 2, 18], fill=dk, width=2)
+        d.line([11, 13, 6, 19], fill=dk, width=2)
+        d.line([19, 12, 22, 16], fill=dk, width=2)
+        eye_y = 4
+    else:
+        squat = 1 if (anim == "idle" and i == 1) else 0
+        d.ellipse([4, 9 + squat, 14, 19], fill=dk)          # back leg
+        d.ellipse([5, 7 + squat, 20, 18], fill=body)
+        d.ellipse([9, 12 + squat, 19, 18], fill=belly)
+        d.line([17, 17, 21, 19], fill=dk, width=2)          # front leg
+        eye_y = 5 + squat
+    for ex in (13, 18):
+        d.ellipse([ex - 2, eye_y - 2, ex + 2, eye_y + 2], fill=body)
+        d.point((ex + 1, eye_y), fill=OUT)
+    d.line([17, eye_y + 6, 21, eye_y + 6], fill=C(120, 40, 40))
+    return outline(img)
+
+
 def creatures():
     for anim, nf in [("idle", 4), ("run", 4), ("hurt", 3)]:
         save(sheet([beetle_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/patrol_enemy/%s.png" % anim)
@@ -402,6 +452,8 @@ def creatures():
         save(sheet([bat_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/bat/%s.png" % anim)
     for anim, nf in [("idle", 4), ("hurt", 3)]:
         save(sheet([dummy_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/dummy_target/%s.png" % anim)
+    for anim, nf in [("idle", 2), ("jump", 2), ("hurt", 3)]:
+        save(sheet([frog_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/frog/%s.png" % anim)
     for kind in ("villager", "upgrade_keeper"):
         save(sheet([npc_frame(i, kind) for i in range(4)]), "assets/sprites/npcs/%s/idle.png" % kind)
 
@@ -409,5 +461,6 @@ def creatures():
 if __name__ == "__main__":
     breakable_wall(); climbable_wall(); gate_door(); cuttables(); water()
     collectible(); checkpoint(); goal_flag(); heavy_box(); hint_sign(); hub_board(); hub_house(); doors(); small_props()
+    mushroom_and_platform()
     creatures()
     print("objects v2 ->", ROOT)

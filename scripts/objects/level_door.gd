@@ -33,7 +33,7 @@ func refresh_state() -> void:
 			status_label.text = "Locked: complete the previous level"
 			status_label.add_theme_color_override("font_color", Color(0.75, 0.4, 0.4))
 		elif is_completed:
-			status_label.text = "Completed ★"
+			status_label.text = GameState.stars_text(GameState.get_best_stars(level_id))
 			status_label.add_theme_color_override("font_color", Color(0.35, 1.0, 0.55))
 		else:
 			status_label.text = "Unlocked"

@@ -23,6 +23,8 @@ signal refund_triggered(amount: float, source: String)
 signal transformation_refused(reason: String)
 signal attacked(attack_name: String, damage: int)
 signal situation_changed(source: String)
+signal spark_collected(streak: int)
+signal stomped(enemy: Node)
 
 @export_group("Physics Tuning")
 @export var gravity: float = 1200.0
@@ -109,6 +111,18 @@ var turbo_timer: float = 0.0
 var turbo_cooldown_timer: float = 0.0
 var turbo_hit_bodies: Array = []
 var _sharp_eye_timer: float = 0.0
+
+# Sparks (small pickups) & stomp
+var spark_streak: int = 0
+var spark_streak_timer: float = 0.0
+var sparks_collected: int = 0
+var stomp_count: int = 0
+
+# Juice
+var _cam_look: float = 0.0
+var _ghost_timer: float = 0.0
+var _sprite_squash: Vector2 = Vector2.ONE
+var _stomp_grace: float = 0.0
 
 # Bird flight & dive state
 var in_no_fly_zone: bool = false
@@ -244,6 +258,13 @@ func _physics_process(delta: float) -> void:
 		_short_transform_timer -= delta
 	if turbo_cooldown_timer > 0.0:
 		turbo_cooldown_timer -= delta
+	if _stomp_grace > 0.0:
+		_stomp_grace -= delta
+	if spark_streak_timer > 0.0:
+		spark_streak_timer -= delta
+		if spark_streak_timer <= 0.0:
+			spark_streak = 0
+	_update_juice(delta)
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
 		if visuals_node:
@@ -421,11 +442,13 @@ func _physics_process(delta: float) -> void:
 	# Landing & run-start detection for animation, dust particles & squash/stretch
 	if is_on_floor() and not _was_on_floor:
 		_anim_land_timer = 0.14
+		_sprite_squash = Vector2(1.25, 0.78)
 		if not _using_sprites and visuals_node:
 			visuals_node.scale = Vector2(1.2, 0.8)
 		_spawn_dust_puff(6)
 		_play_sfx("land")
 	elif not is_on_floor() and _was_on_floor and velocity.y < 0.0:
+		_sprite_squash = Vector2(0.82, 1.2)
 		if not _using_sprites and visuals_node:
 			visuals_node.scale = Vector2(0.85, 1.2)
 	
@@ -576,7 +599,12 @@ func take_player_damage(amount: int, source: String = "") -> void:
 		player_died.emit()
 
 ## Enemy contact: damage + knockback away from the enemy (ignored while dashing/diving/invulnerable)
-func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy") -> bool:
+func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy", enemy: Node = null) -> bool:
+	# Landing on top of an enemy = stomp instead of getting hurt
+	if enemy != null and _try_stomp(enemy):
+		return false
+	if _stomp_grace > 0.0:
+		return false
 	if invuln_timer > 0.0 or is_transform_intro or is_dashing or is_diving or turbo_timer > 0.0:
 		return false
 	var dir: float = signf(global_position.x - from_pos.x)
@@ -1440,3 +1468,83 @@ func _reveal_nearby_secrets() -> void:
 			if is_instance_valid(n) and n is Node2D and n.has_method("reveal_shimmer"):
 				if global_position.distance_to(n.global_position) <= 240.0:
 					n.reveal_shimmer()
+
+
+## ---------------------------------------------------------------------------
+## Stomp, sparks and juice
+## ---------------------------------------------------------------------------
+
+## Falling onto an enemy's head damages it and bounces the player up (hold Jump to bounce higher).
+func _try_stomp(enemy: Node) -> bool:
+	if current_form == null or is_on_floor() or velocity.y < -20.0 or is_climbing or in_deep_water:
+		return false
+	if not (enemy is Node2D) or ("is_dead" in enemy and enemy.is_dead):
+		return false
+	var feet_y: float = global_position.y + current_form.collider_size.y * 0.5
+	if feet_y > (enemy as Node2D).global_position.y + 2.0:
+		return false
+	var dmg := 2 if current_form.form_id == "bear" else 1
+	if enemy.has_method("take_damage"):
+		enemy.take_damage(dmg, "Stomp")
+	stomp_count += 1
+	velocity.y = -460.0 if Input.is_action_pressed("jump") else -320.0
+	coyote_timer = 0.0
+	_stomp_grace = 0.2
+	_sprite_squash = Vector2(1.3, 0.75)
+	_play_sfx("attack_hit")
+	trigger_screen_shake(screen_shake_intensity * 0.4, 0.1)
+	if get_parent():
+		ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), 8, Color(1.0, 0.95, 0.6), Color.WHITE, 40.0, 110.0, 0.25, 2, 200.0, Vector2.UP, 160.0)
+	situation_changed.emit("damaged_enemy")
+	stomped.emit(enemy)
+	return true
+
+## Called by Spark pickups: restores a bit of stamina; picking several in a row builds a streak.
+func collect_spark(amount: float) -> void:
+	sparks_collected += 1
+	spark_streak = spark_streak + 1 if spark_streak_timer > 0.0 else 1
+	spark_streak_timer = 1.4
+	var bonus: float = amount + minf(float(spark_streak - 1), 6.0)
+	current_stamina = minf(max_stamina, current_stamina + bonus)
+	stamina_changed.emit(current_stamina, max_stamina)
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx_pitch"):
+		am.play_sfx_pitch("collect", 1.0 + minf(float(spark_streak - 1), 10.0) * 0.06, -6.0)
+	spark_collected.emit(spark_streak)
+
+func _update_juice(delta: float) -> void:
+	# Camera looks ahead in the direction you're moving
+	if camera:
+		var target: float = 0.0
+		if absf(velocity.x) > 40.0:
+			target = signf(velocity.x) * 34.0
+		_cam_look = move_toward(_cam_look, target, 70.0 * delta)
+		camera.position.x = _cam_look
+	# Sprite squash & stretch relaxes back to normal
+	_sprite_squash = _sprite_squash.lerp(Vector2.ONE, minf(1.0, 12.0 * delta))
+	if anim_sprite and _using_sprites:
+		anim_sprite.scale = _sprite_squash
+	# Afterimages while dashing / diving / turbo swimming
+	if is_dashing or is_diving or turbo_timer > 0.0:
+		_ghost_timer -= delta
+		if _ghost_timer <= 0.0:
+			_ghost_timer = 0.04
+			_spawn_ghost()
+
+func _spawn_ghost() -> void:
+	if not anim_sprite or not _using_sprites or anim_sprite.sprite_frames == null or get_parent() == null:
+		return
+	var tex: Texture2D = anim_sprite.sprite_frames.get_frame_texture(anim_sprite.animation, anim_sprite.frame)
+	if tex == null:
+		return
+	var g := Sprite2D.new()
+	g.texture = tex
+	g.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	g.flip_h = anim_sprite.flip_h
+	g.global_position = anim_sprite.global_position
+	g.modulate = Color(current_form.form_color.r + 0.3, current_form.form_color.g + 0.3, current_form.form_color.b + 0.3, 0.45)
+	g.z_index = z_index - 1
+	get_parent().add_child(g)
+	var tw = g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)

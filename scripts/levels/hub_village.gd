@@ -74,6 +74,7 @@ func _ready() -> void:
 				if r:
 					r.visible = false
 	_add_background()
+	_build_playground()
 
 func _physics_process(_delta: float) -> void:
 	if player and player.global_position.y > fall_death_y and spawn_point:
@@ -118,3 +119,49 @@ func _add_background() -> void:
 	add_child(pb)
 	move_child(pb, 0)
 	SpriteLoaderClass.apply_parallax_backgrounds(pb, "forest")
+
+## Small optional playground above the village: bounce mushroom -> floating ledge ->
+## moving platform over the level doors -> far ledge, with sparks along the way.
+func _build_playground() -> void:
+	if get_node_or_null("Playground"):
+		return
+	var pg := Node2D.new()
+	pg.name = "Playground"
+	add_child(pg)
+	var mush := BounceMushroom.new()
+	mush.position = Vector2(450, 340)
+	pg.add_child(mush)
+	var ledges := Node2D.new()
+	ledges.name = "Ledges"
+	pg.add_child(ledges)
+	for spec in [["LedgeA", Vector2(460, 210), Vector2(120, 20)], ["LedgeB", Vector2(1045, 210), Vector2(170, 20)]]:
+		var b := StaticBody2D.new()
+		b.name = spec[0]
+		b.position = spec[1]
+		b.collision_layer = 2
+		var cs := CollisionShape2D.new()
+		cs.name = "CollisionShape2D"
+		var r := RectangleShape2D.new()
+		r.size = spec[2]
+		cs.shape = r
+		cs.one_way_collision = true
+		b.add_child(cs)
+		ledges.add_child(b)
+	SpriteLoaderClass.skin_terrain_platforms(ledges, "terrain_forest")
+	var mp := MovingPlatform.new()
+	mp.position = Vector2(600, 206)
+	mp.size = Vector2(64, 12)
+	mp.travel = Vector2(300, 0)
+	mp.period = 5.0
+	pg.add_child(mp)
+	var spark_spots: Array = []
+	for k in 4:
+		spark_spots.append(Vector2(430 + k * 20, 180 - (k % 2) * 6))
+	for k in 6:
+		spark_spots.append(Vector2(620 + k * 50, 170 - sin(k * 0.9) * 10))
+	for k in 5:
+		spark_spots.append(Vector2(990 + k * 25, 180 - (k % 2) * 6))
+	for p in spark_spots:
+		var s := Spark.new()
+		s.position = p
+		pg.add_child(s)

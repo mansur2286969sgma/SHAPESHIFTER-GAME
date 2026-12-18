@@ -88,6 +88,7 @@ func _ready() -> void:
 		tml.tile_set = ts
 		add_child(tml)
 	
+	Spark.populate.call_deferred(self)
 	AmbientFX.add_to(self, "fireflies", 36)
 	print("[ForestLevel] Loaded. Collectibles: ", total_collectibles)
 

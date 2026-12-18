@@ -147,6 +147,8 @@ func setup_player(player: CharacterBody2D) -> void:
 		player.free_switching_changed.connect(update_free_switching)
 	if player.has_signal("flight_status_changed"):
 		player.flight_status_changed.connect(update_flight_status)
+	if player.has_signal("spark_collected"):
+		player.spark_collected.connect(_on_spark_streak)
 	
 	# Initial updates
 	if "current_hp" in player and "max_hp" in player:
@@ -337,6 +339,45 @@ func show_level_complete(time_taken: float, found: int, total: int) -> void:
 		end_time_label.text = "Time: %02d:%04.1f" % [mins, secs]
 	if end_collectibles_label:
 		end_collectibles_label.text = "Collectibles: %d / %d" % [found, total]
+	_show_stars()
+
+func _show_stars() -> void:
+	var vbox = get_node_or_null("EndScreen/Margin/VBox")
+	if vbox == null:
+		return
+	var stars: int = GameState.last_stars
+	var lbl: Label = vbox.get_node_or_null("StarsLabel")
+	if lbl == null:
+		lbl = Label.new()
+		lbl.name = "StarsLabel"
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 14)
+		lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+		lbl.add_theme_color_override("font_outline_color", Color(0.15, 0.1, 0.02))
+		lbl.add_theme_constant_override("outline_size", 3)
+		vbox.add_child(lbl)
+		vbox.move_child(lbl, 1)
+		var hint := Label.new()
+		hint.name = "StarsHint"
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint.add_theme_font_size_override("font_size", 6)
+		hint.add_theme_color_override("font_color", Color(0.75, 0.78, 0.85))
+		vbox.add_child(hint)
+		vbox.move_child(hint, 2)
+	var par: float = float(GameState.LEVEL_PAR_TIMES.get(GameState.current_level_id, 0.0))
+	(vbox.get_node("StarsHint") as Label).text = "★ finish   ★ all gems   ★ under %d:%02d" % [int(par) / 60, int(par) % 60]
+	lbl.text = ""
+	# Reveal the stars one by one
+	var tw = create_tween()
+	for k in 3:
+		var shown := k + 1
+		tw.tween_callback(func():
+			lbl.text = GameState.stars_text(mini(shown, stars)) if shown <= stars else GameState.stars_text(stars)
+			var am = get_node_or_null("/root/AudioManager")
+			if am and shown <= stars and am.has_method("play_sfx_pitch"):
+				am.play_sfx_pitch("collect", 1.0 + shown * 0.15, 0.0)
+		)
+		tw.tween_interval(0.35)
 
 
 ## ---------------------------------------------------------------------------
@@ -449,3 +490,31 @@ static func _make_heart(col: Color, hi: Color) -> Texture2D:
 					out.set_pixel(x, y, outline)
 					break
 	return ImageTexture.create_from_image(out)
+
+var _streak_label: Label = null
+var _streak_tween: Tween = null
+
+func _on_spark_streak(streak: int) -> void:
+	if streak < 2:
+		return
+	if _streak_label == null:
+		_streak_label = Label.new()
+		_streak_label.add_theme_font_size_override("font_size", 9)
+		_streak_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.4))
+		_streak_label.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.02))
+		_streak_label.add_theme_constant_override("outline_size", 3)
+		_streak_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_streak_label.size = Vector2(80, 14)
+		_streak_label.position = Vector2(200, 30)
+		_streak_label.pivot_offset = Vector2(40, 7)
+		add_child(_streak_label)
+	_streak_label.text = "✦ x%d" % streak
+	_streak_label.visible = true
+	_streak_label.modulate.a = 1.0
+	_streak_label.scale = Vector2(1.5, 1.5)
+	if _streak_tween and _streak_tween.is_valid():
+		_streak_tween.kill()
+	_streak_tween = create_tween()
+	_streak_tween.tween_property(_streak_label, "scale", Vector2.ONE, 0.15)
+	_streak_tween.tween_interval(0.8)
+	_streak_tween.tween_property(_streak_label, "modulate:a", 0.0, 0.4)

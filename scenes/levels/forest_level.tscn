@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/free_switch_zone.tscn" id="12_freesw"]
 [ext_resource type="PackedScene" path="res://scenes/objects/collectible.tscn" id="13_col"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="14_goal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="99_frog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_start_floor"]
 size = Vector2(1160, 40)
@@ -680,3 +681,9 @@ item_size = Vector2(22, 6)
 position = Vector2(0, 316)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Frog_Start" parent="Enemies" instance=ExtResource("99_frog")]
+position = Vector2(320, 332)
+
+[node name="Frog_TwoWay2" parent="Enemies" instance=ExtResource("99_frog")]
+position = Vector2(5080, 252)

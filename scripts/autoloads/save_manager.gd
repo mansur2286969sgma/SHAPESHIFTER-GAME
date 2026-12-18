@@ -11,6 +11,7 @@ func get_default_data() -> Dictionary:
 		"completed_levels": [],
 		"collected_ids": {},
 		"best_times": {},
+		"best_stars": {},
 		"quick_slots": ["human", "bear", "fox", "bird"],
 		"tokens": 0,
 		"unlocked_upgrades": [],
@@ -89,6 +90,14 @@ func load_game() -> Dictionary:
 			if lvl_id is String and (val is float or val is int):
 				times_dict[lvl_id] = float(val)
 		clean["best_times"] = times_dict
+	
+	if raw.get("best_stars") is Dictionary:
+		var st: Dictionary = {}
+		for lvl_id in raw["best_stars"]:
+			var v = raw["best_stars"][lvl_id]
+			if lvl_id is String and (v is int or v is float):
+				st[lvl_id] = clampi(int(v), 0, 3)
+		clean["best_stars"] = st
 	
 	if raw.get("quick_slots") is Array and raw["quick_slots"].size() == 4:
 		var slots_arr: Array = []
