@@ -14,6 +14,10 @@ const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
 @export var requires_heavy_smash: bool = false
 ## Hidden wall: shimmers for a Human with the "Sharp Eye" upgrade (auto-on if the node name contains "Secret")
 @export var is_secret: bool = false
+## Colour tint for variants (steel wall, thin ice, grate...). White = original look.
+@export var tint: Color = Color.WHITE
+## false = draw the plain coloured rectangle (wall_color) instead of the brick sprite
+@export var use_sprite: bool = true
 
 var is_broken: bool = false
 
@@ -25,8 +29,11 @@ var is_broken: bool = false
 func _ready() -> void:
 	if is_secret or name.containsn("secret"):
 		add_to_group("secrets")
-	if requires_heavy_smash:
-		wall_color = wall_color.darkened(0.35)
+	if requires_heavy_smash and use_sprite and tint == Color.WHITE:
+		# Steel wall look (unless the level set its own look)
+		use_sprite = false
+		wall_color = Color(0.52, 0.57, 0.66)
+	modulate = tint
 	if color_rect:
 		color_rect.color = wall_color
 		color_rect.size = wall_size
@@ -41,7 +48,12 @@ func _ready() -> void:
 		rect.size = wall_size
 	if hint_label:
 		hint_label.visible = false
-	SpriteLoaderClass.apply_object_sprite(self, "breakable_wall", [color_rect, crack_visual], wall_size, true)
+	if use_sprite:
+		SpriteLoaderClass.apply_object_sprite(self, "breakable_wall", [color_rect, crack_visual], wall_size, true)
+	elif crack_visual and wall_size.x > wall_size.y:
+		# Horizontal plates (thin ice, grates): lay the crack along the plate
+		crack_visual.size = Vector2(wall_size.x * 0.7, 3)
+		crack_visual.position = Vector2(-wall_size.x * 0.35, -1.5)
 
 ## Called when an attack hits this wall. Returns true if the wall broke.
 func try_break(can_break_walls: bool) -> bool:
@@ -92,5 +104,5 @@ func reveal_shimmer() -> void:
 	set_meta("_shimmering", true)
 	var tw = create_tween()
 	tw.tween_property(self, "modulate", Color(1.8, 1.6, 0.7), 0.15)
-	tw.tween_property(self, "modulate", Color.WHITE, 0.35)
+	tw.tween_property(self, "modulate", tint, 0.35)
 	tw.tween_callback(func(): remove_meta("_shimmering"))

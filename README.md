@@ -57,6 +57,33 @@ A gray-box 2D platformer prototype built in **Godot 4 (GDScript)** to test wheth
 
 ---
 
+## Level 3: Peak
+
+`res://scenes/levels/level_3.tscn` (script `scripts/levels/peak_level.gd`) — a snowy mountain climb that needs every form:
+
+| Section | Solution |
+| :--- | :--- |
+| Sheer cliff | Tiger climbs the green wall (`W` + toward the wall) or Bird flies up |
+| Strong-wind gap (no-fly, rock overhang above) | Fox jump + dash `K` |
+| Cracked wall under an overhang | Bear smash `J` |
+| Frozen lake (no-fly blizzard above) | Fish: hit the underwater gate to open the door, then leap out onto the bank |
+| Snowy staircase with bats | Any form that jumps well |
+
+**8 collectibles**: 3 on the main route, 5 behind upgrade secrets — steel wall (Bear *Heavy Smash*), chained nook (Tiger *Strong Claws*), underwater grate (Fish *Turbo Swim* + *Grate Breaker*), thin ice over a pit (Bird *Dive Break*), iron-bound crate used as a step to a high ledge (Bear *Strong Push*).
+
+New object options used there: `BreakableWall.requires_heavy_smash / is_secret / use_sprite / tint`, `Cuttable.requires_strong_claws`, `HeavyBox.extra_heavy`.
+
+### Bat enemy
+
+`scenes/objects/flying_enemy.tscn`: flies on a wavy patrol, swoops at the player when close, hurts on touch, 2 HP. Easy prey for the Bird dive or a thrown Stick/Stone.
+
+### Quality of life
+
+- Transforming right next to a wall now slides you sideways a little if the bigger form would otherwise not fit (no more "CANNOT TRANSFORM: BLOCKED" when hugging a wall).
+- A Fish swimming up out of deep water leaps out, so it can reach the bank.
+
+---
+
 ## How the Bird Form Works
 
 - **Free Flight (Slot 4)**: Small (`20x20`), fast, and light. In Bird form, gravity is disabled and the player can fly freely in all 8 directions (`W`/`A`/`S`/`D` or Arrows) with smooth acceleration and deceleration. Pressing `S` / `Down Arrow` lets the Bird descend and land normally.

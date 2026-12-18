@@ -25,7 +25,7 @@ const LEVEL_NAMES: Dictionary = {
 const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
 	"forest": 5,
 	"level_2": 6,
-	"level_3": 0,
+	"level_3": 8,
 }
 
 signal quick_slots_changed(slots: Array)

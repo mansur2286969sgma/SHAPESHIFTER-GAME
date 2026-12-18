@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/flying_enemy.gd" id="1_bat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bat"]
+size = Vector2(22, 14)
+
+[node name="FlyingEnemy" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_bat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bat")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -11.0
+offset_top = -7.0
+offset_right = 11.0
+offset_bottom = 7.0
+color = Color(0.66, 0.33, 0.97, 1)
+
+[node name="FeedbackLabel" type="Label" parent="."]
+visible = false
+offset_left = -55.0
+offset_top = -36.0
+offset_right = 55.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_font_sizes/font_size = 11
+text = "-1"
+horizontal_alignment = 1

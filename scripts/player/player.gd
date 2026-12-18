@@ -513,6 +513,9 @@ func set_in_deep_water(entered: bool) -> void:
 		deep_water_count = maxi(0, deep_water_count - 1)
 		if deep_water_count == 0:
 			deep_water_timer = 0.0
+			# Fish swimming up out of the water leaps out (so it can reach the bank)
+			if current_form and current_form.form_id == "fish" and velocity.y < -100.0:
+				velocity.y = minf(velocity.y, -380.0)
 			_spawn_water_splash()
 			_play_sfx("water_splash")
 	in_deep_water = deep_water_count > 0
@@ -640,9 +643,19 @@ func request_transformation_by_id(form_id: String) -> bool:
 	var test_position = Vector2(global_position.x, target_center_y)
 	
 	if not can_fit_form_at(target_form, test_position):
-		_show_feedback("CANNOT TRANSFORM: BLOCKED!", Color(1.0, 0.25, 0.25))
-		transformation_refused.emit("BLOCKED: NOT ENOUGH SPACE")
-		return false
+		# Standing right next to a wall? Try sliding sideways a little so the bigger form fits.
+		var fitted := false
+		var max_shift: float = maxf(0.0, (target_form.collider_size.x - current_form.collider_size.x) * 0.5) + 2.0
+		for shift in [max_shift, -max_shift]:
+			var alt = test_position + Vector2(shift, 0.0)
+			if can_fit_form_at(target_form, alt):
+				test_position = alt
+				fitted = true
+				break
+		if not fitted:
+			_show_feedback("CANNOT TRANSFORM: BLOCKED!", Color(1.0, 0.25, 0.25))
+			transformation_refused.emit("BLOCKED: NOT ENOUGH SPACE")
+			return false
 	
 	# Checks passed: Deduct stamina and apply transformation
 	current_stamina -= cost

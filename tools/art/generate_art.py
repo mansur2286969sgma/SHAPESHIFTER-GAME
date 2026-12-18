@@ -465,9 +465,68 @@ def generate_backgrounds():
     save_img(c3, "assets/backgrounds/coast/layer3.png")
 
 
+def generate_peak_assets():
+    """Level 3 "Peak": cold mountain sky, snowy rock terrain, and the Bat enemy."""
+    # Sky: deep violet-blue to pale icy blue near the horizon
+    p1 = Image.new("RGBA", (320, 240), (30, 32, 58, 255))
+    pd1 = ImageDraw.Draw(p1)
+    for y in range(240):
+        t = y / 240.0
+        pd1.line([0, y, 319, y], fill=(int(28 + t * 30), int(30 + t * 40), int(56 + t * 46), 255))
+    # A few faint stars
+    for (sx, sy) in [(18, 20), (64, 44), (110, 14), (157, 36), (203, 22), (251, 48), (296, 17), (85, 70), (232, 74)]:
+        pd1.point((sx, sy), fill=(200, 210, 235, 255))
+    save_img(p1, "assets/backgrounds/peak/layer1.png")
+
+    # Far mountains with snowy tips
+    p2 = Image.new("RGBA", (320, 240), (0, 0, 0, 0))
+    pd2 = ImageDraw.Draw(p2)
+    peaks = [(0, 150), (40, 96), (85, 140), (135, 80), (190, 136), (240, 92), (290, 140), (320, 118)]
+    pd2.polygon([(0, 240)] + peaks + [(320, 240)], fill=(44, 50, 82, 255))
+    for (px, py) in [(40, 96), (135, 80), (240, 92)]:
+        pd2.polygon([(px - 12, py + 16), (px, py), (px + 12, py + 16), (px + 4, py + 12), (px - 4, py + 14)], fill=(170, 182, 214, 255))
+    save_img(p2, "assets/backgrounds/peak/layer2.png")
+
+    # Near ridge
+    p3 = Image.new("RGBA", (320, 240), (0, 0, 0, 0))
+    pd3 = ImageDraw.Draw(p3)
+    pd3.polygon([(0, 240), (0, 182), (60, 160), (120, 178), (180, 154), (250, 176), (320, 162), (320, 240)], fill=(52, 58, 88, 255))
+    save_img(p3, "assets/backgrounds/peak/layer3.png")
+
+    # Terrain tile: snow cap over grey rock (cap = top 7 rows, like the other terrains)
+    img = Image.new("RGBA", (32, 32), P["dark_gray"])
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 31, 6], fill=P["white"], outline=OUTLINE)
+    for (rx, ry) in [(5, 14), (19, 11), (26, 22), (10, 25)]:
+        d.rectangle([rx, ry, rx + 2, ry + 1], fill=P["gray"])
+    save_img(img, "assets/sprites/objects/terrain_peak.png")
+    img = Image.new("RGBA", (64, 64), P["dark_gray"])
+    ImageDraw.Draw(img).rectangle([0, 0, 63, 15], fill=P["white"])
+    save_img(img, "assets/sprites/tilesets/peak_tileset.png")
+
+    # Bat enemy (28x20): flapping wings
+    for anim, nf in [("fly", 4), ("hurt", 3)]:
+        img = Image.new("RGBA", (28 * nf, 20), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        for i in range(nf):
+            ox = i * 28
+            body = P["white"] if anim == "hurt" and i == 0 else P["purple"]
+            wing_up = (i % 2 == 0) if anim == "fly" else True
+            wy = 3 if wing_up else 13
+            d.polygon([(ox + 10, 9), (ox + 1, wy), (ox + 4, 12)], fill=P["dark_gray"], outline=OUTLINE)
+            d.polygon([(ox + 18, 9), (ox + 27, wy), (ox + 24, 12)], fill=P["dark_gray"], outline=OUTLINE)
+            draw_outlined_ellipse(d, ox + 8, 5, ox + 20, 16, body)
+            d.point((ox + 11, 9), fill=P["gold"])
+            d.point((ox + 16, 9), fill=P["gold"])
+            d.point((ox + 10, 4), fill=OUTLINE)
+            d.point((ox + 17, 4), fill=OUTLINE)
+        save_img(img, f"assets/sprites/enemies/bat/{anim}.png")
+
+
 if __name__ == "__main__":
     fc = generate_forms()
     generate_enemies_and_npcs()
     generate_objects_and_tilesets()
     generate_backgrounds()
+    generate_peak_assets()
     print(f"Generated {fc} form spritesheets + enemies, NPCs, objects, tilesets, and parallax backgrounds!")

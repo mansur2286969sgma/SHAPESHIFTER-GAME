@@ -27,7 +27,7 @@ var last_pusher: Node2D = null
 func _ready() -> void:
 	push_anchor_x = global_position.x
 	if extra_heavy:
-		box_color = box_color.darkened(0.3)
+		modulate = Color(0.6, 0.62, 0.7) # iron-bound crate
 	if color_rect:
 		color_rect.color = box_color
 		color_rect.size = box_size
