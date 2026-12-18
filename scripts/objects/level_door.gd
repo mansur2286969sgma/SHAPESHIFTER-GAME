@@ -42,7 +42,7 @@ func refresh_state() -> void:
 
 func get_prompt_text() -> String:
 	if is_unlocked:
-		return "[E] Enter " + door_title
+		return tr("[E] Enter %s") % tr(door_title)
 	return "Locked"
 
 func interact(player: Node2D) -> void:

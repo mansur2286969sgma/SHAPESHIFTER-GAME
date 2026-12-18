@@ -13,6 +13,12 @@ const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
 func _ready() -> void:
 	if panel:
 		panel.visible = false
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.06, 0.07, 0.11, 0.97)
+		sb.border_color = Color(0.95, 0.78, 0.35)
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(6)
+		panel.add_theme_stylebox_override("panel", sb)
 	if close_btn:
 		close_btn.pressed.connect(close_panel)
 	GameState.tokens_changed.connect(func(_t): if panel and panel.visible: refresh())
@@ -29,7 +35,7 @@ func close_panel() -> void:
 
 func refresh() -> void:
 	if token_label:
-		token_label.text = "Nature Tokens: %d" % GameState.tokens
+		token_label.text = tr("Nature Tokens: %d") % GameState.tokens
 	if not list_vbox:
 		return
 	for c in list_vbox.get_children():
@@ -41,7 +47,7 @@ func refresh() -> void:
 	for fid in FormRegistryClass.FORM_ORDER:
 		var form = forms[fid]
 		var header = Label.new()
-		header.text = "— %s —" % form.display_name.to_upper()
+		header.text = "— %s —" % tr(form.display_name).to_upper()
 		header.add_theme_color_override("font_color", form.form_color)
 		header.add_theme_font_size_override("font_size", 8)
 		list_vbox.add_child(header)
@@ -54,12 +60,14 @@ func refresh() -> void:
 			
 			var info = Label.new()
 			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			info.custom_minimum_size = Vector2(120, 0)
 			info.add_theme_font_size_override("font_size", 7)
 			
 			var bought = GameState.has_upgrade(upg.id)
 			var can_afford = GameState.tokens >= upg.cost
-			var state_str = "BOUGHT" if bought else ("OK" if can_afford else "LOCKED")
-			info.text = "%s (%dT) [%s] - %s" % [upg.title, upg.cost, state_str, upg.description]
+			var state_str = tr("BOUGHT") if bought else (tr("OK") if can_afford else tr("LOCKED"))
+			info.text = "%s (%d) [%s] - %s" % [tr(upg.title), upg.cost, state_str, tr(upg.description)]
 			if bought:
 				info.add_theme_color_override("font_color", Color(0.4, 1.0, 0.55))
 			elif not can_afford:
@@ -67,9 +75,10 @@ func refresh() -> void:
 			row.add_child(info)
 			
 			var btn = Button.new()
-			btn.custom_minimum_size = Vector2(46, 18)
+			btn.custom_minimum_size = Vector2(54, 18)
+			btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			btn.add_theme_font_size_override("font_size", 7)
-			btn.text = "Owned" if bought else "Buy(%d)" % upg.cost
+			btn.text = tr("Owned") if bought else tr("Buy(%d)") % upg.cost
 			btn.disabled = bought or not can_afford
 			btn.pressed.connect(func(): GameState.purchase_upgrade(upg.id))
 			row.add_child(btn)

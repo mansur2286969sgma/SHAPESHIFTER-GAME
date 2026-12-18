@@ -50,8 +50,8 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 		player.is_climbing = false
 		return false
 	
-	var horiz = Input.get_axis("move_left", "move_right")
-	var vert = Input.get_axis("move_up", "move_down")
+	var horiz = PlayerInput.get_axis("move_left", "move_right")
+	var vert = PlayerInput.get_axis("move_up", "move_down")
 	var wall_run: bool = player.has_method("_has_upg") and player._has_upg("tiger_wall_run")
 	
 	# Cling when holding toward the wall, or stay clinging if moving up/down.
@@ -81,7 +81,7 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	player.velocity.y = move_toward(player.velocity.y, vert * speed, 1600.0 * delta)
 	
 	# Wall jump away from wall
-	if Input.is_action_just_pressed("jump"):
+	if PlayerInput.is_action_just_pressed("jump"):
 		player.is_climbing = false
 		player.climb_detach_timer = 0.16
 		var wj: Vector2 = wall_jump_velocity * (Vector2(1.1, 1.15) if wall_run else Vector2.ONE)

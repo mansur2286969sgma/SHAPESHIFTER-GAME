@@ -75,6 +75,7 @@ signal stomped(enemy: Node)
 # Form system state
 var available_forms: Dictionary = {}
 var current_form: Resource = null
+var previous_form_id: String = ""
 var transform_cooldown_timer: float = 0.0
 
 # Stamina, Health & Refund state
@@ -298,7 +299,7 @@ func _physics_process(delta: float) -> void:
 			if _intro_slowmo_timer <= 0.0 and not Input.is_action_pressed("form_wheel"):
 				Engine.time_scale = 1.0
 		var skip_pressed: bool = (
-			Input.is_action_just_pressed("jump") or
+			PlayerInput.is_action_just_pressed("jump") or
 			Input.is_action_just_pressed("transform_1") or
 			Input.is_action_just_pressed("transform_2") or
 			Input.is_action_just_pressed("transform_3") or
@@ -334,22 +335,25 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyote_timer = maxf(0.0, coyote_timer - delta)
 	
-	if Input.is_action_just_pressed("jump"):
+	if PlayerInput.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_duration
 	else:
 		jump_buffer_timer = maxf(0.0, jump_buffer_timer - delta)
 	
-	# Quick-access transformations (Keys 1, 2, 3, 4) — disabled while radial wheel is open
-	var wheel_open = Input.is_action_pressed("form_wheel")
-	if not wheel_open:
-		if Input.is_action_just_pressed("transform_1"):
-			request_transformation(1)
-		elif Input.is_action_just_pressed("transform_2"):
-			request_transformation(2)
-		elif Input.is_action_just_pressed("transform_3"):
-			request_transformation(3)
-		elif Input.is_action_just_pressed("transform_4"):
-			request_transformation(4)
+	# Quick-access transformations (Keys 1-4). They also work while the wheel is open:
+	# pressing a number there transforms right away and closes the wheel.
+	for _slot in range(1, 5):
+		if Input.is_action_just_pressed("transform_%d" % _slot):
+			if Input.is_action_pressed("form_wheel"):
+				var _hud = get_tree().get_first_node_in_group("hud")
+				if _hud and "form_wheel" in _hud and _hud.form_wheel and _hud.form_wheel.has_method("cancel_wheel"):
+					_hud.form_wheel.cancel_wheel()
+			request_transformation(_slot)
+			break
+	if Input.is_action_just_pressed("form_next"):
+		cycle_quick_slot(1)
+	elif Input.is_action_just_pressed("form_prev"):
+		cycle_quick_slot(-1)
 	
 	# Deep water rules for non-Fish forms
 	if in_deep_water and current_form.form_id != "fish":
@@ -370,7 +374,7 @@ func _physics_process(delta: float) -> void:
 			# Human, Bear, Fox, Tiger sink slowly, cannot jump or attack, return after timeout
 			deep_water_timer += delta
 			jump_buffer_timer = 0.0
-			var input_axis := Input.get_axis("move_left", "move_right")
+			var input_axis := PlayerInput.get_axis("move_left", "move_right")
 			velocity.x = move_toward(velocity.x, input_axis * (current_form.move_speed * 0.45), 600.0 * delta)
 			velocity.y = move_toward(velocity.y, deep_water_sink_speed, 300.0 * delta)
 			if deep_water_timer >= deep_water_return_time:
@@ -411,7 +415,7 @@ func _physics_process(delta: float) -> void:
 		if current_form.form_id == "bird" and in_no_fly_zone:
 			jump_buffer_timer = 0.0
 		
-		var input_axis := Input.get_axis("move_left", "move_right")
+		var input_axis := PlayerInput.get_axis("move_left", "move_right")
 		if input_axis != 0.0:
 			facing_direction = signf(input_axis)
 			update_facing_visuals()
@@ -427,7 +431,7 @@ func _physics_process(delta: float) -> void:
 			_play_sfx("jump")
 		
 		# Variable jump height: release early to cut jump short
-		if Input.is_action_just_released("jump") and velocity.y < 0.0:
+		if PlayerInput.is_action_just_released("jump") and velocity.y < 0.0:
 			velocity.y *= 0.55
 		
 		# Gravity
@@ -491,19 +495,19 @@ func _physics_process(delta: float) -> void:
 			_reveal_nearby_secrets()
 	
 	# Actions
-	if Input.is_action_just_pressed("attack"):
+	if PlayerInput.is_action_just_pressed("attack"):
 		current_form.attack(self)
 	
-	if Input.is_action_just_pressed("dash"):
+	if PlayerInput.is_action_just_pressed("dash"):
 		current_form.special_action(self)
 	
 	if current_form.form_id == "bird":
-		if Input.is_action_just_pressed("dive_attack"):
+		if PlayerInput.is_action_just_pressed("dive_attack"):
 			_begin_dive_aim()
-		elif Input.is_action_just_released("dive_attack") and is_aiming_dive:
+		elif PlayerInput.is_action_just_released("dive_attack") and is_aiming_dive:
 			_launch_dive()
 	
-	if Input.is_action_just_pressed("interact"):
+	if PlayerInput.is_action_just_pressed("interact"):
 		handle_interact()
 	
 	if Input.is_action_just_pressed("restart"):
@@ -618,7 +622,7 @@ func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy", en
 		is_climbing = false
 		climb_detach_timer = 0.2
 	velocity = Vector2(dir * hurt_knockback.x, hurt_knockback.y)
-	_show_feedback("-%d HP" % amount, Color(1.0, 0.35, 0.3))
+	_show_feedback(tr("-%d HP") % amount, Color(1.0, 0.35, 0.3))
 	trigger_screen_shake(screen_shake_intensity * 0.6, screen_shake_duration)
 	take_player_damage(amount, source)
 	return true
@@ -642,6 +646,31 @@ func _flash_color(rect_color: Color, sprite_modulate: Color, duration: float) ->
 		_flash_tween.tween_property(anim_sprite, "modulate", Color.WHITE, duration)
 
 ## Transformation Request via Quick Slot (1..4)
+## Swap back to the form used before the current one (tap Q).
+func swap_to_previous_form() -> bool:
+	if previous_form_id.is_empty() or (current_form and previous_form_id == current_form.form_id):
+		return false
+	return request_transformation_by_id(previous_form_id)
+
+## Mouse wheel: step through quick slots 1-4 (skipping empty/locked ones).
+func cycle_quick_slot(step: int) -> void:
+	var cur := -1
+	for i in range(1, 5):
+		if current_form and GameState.get_slot_form_id(i) == current_form.form_id:
+			cur = i
+	if cur < 0:
+		cur = 1 if step > 0 else 2
+	for n in range(1, 5):
+		var idx := ((cur - 1 + step * n) % 4 + 4) % 4 + 1
+		var fid := GameState.get_slot_form_id(idx)
+		if fid.is_empty() or not available_forms.has(fid):
+			continue
+		var f = available_forms[fid]
+		if "unlocked" in f and not f.unlocked:
+			continue
+		request_transformation(idx)
+		return
+
 func request_transformation(slot_index: int) -> bool:
 	var form_id = GameState.get_slot_form_id(slot_index)
 	if form_id.is_empty():
@@ -666,7 +695,7 @@ func request_transformation_by_id(form_id: String) -> bool:
 	var cost = 0.0 if free_switching else target_form.stamina_cost
 	if current_stamina < cost:
 		_show_feedback("NOT ENOUGH STAMINA!", Color(1.0, 0.3, 0.3))
-		transformation_refused.emit("NOT ENOUGH STAMINA (%d needed)" % int(cost))
+		transformation_refused.emit(tr("NOT ENOUGH STAMINA (%d needed)") % int(cost))
 		return false
 	
 	# 2. Collision Check: Does target collider fit without overlapping solid geometry?
@@ -696,6 +725,8 @@ func request_transformation_by_id(form_id: String) -> bool:
 	
 	# Reposition so feet stay at the exact same ground level
 	global_position = test_position
+	if current_form:
+		previous_form_id = current_form.form_id
 	
 	# Apply form
 	apply_form(target_form, true)
@@ -788,7 +819,7 @@ func on_situation_changed(source: String) -> void:
 		
 		# Visual cues
 		refund_triggered.emit(last_transformation_cost, source)
-		_show_feedback("+REFUND! (+%d)" % int(last_transformation_cost), Color(0.2, 1.0, 0.4))
+		_show_feedback(tr("+REFUND! (+%d)") % int(last_transformation_cost), Color(0.2, 1.0, 0.4))
 		_flash_refund()
 		_play_sfx("refund")
 		if enable_refund_sparkles and get_parent():
@@ -888,7 +919,7 @@ func _start_first_transform_intro() -> void:
 		tw.tween_property(visuals_node, "scale", Vector2.ONE, 0.25)
 	if get_parent():
 		ParticleBurstClass.spawn_at(get_parent(), global_position, 18, current_form.form_color, Color.WHITE, 45.0, 150.0, 0.55, 4, 110.0)
-	_show_feedback("NEW FORM: %s!" % current_form.display_name.to_upper(), Color(1.0, 0.92, 0.45))
+	_show_feedback(tr("NEW FORM: %s!") % tr(current_form.display_name).to_upper(), Color(1.0, 0.92, 0.45))
 	if _using_sprites and anim_sprite and anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation("transform_intro"):
 		anim_sprite.play("transform_intro")
 
@@ -1155,7 +1186,7 @@ func _finish_dive(hit_enemy: bool) -> void:
 		self_dmg = 0
 	velocity = Vector2(-facing_direction * 140.0, -210.0)
 	dive_stun_timer = dive_stun_duration
-	var msg = ("Dive Hit! -%d HP" % self_dmg if hit_enemy else "Dive Recoil! -%d HP" % self_dmg) if self_dmg > 0 else "Soft Landing!"
+	var msg = (tr("Dive Hit! -%d HP") % self_dmg if hit_enemy else tr("Dive Recoil! -%d HP") % self_dmg) if self_dmg > 0 else tr("Soft Landing!")
 	_show_feedback(msg, Color(1.0, 0.4, 0.3))
 	take_player_damage(self_dmg, "Dive Recoil")
 
@@ -1395,7 +1426,7 @@ func _break_walls_around(margin: float, source: String) -> bool:
 			if body.try_break(true):
 				broke_any = true
 	if broke_any:
-		_show_feedback(source.to_upper() + "!", Color(1.0, 0.8, 0.35))
+		_show_feedback(tr(source).to_upper() + "!", Color(1.0, 0.8, 0.35))
 		trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
 		situation_changed.emit("broke_wall")
 	return broke_any
@@ -1433,7 +1464,7 @@ func perform_fish_turbo() -> void:
 		return
 	if turbo_timer > 0.0 or turbo_cooldown_timer > 0.0:
 		return
-	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var dir := PlayerInput.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dir == Vector2.ZERO:
 		dir = Vector2(facing_direction, 0.0)
 	turbo_dir = dir.normalized()
@@ -1497,7 +1528,7 @@ func _try_stomp(enemy: Node) -> bool:
 		enemy.take_damage(dmg, "Stomp")
 	stomp_count += 1
 	GameState.unlock_achievement("first_stomp")
-	velocity.y = -460.0 if Input.is_action_pressed("jump") else -320.0
+	velocity.y = -460.0 if PlayerInput.is_action_pressed("jump") else -320.0
 	coyote_timer = 0.0
 	_stomp_grace = 0.2
 	_sprite_squash = Vector2(1.3, 0.75)
@@ -1572,7 +1603,7 @@ func _process_mole_digging(delta: float) -> void:
 	if current_form == null or current_form.form_id != "mole" or in_deep_water:
 		_dig_timer = 0.0
 		return
-	var input := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down"))
+	var input := Vector2(PlayerInput.get_axis("move_left", "move_right"), PlayerInput.get_axis("move_up", "move_down"))
 	if input == Vector2.ZERO:
 		_dig_timer = 0.0
 		return
@@ -1647,7 +1678,7 @@ func perform_mole_dig() -> void:
 	attack_cooldown_timer = 0.22
 	_anim_attack_timer = 0.18
 	_anim_attack_name = "attack"
-	var down := Input.is_action_pressed("move_down")
+	var down := PlayerInput.is_action_pressed("move_down")
 	var p := global_position + (Vector2(0.0, current_form.collider_size.y * 0.5 + 4.0) if down else Vector2(facing_direction * (current_form.collider_size.x * 0.5 + 4.0), 0.0))
 	var cell := _diggable_at(p)
 	if cell:

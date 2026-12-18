@@ -75,6 +75,7 @@ func _ready() -> void:
 					r.visible = false
 	_add_background()
 	_build_playground()
+	_add_form_totem()
 
 func _physics_process(_delta: float) -> void:
 	if player and player.global_position.y > fall_death_y and spawn_point:
@@ -104,6 +105,22 @@ func _on_upgrades_requested() -> void:
 		dialogue_panel.visible = false
 	if upgrade_panel and upgrade_panel.has_method("open_panel"):
 		upgrade_panel.open_panel()
+
+## Totem next to the spawn: choose the three main animals (quick slots 2-4).
+func _add_form_totem() -> void:
+	if get_node_or_null("FormTotem"):
+		return
+	var totem := FormTotem.new()
+	totem.name = "FormTotem"
+	totem.position = Vector2(-60, 316)
+	add_child(totem)
+	var panel := LoadoutPanel.new()
+	panel.name = "LoadoutPanel"
+	add_child(panel)
+	totem.loadout_requested.connect(func():
+		if dialogue_panel:
+			dialogue_panel.visible = false
+		panel.open_panel())
 
 ## The village has no ParallaxBackground in its scene: build one with the forest layers.
 func _add_background() -> void:

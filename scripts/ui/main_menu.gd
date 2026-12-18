@@ -108,13 +108,18 @@ func _add_extra_buttons() -> void:
 	settings_btn.text = "Settings"
 	vbox.add_child(settings_btn)
 	vbox.move_child(settings_btn, quit_btn.get_index())
-	settings_btn.pressed.connect(func(): SettingsPanel.open(self))
+	settings_btn.pressed.connect(func(): SettingsPanel.open(self).closed.connect(_refresh_achievements_button))
 	var ach_btn: Button = quit_btn.duplicate()
 	ach_btn.name = "AchievementsButton"
-	ach_btn.text = "Achievements (%d/%d)" % [_achievements_unlocked_count(), GameState.ACHIEVEMENTS.size()]
+	ach_btn.text = tr("Achievements (%d/%d)") % [_achievements_unlocked_count(), GameState.ACHIEVEMENTS.size()]
 	vbox.add_child(ach_btn)
 	vbox.move_child(ach_btn, quit_btn.get_index())
 	ach_btn.pressed.connect(_show_achievements)
+
+func _refresh_achievements_button() -> void:
+	var b = get_node_or_null("Center/VBox/AchievementsButton")
+	if b:
+		b.text = tr("Achievements (%d/%d)") % [_achievements_unlocked_count(), GameState.ACHIEVEMENTS.size()]
 
 func _achievements_unlocked_count() -> int:
 	var data = SaveManager.load_game() if SaveManager.has_save() else {}
@@ -137,14 +142,14 @@ func _show_achievements() -> void:
 	vb.add_theme_constant_override("separation", 3)
 	panel.add_child(vb)
 	var t := Label.new()
-	t.text = "ACHIEVEMENTS  %d / %d" % [have.size(), GameState.ACHIEVEMENTS.size()]
+	t.text = tr("ACHIEVEMENTS  %d / %d") % [have.size(), GameState.ACHIEVEMENTS.size()]
 	t.add_theme_font_size_override("font_size", 10)
 	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
 	vb.add_child(t)
 	for id in GameState.ACHIEVEMENTS:
 		var got: bool = id in have
 		var l := Label.new()
-		l.text = ("🏆 " if got else "🔒 ") + GameState.ACHIEVEMENTS[id][0] + "  —  " + GameState.ACHIEVEMENTS[id][1]
+		l.text = ("🏆 " if got else "🔒 ") + tr(GameState.ACHIEVEMENTS[id][0]) + "  —  " + tr(GameState.ACHIEVEMENTS[id][1])
 		l.add_theme_font_size_override("font_size", 7)
 		l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8) if got else Color(0.5, 0.52, 0.58))
 		vb.add_child(l)

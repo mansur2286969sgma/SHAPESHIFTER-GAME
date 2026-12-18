@@ -33,7 +33,7 @@ func _ready() -> void:
 			body_rect.visible = false
 
 func get_prompt_text() -> String:
-	return "[E] Talk to " + npc_name
+	return tr("[E] Talk to %s") % tr(npc_name)
 
 func interact(player: Node2D) -> void:
 	super.interact(player)

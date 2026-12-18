@@ -131,7 +131,7 @@ func take_damage(amount: int, source: String) -> void:
 	
 	hurt_anim_timer = 0.22
 	_flash_hit()
-	_show_feedback("-%d (%s)" % [amount, source])
+	_show_feedback("-%d (%s)" % [amount, tr(source)])
 	
 	if current_health <= 0:
 		_die()

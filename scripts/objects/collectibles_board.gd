@@ -16,7 +16,7 @@ func get_prompt_text() -> String:
 
 func interact(player: Node2D) -> void:
 	super.interact(player)
-	var lines: Array[String] = ["--- VILLAGE PROGRESS BOARD ---"]
+	var lines: Array[String] = [tr("--- VILLAGE PROGRESS BOARD ---")]
 	for lvl_id in GameState.LEVEL_ORDER:
 		var lvl_name = GameState.LEVEL_NAMES.get(lvl_id, lvl_id)
 		var total = GameState.LEVEL_TOTAL_COLLECTIBLES.get(lvl_id, 0)
@@ -24,6 +24,6 @@ func interact(player: Node2D) -> void:
 		var best = GameState.get_best_time(lvl_id)
 		var best_str = "%.1fs" % best if best >= 0.0 else "--"
 		var status = "✓" if GameState.is_level_completed(lvl_id) else ("Open" if GameState.is_level_unlocked(lvl_id) else "Locked")
-		lines.append("%s [%s] | Collectibles: %d/%d | Best: %s" % [lvl_name, status, found, total, best_str])
+		lines.append(tr("%s [%s] | Collectibles: %d/%d | Best: %s") % [tr(lvl_name), tr(status), found, total, best_str])
 	
 	board_opened.emit("\n".join(lines))

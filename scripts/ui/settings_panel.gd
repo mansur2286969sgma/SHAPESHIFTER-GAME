@@ -49,6 +49,23 @@ func _ready() -> void:
 		c.toggled.connect(spec[2])
 		checks.add_child(c)
 	
+	var lang_row := HBoxContainer.new()
+	lang_row.add_theme_constant_override("separation", 6)
+	root.add_child(lang_row)
+	lang_row.add_child(_label("Language"))
+	var lang_group := ButtonGroup.new()
+	for spec in Settings.LANGUAGES:
+		var lb := _small_button(spec[1])
+		lb.toggle_mode = true
+		lb.button_group = lang_group
+		lb.button_pressed = (Settings.language == spec[0])
+		lb.custom_minimum_size = Vector2(50, 12)
+		if spec[0] != "":
+			lb.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		var code: String = spec[0]
+		lb.pressed.connect(func(): Settings.set_language(code))
+		lang_row.add_child(lb)
+	
 	root.add_child(_title("KEYS  (click, then press a key)"))
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(0, 92)
@@ -65,7 +82,7 @@ func _ready() -> void:
 		b.pressed.connect(_start_rebind.bind(a[0], b))
 		keys.add_child(b)
 		_buttons[a[0]] = b
-	var pad := _label("Gamepad: stick/D-pad move, A jump, X attack, B special, Y pick up, LB form wheel, RB bird dive, Start pause")
+	var pad := _label("Gamepad: stick/D-pad move, A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive, Start pause")
 	pad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pad.custom_minimum_size = Vector2(400, 0)
 	pad.add_theme_color_override("font_color", Color(0.7, 0.74, 0.82))

@@ -46,8 +46,8 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 		return false
 	
 	# Free 8-directional swimming underwater
-	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if input_dir.y == 0.0 and Input.is_action_pressed("jump"):
+	var input_dir := PlayerInput.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input_dir.y == 0.0 and PlayerInput.is_action_pressed("jump"):
 		input_dir.y = -1.0
 		input_dir = input_dir.normalized()
 	

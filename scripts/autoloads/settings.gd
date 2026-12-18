@@ -25,9 +25,12 @@ const PAD_DEFAULTS: Array = [
 const PAD_AXES: Array = [
 	["move_left", JOY_AXIS_LEFT_X, -1.0], ["move_right", JOY_AXIS_LEFT_X, 1.0],
 	["move_up", JOY_AXIS_LEFT_Y, -1.0], ["move_down", JOY_AXIS_LEFT_Y, 1.0],
+	["form_next", JOY_AXIS_TRIGGER_RIGHT, 1.0], ["form_prev", JOY_AXIS_TRIGGER_LEFT, 1.0],
 ]
 
 var fullscreen: bool = false
+## "" = follow the system language (Russian if the OS is Russian, otherwise English)
+var language: String = ""
 var _default_keys: Dictionary = {}
 
 func _ready() -> void:
@@ -36,6 +39,7 @@ func _ready() -> void:
 		_default_keys[a[0]] = _key_events(a[0])
 	_add_gamepad_defaults()
 	load_settings()
+	apply_language()
 
 func _key_events(action: String) -> Array:
 	var out: Array = []
@@ -90,6 +94,19 @@ func reset_bindings() -> void:
 			InputMap.action_add_event(a[0], ev.duplicate())
 	save_settings()
 
+const LANGUAGES: Array = [["", "Auto"], ["en", "English"], ["ru", "Русский"]]
+
+func apply_language() -> void:
+	var loc := language
+	if loc == "":
+		loc = "ru" if OS.get_locale_language() in ["ru", "kk", "uk", "be"] else "en"
+	TranslationServer.set_locale(loc)
+
+func set_language(code: String) -> void:
+	language = code
+	apply_language()
+	save_settings()
+
 func set_fullscreen(on: bool) -> void:
 	fullscreen = on
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
@@ -101,6 +118,7 @@ func save_settings() -> void:
 	cf.set_value("audio", "sfx", GameState.sfx_volume)
 	cf.set_value("video", "fullscreen", fullscreen)
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
+	cf.set_value("general", "language", language)
 	for a in REBINDABLE:
 		for ev in InputMap.action_get_events(a[0]):
 			if ev is InputEventKey:
@@ -115,6 +133,7 @@ func load_settings() -> void:
 	GameState.music_volume = clampf(float(cf.get_value("audio", "music", GameState.music_volume)), 0.0, 1.0)
 	GameState.sfx_volume = clampf(float(cf.get_value("audio", "sfx", GameState.sfx_volume)), 0.0, 1.0)
 	GameState.reduce_screen_shake = bool(cf.get_value("video", "reduce_shake", false))
+	language = str(cf.get_value("general", "language", ""))
 	var am = get_node_or_null("/root/AudioManager")
 	if am:
 		if am.has_method("set_music_volume"):

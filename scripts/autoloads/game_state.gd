@@ -134,6 +134,7 @@ func continue_game() -> void:
 	tutorial_seen = bool(data.get("tutorial_seen", false))
 	dirt_dug = int(data.get("dirt_dug", 0))
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
+	normalize_quick_slots()
 	tokens = int(data.get("tokens", 0))
 	unlocked_upgrades = data.get("unlocked_upgrades", []).duplicate()
 	seen_forms = data.get("seen_forms", ["human"]).duplicate()
@@ -246,10 +247,32 @@ func set_quick_slot(slot_index: int, form_id: String) -> void:
 	var idx = slot_index - 1
 	if idx < 0 or idx >= quick_slots.size():
 		return
+	# Slot 1 is always the Human; the Human never goes to slots 2-4.
+	if idx == 0 or form_id == "human":
+		return
+	# If the form is already in another slot, swap the two so there are no duplicates.
+	var existing := quick_slots.find(form_id)
+	if existing == idx:
+		return
+	if existing > 0:
+		quick_slots[existing] = quick_slots[idx]
 	quick_slots[idx] = form_id
 	quick_slots_changed.emit(quick_slots)
 	if SaveManager.has_save():
 		save_progress()
+
+## Keep the loadout valid: Human on slot 1, three distinct animals on 2-4.
+func normalize_quick_slots() -> void:
+	var animals: Array = []
+	for fid in quick_slots:
+		if fid != "human" and fid != "" and not animals.has(fid):
+			animals.append(fid)
+	for fid in ["bear", "fox", "bird", "fish", "tiger", "mole"]:
+		if animals.size() >= 3:
+			break
+		if not animals.has(fid):
+			animals.append(fid)
+	quick_slots = ["human", animals[0], animals[1], animals[2]]
 
 func is_level_unlocked(level_id: String) -> bool:
 	if level_id == "water_climb":
@@ -367,12 +390,12 @@ func _show_achievement_toast(title: String, desc: String) -> void:
 	vb.add_theme_constant_override("separation", 0)
 	panel.add_child(vb)
 	var t := Label.new()
-	t.text = "🏆 " + title
+	t.text = "🏆 " + tr(title)
 	t.add_theme_font_size_override("font_size", 8)
 	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
 	vb.add_child(t)
 	var d := Label.new()
-	d.text = desc
+	d.text = tr(desc)
 	d.add_theme_font_size_override("font_size", 6)
 	d.add_theme_color_override("font_color", Color(0.85, 0.87, 0.92))
 	vb.add_child(d)

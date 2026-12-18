@@ -31,7 +31,7 @@ var thrower: Node2D = null
 func _ready() -> void:
 	update_visuals()
 	prompt_label.visible = false
-	prompt_label.text = "[E] Pick up " + item_name
+	prompt_label.text = tr("[E] Pick up %s") % tr(item_name)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	print("[PickupItem] Ready: ", item_name, " at ", global_position)

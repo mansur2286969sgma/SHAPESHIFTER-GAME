@@ -73,7 +73,7 @@ func take_damage(amount: int, source: String) -> void:
 	took_damage.emit(amount, source)
 	
 	# Visual hit flash and floating combat text
-	_show_feedback("-%d (%s)" % [amount, source])
+	_show_feedback("-%d (%s)" % [amount, tr(source)])
 	_flash_hit()
 	
 	if current_health <= 0:

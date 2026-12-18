@@ -607,8 +607,8 @@ position = Vector2(6040, 236)
 
 [node name="Hint_Wheel" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(-20, 320)
-hint_text = "Hold [Q] for Radial Wheel (Fish/Tiger)!
-Hover + press [1-4] to assign quick slots."
+hint_text = "Hold [Q] for the form wheel (Fish/Tiger)!
+Pick your main animals at the village totem."
 always_visible = true
 
 [node name="Hint_FishWater" parent="Hints" instance=ExtResource("5_sign")]

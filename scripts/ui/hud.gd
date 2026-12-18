@@ -226,7 +226,7 @@ func refresh_quick_slots() -> void:
 
 func update_form(form: Resource) -> void:
 	if form_label and form:
-		form_label.text = "Form: %s (Cost: %d)" % [form.display_name, int(form.stamina_cost)]
+		form_label.text = tr("Form: %s (Cost: %d)") % [tr(form.display_name), int(form.stamina_cost)]
 	
 	# Highlight any quick-slot assigned to the active form
 	var slot_id = form.form_id if form else ""
@@ -249,7 +249,7 @@ func update_chain_window(active: bool, time_left: float, max_time: float) -> voi
 	
 	if active and time_left > 0.0:
 		chain_status_label.visible = true
-		chain_status_label.text = "COMBO %.1fs" % time_left
+		chain_status_label.text = tr("COMBO %.1fs") % time_left
 		chain_status_label.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55))
 		chain_progress_bar.visible = true
 		chain_progress_bar.max_value = max_time
@@ -266,7 +266,7 @@ func show_refund(amount: float, source: String) -> void:
 	if refund_tween and refund_tween.is_valid():
 		refund_tween.kill()
 	
-	refund_label.text = "★ REFUND! +%d STAMINA (%s) ★" % [int(amount), source]
+	refund_label.text = tr("★ REFUND! +%d STAMINA (%s) ★") % [int(amount), tr(source)]
 	refund_label.visible = true
 	refund_label.modulate.a = 1.0
 	
@@ -282,7 +282,7 @@ func show_warning(reason: String) -> void:
 	if warning_tween and warning_tween.is_valid():
 		warning_tween.kill()
 	
-	warning_label.text = "⚠ " + reason + " ⚠"
+	warning_label.text = "⚠ " + tr(reason) + " ⚠"
 	warning_label.visible = true
 	warning_label.modulate.a = 1.0
 	
@@ -309,7 +309,7 @@ func update_flight_status(is_bird: bool, is_limited: bool, time_left: float, max
 		flight_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.4))
 		flight_bar.visible = false
 	elif is_limited:
-		flight_label.text = "Flight Time: %.1fs" % time_left
+		flight_label.text = tr("Flight Time: %.1fs") % time_left
 		flight_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.25))
 		flight_bar.visible = true
 		flight_bar.max_value = max_time
@@ -329,7 +329,7 @@ func update_collectibles(found: int, total: int) -> void:
 
 func update_tokens(amount: int) -> void:
 	if token_label:
-		token_label.text = "✿ %d tokens" % amount
+		token_label.text = tr("✿ %d tokens") % amount
 
 func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_screen:
@@ -337,9 +337,9 @@ func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_time_label:
 		var mins = int(time_taken) / 60
 		var secs = fmod(time_taken, 60.0)
-		end_time_label.text = "Time: %02d:%04.1f" % [mins, secs]
+		end_time_label.text = tr("Time: %02d:%04.1f") % [mins, secs]
 	if end_collectibles_label:
-		end_collectibles_label.text = "Collectibles: %d / %d" % [found, total]
+		end_collectibles_label.text = tr("Collectibles: %d / %d") % [found, total]
 	_show_stars()
 
 func _show_stars() -> void:
@@ -366,7 +366,7 @@ func _show_stars() -> void:
 		vbox.add_child(hint)
 		vbox.move_child(hint, 2)
 	var par: float = float(GameState.LEVEL_PAR_TIMES.get(GameState.current_level_id, 0.0))
-	(vbox.get_node("StarsHint") as Label).text = "★ finish   ★ all gems   ★ under %d:%02d" % [int(par) / 60, int(par) % 60]
+	(vbox.get_node("StarsHint") as Label).text = tr("★ finish   ★ all gems   ★ under %d:%02d") % [int(par) / 60, int(par) % 60]
 	lbl.text = ""
 	# Reveal the stars one by one
 	var tw = create_tween()
@@ -560,7 +560,7 @@ func show_controls_tutorial() -> void:
 	sb.content_margin_bottom = 5
 	panel.add_theme_stylebox_override("panel", sb)
 	var l := Label.new()
-	l.text = "A / D  move     SPACE  jump     J  attack     K  special\nQ (hold)  form wheel     1-4  quick forms     E  pick up     ESC  pause\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
+	l.text = "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-4  quick forms     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

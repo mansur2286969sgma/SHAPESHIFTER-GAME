@@ -119,7 +119,7 @@ func take_damage(amount: int, source: String) -> void:
 	var tw = create_tween()
 	tw.tween_property(self, "modulate", Color(2.0, 2.0, 2.0), 0.05)
 	tw.tween_property(self, "modulate", Color.WHITE, 0.12)
-	_show_feedback("-%d (%s)" % [amount, source])
+	_show_feedback("-%d (%s)" % [amount, tr(source)])
 	if current_health <= 0:
 		_die()
 
