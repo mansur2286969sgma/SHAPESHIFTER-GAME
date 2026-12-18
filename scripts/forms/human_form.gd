@@ -40,3 +40,8 @@ func _init() -> void:
 func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_human_punch"):
 		player.perform_human_punch()
+
+## [K] throws the held Stick/Stone (needs the "Throw Item" upgrade)
+func special_action(player: CharacterBody2D) -> void:
+	if player.has_method("perform_human_throw"):
+		player.perform_human_throw()

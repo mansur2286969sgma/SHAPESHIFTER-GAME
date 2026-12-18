@@ -10,6 +10,10 @@ const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
 @export var wall_size: Vector2 = Vector2(24, 96)
 @export var wall_color: Color = Color(0.55, 0.28, 0.22)
 @export var enable_break_particles: bool = true
+## Reinforced wall: the Bear needs the "Heavy Smash" upgrade to break it
+@export var requires_heavy_smash: bool = false
+## Hidden wall: shimmers for a Human with the "Sharp Eye" upgrade (auto-on if the node name contains "Secret")
+@export var is_secret: bool = false
 
 var is_broken: bool = false
 
@@ -19,6 +23,10 @@ var is_broken: bool = false
 @onready var hint_label: Label = $HintLabel
 
 func _ready() -> void:
+	if is_secret or name.containsn("secret"):
+		add_to_group("secrets")
+	if requires_heavy_smash:
+		wall_color = wall_color.darkened(0.35)
 	if color_rect:
 		color_rect.color = wall_color
 		color_rect.size = wall_size
@@ -65,11 +73,24 @@ func _show_need_bear_hint() -> void:
 		var flash = create_tween()
 		flash.tween_property(color_rect, "color", wall_color, 0.15)
 	
+	show_hint("Need Bear!")
+
+func show_hint(text: String) -> void:
 	if hint_label:
-		hint_label.text = "Need Bear! (2)"
+		hint_label.text = text
 		hint_label.visible = true
 		hint_label.modulate.a = 1.0
 		var tween = create_tween()
 		tween.tween_interval(0.6)
 		tween.tween_property(hint_label, "modulate:a", 0.0, 0.3)
 		tween.tween_callback(func(): hint_label.visible = false)
+
+## Sharp Eye: brief golden shimmer so the player notices the secret
+func reveal_shimmer() -> void:
+	if is_broken or has_meta("_shimmering"):
+		return
+	set_meta("_shimmering", true)
+	var tw = create_tween()
+	tw.tween_property(self, "modulate", Color(1.8, 1.6, 0.7), 0.15)
+	tw.tween_property(self, "modulate", Color.WHITE, 0.35)
+	tw.tween_callback(func(): remove_meta("_shimmering"))

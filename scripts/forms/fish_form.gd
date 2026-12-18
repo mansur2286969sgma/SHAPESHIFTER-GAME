@@ -61,3 +61,8 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 		player.velocity = player.velocity.move_toward(Vector2.ZERO, swim_deceleration * delta)
 	
 	return true
+
+## [K] underwater: Turbo Swim burst (needs the "Turbo Swim" upgrade)
+func special_action(player: CharacterBody2D) -> void:
+	if player.has_method("perform_fish_turbo"):
+		player.perform_fish_turbo()

@@ -14,6 +14,8 @@ enum CuttableType { BUSH, ROPE, NET }
 @export var object_size: Vector2 = Vector2(28, 72)
 @export var target_object_path: NodePath
 @export var enable_cut_particles: bool = true
+## Metal chain: the Tiger needs the "Strong Claws" upgrade to cut it
+@export var requires_strong_claws: bool = false
 
 var is_cut: bool = false
 
@@ -22,6 +24,8 @@ var is_cut: bool = false
 @onready var hint_label: Label = $HintLabel
 
 func _ready() -> void:
+	if name.containsn("secret"):
+		add_to_group("secrets")
 	# Bushes block player movement (layer 2); Ropes/Nets don't block walking (layer 16)
 	if cuttable_type == CuttableType.BUSH:
 		collision_layer = 2
@@ -47,7 +51,12 @@ func _ready() -> void:
 	if hint_label:
 		hint_label.visible = false
 	var cname = ["cuttable_bush", "cuttable_rope", "cuttable_net"][int(cuttable_type)]
-	SpriteLoaderClass.apply_object_sprite(self, cname, [color_rect], object_size, true)
+	var spr = SpriteLoaderClass.apply_object_sprite(self, cname, [color_rect], object_size, true)
+	if requires_strong_claws:
+		# Chains look metallic
+		modulate = Color(0.75, 0.8, 0.95)
+		if color_rect:
+			color_rect.color = Color(0.55, 0.58, 0.65)
 
 func try_cut(can_cut: bool) -> bool:
 	if is_cut:
@@ -75,11 +84,24 @@ func try_cut(can_cut: bool) -> bool:
 	return true
 
 func _show_need_tiger_hint() -> void:
+	show_hint("Need Tiger!")
+
+func show_hint(text: String) -> void:
 	if hint_label:
-		hint_label.text = "Need Tiger!"
+		hint_label.text = text
 		hint_label.visible = true
 		hint_label.modulate.a = 1.0
 		var tween = create_tween()
 		tween.tween_interval(0.6)
 		tween.tween_property(hint_label, "modulate:a", 0.0, 0.25)
 		tween.tween_callback(func(): hint_label.visible = false)
+
+func reveal_shimmer() -> void:
+	if is_cut or has_meta("_shimmering"):
+		return
+	set_meta("_shimmering", true)
+	var base := modulate
+	var tw = create_tween()
+	tw.tween_property(self, "modulate", Color(1.8, 1.6, 0.7), 0.15)
+	tw.tween_property(self, "modulate", base, 0.35)
+	tw.tween_callback(func(): remove_meta("_shimmering"))

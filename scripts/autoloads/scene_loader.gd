@@ -26,6 +26,7 @@ func change_scene(scene_path: String) -> void:
 	
 	is_transitioning = true
 	get_tree().paused = false
+	Engine.time_scale = 1.0
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	
 	var tween = create_tween()

@@ -56,14 +56,15 @@ signal situation_changed(source: String)
 
 @export_group("Combat & Health Tuning")
 @export var max_hp: int = 5
-@export var base_punch_cooldown: float = 0.25
 @export var dive_stun_duration: float = 0.25
+## Seconds of invulnerability (blinking) after taking a hit
+@export var hurt_invuln_duration: float = 1.0
+## Knockback applied when an enemy touches the player
+@export var hurt_knockback: Vector2 = Vector2(190.0, -230.0)
 
-@export_group("Fox Dash Tuning")
-@export var fox_dash_speed: float = 680.0
-@export var fox_dash_duration: float = 0.34
-@export var fox_dash_cooldown: float = 0.55
-@export var fox_dash_damage: int = 1
+@export_group("Debug")
+## Shows the "[Form] Held: ..." text above the player
+@export var show_debug_label: bool = false
 
 @export_group("Water Tuning")
 @export var deep_water_sink_speed: float = 45.0
@@ -97,6 +98,17 @@ var dash_hit_enemies: Array = []
 var dash_tracking_gap: bool = false
 var dash_crossed_gap: bool = false
 var dash_start_floor_rid: RID
+var air_dashes_used: int = 0
+
+# Damage state
+var invuln_timer: float = 0.0
+var _flash_tween: Tween = null
+
+# Fish turbo swim state
+var turbo_timer: float = 0.0
+var turbo_cooldown_timer: float = 0.0
+var turbo_hit_bodies: Array = []
+var _sharp_eye_timer: float = 0.0
 
 # Bird flight & dive state
 var in_no_fly_zone: bool = false
@@ -166,6 +178,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("player")
+	# A restart (R) or scene change during hit-stop / slow-mo must not leave the game slowed down
+	Engine.time_scale = 1.0
 	current_hp = max_hp
 	current_stamina = max_stamina
 	
@@ -193,10 +207,15 @@ func _ready() -> void:
 	
 	if feedback_label:
 		feedback_label.visible = false
+	if state_label:
+		state_label.visible = show_debug_label
 	
 	update_held_item_visual()
 	hp_changed.emit(current_hp, max_hp)
 	stamina_changed.emit(current_stamina, max_stamina)
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 func _physics_process(delta: float) -> void:
 	if current_form == null:
@@ -223,6 +242,14 @@ func _physics_process(delta: float) -> void:
 		_anim_land_timer -= delta
 	if _short_transform_timer > 0.0:
 		_short_transform_timer -= delta
+	if turbo_cooldown_timer > 0.0:
+		turbo_cooldown_timer -= delta
+	if invuln_timer > 0.0:
+		invuln_timer -= delta
+		if visuals_node:
+			visuals_node.modulate.a = 0.35 if fmod(invuln_timer, 0.16) < 0.08 else 1.0
+			if invuln_timer <= 0.0:
+				visuals_node.modulate.a = 1.0
 	
 	# Screen shake & hit-stop timers (run on unscaled delta)
 	var unscaled_delta: float = delta / maxf(0.05, Engine.time_scale)
@@ -277,6 +304,7 @@ func _physics_process(delta: float) -> void:
 	# Coyote time & jump buffer timers
 	if is_on_floor():
 		coyote_timer = coyote_time_duration
+		air_dashes_used = 0
 		if not in_deep_water:
 			last_safe_ground_pos = global_position
 	else:
@@ -342,9 +370,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
 		if not is_on_floor():
 			velocity.y += gravity * delta
+	elif turbo_timer > 0.0:
+		_process_turbo_swim(delta)
 	elif is_dashing:
 		dash_timer -= delta
-		velocity.x = facing_direction * fox_dash_speed
+		velocity.x = facing_direction * _form_val("dash_speed", 680.0)
 		velocity.y = 0.0
 		_check_dash_over_gap()
 		if dash_timer <= 0.0:
@@ -426,6 +456,13 @@ func _physics_process(delta: float) -> void:
 			dash_tracking_gap = false
 			dash_crossed_gap = false
 	
+	# Human "Sharp Eye" upgrade: nearby secrets shimmer
+	if current_form.form_id == "human" and _has_upg("human_sharp_eye"):
+		_sharp_eye_timer -= delta
+		if _sharp_eye_timer <= 0.0:
+			_sharp_eye_timer = 0.3
+			_reveal_nearby_secrets()
+	
 	# Actions
 	if Input.is_action_just_pressed("attack"):
 		current_form.attack(self)
@@ -501,6 +538,10 @@ func respawn_at(pos: Vector2) -> void:
 	_cancel_dive_state()
 	dash_tracking_gap = false
 	dash_crossed_gap = false
+	turbo_timer = 0.0
+	invuln_timer = 0.0
+	if visuals_node:
+		visuals_node.modulate.a = 1.0
 	velocity = Vector2.ZERO
 	global_position = pos
 	current_hp = max_hp
@@ -515,9 +556,14 @@ func heal_full() -> void:
 		hp_changed.emit(current_hp, max_hp)
 		_show_feedback("HP FULL!", Color(0.3, 1.0, 0.5))
 
-func take_player_damage(amount: int, _source: String = "") -> void:
-	if is_transform_intro:
+func take_player_damage(amount: int, source: String = "") -> void:
+	if is_transform_intro or amount <= 0:
 		return
+	# Self-inflicted dive recoil always applies; everything else respects i-frames
+	if source != "Dive Recoil":
+		if invuln_timer > 0.0:
+			return
+		invuln_timer = hurt_invuln_duration
 	_anim_hurt_timer = 0.25
 	_play_sfx("hurt")
 	current_hp = maxi(0, current_hp - amount)
@@ -526,13 +572,39 @@ func take_player_damage(amount: int, _source: String = "") -> void:
 	if current_hp <= 0:
 		player_died.emit()
 
+## Enemy contact: damage + knockback away from the enemy (ignored while dashing/diving/invulnerable)
+func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy") -> bool:
+	if invuln_timer > 0.0 or is_transform_intro or is_dashing or is_diving or turbo_timer > 0.0:
+		return false
+	var dir: float = signf(global_position.x - from_pos.x)
+	if dir == 0.0:
+		dir = -facing_direction
+	if is_climbing:
+		is_climbing = false
+		climb_detach_timer = 0.2
+	velocity = Vector2(dir * hurt_knockback.x, hurt_knockback.y)
+	_show_feedback("-%d HP" % amount, Color(1.0, 0.35, 0.3))
+	trigger_screen_shake(screen_shake_intensity * 0.6, screen_shake_duration)
+	take_player_damage(amount, source)
+	return true
+
 func _flash_damage() -> void:
-	if not body_visual or not current_form:
+	_flash_color(Color(1.0, 0.25, 0.25), Color(2.2, 0.6, 0.6), 0.2)
+
+## Flashes the placeholder rect AND the sprite (the rect is hidden when sprites are used)
+func _flash_color(rect_color: Color, sprite_modulate: Color, duration: float) -> void:
+	if not current_form:
 		return
-	var orig_color = current_form.form_color
-	body_visual.color = Color(1.0, 0.25, 0.25)
-	var tween = create_tween()
-	tween.tween_property(body_visual, "color", orig_color, 0.2)
+	if body_visual:
+		body_visual.color = rect_color
+		var tween = create_tween()
+		tween.tween_property(body_visual, "color", current_form.form_color, duration)
+	if anim_sprite and _using_sprites:
+		if _flash_tween and _flash_tween.is_valid():
+			_flash_tween.kill()
+		anim_sprite.modulate = sprite_modulate
+		_flash_tween = create_tween()
+		_flash_tween.tween_property(anim_sprite, "modulate", Color.WHITE, duration)
 
 ## Transformation Request via Quick Slot (1..4)
 func request_transformation(slot_index: int) -> bool:
@@ -822,20 +894,10 @@ func _play_sfx(event_name: String) -> void:
 		am.play_sfx(event_name)
 
 func _flash_transformation() -> void:
-	if not body_visual or not current_form:
-		return
-	var orig_color = current_form.form_color
-	body_visual.color = Color.WHITE
-	var tween = create_tween()
-	tween.tween_property(body_visual, "color", orig_color, 0.12)
+	_flash_color(Color.WHITE, Color(2.5, 2.5, 2.5), 0.12)
 
 func _flash_refund() -> void:
-	if not body_visual or not current_form:
-		return
-	var orig_color = current_form.form_color
-	body_visual.color = Color(0.3, 1.0, 0.5)
-	var tween = create_tween()
-	tween.tween_property(body_visual, "color", orig_color, 0.25)
+	_flash_color(Color(0.3, 1.0, 0.5), Color(0.8, 2.0, 1.0), 0.25)
 
 func _show_feedback(text: String, text_color: Color) -> void:
 	if not feedback_label:
@@ -877,6 +939,7 @@ func update_held_item_visual() -> void:
 func update_state_label() -> void:
 	if not state_label or current_form == null:
 		return
+	state_label.visible = show_debug_label
 	var item_str = "None"
 	if held_item and current_form.can_pick_up:
 		item_str = "%s (+%d)" % [held_item.item_name, held_item.damage_bonus]
@@ -887,11 +950,11 @@ func perform_human_punch() -> void:
 	if attack_cooldown_timer > 0.0:
 		return
 	
-	attack_cooldown_timer = base_punch_cooldown
+	attack_cooldown_timer = _form_val("punch_cooldown", 0.25)
 	_play_sfx("human_punch")
 	
-	var damage = 1
-	var reach = 26.0
+	var damage: int = _form_val("punch_damage_unarmed", 1)
+	var reach: float = _form_val("punch_reach_unarmed", 26.0)
 	var hit_name = "Fist Punch"
 	
 	if held_item:
@@ -906,9 +969,14 @@ func perform_bear_smash() -> void:
 	if attack_cooldown_timer > 0.0:
 		return
 	
-	attack_cooldown_timer = 0.45
+	attack_cooldown_timer = _form_val("smash_cooldown", 0.45)
 	_play_sfx("bear_smash")
-	_trigger_attack_hitbox(36.0, current_form.collider_size.y * 0.9, 3, "Bear Smash", Color(0.9, 0.5, 0.2, 0.85))
+	var dmg: int = _form_val("smash_damage", 3)
+	var reach: float = _form_val("smash_reach", 36.0)
+	if _has_upg("bear_heavy_smash"):
+		dmg += 2
+		reach += 6.0
+	_trigger_attack_hitbox(reach, current_form.collider_size.y * 0.9, dmg, "Bear Smash", Color(0.9, 0.5, 0.2, 0.85))
 
 ## Fox Form: Quick Bite
 func perform_fox_bite() -> void:
@@ -917,7 +985,7 @@ func perform_fox_bite() -> void:
 	
 	attack_cooldown_timer = 0.2
 	_play_sfx("human_punch")
-	_trigger_attack_hitbox(22.0, current_form.collider_size.y, 1, "Fox Bite", Color(1.0, 0.6, 0.2, 0.85))
+	_trigger_attack_hitbox(22.0, current_form.collider_size.y, _form_val("bite_damage", 1), "Fox Bite", Color(1.0, 0.6, 0.2, 0.85))
 
 ## Tiger Form: Fast Claw Attack & Wall Climb Helper
 func perform_tiger_claw() -> void:
@@ -925,6 +993,8 @@ func perform_tiger_claw() -> void:
 		return
 	var cd = current_form.claw_cooldown if "claw_cooldown" in current_form else 0.22
 	var dmg = current_form.claw_damage if "claw_damage" in current_form else 2
+	if _has_upg("tiger_strong_claws"):
+		dmg += 1
 	var reach = current_form.claw_reach if "claw_reach" in current_form else 30.0
 	attack_cooldown_timer = cd
 	_play_sfx("tiger_cut")
@@ -1027,11 +1097,18 @@ func _finish_dive(hit_enemy: bool) -> void:
 	trigger_hitstop(hitstop_duration)
 	trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
 	
-	# Bird ALWAYS takes self-damage after a dive (hit or miss)
-	var self_dmg = current_form.dive_self_damage if "dive_self_damage" in current_form else 1
+	# "Dive Break" upgrade: the impact shatters breakable walls / cracked floors around the bird
+	if _has_upg("bird_dive_break"):
+		_break_walls_around(30.0, "Dive Break")
+	
+	# Bird ALWAYS takes self-damage after a dive (hit or miss).
+	# "Soft Landing" upgrade: a dive that hits an enemy costs no HP.
+	var self_dmg: int = current_form.dive_self_damage if "dive_self_damage" in current_form else 1
+	if hit_enemy and _has_upg("bird_soft_landing"):
+		self_dmg = 0
 	velocity = Vector2(-facing_direction * 140.0, -210.0)
 	dive_stun_timer = dive_stun_duration
-	var msg = "Dive Hit! -%d HP" % self_dmg if hit_enemy else "Dive Recoil! -%d HP" % self_dmg
+	var msg = ("Dive Hit! -%d HP" % self_dmg if hit_enemy else "Dive Recoil! -%d HP" % self_dmg) if self_dmg > 0 else "Soft Landing!"
 	_show_feedback(msg, Color(1.0, 0.4, 0.3))
 	take_player_damage(self_dmg, "Dive Recoil")
 
@@ -1046,12 +1123,23 @@ func _cancel_dive_state() -> void:
 
 ## Fox Form: Horizontal Dash
 func perform_fox_dash() -> void:
-	if is_dashing or dash_cooldown_timer > 0.0:
+	if is_dashing:
+		return
+	var airborne: bool = not is_on_floor()
+	if airborne:
+		# One air dash normally; "Double Dash" upgrade allows a second one (ignores the cooldown)
+		var max_air: int = 2 if _has_upg("fox_double_dash") else 1
+		if air_dashes_used >= max_air:
+			return
+		if dash_cooldown_timer > 0.0 and not (_has_upg("fox_double_dash") and air_dashes_used == 1):
+			return
+		air_dashes_used += 1
+	elif dash_cooldown_timer > 0.0:
 		return
 	
 	is_dashing = true
-	dash_timer = fox_dash_duration
-	dash_cooldown_timer = fox_dash_cooldown
+	dash_timer = _form_val("dash_duration", 0.34)
+	dash_cooldown_timer = _form_val("dash_cooldown", 0.55)
 	_play_sfx("fox_dash")
 	dash_hit_enemies.clear()
 	dash_tracking_gap = true
@@ -1096,14 +1184,18 @@ func _handle_pushing() -> void:
 		var collider = col.get_collider()
 		if collider is HeavyBoxClass and absf(col.get_normal().x) > 0.7:
 			var push_dir = -signf(col.get_normal().x)
-			collider.try_push(push_dir, current_form.push_force, self)
+			var force: float = current_form.push_force
+			if current_form.form_id == "bear" and _has_upg("bear_strong_push"):
+				force *= 1.6
+			collider.try_push(push_dir, force, self)
 
 func _on_dash_body_entered(body: Node2D) -> void:
 	if not is_dashing or body == self or body in dash_hit_enemies:
 		return
-	if body.has_method("take_damage"):
+	# Without the "Dash Strike" upgrade the dash passes through enemies safely but deals no damage
+	if body.has_method("take_damage") and _has_upg("fox_dash_strike"):
 		dash_hit_enemies.append(body)
-		body.take_damage(fox_dash_damage, "Fox Dash")
+		body.take_damage(_form_val("dash_damage", 1), "Fox Dash")
 		situation_changed.emit("damaged_enemy")
 
 func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: String, col: Color) -> void:
@@ -1142,6 +1234,11 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	
 	if body.has_method("try_break"):
 		var can_break = (current_form != null and current_form.form_id == "bear")
+		if can_break and "requires_heavy_smash" in body and body.requires_heavy_smash and not _has_upg("bear_heavy_smash"):
+			can_break = false
+			if body.has_method("show_hint"):
+				body.show_hint("Need Heavy Smash!")
+				return
 		if body.try_break(can_break):
 			if is_heavy_hit:
 				trigger_hitstop(hitstop_duration)
@@ -1151,6 +1248,10 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	
 	if body.has_method("try_cut"):
 		var can_cut = (current_form != null and current_form.form_id == "tiger")
+		if can_cut and "requires_strong_claws" in body and body.requires_strong_claws and not _has_upg("tiger_strong_claws"):
+			if body.has_method("show_hint"):
+				body.show_hint("Need Strong Claws!")
+			return
 		if body.try_cut(can_cut):
 			trigger_screen_shake(screen_shake_intensity * 0.5, screen_shake_duration * 0.7)
 			situation_changed.emit("cut_object")
@@ -1210,3 +1311,119 @@ func handle_interact() -> void:
 			_play_sfx("human_pickup")
 			update_held_item_visual()
 			update_state_label()
+
+## ---------------------------------------------------------------------------
+## Helpers
+## ---------------------------------------------------------------------------
+
+## Reads a tunable stat from the current form resource (falls back if the form has no such property)
+func _form_val(prop: String, fallback: Variant) -> Variant:
+	if current_form != null and prop in current_form:
+		return current_form.get(prop)
+	return fallback
+
+func _has_upg(upgrade_id: String) -> bool:
+	var gs = get_node_or_null("/root/GameState")
+	return gs != null and gs.has_upgrade(upgrade_id)
+
+## Breaks every breakable wall overlapping a box around the player (used by Dive Break / Grate Breaker)
+func _break_walls_around(margin: float, source: String) -> bool:
+	if current_form == null:
+		return false
+	var space_state = get_world_2d().direct_space_state
+	var shape = RectangleShape2D.new()
+	shape.size = current_form.collider_size + Vector2(margin, margin) * 2.0
+	var query = PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, global_position)
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	var broke_any := false
+	for hit in space_state.intersect_shape(query, 8):
+		var body = hit.get("collider")
+		if body and is_instance_valid(body) and body.has_method("try_break") and not ("is_broken" in body and body.is_broken):
+			if body.try_break(true):
+				broke_any = true
+	if broke_any:
+		_show_feedback(source.to_upper() + "!", Color(1.0, 0.8, 0.35))
+		trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
+		situation_changed.emit("broke_wall")
+	return broke_any
+
+## Human: throw the held item ([K]) — needs the "Throw Item" upgrade
+func perform_human_throw() -> void:
+	if held_item == null:
+		return
+	if not _has_upg("human_throw"):
+		_show_feedback("Buy THROW in the village!", Color(1.0, 0.85, 0.4))
+		return
+	if attack_cooldown_timer > 0.0:
+		return
+	attack_cooldown_timer = 0.3
+	var item = held_item
+	held_item = null
+	update_held_item_visual()
+	update_state_label()
+	var start_pos = global_position + Vector2(facing_direction * (current_form.collider_size.x * 0.5 + 6.0), -6.0)
+	if item.has_method("throw_item"):
+		item.throw_item(start_pos, Vector2(facing_direction * 420.0, -110.0), self)
+	else:
+		item.on_drop(start_pos)
+	_play_sfx("human_throw")
+	_anim_attack_timer = 0.2
+	_anim_attack_name = "throw"
+	attacked.emit("Throw", 1 + item.damage_bonus)
+
+## Fish: short fast burst underwater ([K]) — needs the "Turbo Swim" upgrade
+func perform_fish_turbo() -> void:
+	if not in_deep_water:
+		return
+	if not _has_upg("fish_turbo_swim"):
+		_show_feedback("Buy TURBO SWIM in the village!", Color(1.0, 0.85, 0.4))
+		return
+	if turbo_timer > 0.0 or turbo_cooldown_timer > 0.0:
+		return
+	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if dir == Vector2.ZERO:
+		dir = Vector2(facing_direction, 0.0)
+	turbo_dir = dir.normalized()
+	turbo_timer = 0.3
+	turbo_cooldown_timer = 0.9
+	turbo_hit_bodies.clear()
+	_play_sfx("fish_swim_burst")
+	_flash_color(Color(0.6, 1.0, 1.0), Color(1.4, 2.0, 2.2), 0.3)
+
+var turbo_dir: Vector2 = Vector2.RIGHT
+
+func _process_turbo_swim(delta: float) -> void:
+	turbo_timer -= delta
+	if not in_deep_water or current_form == null or current_form.form_id != "fish":
+		turbo_timer = 0.0
+		return
+	velocity = turbo_dir * 620.0
+	# "Grate Breaker" upgrade: the burst smashes breakable walls / grates it rams into
+	if _has_upg("fish_grate_breaker"):
+		_break_walls_around(10.0, "Grate Breaker")
+	# The burst also rams enemies (enemies are on layer 8 and don't block the player, so query them)
+	var space_state = get_world_2d().direct_space_state
+	var q = PhysicsShapeQueryParameters2D.new()
+	var sh = RectangleShape2D.new()
+	sh.size = current_form.collider_size + Vector2(8, 8)
+	q.shape = sh
+	q.transform = Transform2D(0.0, global_position)
+	q.collision_mask = 8
+	for hit in space_state.intersect_shape(q, 4):
+		var body = hit.get("collider")
+		if body and body.has_method("take_damage") and not (body in turbo_hit_bodies):
+			turbo_hit_bodies.append(body)
+			body.take_damage(2, "Turbo Ram")
+			situation_changed.emit("damaged_enemy")
+	if turbo_timer <= 0.0:
+		velocity *= 0.4
+
+func _reveal_nearby_secrets() -> void:
+	for group_name in ["secrets", "collectibles"]:
+		for n in get_tree().get_nodes_in_group(group_name):
+			if is_instance_valid(n) and n is Node2D and n.has_method("reveal_shimmer"):
+				if global_position.distance_to(n.global_position) <= 240.0:
+					n.reveal_shimmer()

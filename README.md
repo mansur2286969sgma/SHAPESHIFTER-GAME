@@ -23,7 +23,7 @@ A gray-box 2D platformer prototype built in **Godot 4 (GDScript)** to test wheth
 | `move_down` | `S`, `Down Arrow` | Fly downward / land (**Bird** form) |
 | `jump` | `Space` | Jump (variable height; also flies up as Bird) |
 | `attack` | `J` | Attack (Human punch / Bear smash / Fox bite / Bird peck) |
-| `dash` | `K` | Horizontal Dash (**Fox** form only) |
+| `dash` | `K` | Fox: Dash · Human: Throw held item (upgrade) · Fish: Turbo Swim underwater (upgrade) |
 | `dive_attack` | `L` | Dive Attack (**Bird** form only, airborne: hold to aim, release to dive) |
 | `interact` | `E` | Pick up / Drop item (**Human** form only) |
 | `transform_1`..`4` | `1`..`4` | Transform into the form assigned to Quick Slot 1..4 |
@@ -31,6 +31,29 @@ A gray-box 2D platformer prototype built in **Godot 4 (GDScript)** to test wheth
 | `pause` | `Escape` | Pause Menu (Resume / Return to Village / Main Menu) |
 | `debug_unlock_all` | `F9` | Debug: unlock all levels immediately |
 | `restart` | `R` | Reload the current scene |
+
+---
+
+## Recent Fixes & Changes
+
+- **Collision shapes are no longer shared between instances.** Water zones, no-fly zones, climbable walls, ropes, etc. now use their own size (before, every instance silently used the size of the last one loaded, so hitboxes did not match the visuals).
+- **Enemies hurt on touch** (1 HP, knockback, ~1 s blinking invulnerability). Fox dash, Bird dive and Fish turbo pass through safely. Tune `contact_damage` on `PatrolEnemy` and `hurt_invuln_duration` / `hurt_knockback` on the Player.
+- **All 12 upgrades now work** (before they could be bought but did nothing):
+  - Human — *Throw Item*: `K` throws the held Stick/Stone; *Sharp Eye*: nearby secrets & collectibles shimmer.
+  - Bear — *Heavy Smash*: +2 smash damage, breaks walls with `requires_heavy_smash`; *Strong Push*: faster push, moves crates with `extra_heavy`.
+  - Fox — *Double Dash*: two air dashes (one without it); *Dash Strike*: dash damages enemies (without it the dash passes through without damage).
+  - Bird — *Soft Landing*: a dive that hits an enemy costs no HP; *Dive Break*: dive impact breaks breakable walls.
+  - Fish — *Turbo Swim*: `K` underwater ramming burst; *Grate Breaker*: the burst breaks breakable walls.
+  - Tiger — *Strong Claws*: +1 claw damage, cuts cuttables with `requires_strong_claws`; *Wall Run*: 60 % faster climbing, stronger wall-jumps.
+- Fox dash / Bear smash / Human punch values are now read from the form resources (`fox_form.gd`, `bear_form.gd`, `human_form.gd`).
+- Tiger: on the ground the wall is grabbed only with `W`, so a normal jump next to a wall is a normal jump.
+- Hurt / transform / refund flashes are now visible on sprites (not only on the placeholder rectangle).
+- `Engine.time_scale` is reset on restart / scene change (no more stuck slow-motion after pressing `R` during hit-stop).
+- A picked-up Stick/Stone no longer stays visible on the ground; dropped items no longer land on the player's head.
+- Terrain: grass/sand cap only on top (tall walls are no longer striped).
+- Forest sets `current_level_id`, so *Return to Village* shows in the pause menu there too.
+- Debug "[Form] Held: ..." label above the player is hidden (`show_debug_label` on the Player to turn it back on).
+- Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
 

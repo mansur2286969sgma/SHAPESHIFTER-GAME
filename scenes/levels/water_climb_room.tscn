@@ -220,7 +220,7 @@ offset_bottom = 50.0
 color = Color(0.2, 0.22, 0.25, 1)
 
 [node name="TwoWayHighLedge" type="StaticBody2D" parent="Terrain"]
-position = Vector2(2260, 150)
+position = Vector2(2272, 150)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TwoWayHighLedge"]
@@ -284,7 +284,7 @@ position = Vector2(1940, 240)
 wall_size = Vector2(28, 200)
 
 [node name="ClimbableWall_TwoWay" parent="." instance=ExtResource("8_climb")]
-position = Vector2(2165, 240)
+position = Vector2(2177, 240)
 wall_size = Vector2(28, 200)
 
 [node name="Enemy_WaterEdge" parent="." instance=ExtResource("10_enemy")]

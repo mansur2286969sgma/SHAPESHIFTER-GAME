@@ -20,6 +20,9 @@ signal dropped()
 
 var is_held: bool = false
 var vertical_velocity: float = 0.0
+var is_thrown: bool = false
+var throw_velocity: Vector2 = Vector2.ZERO
+var thrower: Node2D = null
 
 @onready var color_rect: ColorRect = $ColorRect
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -48,11 +51,14 @@ func update_visuals() -> void:
 func _physics_process(delta: float) -> void:
 	if is_held:
 		return
+	if is_thrown:
+		_process_thrown(delta)
+		return
 	
-	# Simple floor raycast check to settle on platforms
+	# Simple floor raycast check to settle on platforms (terrain only: layer 2)
 	var space_state = get_world_2d().direct_space_state
 	var query = PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(0, 8))
-	query.exclude = [self]
+	query.collision_mask = 2
 	var result = space_state.intersect_ray(query)
 	
 	if result.is_empty():
@@ -64,6 +70,8 @@ func _physics_process(delta: float) -> void:
 
 func on_pickup(holder: Node2D) -> void:
 	is_held = true
+	is_thrown = false
+	visible = false # the player draws the held item itself
 	prompt_label.visible = false
 	set_deferred("monitoring", false)
 	set_deferred("monitorable", false)
@@ -71,6 +79,7 @@ func on_pickup(holder: Node2D) -> void:
 
 func on_drop(drop_pos: Vector2) -> void:
 	is_held = false
+	visible = true
 	global_position = drop_pos
 	vertical_velocity = 0.0
 	set_deferred("monitoring", true)
@@ -84,3 +93,46 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		prompt_label.visible = false
+
+## Thrown by the Human ("Throw Item" upgrade): flies in an arc, damages the first enemy it hits
+func throw_item(start_pos: Vector2, vel: Vector2, by: Node2D) -> void:
+	on_drop(start_pos)
+	is_thrown = true
+	throw_velocity = vel
+	thrower = by
+	prompt_label.visible = false
+
+func _process_thrown(delta: float) -> void:
+	throw_velocity.y += fall_gravity * delta
+	var from = global_position
+	var to = from + throw_velocity * delta
+	var space_state = get_world_2d().direct_space_state
+	# Enemies (layer 8) and breakables/cuttables (16) take the hit
+	var q = PhysicsShapeQueryParameters2D.new()
+	var sh = RectangleShape2D.new()
+	sh.size = item_size + Vector2(4, 4)
+	q.shape = sh
+	q.transform = Transform2D(0.0, to)
+	q.collision_mask = 8
+	for hit in space_state.intersect_shape(q, 2):
+		var body = hit.get("collider")
+		if body and body.has_method("take_damage") and not ("is_dead" in body and body.is_dead):
+			body.take_damage(1 + damage_bonus, item_name + " Throw")
+			if thrower and is_instance_valid(thrower) and thrower.has_signal("situation_changed"):
+				thrower.situation_changed.emit("damaged_enemy")
+			_stop_throw(Vector2(-signf(throw_velocity.x) * 30.0, -120.0))
+			return
+	# Terrain stops the throw
+	var rq = PhysicsRayQueryParameters2D.create(from, to)
+	rq.collision_mask = 2
+	var res = space_state.intersect_ray(rq)
+	if not res.is_empty():
+		global_position = res.position - throw_velocity.normalized() * 4.0
+		_stop_throw(Vector2.ZERO)
+		return
+	global_position = to
+
+func _stop_throw(_bounce: Vector2) -> void:
+	is_thrown = false
+	throw_velocity = Vector2.ZERO
+	vertical_velocity = _bounce.y
