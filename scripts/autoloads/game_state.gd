@@ -7,12 +7,13 @@ const UpgradeCatalogClass = preload("res://scripts/upgrades/upgrade_catalog.gd")
 const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
 const HUB_SCENE: String = "res://scenes/levels/hub_village.tscn"
 
-const LEVEL_ORDER: Array[String] = ["forest", "level_2", "level_3"]
+const LEVEL_ORDER: Array[String] = ["forest", "level_2", "level_3", "level_4"]
 
 const LEVEL_SCENES: Dictionary = {
 	"forest": "res://scenes/levels/forest_level.tscn",
 	"level_2": "res://scenes/levels/coast_level.tscn",
 	"level_3": "res://scenes/levels/level_3.tscn",
+	"level_4": "res://scenes/levels/level_4.tscn",
 	"water_climb": "res://scenes/levels/water_climb_room.tscn",
 }
 
@@ -20,12 +21,14 @@ const LEVEL_NAMES: Dictionary = {
 	"forest": "1. Forest",
 	"level_2": "2. Coast",
 	"level_3": "3. Peak",
+	"level_4": "4. Caves",
 }
 
 const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
 	"forest": 5,
 	"level_2": 6,
 	"level_3": 8,
+	"level_4": 6,
 }
 
 ## Target times (seconds) for the third star
@@ -33,6 +36,7 @@ const LEVEL_PAR_TIMES: Dictionary = {
 	"forest": 150.0,
 	"level_2": 210.0,
 	"level_3": 200.0,
+	"level_4": 240.0,
 }
 
 ## id -> [title, description]

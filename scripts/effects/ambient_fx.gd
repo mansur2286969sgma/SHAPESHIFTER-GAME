@@ -56,6 +56,8 @@ func _process(delta: float) -> void:
 				vel = Vector2(sin(_t * 0.8 + ph) * 10.0 - 6.0, 22.0 * s)
 			"spray":
 				vel = Vector2(-12.0 * s, sin(_t + ph) * 4.0)
+			"spores":
+				vel = Vector2(sin(_t * 0.5 + ph) * 5.0, -6.0 * s)
 			_:
 				vel = Vector2(sin(_t * 0.7 + ph) * 8.0, cos(_t * 0.5 + ph * 1.7) * 6.0)
 		# Particles live in world space (so they don't slide with the camera) and wrap around the box
@@ -77,6 +79,11 @@ func _draw() -> void:
 				draw_rect(Rect2(p, Vector2(sz, sz)), c)
 			"spray":
 				draw_rect(Rect2(p, Vector2(1, 1)), Color(0.8, 0.9, 1.0, 0.35))
+			"spores":
+				var a2 := 0.3 + 0.7 * absf(sin(_t * 1.2 + float(q["ph"])))
+				var col := Color(0.4, 0.9, 1.0, a2) if s < 1.0 else Color(0.75, 0.55, 1.0, a2)
+				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(col.r, col.g, col.b, a2 * 0.2))
+				draw_rect(Rect2(p, Vector2(1, 1)), col)
 			_:
 				var a := 0.35 + 0.65 * absf(sin(_t * 1.6 + float(q["ph"])))
 				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(0.85, 1.0, 0.5, a * 0.25))

@@ -207,6 +207,7 @@ TRACKS = {
     "forest_exploration": dict(seed=7, bpm=100, key="D", scale="dorian", prog=[0, 5, 2, 6], arp=2, drums="light", bass=[0, 6, 8, 14], pentatonic=True, echo=True, lead_tone=0.3, bars=16),
     "coast_exploration": dict(seed=21, bpm=108, key="A", scale="mixolydian", prog=[0, 6, 3, 0, 0, 6, 3, 4], arp=4, drums="full", swing=0.33, bass=[0, 3, 8, 11], pentatonic=True, bars=16),
     "peak_exploration": dict(seed=42, bpm=96, key="E", scale="minor", prog=[0, 3, 5, 4], arp=2, pad=True, drums="light", pentatonic=True, echo=True, lead_tone=0.22, duty=0.25, bars=16),
+    "caves_exploration": dict(seed=64, bpm=88, key="B", scale="minor", prog=[0, 5, 3, 4, 0, 5, 6, 4], arp=4, pad=True, drums="light", pentatonic=True, echo=True, lead_tone=0.2, duty=0.125, bars=16),
     "combat": dict(seed=99, bpm=140, key="C", scale="minor", prog=[0, 5, 6, 0, 0, 5, 3, 4], arp=2, drums="drive", bass=[0, 2, 4, 6, 8, 10, 12, 14], octave_bass=True, lead_oct=1, duty=0.5, lead_gain=0.12, bars=16),
     "level_complete": dict(seed=5, bpm=112, key="C", scale="major", prog=[0, 3, 4, 0], arp=2, pad=True, drums="light", pentatonic=True, echo=True, duty=0.25, bars=8),
 }

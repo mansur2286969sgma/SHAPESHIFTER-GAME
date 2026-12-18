@@ -306,6 +306,32 @@ def small_props():
     save(outline(img), "assets/sprites/objects/underwater_gate.png")
 
 
+def dirt_block():
+    # 4 variants of a 24x24 soft dirt block side by side (96x24)
+    img = Image.new("RGBA", (96, 24), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rnd = random.Random(31)
+    for v in range(4):
+        ox = v * 24
+        d.rectangle([ox, 0, ox + 23, 23], fill=C(112, 76, 50))
+        d.rectangle([ox, 0, ox + 23, 1], fill=C(138, 98, 66))
+        d.rectangle([ox, 22, ox + 23, 23], fill=C(84, 56, 36))
+        d.line([ox, 0, ox, 23], fill=C(96, 64, 42))
+        for _ in range(7):
+            x, y = ox + rnd.randrange(2, 21), rnd.randrange(3, 21)
+            d.rectangle([x, y, x + 1, y], fill=C(140, 102, 70))
+            d.point((x + 1, y + 1), fill=C(78, 50, 32))
+        if v == 1:
+            d.ellipse([ox + 14, 12, ox + 19, 16], fill=C(140, 140, 150))   # pebble
+        if v == 3:
+            d.line([ox + 4, 6, ox + 9, 9], fill=C(200, 170, 140))         # root
+            d.line([ox + 9, 9, ox + 12, 8], fill=C(200, 170, 140))
+    save(img, "assets/sprites/objects/dirt_block.png")
+    ts = Image.new("RGBA", (64, 64), C(52, 44, 60))
+    ImageDraw.Draw(ts).rectangle([0, 0, 63, 13], fill=C(54, 120, 86))
+    save(ts, "assets/sprites/tilesets/caves_tileset.png")
+
+
 def mushroom_and_platform():
     # Bounce mushroom (28x20)
     img, d = new(28, 20)
@@ -462,5 +488,6 @@ if __name__ == "__main__":
     breakable_wall(); climbable_wall(); gate_door(); cuttables(); water()
     collectible(); checkpoint(); goal_flag(); heavy_box(); hint_sign(); hub_board(); hub_house(); doors(); small_props()
     mushroom_and_platform()
+    dirt_block()
     creatures()
     print("objects v2 ->", ROOT)

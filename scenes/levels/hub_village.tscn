@@ -151,6 +151,11 @@ position = Vector2(940, 298)
 level_id = "level_3"
 door_title = "3. Peak"
 
+[node name="Door_Level4" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(1060, 298)
+level_id = "level_4"
+door_title = "4. Caves"
+
 [node name="Door_WaterClimb" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(-240, 298)
 level_id = "water_climb"

@@ -10,8 +10,9 @@ const FoxFormClass = preload("res://scripts/forms/fox_form.gd")
 const BirdFormClass = preload("res://scripts/forms/bird_form.gd")
 const FishFormClass = preload("res://scripts/forms/fish_form.gd")
 const TigerFormClass = preload("res://scripts/forms/tiger_form.gd")
+const MoleFormClass = preload("res://scripts/forms/mole_form.gd")
 
-const FORM_ORDER: Array[String] = ["human", "bear", "fox", "bird", "fish", "tiger"]
+const FORM_ORDER: Array[String] = ["human", "bear", "fox", "bird", "fish", "tiger", "mole"]
 
 static func create_all_forms() -> Dictionary:
 	return {
@@ -21,4 +22,5 @@ static func create_all_forms() -> Dictionary:
 		"bird": BirdFormClass.new(),
 		"fish": FishFormClass.new(),
 		"tiger": TigerFormClass.new(),
+		"mole": MoleFormClass.new(),
 	}

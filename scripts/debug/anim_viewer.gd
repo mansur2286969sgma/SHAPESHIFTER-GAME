@@ -35,7 +35,7 @@ func _ready() -> void:
 func _build_entries() -> void:
 	entries.clear()
 	var forms: Dictionary = FormRegistryClass.create_all_forms()
-	var form_order: Array[String] = ["human", "bear", "fox", "bird", "fish", "tiger"]
+	var form_order: Array[String] = ["human", "bear", "fox", "bird", "fish", "tiger", "mole"]
 	for fid in form_order:
 		var form_res = forms.get(fid)
 		if form_res:

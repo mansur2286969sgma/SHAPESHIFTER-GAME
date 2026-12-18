@@ -491,12 +491,64 @@ def tiger(anim, i, n):
     return img
 
 
+# ---------------------------------------------------------------- MOLE (28x18)
+def mole(anim, i, n):
+    img = Image.new("RGBA", (28, 18), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    t = phase(i, n)
+    fur, fur_dk, fur_hi, pink, claw = C(92, 72, 70), C(64, 48, 48), C(124, 100, 96), C(244, 160, 170), C(240, 232, 214)
+    bob, s, dig = 0, 0.0, 0
+    if anim == "idle":
+        bob = 1 if i in (1, 2) else 0
+    elif anim == "run":
+        s = math.sin(t * math.tau)
+        bob = 1 if i % 3 == 0 else 0
+    elif anim == "jump":
+        bob = -1
+    elif anim == "land":
+        bob = [2, 1, 1, 0][i]
+    elif anim in ("attack", "dig"):
+        dig = [0, 2, 3, 1][i % 4]
+    by = 5 + bob
+    # feet
+    for x, ph in ((7, 0.0), (17, 0.5)):
+        sw = int(round(math.sin((t + ph) * math.tau) * 2)) if anim == "run" else 0
+        d.ellipse([x + sw, 14, x + sw + 4, 17], fill=pink)
+    # body (round, velvety)
+    d.ellipse([2, by, 22, by + 12], fill=fur)
+    d.ellipse([5, by + 1, 17, by + 5], fill=fur_hi)
+    d.line([4, by + 10, 18, by + 10], fill=fur_dk)
+    # big digging hands
+    hx = 19 + dig
+    d.ellipse([hx, by + 5 - (dig > 1), hx + 6, by + 11], fill=pink)
+    for k in range(3):
+        d.point((hx + 6, by + 6 + k * 2 - (dig > 1)), fill=claw)
+    # snout + nose
+    d.polygon([(20, by + 2), (26, by + 4), (20, by + 7)], fill=fur)
+    d.ellipse([24, by + 2, 27, by + 5], fill=pink)
+    # tiny eye (squint) + glasses-free mole look
+    d.line([17, by + 3, 18, by + 3], fill=OUT)
+    img = outline(img)
+    if anim == "dig":
+        dd = ImageDraw.Draw(img)
+        for k in range(3):
+            x = 25 + ((i + k) % 3)
+            y = 8 + ((i * 2 + k * 3) % 8)
+            dd.point((x, y), fill=C(150, 110, 70))
+    if anim == "hurt":
+        img = tint(img, (255, 90, 90), 0.45 if i < 2 else 0.2)
+    if anim == "transform_intro":
+        img = sparkles(img, i, n)
+    return img
+
+
 SPECS = {
     "human": (human, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6}),
     "bear": (bear, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "smash": 5, "push": 4, "transform_intro": 6}),
     "fox": (fox, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dash": 4, "transform_intro": 6}),
     "bird": (bird, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "fly": 6, "dive": 4, "transform_intro": 6}),
     "fish": (fish, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "swim": 6, "flop": 4, "transform_intro": 6}),
+    "mole": (mole, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dig": 4, "transform_intro": 6}),
     "tiger": (tiger, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "climb": 4, "cut": 4, "transform_intro": 6}),
 }
 

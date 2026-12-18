@@ -233,6 +233,42 @@ def peak(style):
     return sky, far, mid
 
 
+# ---------------------------------------------------------------- CAVES
+def caves(style):
+    sky = gradient((14, 10, 20), (30, 22, 40))
+    d = ImageDraw.Draw(sky)
+    rnd = random.Random(17)
+    for _ in range(30):  # glowing specks in the dark
+        x, y = rnd.randrange(SKY_W), rnd.randrange(SKY_H)
+        d.point((x, y), fill=(90, 200, 220, 255) if rnd.random() < 0.5 else (170, 120, 220, 255))
+    far = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    def far_fn(d, o):
+        # stalactites from the top + rock columns
+        for i in range(8):
+            x = o + 10 + i * 40
+            h = 30 + (i * 17) % 40
+            d.polygon([(x - 10, 0), (x + 10, 0), (x, h)], fill=(36, 28, 46, 255))
+        for cx in (60, 200):
+            d.rectangle([o + cx - 14, 0, o + cx + 14, H], fill=(32, 26, 42, 255))
+        d.rectangle([o, 190, o + W, H], fill=(30, 24, 40, 255))
+    tile_wrap(far, far_fn)
+    mid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    def mid_fn(d, o):
+        poly_fill(d, [(x + o, y) for x, y in ridge(19, 200, 10, 40, 0.5)], (44, 36, 56, 255))
+        for i, x in enumerate([30, 120, 210, 280]):
+            # glowing crystal clusters
+            col = (80, 210, 230, 255) if i % 2 == 0 else (180, 120, 240, 255)
+            base = 202
+            for k, (dx, h) in enumerate([(-5, 14), (0, 22), (6, 12)]):
+                d.polygon([(o + x + dx - 3, base), (o + x + dx, base - h), (o + x + dx + 3, base)], fill=col)
+                d.line([o + x + dx, base - h + 2, o + x + dx, base - 2], fill=(240, 255, 255, 255))
+        for i in range(6):
+            x = o + 25 + i * 55
+            d.polygon([(x - 7, 0), (x + 7, 0), (x, 22 + (i * 11) % 18)], fill=(48, 40, 62, 255))
+    tile_wrap(mid, mid_fn)
+    return sky, far, mid
+
+
 # ---------------------------------------------------------------- TERRAIN (32x32, top 7 rows = cap)
 def terrain(style):
     rnd = random.Random(21)
@@ -242,12 +278,14 @@ def terrain(style):
             "terrain_forest": ((96, 200, 80), (150, 230, 110), (150, 96, 58), (120, 74, 44), (176, 120, 78)),
             "terrain_coast": ((246, 214, 140), (255, 236, 180), (226, 186, 120), (200, 160, 100), (240, 206, 150)),
             "terrain_peak": ((244, 248, 255), (255, 255, 255), (120, 128, 150), (96, 102, 124), (150, 158, 180)),
+            "terrain_caves": ((90, 170, 120), (130, 210, 150), (80, 70, 92), (60, 52, 70), (104, 94, 118)),
         }
     else:
         specs = {
             "terrain_forest": ((40, 150, 80), (70, 190, 100), (78, 46, 30), (58, 34, 22), (100, 62, 40)),
             "terrain_coast": ((214, 170, 60), (240, 200, 90), (58, 64, 78), (44, 48, 60), (80, 88, 104)),
             "terrain_peak": ((214, 222, 240), (245, 248, 255), (62, 66, 84), (48, 52, 68), (86, 92, 112)),
+            "terrain_caves": ((54, 120, 86), (84, 170, 116), (52, 44, 60), (38, 32, 46), (72, 62, 84)),
         }
     for name, (top, top_hi, body, body_dk, body_hi) in specs.items():
         img = Image.new("RGBA", (32, 32), body + (255,))
@@ -270,7 +308,7 @@ def terrain(style):
 def main():
     style = sys.argv[1] if len(sys.argv) > 1 else "clean"
     root = sys.argv[2] if len(sys.argv) > 2 else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    for name, fn in [("forest", forest), ("coast", coast), ("peak", peak)]:
+    for name, fn in [("forest", forest), ("coast", coast), ("peak", peak), ("caves", caves)]:
         layers = fn(style)
         out = os.path.join(root, "assets", "backgrounds", name)
         os.makedirs(out, exist_ok=True)

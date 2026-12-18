@@ -123,6 +123,9 @@ var _cam_look: float = 0.0
 var _ghost_timer: float = 0.0
 var _sprite_squash: Vector2 = Vector2.ONE
 var _stomp_grace: float = 0.0
+var _dig_timer: float = 0.0
+var _dig_target: Node = null
+var is_digging: bool = false
 
 # Bird flight & dive state
 var in_no_fly_zone: bool = false
@@ -438,6 +441,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Physics move
 	move_and_slide()
+	_process_mole_digging(delta)
 	
 	# Landing & run-start detection for animation, dust particles & squash/stretch
 	if is_on_floor() and not _was_on_floor:
@@ -834,6 +838,8 @@ func _update_animation(delta: float) -> void:
 		target_anim = "climb"
 	elif _anim_attack_timer > 0.0:
 		target_anim = _anim_attack_name
+	elif is_digging:
+		target_anim = "dig"
 	elif _anim_hurt_timer > 0.0:
 		target_anim = "hurt"
 	elif _anim_land_timer > 0.0:
@@ -1275,6 +1281,9 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	
 	if body.has_method("try_break"):
 		var can_break = (current_form != null and current_form.form_id == "bear")
+		# Mole with "Rock Claws" also cracks ordinary breakable walls (not steel ones)
+		if current_form != null and current_form.form_id == "mole" and _has_upg("mole_rock_claws") and not ("requires_heavy_smash" in body and body.requires_heavy_smash):
+			can_break = true
 		if can_break and "requires_heavy_smash" in body and body.requires_heavy_smash and not _has_upg("bear_heavy_smash"):
 			can_break = false
 			if body.has_method("show_hint"):
@@ -1551,3 +1560,100 @@ func _spawn_ghost() -> void:
 	var tw = g.create_tween()
 	tw.tween_property(g, "modulate:a", 0.0, 0.22)
 	tw.tween_callback(g.queue_free)
+
+
+## ---------------------------------------------------------------------------
+## Mole digging
+## ---------------------------------------------------------------------------
+
+## Called every physics frame after move_and_slide: pushing into dirt digs it.
+func _process_mole_digging(delta: float) -> void:
+	is_digging = false
+	if current_form == null or current_form.form_id != "mole" or in_deep_water:
+		_dig_timer = 0.0
+		return
+	var input := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down"))
+	if input == Vector2.ZERO:
+		_dig_timer = 0.0
+		return
+	var target: Node = null
+	# Horizontal: wall of dirt in front
+	if input.x != 0.0:
+		target = _diggable_at(global_position + Vector2(signf(input.x) * (current_form.collider_size.x * 0.5 + 4.0), 2.0))
+	# Down: dirt under the feet / Up: dirt above the head (check the middle and both sides)
+	if target == null and input.y != 0.0 and (input.y < 0.0 or is_on_floor()):
+		# Up reaches a bit further: the mole is shorter than a dirt cell, so the cell above may start ~8px higher
+		var yoff: float = (current_form.collider_size.y * 0.5 + (4.0 if input.y > 0.0 else 20.0)) * signf(input.y)
+		for xoff in [0.0, -current_form.collider_size.x * 0.4, current_form.collider_size.x * 0.4]:
+			target = _diggable_at(global_position + Vector2(xoff, yoff))
+			if target:
+				break
+	if target == null:
+		_dig_timer = 0.0
+		return
+	is_digging = true
+	# Burrowing upward: press against the dirt above instead of falling back down
+	if input.y < 0.0 and input.x == 0.0:
+		velocity.y = -60.0
+	if target != _dig_target:
+		_dig_target = target
+		_dig_timer = 0.0
+	_dig_timer += delta
+	var need: float = current_form.dig_time if "dig_time" in current_form else 0.16
+	if _has_upg("mole_fast_dig"):
+		need /= 3.0
+	if _dig_timer >= need:
+		_dig_timer = 0.0
+		# Vertical digging: line the mole up with the dirt column so it fits through the 24px hole
+		if input.x == 0.0 and target is Node2D:
+			var col_x: float = (target as Node2D).global_position.x
+			if absf(col_x - global_position.x) <= 12.5:
+				global_position.x = col_x
+		_dig_cell(target)
+		# Digging down / up: also clear the neighbouring cell under/over the mole,
+		# so it doesn't stay propped up when standing across two blocks
+		if input.x == 0.0 and input.y != 0.0:
+			var yoff: float = (current_form.collider_size.y * 0.5 + (4.0 if input.y > 0.0 else 20.0)) * signf(input.y)
+			for xoff in [-current_form.collider_size.x * 0.4, current_form.collider_size.x * 0.4]:
+				var extra := _diggable_at(global_position + Vector2(xoff, yoff))
+				if extra and extra != target:
+					_dig_cell(extra)
+		# Digging up: give a little hop so the mole can climb through the tunnel it makes
+		if input.y < 0.0:
+			velocity.y = -160.0
+
+func _diggable_at(p: Vector2) -> Node:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.position = p
+	q.collision_mask = 2
+	for hit in get_world_2d().direct_space_state.intersect_point(q, 4):
+		var c = hit.get("collider")
+		if c and c.is_in_group("diggable"):
+			return c
+	return null
+
+func _dig_cell(cell: Node) -> void:
+	if cell and is_instance_valid(cell) and cell.has_method("dig"):
+		cell.dig()
+		GameState.dirt_dug += 1
+		if GameState.dirt_dug >= 10:
+			GameState.unlock_achievement("digger")
+		situation_changed.emit("mole_dig")
+
+## [J] as Mole: dig the block in front (or below with S) right away; with Rock Claws also cracks walls
+func perform_mole_dig() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	attack_cooldown_timer = 0.22
+	_anim_attack_timer = 0.18
+	_anim_attack_name = "attack"
+	var down := Input.is_action_pressed("move_down")
+	var p := global_position + (Vector2(0.0, current_form.collider_size.y * 0.5 + 4.0) if down else Vector2(facing_direction * (current_form.collider_size.x * 0.5 + 4.0), 0.0))
+	var cell := _diggable_at(p)
+	if cell:
+		_dig_cell(cell)
+		return
+	# Claw swipe against enemies / cracked walls
+	_play_sfx("human_punch")
+	var dmg: int = current_form.claw_damage if "claw_damage" in current_form else 1
+	_trigger_attack_hitbox(20.0, current_form.collider_size.y, dmg, "Mole Claws", Color(0.75, 0.6, 0.45, 0.85))

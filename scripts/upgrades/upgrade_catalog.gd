@@ -1,7 +1,7 @@
 class_name UpgradeCatalog
 extends Resource
 
-## Central upgrade catalog (2 upgrades per form, 12 total).
+## Central upgrade catalog (2 upgrades per form, 14 total).
 ## Edit costs, names, or order here without touching gameplay logic.
 
 const UpgradeDataClass = preload("res://scripts/upgrades/upgrade_data.gd")
@@ -18,6 +18,8 @@ const UpgradeDataClass = preload("res://scripts/upgrades/upgrade_data.gd")
 @export var fish_grate_breaker_cost: int = 2
 @export var tiger_strong_claws_cost: int = 3
 @export var tiger_wall_run_cost: int = 2
+@export var mole_fast_dig_cost: int = 1
+@export var mole_rock_claws_cost: int = 2
 
 func get_all_upgrades() -> Array:
 	return [
@@ -33,6 +35,8 @@ func get_all_upgrades() -> Array:
 		_make("fish_grate_breaker", "fish", "Grate Breaker", "Turbo Swim smashes breakable walls & grates.", fish_grate_breaker_cost, "grate_breaker"),
 		_make("tiger_strong_claws", "tiger", "Strong Claws", "Claws [J] +1 damage, cut metal Chains.", tiger_strong_claws_cost, "strong_claws"),
 		_make("tiger_wall_run", "tiger", "Wall Run", "Climb 60% faster, stronger wall-jumps.", tiger_wall_run_cost, "wall_run"),
+		_make("mole_fast_dig", "mole", "Fast Dig", "Dig through dirt three times faster.", mole_fast_dig_cost, "fast_dig"),
+		_make("mole_rock_claws", "mole", "Rock Claws", "Dig [J] also breaks cracked walls.", mole_rock_claws_cost, "rock_claws"),
 	]
 
 func get_upgrade_by_id(uid: String) -> Resource:
