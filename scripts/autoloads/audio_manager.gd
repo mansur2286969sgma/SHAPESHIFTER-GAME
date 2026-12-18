@@ -20,6 +20,7 @@ var _active_music_player: AudioStreamPlayer
 var _current_music_state: String = ""
 var _base_exploration_state: String = "exploration"
 var _base_prefix: String = ""
+var _boss_mode: bool = false
 var _current_prefix: String = ""
 var _combat_timer: float = 0.0
 var _crossfade_tween: Tween = null
@@ -174,6 +175,8 @@ func set_music_state(state: String, level_prefix: String = "") -> void:
 		_crossfade_tween.tween_callback(prev_player.stop)
 
 func notify_combat() -> void:
+	if _boss_mode:
+		return
 	_combat_timer = combat_music_timeout
 	if _current_music_state != "level_complete":
 		set_music_state("combat")
@@ -229,3 +232,13 @@ func _load_audio_file_safe(res_path: String) -> AudioStream:
 	if ResourceLoader.exists(res_path):
 		return load(res_path) as AudioStream
 	return null
+
+
+## Boss fight: hold the boss track until the fight ends
+func set_boss_music(on: bool) -> void:
+	_boss_mode = on
+	if on:
+		_combat_timer = 0.0
+		set_music_state("boss")
+	else:
+		set_music_state(_base_exploration_state, _base_prefix)

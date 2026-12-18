@@ -471,6 +471,92 @@ def frog_frame(i, anim):
     return outline(img)
 
 
+def yeti_frame(i, anim):
+    # Yeti boss (52x60), faces right
+    img, d = new(52, 60)
+    fur, fur_dk, fur_hi, face, horn = C(226, 234, 246), C(170, 186, 210), C(250, 252, 255), C(120, 150, 200), C(200, 190, 170)
+    bob = 0
+    arm = 0       # 0 down, 1 raised, 2 thrown forward
+    lean = 0
+    legs = 0
+    squat = 0
+    if anim == "idle":
+        bob = 1 if i % 2 else 0
+    elif anim == "run":
+        legs = [-3, 0, 3, 0][i % 4]
+        bob = 1 if i % 2 else 0
+        lean = 3
+    elif anim == "windup":
+        squat = 2
+        arm = 1
+        lean = -2
+    elif anim == "throw":
+        arm = 1 if i == 0 else 2
+        lean = 0 if i == 0 else 3
+    elif anim == "jump":
+        arm = 1
+        legs = 2
+    elif anim == "stunned":
+        lean = -1
+        bob = 2
+    oy = bob + squat
+    # legs
+    d.rectangle([14 - legs, 44, 22 - legs, 59], fill=fur_dk)
+    d.rectangle([28 + legs, 44, 36 + legs, 59], fill=fur)
+    d.rectangle([12 - legs, 56, 23 - legs, 59], fill=face)
+    d.rectangle([27 + legs, 56, 38 + legs, 59], fill=face)
+    # back arm
+    if arm == 1:
+        d.line([14 + lean, 22 + oy, 6 + lean, 6 + oy], fill=fur_dk, width=7)
+    else:
+        d.line([14 + lean, 22 + oy, 8 + lean, 40 + oy], fill=fur_dk, width=7)
+    # body (shaggy)
+    d.ellipse([8 + lean, 14 + oy, 44 + lean, 50 + oy], fill=fur)
+    for k in range(5):
+        x = 12 + lean + k * 7
+        d.polygon([(x, 46 + oy), (x + 3, 52 + oy), (x + 6, 46 + oy)], fill=fur)
+    d.ellipse([12 + lean, 16 + oy, 30 + lean, 28 + oy], fill=fur_hi)
+    # head
+    hx, hy = 26 + lean, 2 + oy
+    d.ellipse([hx, hy, hx + 22, hy + 20], fill=fur)
+    d.polygon([(hx + 2, hy + 4), (hx - 2, hy - 2), (hx + 6, hy + 2)], fill=horn)      # horn
+    d.ellipse([hx + 8, hy + 6, hx + 22, hy + 18], fill=face)                            # face
+    eye = OUT if anim != "stunned" else C(255, 230, 90)
+    d.rectangle([hx + 12, hy + 9, hx + 13, hy + 10], fill=eye)
+    d.rectangle([hx + 17, hy + 9, hx + 18, hy + 10], fill=eye)
+    if anim in ("windup", "run", "throw", "jump"):
+        d.rectangle([hx + 13, hy + 14, hx + 20, hy + 16], fill=OUT)                      # roar
+        d.point((hx + 14, hy + 14), fill=C(255, 255, 255))
+        d.point((hx + 19, hy + 14), fill=C(255, 255, 255))
+    else:
+        d.line([hx + 14, hy + 15, hx + 19, hy + 15], fill=OUT)
+    if anim == "stunned":
+        for k in range(3):
+            ang = (i * 0.9 + k * 2.1)
+            sx, sy = int(hx + 11 + math.cos(ang) * 12), int(hy - 2 + math.sin(ang) * 4)
+            d.point((sx, sy), fill=C(255, 230, 90))
+            d.point((sx + 1, sy), fill=C(255, 230, 90))
+    # front arm
+    if arm == 1:
+        d.line([34 + lean, 22 + oy, 40 + lean, 4 + oy], fill=fur, width=8)
+        d.ellipse([36 + lean, 0 + oy, 46 + lean, 8 + oy], fill=fur_hi)
+    elif arm == 2:
+        d.line([34 + lean, 24 + oy, 50, 22 + oy], fill=fur, width=8)
+    else:
+        d.line([34 + lean, 24 + oy, 40 + lean, 42 + oy], fill=fur, width=8)
+        d.ellipse([36 + lean, 38 + oy, 45 + lean, 46 + oy], fill=fur_hi)
+    return outline(img)
+
+
+def snowball():
+    img, d = new(14, 14)
+    d.ellipse([1, 1, 12, 12], fill=C(230, 240, 255))
+    d.ellipse([3, 3, 8, 7], fill=C(255, 255, 255))
+    d.point((9, 9), fill=C(180, 200, 230))
+    d.point((5, 10), fill=C(180, 200, 230))
+    save(outline(img), "assets/sprites/enemies/yeti/snowball.png")
+
+
 def creatures():
     for anim, nf in [("idle", 4), ("run", 4), ("hurt", 3)]:
         save(sheet([beetle_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/patrol_enemy/%s.png" % anim)
@@ -480,6 +566,9 @@ def creatures():
         save(sheet([dummy_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/dummy_target/%s.png" % anim)
     for anim, nf in [("idle", 2), ("jump", 2), ("hurt", 3)]:
         save(sheet([frog_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/frog/%s.png" % anim)
+    for anim, nf in [("idle", 2), ("run", 4), ("windup", 2), ("throw", 2), ("jump", 2), ("stunned", 4)]:
+        save(sheet([yeti_frame(i, anim) for i in range(nf)]), "assets/sprites/enemies/yeti/%s.png" % anim)
+    snowball()
     for kind in ("villager", "upgrade_keeper"):
         save(sheet([npc_frame(i, kind) for i in range(4)]), "assets/sprites/npcs/%s/idle.png" % kind)
 

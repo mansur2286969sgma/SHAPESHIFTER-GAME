@@ -574,3 +574,52 @@ func show_controls_tutorial() -> void:
 	tw.tween_interval(9.0)
 	tw.tween_property(panel, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(panel.queue_free)
+
+
+## ---------------------------------------------------------------------------
+## Boss health bar
+## ---------------------------------------------------------------------------
+var _boss_bar: ProgressBar = null
+var _boss_label: Label = null
+
+func show_boss_bar(boss_name: String, max_hp: int) -> void:
+	if _boss_bar == null:
+		_boss_label = Label.new()
+		_boss_label.add_theme_font_size_override("font_size", 8)
+		_boss_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+		_boss_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.1))
+		_boss_label.add_theme_constant_override("outline_size", 3)
+		_boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_boss_label.position = Vector2(140, 240)
+		_boss_label.size = Vector2(200, 10)
+		add_child(_boss_label)
+		_boss_bar = ProgressBar.new()
+		_boss_bar.show_percentage = false
+		_boss_bar.position = Vector2(140, 252)
+		_boss_bar.size = Vector2(200, 7)
+		var fg := StyleBoxFlat.new()
+		fg.bg_color = Color(0.55, 0.8, 1.0)
+		fg.set_corner_radius_all(2)
+		_boss_bar.add_theme_stylebox_override("fill", fg)
+		var bg := StyleBoxFlat.new()
+		bg.bg_color = Color(0.06, 0.07, 0.12, 0.9)
+		bg.set_border_width_all(1)
+		bg.border_color = Color(0.3, 0.35, 0.5)
+		bg.set_corner_radius_all(2)
+		_boss_bar.add_theme_stylebox_override("background", bg)
+		add_child(_boss_bar)
+	_boss_label.text = boss_name
+	_boss_bar.max_value = max_hp
+	_boss_bar.value = max_hp
+	_boss_label.visible = true
+	_boss_bar.visible = true
+
+func update_boss_bar(hp: int, max_hp: int) -> void:
+	if _boss_bar:
+		_boss_bar.max_value = max_hp
+		create_tween().tween_property(_boss_bar, "value", float(hp), 0.2)
+
+func hide_boss_bar() -> void:
+	if _boss_bar:
+		_boss_bar.visible = false
+		_boss_label.visible = false

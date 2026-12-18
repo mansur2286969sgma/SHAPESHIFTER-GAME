@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3]
+[gd_scene load_steps=48 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/peak_level.gd" id="1_peak"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/flight_landing_zone.tscn" id="18_flz"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="19_goal"]
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="20_frog"]
+[ext_resource type="PackedScene" path="res://scenes/objects/yeti_boss.tscn" id="21_yeti"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="22_arena"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_LeftBound"]
 size = Vector2(40, 1000)
@@ -85,7 +87,7 @@ size = Vector2(120, 20)
 size = Vector2(120, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_Summit"]
-size = Vector2(620, 80)
+size = Vector2(1320, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_BoxStopper"]
 size = Vector2(16, 16)
@@ -101,7 +103,7 @@ script = ExtResource("1_peak")
 fall_death_y = 720.0
 camera_limit_left = -340
 camera_limit_top = -520
-camera_limit_right = 4940
+camera_limit_right = 5640
 camera_limit_bottom = 660
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
@@ -456,7 +458,7 @@ offset_bottom = 10
 color = Color(0.3, 0.32, 0.4, 1)
 
 [node name="Summit" type="StaticBody2D" parent="Terrain"]
-position = Vector2(4590, -40)
+position = Vector2(4940, -40)
 collision_layer = 2
 collision_mask = 5
 
@@ -464,9 +466,9 @@ collision_mask = 5
 shape = SubResource("RectangleShape2D_Summit")
 
 [node name="ColorRect" type="ColorRect" parent="Terrain/Summit"]
-offset_left = -310
+offset_left = -660
 offset_top = -40
-offset_right = 310
+offset_right = 660
 offset_bottom = 40
 color = Color(0.3, 0.32, 0.4, 1)
 
@@ -501,7 +503,7 @@ offset_bottom = 10
 color = Color(0.3, 0.32, 0.4, 1)
 
 [node name="RightBound" type="StaticBody2D" parent="Terrain"]
-position = Vector2(4920, -100)
+position = Vector2(5620, -100)
 collision_layer = 2
 collision_mask = 5
 
@@ -538,6 +540,9 @@ position = Vector2(3080, 196)
 
 [node name="CP_Summit" parent="Checkpoints" instance=ExtResource("4_cp")]
 position = Vector2(4330, -104)
+
+[node name="CP_Arena" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(4870, -104)
 
 [node name="Hints" type="Node2D" parent="."]
 
@@ -708,7 +713,25 @@ position = Vector2(3980, -10)
 position = Vector2(4750, -204)
 
 [node name="GoalFlag" parent="." instance=ExtResource("19_goal")]
-position = Vector2(4860, -112)
+position = Vector2(5560, -112)
+
+[node name="Yeti" parent="." instance=ExtResource("21_yeti")]
+position = Vector2(5380, -108)
+arena_left = 4940.0
+arena_right = 5590.0
+
+[node name="BossArena" type="Area2D" parent="."]
+position = Vector2(4975, -160)
+script = ExtResource("22_arena")
+boss_path = NodePath("../Yeti")
+goal_path = NodePath("../GoalFlag")
+gate_x = 4925.0
+gate_top = -400.0
+gate_bottom = -80.0
+
+[node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(4840, -100)
+hint_text = "The YETI guards the summit!\nIts ice armor only breaks under a BEAR SMASH.\nThen hit it with anything (Bird dive hits hard)."
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(-150, 316)
