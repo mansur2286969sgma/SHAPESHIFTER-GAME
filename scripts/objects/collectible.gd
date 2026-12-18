@@ -52,3 +52,15 @@ func _on_body_entered(body: Node2D) -> void:
 		tween.tween_property(self, "scale", Vector2(1.5, 1.5), 0.15)
 		tween.parallel().tween_property(self, "modulate:a", 0.0, 0.2)
 		tween.tween_callback(queue_free)
+
+## Sharp Eye: a quick sparkle pulse that helps spot hidden collectibles
+func reveal_shimmer() -> void:
+	if is_collected or has_meta("_shimmering"):
+		return
+	set_meta("_shimmering", true)
+	var tw = create_tween()
+	tw.tween_property(self, "scale", Vector2(1.35, 1.35), 0.15)
+	tw.parallel().tween_property(self, "modulate", Color(1.8, 1.8, 1.2), 0.15)
+	tw.tween_property(self, "scale", Vector2.ONE, 0.3)
+	tw.parallel().tween_property(self, "modulate", Color.WHITE, 0.3)
+	tw.tween_callback(func(): remove_meta("_shimmering"))

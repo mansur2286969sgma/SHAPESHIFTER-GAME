@@ -16,6 +16,8 @@ signal defeated(enemy: Node2D)
 @export var enemy_color: Color = Color(0.85, 0.22, 0.38)
 @export var gravity: float = 1200.0
 @export var combat_detection_range: float = 220.0
+## Damage dealt to the player on touch (0 = harmless)
+@export var contact_damage: int = 1
 
 var current_health: int = 4
 var start_x: float = 0.0
@@ -104,6 +106,7 @@ func _physics_process(delta: float) -> void:
 	var players = get_tree().get_nodes_in_group("player")
 	if not players.is_empty() and is_instance_valid(players[0]):
 		var p: Node2D = players[0]
+		_check_contact_damage(p)
 		if global_position.distance_to(p.global_position) <= combat_detection_range:
 			var am = get_node_or_null("/root/AudioManager")
 			if am and am.has_method("notify_combat"):
@@ -157,3 +160,16 @@ func _die() -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.25)
 	tween.tween_callback(queue_free)
+
+## Touching the enemy hurts the player (the player handles i-frames, dash/dive immunity and knockback)
+func _check_contact_damage(p: Node2D) -> void:
+	if contact_damage <= 0 or not p.has_method("take_enemy_hit") or not ("current_form" in p) or p.current_form == null:
+		return
+	var p_half: Vector2 = p.current_form.collider_size * 0.5
+	var e_half: Vector2 = enemy_size * 0.5
+	var d: Vector2 = (p.global_position - global_position).abs()
+	if d.x < p_half.x + e_half.x - 2.0 and d.y < p_half.y + e_half.y - 2.0:
+		if p.take_enemy_hit(contact_damage, global_position, "Enemy"):
+			# Turn around after a hit so the enemy doesn't chase-pin the player
+			direction = signf(global_position.x - p.global_position.x) if global_position.x != p.global_position.x else -direction
+			_update_ledge_ray()

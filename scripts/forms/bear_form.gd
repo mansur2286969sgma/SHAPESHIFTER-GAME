@@ -6,8 +6,8 @@ extends "res://scripts/forms/base_form.gd"
 
 @export_group("Bear Combat")
 @export var smash_damage: int = 3
-@export var smash_reach: float = 34.0
-@export var smash_cooldown: float = 0.5
+@export var smash_reach: float = 36.0
+@export var smash_cooldown: float = 0.45
 
 func _init() -> void:
 	form_id = "bear"

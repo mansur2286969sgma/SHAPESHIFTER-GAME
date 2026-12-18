@@ -31,6 +31,7 @@ var newly_collected_ids: Array = []
 @onready var goal_flag: Area2D = get_node_or_null("GoalFlag")
 
 func _ready() -> void:
+	GameState.current_level_id = level_id
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("exploration", "forest")

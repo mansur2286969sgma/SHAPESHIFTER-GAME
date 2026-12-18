@@ -52,13 +52,22 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	
 	var horiz = Input.get_axis("move_left", "move_right")
 	var vert = Input.get_axis("move_up", "move_down")
+	var wall_run: bool = player.has_method("_has_upg") and player._has_upg("tiger_wall_run")
 	
-	# Cling when holding toward the wall, or stay clinging if moving up/down
+	# Cling when holding toward the wall, or stay clinging if moving up/down.
+	# On the ground the tiger only grabs the wall when pressing UP, so a normal jump
+	# next to a wall is still a normal jump (not a wall-jump away from it).
 	if not player.is_climbing:
-		if signf(horiz) == float(wall_dir):
+		var on_ground: bool = player.is_on_floor()
+		if signf(horiz) == float(wall_dir) and (not on_ground or vert < 0.0):
+			player.is_climbing = true
+		elif on_ground and vert < 0.0:
 			player.is_climbing = true
 		else:
 			return false
+	elif player.is_on_floor() and vert > 0.0:
+		player.is_climbing = false
+		return false
 	
 	# Release cling if holding away from the wall
 	if horiz != 0.0 and signf(horiz) != float(wall_dir):
@@ -68,13 +77,15 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	player.facing_direction = float(wall_dir)
 	player.update_facing_visuals()
 	player.velocity.x = 0.0
-	player.velocity.y = move_toward(player.velocity.y, vert * climb_speed, 1600.0 * delta)
+	var speed: float = climb_speed * (1.6 if wall_run else 1.0)
+	player.velocity.y = move_toward(player.velocity.y, vert * speed, 1600.0 * delta)
 	
 	# Wall jump away from wall
 	if Input.is_action_just_pressed("jump"):
 		player.is_climbing = false
 		player.climb_detach_timer = 0.16
-		player.velocity = Vector2(-float(wall_dir) * wall_jump_velocity.x, wall_jump_velocity.y)
+		var wj: Vector2 = wall_jump_velocity * (Vector2(1.1, 1.15) if wall_run else Vector2.ONE)
+		player.velocity = Vector2(-float(wall_dir) * wj.x, wj.y)
 		player.facing_direction = -float(wall_dir)
 		player.update_facing_visuals()
 	

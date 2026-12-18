@@ -12,6 +12,8 @@ const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 @export var gravity: float = 1200.0
 @export var push_threshold_for_refund: float = 24.0
 @export var is_hanging: bool = false
+## Extra-heavy crate: the Bear needs the "Strong Push" upgrade to move it
+@export var extra_heavy: bool = false
 
 var push_anchor_x: float = 0.0
 var is_being_pushed: bool = false
@@ -24,6 +26,8 @@ var last_pusher: Node2D = null
 
 func _ready() -> void:
 	push_anchor_x = global_position.x
+	if extra_heavy:
+		box_color = box_color.darkened(0.3)
 	if color_rect:
 		color_rect.color = box_color
 		color_rect.size = box_size
@@ -68,8 +72,9 @@ func release_from_rope() -> void:
 
 ## Called by Player when pushing horizontally against this box.
 func try_push(push_dir: float, push_force: float, pusher: Node2D) -> bool:
-	if push_force < 150.0:
-		_show_heavy_hint()
+	var needed: float = 300.0 if extra_heavy else 150.0
+	if push_force < needed:
+		_show_heavy_hint("Too heavy! (Need Strong Push)" if (extra_heavy and push_force >= 150.0) else "Heavy! (Need Bear)")
 		return false
 	
 	is_being_pushed = true
@@ -77,10 +82,10 @@ func try_push(push_dir: float, push_force: float, pusher: Node2D) -> bool:
 	velocity.x = push_dir * (push_force * 0.45)
 	return true
 
-func _show_heavy_hint() -> void:
+func _show_heavy_hint(text: String = "Heavy! (Need Bear)") -> void:
 	if not hint_label or hint_label.visible:
 		return
-	hint_label.text = "Heavy! (Need Bear)"
+	hint_label.text = text
 	hint_label.visible = true
 	hint_label.modulate.a = 1.0
 	var tween = create_tween()

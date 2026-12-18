@@ -173,4 +173,54 @@ static func skin_terrain_platforms(terrain_node: Node2D, tile_object_name: Strin
 		for ch in body.get_children():
 			if ch is ColorRect:
 				fallbacks.append(ch)
-		apply_object_sprite(body, tile_object_name, fallbacks, rect_size, true)
+		_apply_terrain_skin(body, tile_object_name, fallbacks, rect_size)
+
+## Grass/sand cap on top only, plain fill below. (Tiling the whole 32x32 tile made tall
+## walls look striped because the grass row repeated every 32 px.)
+const TERRAIN_CAP_ROWS: int = 7
+
+static func _apply_terrain_skin(body: Node2D, tile_object_name: String, fallbacks: Array, rect_size: Vector2) -> void:
+	var path = "res://assets/sprites/objects/%s.png" % tile_object_name
+	var cap_key = path + "#cap"
+	var fill_key = path + "#fill"
+	if not _texture_cache.has(cap_key):
+		var tex = load_texture_safe(path)
+		if tex == null:
+			return
+		var img: Image = tex.get_image()
+		if img == null or img.get_height() <= TERRAIN_CAP_ROWS:
+			apply_object_sprite(body, tile_object_name, fallbacks, rect_size, true)
+			return
+		var w = img.get_width()
+		var h = img.get_height()
+		_texture_cache[cap_key] = ImageTexture.create_from_image(img.get_region(Rect2i(0, 0, w, TERRAIN_CAP_ROWS)))
+		_texture_cache[fill_key] = ImageTexture.create_from_image(img.get_region(Rect2i(0, TERRAIN_CAP_ROWS, w, h - TERRAIN_CAP_ROWS)))
+	var cap_tex: Texture2D = _texture_cache[cap_key]
+	var fill_tex: Texture2D = _texture_cache[fill_key]
+	var cap_h: float = minf(float(TERRAIN_CAP_ROWS), rect_size.y)
+	
+	var fill = Sprite2D.new()
+	fill.name = "AutoSprite2D"
+	fill.texture = fill_tex
+	fill.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	fill.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	fill.centered = false
+	fill.region_enabled = true
+	fill.position = Vector2(-rect_size.x / 2.0, -rect_size.y / 2.0 + cap_h)
+	fill.region_rect = Rect2(Vector2.ZERO, Vector2(rect_size.x, maxf(0.0, rect_size.y - cap_h)))
+	body.add_child(fill)
+	
+	var cap = Sprite2D.new()
+	cap.name = "AutoCapSprite2D"
+	cap.texture = cap_tex
+	cap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cap.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	cap.centered = false
+	cap.region_enabled = true
+	cap.position = Vector2(-rect_size.x / 2.0, -rect_size.y / 2.0)
+	cap.region_rect = Rect2(Vector2.ZERO, Vector2(rect_size.x, cap_h))
+	body.add_child(cap)
+	
+	for fn in fallbacks:
+		if fn != null and is_instance_valid(fn) and "visible" in fn:
+			fn.visible = false

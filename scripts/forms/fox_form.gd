@@ -5,9 +5,10 @@ extends "res://scripts/forms/base_form.gd"
 ## Fast and agile, small low-profile collider, horizontal dash (K).
 
 @export_group("Fox Dash")
-@export var dash_speed: float = 650.0
-@export var dash_duration: float = 0.28
-@export var dash_cooldown: float = 0.6
+@export var dash_speed: float = 680.0
+@export var dash_duration: float = 0.34
+@export var dash_cooldown: float = 0.55
+@export var dash_damage: int = 1 ## only with the "Dash Strike" upgrade
 @export var bite_damage: int = 1
 
 func _init() -> void:
