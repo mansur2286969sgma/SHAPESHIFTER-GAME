@@ -42,6 +42,8 @@ func _physics_process(_delta: float) -> void:
 		respawn_player()
 
 func respawn_player() -> void:
+	GameState.level_deaths += 1
+	get_tree().call_group("hud", "flash_death")
 	if player:
 		if player.has_method("respawn_at"):
 			player.respawn_at(current_checkpoint_pos)

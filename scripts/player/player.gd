@@ -1487,11 +1487,12 @@ func _try_stomp(enemy: Node) -> bool:
 	if enemy.has_method("take_damage"):
 		enemy.take_damage(dmg, "Stomp")
 	stomp_count += 1
+	GameState.unlock_achievement("first_stomp")
 	velocity.y = -460.0 if Input.is_action_pressed("jump") else -320.0
 	coyote_timer = 0.0
 	_stomp_grace = 0.2
 	_sprite_squash = Vector2(1.3, 0.75)
-	_play_sfx("attack_hit")
+	_play_sfx("stomp")
 	trigger_screen_shake(screen_shake_intensity * 0.4, 0.1)
 	if get_parent():
 		ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), 8, Color(1.0, 0.95, 0.6), Color.WHITE, 40.0, 110.0, 0.25, 2, 200.0, Vector2.UP, 160.0)
@@ -1509,7 +1510,9 @@ func collect_spark(amount: float) -> void:
 	stamina_changed.emit(current_stamina, max_stamina)
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("play_sfx_pitch"):
-		am.play_sfx_pitch("collect", 1.0 + minf(float(spark_streak - 1), 10.0) * 0.06, -6.0)
+		am.play_sfx_pitch("spark", 1.0 + minf(float(spark_streak - 1), 10.0) * 0.06, -4.0)
+	if spark_streak >= 10:
+		GameState.unlock_achievement("spark_chain")
 	spark_collected.emit(spark_streak)
 
 func _update_juice(delta: float) -> void:

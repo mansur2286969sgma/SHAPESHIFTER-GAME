@@ -77,6 +77,10 @@ func _physics_process(delta: float) -> void:
 			if _dir == 0.0:
 				_dir = 1.0
 			velocity = Vector2(_dir * hop_velocity.x, hop_velocity.y)
+			if p and global_position.distance_to(p.global_position) < 260.0:
+				var am = get_node_or_null("/root/AudioManager")
+				if am and am.has_method("play_sfx_pitch"):
+					am.play_sfx_pitch("frog_hop", randf_range(0.9, 1.15), -8.0)
 	move_and_slide()
 	if is_on_wall():
 		_dir = -_dir
@@ -124,7 +128,7 @@ func _die() -> void:
 		ParticleBurstClass.spawn_at(get_parent(), global_position, 12, Color(0.35, 0.75, 0.35), Color(0.85, 1.0, 0.6), 50.0, 140.0, 0.4, 3, 260.0)
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("play_sfx"):
-		am.play_sfx("bear_smash", 0.1)
+		am.play_sfx("enemy_die", 0.1)
 	defeated.emit(self)
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.25)

@@ -50,6 +50,7 @@ var refund_tween: Tween
 var warning_tween: Tween
 
 func _ready() -> void:
+	add_to_group("hud")
 	_restyle_hud()
 	if refund_label:
 		refund_label.visible = false
@@ -375,7 +376,7 @@ func _show_stars() -> void:
 			lbl.text = GameState.stars_text(mini(shown, stars)) if shown <= stars else GameState.stars_text(stars)
 			var am = get_node_or_null("/root/AudioManager")
 			if am and shown <= stars and am.has_method("play_sfx_pitch"):
-				am.play_sfx_pitch("collect", 1.0 + shown * 0.15, 0.0)
+				am.play_sfx_pitch("star", 1.0 + shown * 0.12, 0.0)
 		)
 		tw.tween_interval(0.35)
 
@@ -518,3 +519,58 @@ func _on_spark_streak(streak: int) -> void:
 	_streak_tween.tween_property(_streak_label, "scale", Vector2.ONE, 0.15)
 	_streak_tween.tween_interval(0.8)
 	_streak_tween.tween_property(_streak_label, "modulate:a", 0.0, 0.4)
+
+
+## Short dark flash + "Ouch!" when the player falls / faints and respawns
+func flash_death() -> void:
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx("death", 0.0)
+	var r := ColorRect.new()
+	r.color = Color(0.0, 0.0, 0.02, 0.85)
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(r)
+	var l := Label.new()
+	l.text = "Ouch!"
+	l.add_theme_font_size_override("font_size", 14)
+	l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.5))
+	l.set_anchors_preset(Control.PRESET_CENTER)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.position = Vector2(200, 120)
+	l.size = Vector2(80, 20)
+	r.add_child(l)
+	var tw = r.create_tween()
+	tw.tween_interval(0.25)
+	tw.tween_property(r, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(r.queue_free)
+
+## First-time controls card (Forest). Fades out after a while or once the player has moved around.
+func show_controls_tutorial() -> void:
+	var panel := PanelContainer.new()
+	panel.name = "ControlsTutorial"
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.06, 0.07, 0.1, 0.88)
+	sb.border_color = Color(0.95, 0.85, 0.55, 0.9)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 5
+	panel.add_theme_stylebox_override("panel", sb)
+	var l := Label.new()
+	l.text = "A / D  move     SPACE  jump     J  attack     K  special\nQ (hold)  form wheel     1-4  quick forms     E  pick up     ESC  pause\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
+	l.add_theme_font_size_override("font_size", 7)
+	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(l)
+	add_child(panel)
+	panel.position = Vector2(60, 214)
+	panel.size = Vector2(360, 0)
+	panel.modulate.a = 0.0
+	var tw = panel.create_tween()
+	tw.tween_property(panel, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(9.0)
+	tw.tween_property(panel, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(panel.queue_free)

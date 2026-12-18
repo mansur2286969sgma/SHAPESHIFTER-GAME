@@ -16,6 +16,7 @@ func _ready() -> void:
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("menu")
 	_add_menu_background()
+	_add_extra_buttons()
 	if continue_btn:
 		continue_btn.disabled = not SaveManager.has_save()
 	
@@ -90,5 +91,67 @@ func _add_menu_background() -> void:
 	var fx := AmbientFX.new()
 	fx.kind = "fireflies"
 	fx.count = 26
+	fx.z_as_relative = false
 	add_child(fx)
+	fx.set_deferred("z_index", 0)
 	move_child(fx, idx + 4)
+
+## "Settings" and "Achievements" buttons (added in code, styled like the others)
+func _add_extra_buttons() -> void:
+	var vbox = get_node_or_null("Center/VBox")
+	if vbox == null or quit_btn == null:
+		return
+	var settings_btn: Button = quit_btn.duplicate()
+	settings_btn.name = "SettingsButton"
+	settings_btn.text = "Settings"
+	vbox.add_child(settings_btn)
+	vbox.move_child(settings_btn, quit_btn.get_index())
+	settings_btn.pressed.connect(func(): SettingsPanel.open(self))
+	var ach_btn: Button = quit_btn.duplicate()
+	ach_btn.name = "AchievementsButton"
+	ach_btn.text = "Achievements (%d/%d)" % [_achievements_unlocked_count(), GameState.ACHIEVEMENTS.size()]
+	vbox.add_child(ach_btn)
+	vbox.move_child(ach_btn, quit_btn.get_index())
+	ach_btn.pressed.connect(_show_achievements)
+
+func _achievements_unlocked_count() -> int:
+	var data = SaveManager.load_game() if SaveManager.has_save() else {}
+	var arr: Array = data.get("achievements", GameState.achievements)
+	return arr.size()
+
+func _show_achievements() -> void:
+	var data = SaveManager.load_game() if SaveManager.has_save() else {}
+	var have: Array = data.get("achievements", GameState.achievements)
+	var panel := PanelContainer.new()
+	panel.z_index = 20
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.09, 1.0)
+	sb.content_margin_left = 30
+	sb.content_margin_right = 30
+	sb.content_margin_top = 12
+	sb.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", sb)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 3)
+	panel.add_child(vb)
+	var t := Label.new()
+	t.text = "ACHIEVEMENTS  %d / %d" % [have.size(), GameState.ACHIEVEMENTS.size()]
+	t.add_theme_font_size_override("font_size", 10)
+	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	vb.add_child(t)
+	for id in GameState.ACHIEVEMENTS:
+		var got: bool = id in have
+		var l := Label.new()
+		l.text = ("🏆 " if got else "🔒 ") + GameState.ACHIEVEMENTS[id][0] + "  —  " + GameState.ACHIEVEMENTS[id][1]
+		l.add_theme_font_size_override("font_size", 7)
+		l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8) if got else Color(0.5, 0.52, 0.58))
+		vb.add_child(l)
+	var back := Button.new()
+	back.text = "Back"
+	back.add_theme_font_size_override("font_size", 8)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(panel.queue_free)
+	vb.add_child(back)
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.grab_focus()

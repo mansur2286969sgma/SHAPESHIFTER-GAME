@@ -32,6 +32,7 @@ var newly_collected_ids: Array = []
 
 func _ready() -> void:
 	GameState.current_level_id = level_id
+	GameState.level_deaths = 0
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("exploration", "coast")
@@ -93,6 +94,8 @@ func _physics_process(delta: float) -> void:
 		respawn_player()
 
 func respawn_player() -> void:
+	GameState.level_deaths += 1
+	get_tree().call_group("hud", "flash_death")
 	if player:
 		if player.has_method("respawn_at"):
 			player.respawn_at(current_checkpoint_pos)

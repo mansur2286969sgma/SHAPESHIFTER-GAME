@@ -21,6 +21,7 @@ SaveManager="*res://scripts/autoloads/save_manager.gd"
 GameState="*res://scripts/autoloads/game_state.gd"
 SceneLoader="*res://scripts/autoloads/scene_loader.gd"
 AudioManager="*res://scripts/autoloads/audio_manager.gd"
+Settings="*res://scripts/autoloads/settings.gd"
 
 [display]
 

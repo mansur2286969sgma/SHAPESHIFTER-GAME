@@ -12,6 +12,9 @@ func get_default_data() -> Dictionary:
 		"collected_ids": {},
 		"best_times": {},
 		"best_stars": {},
+		"achievements": [],
+		"tutorial_seen": false,
+		"dirt_dug": 0,
 		"quick_slots": ["human", "bear", "fox", "bird"],
 		"tokens": 0,
 		"unlocked_upgrades": [],
@@ -124,6 +127,17 @@ func load_game() -> Dictionary:
 			if sf is String and not (sf in sforms):
 				sforms.append(sf)
 		clean["seen_forms"] = sforms
+	
+	if raw.get("achievements") is Array:
+		var ach: Array = []
+		for a in raw["achievements"]:
+			if a is String and not (a in ach):
+				ach.append(a)
+		clean["achievements"] = ach
+	if raw.get("tutorial_seen") is bool:
+		clean["tutorial_seen"] = raw["tutorial_seen"]
+	if raw.get("dirt_dug") is int or raw.get("dirt_dug") is float:
+		clean["dirt_dug"] = maxi(0, int(raw["dirt_dug"]))
 	
 	if raw.get("reduce_screen_shake") is bool:
 		clean["reduce_screen_shake"] = bool(raw["reduce_screen_shake"])

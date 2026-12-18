@@ -130,6 +130,20 @@ def generate_all_sfx() -> int:
             (440.0, 0.07, "triangle", 0.34),
             (659.25, 0.13, "triangle", 0.38),
         ]),
+        # --- v3 additions
+        "spark.wav": synth_notes([(1318.5, 0.03, "square", 0.22), (1760.0, 0.05, "square", 0.24)]),
+        "bounce.wav": synth_tone(0.22, 160.0, 620.0, "triangle", 0.42, vib_hz=24.0, vib_depth=40.0),
+        "stomp.wav": synth_notes([(196.0, 0.04, "square", 0.4), (392.0, 0.08, "square", 0.36)]),
+        "enemy_die.wav": synth_tone(0.24, 520.0, 90.0, "square", 0.36, noise_mix=0.45),
+        "frog_hop.wav": synth_tone(0.08, 300.0, 520.0, "sine", 0.2),
+        "death.wav": synth_notes([(392.0, 0.1, "square", 0.36), (311.1, 0.1, "square", 0.36), (233.1, 0.24, "square", 0.38)]),
+        "achievement.wav": synth_notes([(659.25, 0.07, "square", 0.34), (783.99, 0.07, "square", 0.36), (987.77, 0.07, "square", 0.38), (1318.5, 0.22, "triangle", 0.42)]),
+        "star.wav": synth_notes([(1046.5, 0.05, "triangle", 0.4), (1568.0, 0.14, "triangle", 0.42)]),
+        "mole_dig.wav": synth_tone(0.16, 110.0, 70.0, "triangle", 0.4, noise_mix=0.7),
+        "yeti_roar.wav": synth_tone(0.7, 120.0, 70.0, "saw", 0.5, noise_mix=0.45, vib_hz=9.0, vib_depth=12.0),
+        "boss_hit.wav": synth_tone(0.18, 260.0, 120.0, "square", 0.46, noise_mix=0.35),
+        "ice_break.wav": synth_tone(0.3, 1800.0, 400.0, "saw", 0.34, noise_mix=0.6),
+        "ui_click.wav": synth_tone(0.04, 880.0, 880.0, "square", 0.22),
     }
 
     for fname, samples in sfx_defs.items():

@@ -35,6 +35,23 @@ const LEVEL_PAR_TIMES: Dictionary = {
 	"level_3": 200.0,
 }
 
+## id -> [title, description]
+const ACHIEVEMENTS: Dictionary = {
+	"first_stomp": ["Boing!", "Stomp an enemy by landing on its head."],
+	"spark_chain": ["Spark Chain", "Grab 10 sparks in a row."],
+	"all_forms": ["True Shapeshifter", "Unlock every form."],
+	"forest_done": ["Into the Woods", "Finish the Forest."],
+	"coast_done": ["Sea Legs", "Finish the Coast."],
+	"peak_done": ["Summit", "Finish the Peak."],
+	"caves_done": ["Deep Down", "Finish the Caves."],
+	"three_stars": ["Perfectionist", "Get 3 stars on a level."],
+	"untouchable": ["Untouchable", "Finish a level without falling or fainting."],
+	"big_spender": ["Big Spender", "Buy 5 upgrades."],
+	"yeti": ["Yeti Tamer", "Defeat the Yeti on the summit."],
+	"digger": ["Tunnel Vision", "Dig through 10 dirt blocks as the Mole."],
+}
+
+signal achievement_unlocked(id: String, title: String)
 signal quick_slots_changed(slots: Array)
 signal tokens_changed(new_amount: int)
 signal upgrades_changed()
@@ -45,6 +62,10 @@ var collected_ids: Dictionary = {}
 var best_times: Dictionary = {}
 var best_stars: Dictionary = {}
 var last_stars: int = 0
+var achievements: Array = []
+var tutorial_seen: bool = false
+var level_deaths: int = 0
+var dirt_dug: int = 0
 var quick_slots: Array = ["human", "bear", "fox", "bird"]
 var tokens: int = 0
 var unlocked_upgrades: Array = []
@@ -75,6 +96,9 @@ func reset_runtime_state() -> void:
 	collected_ids = defaults["collected_ids"].duplicate(true)
 	best_times = defaults["best_times"].duplicate(true)
 	best_stars = defaults.get("best_stars", {}).duplicate(true)
+	achievements = []
+	tutorial_seen = false
+	dirt_dug = 0
 	quick_slots = defaults["quick_slots"].duplicate()
 	tokens = defaults["tokens"]
 	unlocked_upgrades = defaults["unlocked_upgrades"].duplicate()
@@ -82,6 +106,10 @@ func reset_runtime_state() -> void:
 	reduce_screen_shake = bool(defaults.get("reduce_screen_shake", false))
 	music_volume = float(defaults.get("music_volume", 0.8))
 	sfx_volume = float(defaults.get("sfx_volume", 0.85))
+	# settings.cfg (Settings autoload) wins over values stored in the save game
+	var st = get_node_or_null("/root/Settings")
+	if st and FileAccess.file_exists(st.PATH):
+		st.call_deferred("load_settings")
 	current_level_id = ""
 	quick_slots_changed.emit(quick_slots)
 	tokens_changed.emit(tokens)
@@ -98,6 +126,9 @@ func continue_game() -> void:
 	collected_ids = data["collected_ids"]
 	best_times = data["best_times"]
 	best_stars = data.get("best_stars", {}).duplicate(true)
+	achievements = data.get("achievements", []).duplicate()
+	tutorial_seen = bool(data.get("tutorial_seen", false))
+	dirt_dug = int(data.get("dirt_dug", 0))
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
 	tokens = int(data.get("tokens", 0))
 	unlocked_upgrades = data.get("unlocked_upgrades", []).duplicate()
@@ -105,6 +136,10 @@ func continue_game() -> void:
 	reduce_screen_shake = bool(data.get("reduce_screen_shake", false))
 	music_volume = float(data.get("music_volume", 0.8))
 	sfx_volume = float(data.get("sfx_volume", 0.85))
+	# settings.cfg (Settings autoload) wins over values stored in the save game
+	var st = get_node_or_null("/root/Settings")
+	if st and FileAccess.file_exists(st.PATH):
+		st.call_deferred("load_settings")
 	if Engine.has_singleton("AudioManager") or get_node_or_null("/root/AudioManager") != null:
 		get_node("/root/AudioManager").apply_saved_volumes()
 	current_level_id = ""
@@ -119,6 +154,9 @@ func save_progress() -> void:
 		"collected_ids": collected_ids,
 		"best_times": best_times,
 		"best_stars": best_stars,
+		"achievements": achievements,
+		"tutorial_seen": tutorial_seen,
+		"dirt_dug": dirt_dug,
 		"quick_slots": quick_slots,
 		"tokens": tokens,
 		"unlocked_upgrades": unlocked_upgrades,
@@ -134,6 +172,9 @@ func set_music_volume(val: float) -> void:
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_music_volume"):
 		am.set_music_volume(music_volume)
+	var st = get_node_or_null("/root/Settings")
+	if st:
+		st.save_settings()
 	if SaveManager.has_save():
 		save_progress()
 
@@ -142,11 +183,17 @@ func set_sfx_volume(val: float) -> void:
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_sfx_volume"):
 		am.set_sfx_volume(sfx_volume)
+	var st = get_node_or_null("/root/Settings")
+	if st:
+		st.save_settings()
 	if SaveManager.has_save():
 		save_progress()
 
 func set_reduce_screen_shake(enabled: bool) -> void:
 	reduce_screen_shake = enabled
+	var st = get_node_or_null("/root/Settings")
+	if st:
+		st.save_settings()
 	if SaveManager.has_save():
 		save_progress()
 
@@ -156,6 +203,8 @@ func has_seen_form(form_id: String) -> bool:
 func mark_form_seen(form_id: String) -> void:
 	if not (form_id in seen_forms):
 		seen_forms.append(form_id)
+		if seen_forms.size() >= FormRegistryAll.size():
+			unlock_achievement("all_forms")
 		if SaveManager.has_save():
 			save_progress()
 
@@ -170,6 +219,8 @@ func purchase_upgrade(upgrade_id: String) -> bool:
 		return false
 	tokens -= upg.cost
 	unlocked_upgrades.append(upgrade_id)
+	if unlocked_upgrades.size() >= 5:
+		unlock_achievement("big_spender")
 	tokens_changed.emit(tokens)
 	upgrades_changed.emit()
 	save_progress()
@@ -251,6 +302,13 @@ func record_level_completion(level_id: String, time_taken: float, newly_collecte
 	last_stars = stars
 	if stars > int(best_stars.get(level_id, 0)):
 		best_stars[level_id] = stars
+	var done_ids := {"forest": "forest_done", "level_2": "coast_done", "level_3": "peak_done", "level_4": "caves_done"}
+	if done_ids.has(level_id):
+		unlock_achievement(done_ids[level_id])
+	if stars >= 3:
+		unlock_achievement("three_stars")
+	if level_deaths == 0:
+		unlock_achievement("untouchable")
 	
 	save_progress()
 
@@ -266,3 +324,62 @@ func get_best_stars(level_id: String) -> int:
 
 static func stars_text(n: int) -> String:
 	return "★".repeat(clampi(n, 0, 3)) + "☆".repeat(3 - clampi(n, 0, 3))
+
+
+## ---------------------------------------------------------------------------
+## Achievements
+## ---------------------------------------------------------------------------
+const FormRegistryAll: Array = ["human", "bear", "fox", "bird", "fish", "tiger", "mole"]
+
+func has_achievement(id: String) -> bool:
+	return id in achievements
+
+func unlock_achievement(id: String) -> void:
+	if id in achievements or not ACHIEVEMENTS.has(id):
+		return
+	achievements.append(id)
+	var title: String = ACHIEVEMENTS[id][0]
+	achievement_unlocked.emit(id, title)
+	_show_achievement_toast(title, ACHIEVEMENTS[id][1])
+	if SaveManager.has_save():
+		save_progress()
+
+func _show_achievement_toast(title: String, desc: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 60
+	get_tree().root.add_child(layer)
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.08, 0.12, 0.92)
+	sb.border_color = Color(1.0, 0.82, 0.3)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(3)
+	sb.content_margin_left = 6
+	sb.content_margin_right = 6
+	sb.content_margin_top = 3
+	sb.content_margin_bottom = 3
+	panel.add_theme_stylebox_override("panel", sb)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 0)
+	panel.add_child(vb)
+	var t := Label.new()
+	t.text = "🏆 " + title
+	t.add_theme_font_size_override("font_size", 8)
+	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	vb.add_child(t)
+	var d := Label.new()
+	d.text = desc
+	d.add_theme_font_size_override("font_size", 6)
+	d.add_theme_color_override("font_color", Color(0.85, 0.87, 0.92))
+	vb.add_child(d)
+	layer.add_child(panel)
+	panel.position = Vector2(480 - 170, -40)
+	panel.custom_minimum_size = Vector2(160, 0)
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx"):
+		am.play_sfx("achievement", 0.0)
+	var tw = panel.create_tween()
+	tw.tween_property(panel, "position:y", 6.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(2.6)
+	tw.tween_property(panel, "position:y", -40.0, 0.25)
+	tw.tween_callback(layer.queue_free)

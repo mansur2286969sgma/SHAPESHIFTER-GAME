@@ -45,7 +45,7 @@ func _bounce(body: Node2D) -> void:
 		body._sprite_squash = Vector2(0.75, 1.35)
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("play_sfx_pitch"):
-		am.play_sfx_pitch("jump", 0.7, 0.0)
+		am.play_sfx_pitch("bounce", 1.0, 0.0)
 	if _spr:
 		var tw = create_tween()
 		_spr.scale = Vector2(1.3, 0.6)
