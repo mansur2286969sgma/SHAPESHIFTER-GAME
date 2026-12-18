@@ -28,6 +28,7 @@ func _ready() -> void:
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = zone_size
 	if label:
+		label.visible = false
 		label.text = "DEEP WATER" if is_deep else "SHALLOW WATER"
 		label.position = Vector2(-zone_size.x / 2.0, -zone_size.y / 2.0 + 4.0)
 		label.size = Vector2(zone_size.x, 20.0)

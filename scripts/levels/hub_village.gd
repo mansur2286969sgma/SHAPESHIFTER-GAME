@@ -55,6 +55,7 @@ func _ready() -> void:
 		board.board_opened.connect(_on_board_opened)
 	
 	refresh_doors()
+	AmbientFX.add_to(self, "fireflies", 24)
 	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
 	var env = get_node_or_null("Environment")
 	if env:
@@ -62,6 +63,17 @@ func _ready() -> void:
 		if hs:
 			hs.position = Vector2(-150, 250)
 			hs.z_index = -10
+			# Second house: same sprite, mirrored, replaces the grey placeholder block
+			var hs2 := hs.duplicate() as Sprite2D
+			hs2.name = "AutoSprite2D_House2"
+			hs2.position = Vector2(255, 250)
+			hs2.flip_h = true
+			env.add_child(hs2)
+			for n in ["House2", "Roof2", "Sky"]:
+				var r = env.get_node_or_null(n)
+				if r:
+					r.visible = false
+	_add_background()
 
 func _physics_process(_delta: float) -> void:
 	if player and player.global_position.y > fall_death_y and spawn_point:
@@ -91,3 +103,18 @@ func _on_upgrades_requested() -> void:
 		dialogue_panel.visible = false
 	if upgrade_panel and upgrade_panel.has_method("open_panel"):
 		upgrade_panel.open_panel()
+
+## The village has no ParallaxBackground in its scene: build one with the forest layers.
+func _add_background() -> void:
+	if get_node_or_null("ParallaxBackground"):
+		return
+	var pb := ParallaxBackground.new()
+	pb.name = "ParallaxBackground"
+	for spec in [["SkyLayer", Vector2(0, 0)], ["FarLayer", Vector2(0.25, 0.15)], ["MidLayer", Vector2(0.45, 0.25)]]:
+		var l := ParallaxLayer.new()
+		l.name = spec[0]
+		l.motion_scale = spec[1]
+		pb.add_child(l)
+	add_child(pb)
+	move_child(pb, 0)
+	SpriteLoaderClass.apply_parallax_backgrounds(pb, "forest")

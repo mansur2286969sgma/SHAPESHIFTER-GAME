@@ -1,6 +1,8 @@
 class_name FreeSwitchZone
 extends Area2D
 
+const ZoneFXScript = preload("res://scripts/effects/zone_fx.gd")
+
 ## Puzzle zone where transformations cost 0 stamina (free_switching = true)
 ## to prevent soft-locks.
 
@@ -24,6 +26,17 @@ func _ready() -> void:
 	if label:
 		label.position = Vector2(-zone_size.x / 2.0, -zone_size.y / 2.0 - 22.0)
 		label.size = Vector2(zone_size.x, 20.0)
+	
+	# Animated marker instead of a flat colour overlay + text
+	if color_rect:
+		color_rect.visible = false
+	if label:
+		label.visible = false
+	var fx = ZoneFXScript.new()
+	fx.kind = "sparkle"
+	fx.zone_size = zone_size
+	fx.color = Color(0.45, 0.95, 1.0, 0.75)
+	add_child(fx)
 	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)

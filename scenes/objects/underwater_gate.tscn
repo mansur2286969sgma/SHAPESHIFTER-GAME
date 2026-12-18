@@ -26,6 +26,6 @@ offset_top = -32.0
 offset_right = 50.0
 offset_bottom = -14.0
 theme_override_colors/font_color = Color(0.6, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 7
 text = "FISH GATE"
 horizontal_alignment = 1

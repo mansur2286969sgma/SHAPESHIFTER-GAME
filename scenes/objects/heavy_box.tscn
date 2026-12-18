@@ -34,6 +34,6 @@ offset_top = -45.0
 offset_right = 65.0
 offset_bottom = -25.0
 theme_override_colors/font_color = Color(1, 0.7, 0.3, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 7
 text = "Heavy! (Need Bear)"
 horizontal_alignment = 1

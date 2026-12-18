@@ -8,6 +8,7 @@ using the shared palette in assets/palette.json.
 import json
 import math
 import os
+import sys
 from PIL import Image, ImageDraw
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -529,4 +530,9 @@ if __name__ == "__main__":
     generate_objects_and_tilesets()
     generate_backgrounds()
     generate_peak_assets()
+    # v2 art (current look) overrides the gray-box art above
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    for script, args in [("characters_v2.py", []), ("objects_v2.py", []), ("backgrounds_v2.py", ["clean"])]:
+        subprocess.run([sys.executable, os.path.join(here, script)] + args, check=True)
     print(f"Generated {fc} form spritesheets + enemies, NPCs, objects, tilesets, and parallax backgrounds!")

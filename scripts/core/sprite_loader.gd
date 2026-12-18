@@ -98,6 +98,9 @@ static func apply_object_sprite(parent: Node2D, object_name: String, fallback_no
 	
 	return spr
 
+## Vertical placement (in layer space) of the far / mid parallax strips, tuned for 2x scale
+const PARALLAX_LAYER_Y: Array = [0.0, -135.0, -115.0, -95.0]
+
 static func apply_parallax_backgrounds(parallax_bg: ParallaxBackground, level_folder: String) -> void:
 	if parallax_bg == null:
 		return
@@ -127,20 +130,50 @@ static func apply_parallax_backgrounds(parallax_bg: ParallaxBackground, level_fo
 			spr.centered = false
 			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			spr.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-			spr.region_enabled = true
-			if i == 0:
-				# Sky layer (motion_scale 0,0) covers full screen and vertical span
-				spr.position = Vector2(-1200, -900)
-				spr.region_rect = Rect2(0, 0, 4800, 2400)
-				spr.scale = Vector2(2.0, 4.0)
-			else:
-				# Horizon / silhouette layers tile horizontally along the horizon (y = -120..360) and stay subtle
-				spr.position = Vector2(-1200, -100)
-				spr.region_rect = Rect2(0, 0, 6400, 240)
-				spr.scale = Vector2(2.0, 2.5)
-				spr.modulate = Color(1.0, 1.0, 1.0, 0.55)
 			layer.add_child(spr)
 		spr.texture = tex
+		
+		if i == 0:
+			# Sky: drawn on its own screen-space CanvasLayer behind everything, always filling the viewport
+			# (a static ParallaxLayer still gets shifted by the camera limits/offsets).
+			spr.visible = false
+			var host: Node = parallax_bg.get_parent()
+			var sky_layer = host.get_node_or_null("SkyCanvas") as CanvasLayer
+			if sky_layer == null:
+				sky_layer = CanvasLayer.new()
+				sky_layer.name = "SkyCanvas"
+				sky_layer.layer = -101
+				host.add_child.call_deferred(sky_layer)
+				var tr := TextureRect.new()
+				tr.name = "Sky"
+				tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+				tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				tr.stretch_mode = TextureRect.STRETCH_SCALE
+				tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				sky_layer.add_child(tr)
+			(sky_layer.get_node("Sky") as TextureRect).texture = tex
+		else:
+			# Far / mid scenery: wide horizontal strip at 2x, solid fill below it
+			var y0: float = PARALLAX_LAYER_Y[mini(i, PARALLAX_LAYER_Y.size() - 1)]
+			spr.region_enabled = true
+			spr.region_rect = Rect2(0, 0, 6400, tex.get_height())
+			spr.scale = Vector2(2.0, 2.0)
+			spr.position = Vector2(-1200, y0)
+			spr.modulate = Color.WHITE
+			var fill = layer.get_node_or_null("BgFill") as ColorRect
+			if fill == null:
+				fill = ColorRect.new()
+				fill.name = "BgFill"
+				fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				layer.add_child(fill)
+			var img: Image = tex.get_image()
+			var bottom_col := Color(0, 0, 0, 0)
+			if img:
+				bottom_col = img.get_pixel(0, img.get_height() - 1)
+			fill.color = bottom_col
+			fill.position = Vector2(-1200, y0 + tex.get_height() * 2.0 - 1.0)
+			fill.size = Vector2(12800, 3000)
 
 static func build_tileset(png_path: String, tile_size: Vector2i = Vector2i(16, 16)) -> TileSet:
 	var tex = load_texture_safe(png_path)

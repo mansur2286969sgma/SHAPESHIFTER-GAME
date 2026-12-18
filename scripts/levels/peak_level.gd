@@ -83,6 +83,7 @@ func _ready() -> void:
 		tml.tile_set = ts
 		add_child(tml)
 	
+	AmbientFX.add_to(self, "snow", 90)
 	print("[PeakLevel] Loaded. Collectibles: ", total_collectibles)
 
 func _physics_process(delta: float) -> void:

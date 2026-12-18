@@ -51,7 +51,9 @@ func _ready() -> void:
 		hp_bar.max_value = max_health
 		hp_bar.value = current_health
 	if hp_label:
-		hp_label.text = "%d/%d" % [current_health, max_health]
+		hp_label.visible = false # numbers are noise; the small bar is enough
+	if hp_bar:
+		hp_bar.visible = false # appears after the first hit
 	if feedback_label:
 		feedback_label.visible = false
 	
@@ -122,6 +124,7 @@ func take_damage(amount: int, source: String) -> void:
 	
 	current_health = maxi(0, current_health - amount)
 	if hp_bar:
+		hp_bar.visible = true
 		hp_bar.value = current_health
 	if hp_label:
 		hp_label.text = "%d/%d" % [current_health, max_health]

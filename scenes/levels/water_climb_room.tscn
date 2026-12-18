@@ -61,7 +61,7 @@ offset_top = 80.0
 offset_right = 200.0
 offset_bottom = 110.0
 theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 11
 text = "TEST ROOM: WATER & CLIMB (Hold Q for Wheel)"
 
 [node name="Terrain" type="Node2D" parent="."]
@@ -144,7 +144,7 @@ offset_left = -45.0
 offset_top = -122.0
 offset_right = 45.0
 offset_bottom = -104.0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 8
 text = "Normal (No Climb)"
 horizontal_alignment = 1
 

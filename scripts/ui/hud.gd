@@ -37,12 +37,20 @@ extends CanvasLayer
 @onready var pause_main_menu_button: Button = $PauseMenu/Margin/VBox/PauseMainMenuButton
 @onready var form_wheel: Control = $FormWheel
 
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+
 var player_ref: CharacterBody2D = null
+var _hearts: Array = []
+var _heart_full: Texture2D = null
+var _heart_empty: Texture2D = null
+var _slot_icons: Array = []
+var _slot_styles: Array = []
 
 var refund_tween: Tween
 var warning_tween: Tween
 
 func _ready() -> void:
+	_restyle_hud()
 	if refund_label:
 		refund_label.visible = false
 	if warning_label:
@@ -156,6 +164,26 @@ func update_hp(current: int, max_val: int) -> void:
 		hp_bar.value = current
 	if hp_val_label:
 		hp_val_label.text = "%d / %d" % [current, max_val]
+	# Heart icons
+	var row: HBoxContainer = get_node_or_null("Margin/VBox/HPContainer")
+	if row == null or _heart_full == null:
+		return
+	while _hearts.size() < max_val:
+		var tr := TextureRect.new()
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		tr.stretch_mode = TextureRect.STRETCH_KEEP
+		row.add_child(tr)
+		_hearts.append(tr)
+	for i in _hearts.size():
+		var h: TextureRect = _hearts[i]
+		h.visible = i < max_val
+		var was_full: bool = h.texture == _heart_full
+		h.texture = _heart_full if i < current else _heart_empty
+		if was_full and i >= current:
+			# Lost heart: little pop
+			h.pivot_offset = Vector2(4, 4)
+			h.scale = Vector2(1.6, 1.6)
+			create_tween().tween_property(h, "scale", Vector2.ONE, 0.25)
 
 func update_stamina(current: float, max_val: float) -> void:
 	if stamina_bar:
@@ -182,7 +210,12 @@ func refresh_quick_slots() -> void:
 			if color_rect:
 				color_rect.color = f.form_color
 			if lbl:
-				lbl.text = "%d\n%s" % [i + 1, f.display_name]
+				lbl.text = str(i + 1)
+			if i < _slot_icons.size():
+				var icon_tex = _form_icon(f)
+				_slot_icons[i].texture = icon_tex
+				if color_rect:
+					color_rect.visible = icon_tex == null
 		elif lbl:
 			lbl.text = str(i + 1)
 	if player_ref and "current_form" in player_ref and player_ref.current_form != null:
@@ -202,21 +235,25 @@ func update_form(form: Resource) -> void:
 func _set_slot_active(panel: PanelContainer, is_active: bool) -> void:
 	if not panel:
 		return
-	panel.modulate = Color(1.2, 1.2, 1.2, 1.0) if is_active else Color(0.65, 0.65, 0.65, 0.7)
+	panel.modulate = Color.WHITE if is_active else Color(0.7, 0.7, 0.75, 0.75)
+	var sb = panel.get_theme_stylebox("panel")
+	if sb is StyleBoxFlat:
+		(sb as StyleBoxFlat).border_color = Color(1.0, 0.84, 0.35) if is_active else Color(0.35, 0.38, 0.46)
 
 func update_chain_window(active: bool, time_left: float, max_time: float) -> void:
 	if not chain_status_label or not chain_progress_bar:
 		return
 	
 	if active and time_left > 0.0:
-		chain_status_label.text = "Chain Window: ACTIVE (%.1fs)" % time_left
-		chain_status_label.add_theme_color_override("font_color", Color(0.2, 1.0, 0.4))
+		chain_status_label.visible = true
+		chain_status_label.text = "COMBO %.1fs" % time_left
+		chain_status_label.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55))
 		chain_progress_bar.visible = true
 		chain_progress_bar.max_value = max_time
 		chain_progress_bar.value = time_left
 	else:
-		chain_status_label.text = "Chain Window: INACTIVE"
-		chain_status_label.add_theme_color_override("font_color", Color(0.6, 0.6, 0.6))
+		# Nothing to show when no combo window is running
+		chain_status_label.visible = false
 		chain_progress_bar.visible = false
 
 func show_refund(amount: float, source: String) -> void:
@@ -265,7 +302,7 @@ func update_flight_status(is_bird: bool, is_limited: bool, time_left: float, max
 	
 	flight_label.visible = true
 	if in_no_fly:
-		flight_label.text = "Flight: NO-FLY ZONE!"
+		flight_label.text = "WIND: can't fly here!"
 		flight_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.4))
 		flight_bar.visible = false
 	elif is_limited:
@@ -275,8 +312,7 @@ func update_flight_status(is_bird: bool, is_limited: bool, time_left: float, max
 		flight_bar.max_value = max_time
 		flight_bar.value = time_left
 	else:
-		flight_label.text = "Flight: UNLIMITED (∞)"
-		flight_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.25))
+		flight_label.visible = false
 		flight_bar.visible = false
 
 func show_goal_reached() -> void:
@@ -286,11 +322,11 @@ func show_goal_reached() -> void:
 func update_collectibles(found: int, total: int) -> void:
 	if collectible_label:
 		collectible_label.visible = total > 0
-		collectible_label.text = "★ %d / %d" % [found, total]
+		collectible_label.text = "◆ %d / %d" % [found, total]
 
 func update_tokens(amount: int) -> void:
 	if token_label:
-		token_label.text = "Tokens: %d" % amount
+		token_label.text = "✿ %d tokens" % amount
 
 func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_screen:
@@ -301,3 +337,115 @@ func show_level_complete(time_taken: float, found: int, total: int) -> void:
 		end_time_label.text = "Time: %02d:%04.1f" % [mins, secs]
 	if end_collectibles_label:
 		end_collectibles_label.text = "Collectibles: %d / %d" % [found, total]
+
+
+## ---------------------------------------------------------------------------
+## Visual restyle (keeps all node paths, so older code keeps working)
+## ---------------------------------------------------------------------------
+func _restyle_hud() -> void:
+	_heart_full = _make_heart(Color(0.93, 0.27, 0.33), Color(1.0, 0.62, 0.62))
+	_heart_empty = _make_heart(Color(0.22, 0.2, 0.26), Color(0.32, 0.3, 0.36))
+	for n in ["Margin/VBox/HPContainer/HPLabel", "Margin/VBox/HPContainer/HPBar", "Margin/VBox/HPContainer/HPValLabel",
+			"Margin/VBox/StaminaContainer/StaminaValLabel", "Margin/VBox/FormLabel"]:
+		var node = get_node_or_null(n)
+		if node:
+			node.visible = false
+	var hp_row: HBoxContainer = get_node_or_null("Margin/VBox/HPContainer")
+	if hp_row:
+		hp_row.add_theme_constant_override("separation", 1)
+	var stm_label: Label = get_node_or_null("Margin/VBox/StaminaContainer/StaminaLabel")
+	if stm_label:
+		stm_label.text = "⚡"
+		stm_label.custom_minimum_size = Vector2(8, 0)
+		stm_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	if stamina_bar:
+		stamina_bar.custom_minimum_size = Vector2(70, 5)
+		var fg := StyleBoxFlat.new()
+		fg.bg_color = Color(0.98, 0.78, 0.25)
+		fg.set_corner_radius_all(2)
+		fg.border_width_bottom = 1
+		fg.border_color = Color(0.8, 0.5, 0.12)
+		stamina_bar.add_theme_stylebox_override("fill", fg)
+		var bg := StyleBoxFlat.new()
+		bg.bg_color = Color(0.08, 0.08, 0.12, 0.85)
+		bg.set_corner_radius_all(2)
+		bg.set_border_width_all(1)
+		bg.border_color = Color(0.25, 0.25, 0.32)
+		stamina_bar.add_theme_stylebox_override("background", bg)
+	if chain_status_label:
+		chain_status_label.visible = false
+	# Slots: dark rounded tiles with the form's sprite and a small key number
+	for i in 4:
+		var panel: PanelContainer = get_node_or_null("Margin/VBox/SlotsHBox/Slot%d" % (i + 1))
+		if panel == null:
+			continue
+		panel.custom_minimum_size = Vector2(22, 20)
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.08, 0.09, 0.13, 0.85)
+		sb.set_border_width_all(1)
+		sb.border_color = Color(0.35, 0.38, 0.46)
+		sb.set_corner_radius_all(3)
+		panel.add_theme_stylebox_override("panel", sb)
+		var icon := TextureRect.new()
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.custom_minimum_size = Vector2(20, 18)
+		panel.add_child(icon)
+		panel.move_child(icon, 1)
+		_slot_icons.append(icon)
+		var lbl: Label = panel.get_node_or_null("Label")
+		if lbl:
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+			lbl.add_theme_font_size_override("font_size", 5)
+			lbl.add_theme_constant_override("outline_size", 2)
+	for l in [collectible_label, token_label]:
+		if l:
+			l.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
+			l.add_theme_constant_override("outline_size", 2)
+
+func _form_icon(f: Resource) -> Texture2D:
+	var fid: String = f.form_id
+	if fid == "human" and "use_female_variant" in f and f.use_female_variant:
+		fid = "human_female"
+	var tex = SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % fid)
+	if tex == null:
+		return null
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2(0, 0, f.frame_size.x, f.frame_size.y)
+	return at
+
+## 8x7 pixel heart
+static func _make_heart(col: Color, hi: Color) -> Texture2D:
+	var rows = [
+		".##.##..",
+		"#h######",
+		"#h######",
+		"########",
+		".######.",
+		"..####..",
+		"...##...",
+	]
+	var img := Image.create(9, 8, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var outline := Color(0.08, 0.05, 0.08)
+	for y in rows.size():
+		for x in rows[y].length():
+			var ch: String = rows[y][x]
+			if ch == ".":
+				continue
+			img.set_pixel(x, y, hi if ch == "h" else col)
+	# 1px outline around the shape
+	var out := img.duplicate()
+	for y in 8:
+		for x in 9:
+			if img.get_pixel(x, y).a > 0.0:
+				continue
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q = Vector2i(x, y) + d
+				if q.x >= 0 and q.y >= 0 and q.x < 9 and q.y < 8 and img.get_pixel(q.x, q.y).a > 0.0:
+					out.set_pixel(x, y, outline)
+					break
+	return ImageTexture.create_from_image(out)

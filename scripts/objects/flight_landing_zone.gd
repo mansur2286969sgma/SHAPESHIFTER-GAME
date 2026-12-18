@@ -15,6 +15,7 @@ var player_inside: Node2D = null
 
 func _ready() -> void:
 	if color_rect:
+		color_rect.visible = false # invisible trigger
 		color_rect.size = zone_size
 		color_rect.position = -zone_size / 2.0
 	if collision_shape and collision_shape.shape is RectangleShape2D:

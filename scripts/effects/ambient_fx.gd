@@ -1,0 +1,81 @@
+class_name AmbientFX
+extends Node2D
+
+## Screen-wide ambient particles that follow the camera:
+##   "fireflies" - slow glowing dots (forest / village at night)
+##   "snow"      - falling snowflakes (peak)
+##   "spray"     - drifting sea-spray specks (coast)
+## Particles live in a box around the camera and wrap around, so the effect is endless and cheap.
+
+@export var kind: String = "fireflies"
+@export var count: int = 40
+
+const BOX := Vector2(560, 340)
+
+var _parts: Array = []
+var _t: float = 0.0
+var _rng := RandomNumberGenerator.new()
+var _center := Vector2.ZERO
+
+static func add_to(level: Node, fx_kind: String, n: int = 40) -> AmbientFX:
+	var fx := AmbientFX.new()
+	fx.kind = fx_kind
+	fx.count = n
+	fx.name = "AmbientFX"
+	level.add_child(fx)
+	return fx
+
+func _ready() -> void:
+	top_level = true
+	z_index = 30 if kind == "snow" else 3
+	_rng.randomize()
+	for i in count:
+		var p0 := Vector2(_rng.randf_range(0.0, BOX.x), _rng.randf_range(0.0, BOX.y))
+		_parts.append({
+			"p": p0,
+			"w": p0,
+			"s": _rng.randf_range(0.6, 1.4),
+			"ph": _rng.randf() * TAU,
+		})
+
+func _process(delta: float) -> void:
+	_t += delta
+	var cam := get_viewport().get_camera_2d()
+	if cam:
+		_center = cam.get_screen_center_position()
+	global_position = _center - BOX * 0.5
+	var origin: Vector2 = global_position
+	for q in _parts:
+		var s: float = q["s"]
+		var ph: float = q["ph"]
+		var vel := Vector2.ZERO
+		match kind:
+			"snow":
+				vel = Vector2(sin(_t * 0.8 + ph) * 10.0 - 6.0, 22.0 * s)
+			"spray":
+				vel = Vector2(-12.0 * s, sin(_t + ph) * 4.0)
+			_:
+				vel = Vector2(sin(_t * 0.7 + ph) * 8.0, cos(_t * 0.5 + ph * 1.7) * 6.0)
+		# Particles live in world space (so they don't slide with the camera) and wrap around the box
+		var wp: Vector2 = q["w"] + vel * delta
+		var rel: Vector2 = wp - origin
+		rel = Vector2(fposmod(rel.x, BOX.x), fposmod(rel.y, BOX.y))
+		q["w"] = origin + rel
+		q["p"] = rel
+	queue_redraw()
+
+func _draw() -> void:
+	for q in _parts:
+		var p: Vector2 = q["p"]
+		var s: float = q["s"]
+		match kind:
+			"snow":
+				var c := Color(0.95, 0.97, 1.0, 0.55 + 0.25 * s)
+				var sz := 1.0 if s < 1.0 else 2.0
+				draw_rect(Rect2(p, Vector2(sz, sz)), c)
+			"spray":
+				draw_rect(Rect2(p, Vector2(1, 1)), Color(0.8, 0.9, 1.0, 0.35))
+			_:
+				var a := 0.35 + 0.65 * absf(sin(_t * 1.6 + float(q["ph"])))
+				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(0.85, 1.0, 0.5, a * 0.25))
+				draw_rect(Rect2(p, Vector2(1, 1)), Color(0.95, 1.0, 0.65, a))

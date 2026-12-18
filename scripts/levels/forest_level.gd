@@ -88,6 +88,7 @@ func _ready() -> void:
 		tml.tile_set = ts
 		add_child(tml)
 	
+	AmbientFX.add_to(self, "fireflies", 36)
 	print("[ForestLevel] Loaded. Collectibles: ", total_collectibles)
 
 func _physics_process(delta: float) -> void:

@@ -1,6 +1,8 @@
 class_name NoFlyZone
 extends Area2D
 
+const ZoneFXScript = preload("res://scripts/effects/zone_fx.gd")
+
 ## Trigger area where the Bird form cannot fly upward / stay airborne and falls.
 
 @export var zone_size: Vector2 = Vector2(200, 140)
@@ -23,6 +25,17 @@ func _ready() -> void:
 	if label:
 		label.position = Vector2(-zone_size.x / 2.0, -zone_size.y / 2.0 - 20.0)
 		label.size = Vector2(zone_size.x, 20.0)
+	
+	# Animated marker instead of a flat colour overlay + text
+	if color_rect:
+		color_rect.visible = false
+	if label:
+		label.visible = false
+	var fx = ZoneFXScript.new()
+	fx.kind = "wind"
+	fx.zone_size = zone_size
+	fx.color = Color(0.88, 0.94, 1.0, 0.4)
+	add_child(fx)
 	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
