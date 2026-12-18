@@ -36,8 +36,8 @@ func _ready() -> void:
 	if center_label:
 		center_label.offset_left = -44.0
 		center_label.offset_right = 44.0
-		center_label.offset_top = -16.0
-		center_label.offset_bottom = 16.0
+		center_label.offset_top = -20.0
+		center_label.offset_bottom = 20.0
 		center_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_rebuild_wheel()
 
@@ -270,6 +270,6 @@ func _update_visuals() -> void:
 	if center_label:
 		if selected_index >= 0:
 			var f = unlocked_forms[selected_index]
-			center_label.text = "%s\n%s" % [tr(f.display_name), tr("Cost: %d") % int(f.stamina_cost)]
+			center_label.text = "%s\n%s\n%s" % [tr(f.display_name), tr("HP %d · STR %d") % [f.max_hp, f.power], tr("Cost: %d") % int(f.stamina_cost)]
 		else:
 			center_label.text = tr("Pick a form\nTap Q: last form")

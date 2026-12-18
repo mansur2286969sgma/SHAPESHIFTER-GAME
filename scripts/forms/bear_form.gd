@@ -34,6 +34,8 @@ func _init() -> void:
 	push_force = 250.0
 	can_pick_up = false
 	stamina_cost = 25.0
+	max_hp = 8
+	power = 3
 
 func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_bear_smash"):

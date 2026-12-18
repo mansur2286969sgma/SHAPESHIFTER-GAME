@@ -123,6 +123,9 @@ msgstr "ДЗЫНЬ! (лёд ломает только удар Медведя)"
 msgid "COMBO %.1fs"
 msgstr "КОМБО %.1fс"
 
+msgid "CRACK! (%d/%d)"
+msgstr "ТРЕСК! (%d/%d)"
+
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -221,6 +224,9 @@ msgstr "Двойной рывок"
 
 msgid "Down / dive"
 msgstr "Вниз / нырок"
+
+msgid "ENRAGED!"
+msgstr "В ЯРОСТИ!"
 
 msgid "Elder"
 msgstr "Старейшина"
@@ -329,6 +335,9 @@ msgstr "Ломатель решёток"
 
 msgid "HP"
 msgstr "ОЗ"
+
+msgid "HP %d · STR %d"
+msgstr "ОЗ %d · Сила %d"
 
 msgid "HP FULL!"
 msgstr "ЗДОРОВЬЕ ПОЛНОЕ!"
@@ -666,8 +675,11 @@ msgstr "Высокая шахта: Тигр лезет, Птица летит."
 msgid "The Forest is open! Use [1-4] to shift forms and reach the goal."
 msgstr "Лес открыт! Меняй формы на [1-4] и доберись до финиша."
 
-msgid "The YETI guards the summit!\nIts ice armor only breaks under a BEAR SMASH.\nThen hit it with anything (Bird dive hits hard)."
-msgstr "Вершину охраняет ЙЕТИ!\nЕго ледяную броню ломает только УДАР МЕДВЕДЯ.\nПотом бей чем угодно (пике Птицы бьёт сильно)."
+msgid "The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES (2, then 3 when enraged).\nWhile it is stunned, hit hard: it shakes free after 3 hits."
+msgstr "Вершину охраняет ЙЕТИ!\nЛедяную броню раскалывают УДАРЫ МЕДВЕДЯ (2, а в ярости 3).\nПока он оглушён, бей сильнее всего: после 3 ударов он вырывается."
+
+msgid "The ice is too thick right now!"
+msgstr "Лёд пока слишком толстый!"
 
 msgid "Thin ice here... a Bird DIVE BREAK\ncould crack it."
 msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего расколет."

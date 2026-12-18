@@ -38,6 +38,7 @@ var hurt_anim_timer: float = 0.0
 func _ready() -> void:
 	add_to_group("enemies")
 	home = global_position
+	_apply_difficulty()
 	current_health = max_health
 	_t = randf() * TAU
 	if collision_shape and collision_shape.shape is RectangleShape2D:
@@ -148,3 +149,11 @@ func _die() -> void:
 	tween.tween_property(self, "position:y", position.y + 30.0, 0.35)
 	tween.parallel().tween_property(self, "modulate:a", 0.0, 0.35)
 	tween.tween_callback(queue_free)
+
+## Later levels make enemies tougher, faster and hit harder (see GameState.LEVEL_DIFFICULTY).
+func _apply_difficulty() -> void:
+	var d: Dictionary = GameState.difficulty_for(self)
+	max_health = ceili(max_health * float(d.get("hp", 1.0)))
+	if contact_damage > 0:
+		contact_damage = maxi(contact_damage, int(d.get("dmg", 1)))
+	fly_speed *= float(d.get("speed", 1.0))

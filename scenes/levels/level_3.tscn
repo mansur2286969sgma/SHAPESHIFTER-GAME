@@ -731,7 +731,7 @@ gate_bottom = -80.0
 
 [node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(4840, -100)
-hint_text = "The YETI guards the summit!\nIts ice armor only breaks under a BEAR SMASH.\nThen hit it with anything (Bird dive hits hard)."
+hint_text = "The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES (2, then 3 when enraged).\nWhile it is stunned, hit hard: it shakes free after 3 hits."
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(-150, 316)

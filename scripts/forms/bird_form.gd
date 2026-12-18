@@ -47,6 +47,8 @@ func _init() -> void:
 	push_force = 0.0
 	can_pick_up = false
 	stamina_cost = 20.0
+	max_hp = 3
+	power = 1
 
 func on_enter(player: CharacterBody2D) -> void:
 	if "flight_time_remaining" in player:

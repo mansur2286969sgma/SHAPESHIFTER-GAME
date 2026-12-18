@@ -125,7 +125,7 @@ func _build() -> void:
 	_slot_row.add_theme_constant_override("separation", 6)
 	vb.add_child(_slot_row)
 	for s in range(1, 5):
-		var b := _make_card(Vector2(44, 40))
+		var b := _make_card(Vector2(44, 48))
 		b.focus_mode = Control.FOCUS_NONE
 		var slot_idx := s
 		if s > 1:
@@ -148,7 +148,7 @@ func _build() -> void:
 	for fid in FormRegistryClass.FORM_ORDER:
 		if fid == "human" or not _forms.has(fid):
 			continue
-		var b := _make_card(Vector2(40, 42))
+		var b := _make_card(Vector2(40, 50))
 		var form_id: String = fid
 		b.pressed.connect(func(): _assign(form_id))
 		_grid.add_child(b)
@@ -195,7 +195,7 @@ func _make_card(min_size: Vector2) -> Button:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(min_size.x - 6, min_size.y - 14)
+	icon.custom_minimum_size = Vector2(min_size.x - 6, min_size.y - 21)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(icon)
 	var name_lbl := Label.new()
@@ -204,6 +204,13 @@ func _make_card(min_size: Vector2) -> Button:
 	name_lbl.add_theme_font_size_override("font_size", 6)
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(name_lbl)
+	var stats := Label.new()
+	stats.name = "Stats"
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stats.add_theme_font_size_override("font_size", 5)
+	stats.add_theme_color_override("font_color", Color(0.75, 0.85, 1.0))
+	stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_child(stats)
 	var tag := Label.new()
 	tag.name = "Tag"
 	tag.position = Vector2(3, 0)
@@ -219,6 +226,7 @@ func _make_card(min_size: Vector2) -> Button:
 func _fill_card(b: Button, form: Resource, tag_text: String) -> void:
 	(b.get_node("Box/Icon") as TextureRect).texture = FormWheelClass.form_icon(form) if form else null
 	(b.get_node("Box/Name") as Label).text = form.display_name if form else ""
+	(b.get_node("Box/Stats") as Label).text = (tr("HP %d · STR %d") % [form.max_hp, form.power]) if form else ""
 	(b.get_node("Tag") as Label).text = tag_text
 
 func _style_card(b: Button, border: Color, width: int) -> void:

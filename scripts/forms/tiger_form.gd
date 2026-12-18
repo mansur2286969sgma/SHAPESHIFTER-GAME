@@ -39,6 +39,8 @@ func _init() -> void:
 	can_pick_up = false
 	unlocked = true
 	stamina_cost = 25.0
+	max_hp = 6
+	power = 2
 
 func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	if player.climb_detach_timer > 0.0:

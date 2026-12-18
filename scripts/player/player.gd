@@ -80,6 +80,8 @@ var transform_cooldown_timer: float = 0.0
 
 # Stamina, Health & Refund state
 var current_hp: int = 5
+## Shared health as a fraction (1.0 = full). Each form shows it as hearts out of its own max_hp.
+var hp_frac: float = 1.0
 var current_stamina: float = 100.0
 var chain_window_active: bool = false
 var chain_window_timer: float = 0.0
@@ -198,10 +200,11 @@ func _ready() -> void:
 	add_to_group("player")
 	# A restart (R) or scene change during hit-stop / slow-mo must not leave the game slowed down
 	Engine.time_scale = 1.0
-	current_hp = max_hp
+	hp_frac = 1.0
 	current_stamina = max_stamina
 	
 	apply_form(current_form, false)
+	_sync_hp()
 	
 	# Setup attack area signals
 	attack_area.monitoring = false
@@ -578,17 +581,27 @@ func respawn_at(pos: Vector2) -> void:
 		visuals_node.modulate.a = 1.0
 	velocity = Vector2.ZERO
 	global_position = pos
-	current_hp = max_hp
-	hp_changed.emit(current_hp, max_hp)
+	hp_frac = 1.0
+	_sync_hp()
 	current_stamina = max_stamina
 	stamina_changed.emit(current_stamina, max_stamina)
 	_show_feedback("RESPAWNED", Color(0.4, 0.9, 1.0))
 
 func heal_full() -> void:
-	if current_hp < max_hp:
-		current_hp = max_hp
-		hp_changed.emit(current_hp, max_hp)
+	if hp_frac < 1.0:
+		hp_frac = 1.0
+		_sync_hp()
 		_show_feedback("HP FULL!", Color(0.3, 1.0, 0.5))
+
+## Recompute hearts for the current form from the shared health fraction.
+func _sync_hp() -> void:
+	if current_form and "max_hp" in current_form:
+		max_hp = current_form.max_hp
+	if hp_frac <= 0.0:
+		current_hp = 0
+	else:
+		current_hp = clampi(ceili(hp_frac * max_hp - 0.01), 1, max_hp)
+	hp_changed.emit(current_hp, max_hp)
 
 func take_player_damage(amount: int, source: String = "") -> void:
 	if is_transform_intro or amount <= 0:
@@ -600,8 +613,10 @@ func take_player_damage(amount: int, source: String = "") -> void:
 		invuln_timer = hurt_invuln_duration
 	_anim_hurt_timer = 0.25
 	_play_sfx("hurt")
-	current_hp = maxi(0, current_hp - amount)
-	hp_changed.emit(current_hp, max_hp)
+	hp_frac = maxf(0.0, hp_frac - float(amount) / float(maxi(1, max_hp)))
+	if hp_frac < 0.001:
+		hp_frac = 0.0
+	_sync_hp()
 	_flash_damage()
 	if current_hp <= 0:
 		player_died.emit()
@@ -782,6 +797,7 @@ func apply_form(form: Resource, is_transform: bool = false) -> void:
 	current_form = form
 	if current_form.has_method("on_enter"):
 		current_form.on_enter(self)
+	_sync_hp()
 	
 	# Update collider and body visuals
 	if shape_resource:

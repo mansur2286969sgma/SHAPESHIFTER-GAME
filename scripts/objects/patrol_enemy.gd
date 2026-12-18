@@ -36,6 +36,7 @@ var hurt_anim_timer: float = 0.0
 func _ready() -> void:
 	add_to_group("enemies")
 	start_x = global_position.x
+	_apply_difficulty()
 	current_health = max_health
 	
 	if color_rect:
@@ -181,3 +182,11 @@ func _check_contact_damage(p: Node2D) -> void:
 			# Turn around after a hit so the enemy doesn't chase-pin the player
 			direction = signf(global_position.x - p.global_position.x) if global_position.x != p.global_position.x else -direction
 			_update_ledge_ray()
+
+## Later levels make enemies tougher, faster and hit harder (see GameState.LEVEL_DIFFICULTY).
+func _apply_difficulty() -> void:
+	var d: Dictionary = GameState.difficulty_for(self)
+	max_health = ceili(max_health * float(d.get("hp", 1.0)))
+	if contact_damage > 0:
+		contact_damage = maxi(contact_damage, int(d.get("dmg", 1)))
+	move_speed *= float(d.get("speed", 1.0))

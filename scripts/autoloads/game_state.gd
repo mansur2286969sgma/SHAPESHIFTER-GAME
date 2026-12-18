@@ -80,6 +80,24 @@ var sfx_volume: float = 0.85
 var upgrade_catalog: Resource = UpgradeCatalogClass.new()
 var current_level_id: String = ""
 
+## Difficulty per level: enemy health multiplier, contact damage, speed multiplier.
+const LEVEL_DIFFICULTY: Dictionary = {
+	"forest": {"hp": 1.0, "dmg": 1, "speed": 1.0},
+	"level_2": {"hp": 1.25, "dmg": 1, "speed": 1.1},
+	"level_3": {"hp": 1.5, "dmg": 2, "speed": 1.15},
+	"level_4": {"hp": 1.75, "dmg": 2, "speed": 1.2},
+}
+
+## Difficulty for the level a node belongs to (looks at the scene root's level_id).
+func difficulty_for(node: Node) -> Dictionary:
+	var root: Node = node.owner if node.owner else node.get_tree().current_scene
+	var lid: String = ""
+	if root and "level_id" in root:
+		lid = str(root.level_id)
+	if lid == "":
+		lid = current_level_id
+	return LEVEL_DIFFICULTY.get(lid, {"hp": 1.0, "dmg": 1, "speed": 1.0})
+
 func _ready() -> void:
 	# Initialize with default state (or load if needed)
 	reset_runtime_state()

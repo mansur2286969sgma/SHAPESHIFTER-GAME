@@ -33,6 +33,8 @@ func _init() -> void:
 	push_force = 0.0
 	can_pick_up = false
 	stamina_cost = 20.0
+	max_hp = 5
+	power = 1
 
 func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_mole_dig"):

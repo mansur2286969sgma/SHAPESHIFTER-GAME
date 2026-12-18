@@ -12,10 +12,17 @@ const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
 signal health_changed(hp: int, max_hp: int)
 signal defeated_boss()
 
-@export var max_health: int = 12
+@export var max_health: int = 24
 @export var gravity: float = 1300.0
 @export var charge_speed: float = 230.0
-@export var stun_time: float = 3.5
+@export var stun_time: float = 2.6
+## The stun also ends early after this many hits, so one opening can't melt the boss
+@export var hits_per_stun: int = 3
+@export var contact_damage: int = 2
+## Bear smashes needed to shatter the ice armor (one more when enraged)
+@export var armor_strength: int = 2
+## After the armor regrows it can't be cracked for this long
+@export var armor_immune_time: float = 2.0
 @export var arena_left: float = 4940.0
 @export var arena_right: float = 5560.0
 @export var body_size: Vector2 = Vector2(40, 54)
@@ -23,7 +30,12 @@ signal defeated_boss()
 enum S { IDLE, CHOOSE, WINDUP, CHARGE, THROW, SLAM_UP, SLAM_DOWN, STUNNED, DEAD }
 
 var state: int = S.IDLE
-var current_health: int = 12
+var current_health: int = 24
+var _stun_hits: int = 0
+var _armor_cracks: int = 0
+var _armor_immune: float = 0.0
+var _enraged: bool = false
+var _double_slam: bool = false
 var is_dead: bool = false
 var armored: bool = true
 var _t: float = 0.0
@@ -66,7 +78,7 @@ func _ready() -> void:
 func activate() -> void:
 	if state == S.IDLE and not is_dead:
 		_roar()
-		_set_state(S.CHOOSE, 1.2)
+		_set_state(S.CHOOSE, _pace() * 1.2)
 
 func reset_fight() -> void:
 	if is_dead:
@@ -75,10 +87,19 @@ func reset_fight() -> void:
 	velocity = Vector2.ZERO
 	current_health = max_health
 	armored = true
+	_enraged = false
+	_double_slam = false
+	_stun_hits = 0
+	_armor_cracks = 0
+	_armor_immune = 0.0
 	state = S.IDLE
 	health_changed.emit(current_health, max_health)
 	for n in get_tree().get_nodes_in_group("yeti_projectiles"):
 		n.queue_free()
+
+## Phase 2 (half health): everything comes faster.
+func _pace() -> float:
+	return 0.6 if _enraged else 1.0
 
 func _set_state(s: int, t: float = 0.0) -> void:
 	state = s
@@ -95,6 +116,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	_t -= delta
+	_armor_immune = maxf(0.0, _armor_immune - delta)
 	match state:
 		S.IDLE:
 			velocity.x = 0.0
@@ -110,20 +132,20 @@ func _physics_process(delta: float) -> void:
 				_set_state(S.CHARGE, 2.5)
 				_shake(2.0)
 		S.CHARGE:
-			velocity.x = _dir * charge_speed * (1.25 if current_health <= max_health / 2 else 1.0)
+			velocity.x = _dir * charge_speed * (1.4 if _enraged else 1.0)
 			if (_dir < 0.0 and global_position.x <= arena_left + 30.0) or (_dir > 0.0 and global_position.x >= arena_right - 30.0) or _t <= 0.0:
 				velocity.x = 0.0
 				_shake(4.0)
-				_set_state(S.CHOOSE, 0.9)
+				_set_state(S.CHOOSE, _pace() * 0.9)
 		S.THROW:
 			velocity.x = 0.0
 			if _t <= 0.0:
 				if _throws_left > 0:
 					_throws_left -= 1
 					_throw_snowball(p)
-					_t = 0.55
+					_t = 0.38 if _enraged else 0.55
 				else:
-					_set_state(S.CHOOSE, 0.8)
+					_set_state(S.CHOOSE, _pace() * 0.8)
 		S.SLAM_UP:
 			if velocity.y > 0.0:
 				_set_state(S.SLAM_DOWN)
@@ -131,13 +153,20 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				_spawn_shockwaves()
 				_shake(6.0)
-				_set_state(S.CHOOSE, 1.0)
+				if _double_slam:
+					# Phase 2: bounce straight into a second slam
+					_double_slam = false
+					var pp := _player()
+					if pp:
+						_dir = signf(pp.global_position.x - global_position.x)
+					velocity = Vector2(_dir * 140.0, -480.0)
+					_set_state(S.SLAM_UP)
+				else:
+					_set_state(S.CHOOSE, _pace() * 1.0)
 		S.STUNNED:
 			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
 			if _t <= 0.0:
-				armored = true
-				_ice_burst()
-				_set_state(S.CHOOSE, 0.6)
+				_regrow_armor()
 	move_and_slide()
 	global_position.x = clampf(global_position.x, arena_left + 10.0, arena_right - 10.0)
 	_update_visuals(delta)
@@ -153,13 +182,14 @@ func _pick_attack() -> void:
 		a = 1 # far away: throw instead of slam
 	match a:
 		0:
-			_set_state(S.WINDUP, 0.6)
+			_set_state(S.WINDUP, 0.45 if _enraged else 0.6)
 			_play("yeti_roar", 0.0, 1.3)
 		1:
-			_throws_left = 2 if current_health > max_health / 2 else 3
+			_throws_left = 4 if _enraged else 2
 			_set_state(S.THROW, 0.3)
 		2:
 			velocity = Vector2(_dir * 90.0, -520.0)
+			_double_slam = _enraged
 			_set_state(S.SLAM_UP)
 
 func _throw_snowball(p: Node2D) -> void:
@@ -191,28 +221,39 @@ func _spawn_shockwaves() -> void:
 	_play("bear_smash", 0.0)
 
 func _check_contact(p: Node2D) -> void:
+	if state == S.STUNNED:
+		return
 	if not p.has_method("take_enemy_hit") or not ("current_form" in p) or p.current_form == null:
 		return
 	var ph: Vector2 = p.current_form.collider_size * 0.5
 	var eh: Vector2 = body_size * 0.5
 	var d: Vector2 = (p.global_position - global_position).abs()
 	if d.x < ph.x + eh.x - 4.0 and d.y < ph.y + eh.y - 4.0:
-		p.take_enemy_hit(1, global_position, "Yeti", self)
+		p.take_enemy_hit(contact_damage, global_position, "Yeti", self)
 
 func take_damage(amount: int, source: String) -> void:
 	if is_dead or state == S.IDLE:
 		return
 	if armored:
-		if source.containsn("bear"):
+		if source.containsn("bear") and _armor_immune <= 0.0:
+			_armor_cracks += 1
+			var needed: int = armor_strength + (1 if _enraged else 0)
+			if _armor_cracks < needed:
+				_play("ice_break", 0.1, 1.4)
+				_ice_burst()
+				_feedback(tr("CRACK! (%d/%d)") % [_armor_cracks, needed], Color(0.75, 0.9, 1.0))
+				return
+			_armor_cracks = 0
 			armored = false
 			_ice_burst()
 			_play("ice_break", 0.0)
-			_set_state(S.STUNNED, stun_time)
+			_stun_hits = 0
+			_set_state(S.STUNNED, stun_time * (0.8 if _enraged else 1.0))
 			velocity = Vector2(-_dir * 60.0, -160.0)
 			_feedback("ARMOR SHATTERED!", Color(0.6, 0.9, 1.0))
 		else:
 			_play("ui_click", 0.0, 0.6)
-			_feedback("CLINK! (Bear smash breaks the ice)", Color(0.7, 0.85, 1.0))
+			_feedback("CLINK! (Bear smash breaks the ice)" if not source.containsn("bear") else "The ice is too thick right now!", Color(0.7, 0.85, 1.0))
 		return
 	current_health = maxi(0, current_health - amount)
 	health_changed.emit(current_health, max_health)
@@ -223,6 +264,34 @@ func take_damage(amount: int, source: String) -> void:
 	_feedback("-%d" % amount, Color(1.0, 0.85, 0.3))
 	if current_health <= 0:
 		_die()
+		return
+	if not _enraged and current_health <= max_health / 2:
+		_enraged = true
+		_feedback("ENRAGED!", Color(1.0, 0.4, 0.3))
+		_regrow_armor()
+		return
+	_stun_hits += 1
+	if state == S.STUNNED and _stun_hits >= hits_per_stun:
+		_regrow_armor()
+
+## Armor grows back with an icy blast: shockwaves punish anyone standing next to it.
+func _regrow_armor() -> void:
+	armored = true
+	_stun_hits = 0
+	_armor_cracks = 0
+	_armor_immune = armor_immune_time
+	_ice_burst()
+	_spawn_shockwaves()
+	_shake(4.0)
+	# Leap away from the player and slam down again
+	var p := _player()
+	var away := -signf(p.global_position.x - global_position.x) if p else -_dir
+	if away == 0.0:
+		away = 1.0
+	_dir = -away
+	velocity = Vector2(away * 220.0, -420.0)
+	_double_slam = false
+	_set_state(S.SLAM_UP)
 
 func _die() -> void:
 	is_dead = true
@@ -264,9 +333,9 @@ func _update_visuals(delta: float) -> void:
 	_armor_glow += delta * 4.0
 	if armored:
 		var g := 0.15 * (0.5 + 0.5 * sin(_armor_glow))
-		_anim.modulate = Color(0.65 + g, 0.85 + g, 1.35, 1.0)
+		_anim.modulate = Color(0.65 + g, 0.85 + g, 1.35, 1.0) if not _enraged else Color(1.0 + g, 0.7 + g, 1.2, 1.0)
 	else:
-		_anim.modulate = Color.WHITE
+		_anim.modulate = Color.WHITE if not _enraged else Color(1.25, 0.85, 0.85)
 
 func _ice_burst() -> void:
 	if get_parent():

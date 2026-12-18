@@ -31,6 +31,7 @@ var anim_sprite: AnimatedSprite2D = null
 
 func _ready() -> void:
 	add_to_group("enemies")
+	_apply_difficulty()
 	current_health = max_health
 	home_x = global_position.x
 	_wait = randf_range(0.2, wait_time)
@@ -133,3 +134,11 @@ func _die() -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.25)
 	tween.tween_callback(queue_free)
+
+## Later levels make enemies tougher, faster and hit harder (see GameState.LEVEL_DIFFICULTY).
+func _apply_difficulty() -> void:
+	var d: Dictionary = GameState.difficulty_for(self)
+	max_health = ceili(max_health * float(d.get("hp", 1.0)))
+	if contact_damage > 0:
+		contact_damage = maxi(contact_damage, int(d.get("dmg", 1)))
+	wait_time /= float(d.get("speed", 1.0))

@@ -44,7 +44,7 @@ RU = {
 "Need Bear!": "Нужен Медведь!", "Need Tiger!": "Нужен Тигр!", "Need Bear! (2)": "Нужен Медведь! (2)",
 "Heavy! (Need Bear)": "Тяжело! (нужен Медведь)", "Too heavy! (Need Strong Push)": "Слишком тяжело! (нужен Сильный толчок)",
 "ARMOR SHATTERED!": "БРОНЯ РАЗБИТА!", "CLINK! (Bear smash breaks the ice)": "ДЗЫНЬ! (лёд ломает только удар Медведя)",
-"ROAAAR!": "РРРААА!", "DEFEATED": "ПОБЕЖДЁН",
+"ROAAAR!": "РРРААА!", "ENRAGED!": "В ЯРОСТИ!", "CRACK! (%d/%d)": "ТРЕСК! (%d/%d)", "The ice is too thick right now!": "Лёд пока слишком толстый!", "HP %d · STR %d": "ОЗ %d · Сила %d", "DEFEATED": "ПОБЕЖДЁН",
 # attack / source names
 "Fist Punch": "Удар кулаком", "Bear Smash": "Удар Медведя", "Fox Bite": "Укус Лисы", "Tiger Claw": "Коготь Тигра",
 "Bird Peck": "Клевок", "Bird Dive": "Пике", "Dive Break": "Пробивное пике", "Dive Recoil": "Отдача пике", "Fox Dash": "Рывок Лисы",
@@ -121,7 +121,7 @@ RU = {
 "Frozen lake! Fish [Q]: swim down\nand hit the gate to open the door.": "Замёрзшее озеро! Рыба [Q]: плыви вниз\nи ударь ворота, чтобы открыть дверь.",
 "Thin ice here... a Bird DIVE BREAK\ncould crack it.": "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего расколет.",
 "Too heavy to move...\nunless the Bear has STRONG PUSH.": "Слишком тяжело...\nесли только у Медведя нет СИЛЬНОГО ТОЛЧКА.",
-"The YETI guards the summit!\nIts ice armor only breaks under a BEAR SMASH.\nThen hit it with anything (Bird dive hits hard).": "Вершину охраняет ЙЕТИ!\nЕго ледяную броню ломает только УДАР МЕДВЕДЯ.\nПотом бей чем угодно (пике Птицы бьёт сильно).",
+"The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES (2, then 3 when enraged).\nWhile it is stunned, hit hard: it shakes free after 3 hits.": "Вершину охраняет ЙЕТИ!\nЛедяную броню раскалывают УДАРЫ МЕДВЕДЯ (2, а в ярости 3).\nПока он оглушён, бей сильнее всего: после 3 ударов он вырывается.",
 # Caves
 "Welcome to the Caves!\nSoft dirt blocks the way. The MOLE digs through it:\njust push into the dirt.": "Добро пожаловать в Пещеры!\nПуть закрывает мягкая земля. КРОТ её прокапывает:\nпросто упрись в землю.",
 "Something shiny under the dirt here...\nMole: hold [S] to dig down.": "Под землёй что-то блестит...\nКрот: держи [S], чтобы копать вниз.",

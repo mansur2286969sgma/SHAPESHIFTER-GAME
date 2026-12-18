@@ -36,6 +36,8 @@ func _init() -> void:
 	push_force = 40.0
 	can_pick_up = true
 	stamina_cost = 15.0
+	max_hp = 5
+	power = 1
 
 func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_human_punch"):

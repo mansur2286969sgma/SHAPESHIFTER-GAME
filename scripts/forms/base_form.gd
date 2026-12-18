@@ -24,6 +24,13 @@ extends Resource
 @export var can_pick_up: bool = false
 @export var stamina_cost: float = 20.0
 
+@export_group("Health & Strength")
+## Max hearts in this form. Health is shared as a percentage: switching forms keeps the same %,
+## so a big form simply has more hearts to lose.
+@export var max_hp: int = 5
+## Main attack damage (shown in the form wheel / loadout as "Strength")
+@export var power: int = 1
+
 ## Called when form is switched to.
 func on_enter(_player: CharacterBody2D) -> void:
 	pass

@@ -39,6 +39,8 @@ func _init() -> void:
 	can_pick_up = false
 	unlocked = true
 	stamina_cost = 20.0
+	max_hp = 4
+	power = 2
 
 func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	if not player.in_deep_water:
