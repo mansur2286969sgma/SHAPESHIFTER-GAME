@@ -39,6 +39,8 @@ func update_visuals() -> void:
 		color_rect.size = item_size
 		color_rect.position = -item_size / 2.0
 	if collision_shape and collision_shape.shape is RectangleShape2D:
+		# Sub-resources are shared between scene instances: give this instance its own shape
+		collision_shape.shape = collision_shape.shape.duplicate()
 		var rect_shape: RectangleShape2D = collision_shape.shape
 		rect_shape.size = item_size + Vector2(16, 16) # generous pickup trigger area
 	SpriteLoaderClass.apply_object_sprite(self, "pickup_" + item_type, [color_rect], item_size)

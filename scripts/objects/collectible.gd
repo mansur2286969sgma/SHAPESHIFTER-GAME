@@ -27,6 +27,8 @@ func _ready() -> void:
 		color_rect.size = collectible_size
 		color_rect.position = -collectible_size / 2.0
 	if collision_shape and collision_shape.shape is RectangleShape2D:
+		# Sub-resources are shared between scene instances: give this instance its own shape
+		collision_shape.shape = collision_shape.shape.duplicate()
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = collectible_size + Vector2(8, 8)
 	

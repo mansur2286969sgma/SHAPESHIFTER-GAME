@@ -40,6 +40,8 @@ func _ready() -> void:
 				color_rect.color = Color(0.65, 0.65, 0.5)
 	
 	if collision_shape and collision_shape.shape is RectangleShape2D:
+		# Sub-resources are shared between scene instances: give this instance its own shape
+		collision_shape.shape = collision_shape.shape.duplicate()
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = object_size
 	if hint_label:

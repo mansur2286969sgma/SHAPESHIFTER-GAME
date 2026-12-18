@@ -24,6 +24,8 @@ func _ready() -> void:
 		grip_stripe.size = Vector2(6, wall_size.y)
 		grip_stripe.position = Vector2(-3, -wall_size.y / 2.0)
 	if collision_shape and collision_shape.shape is RectangleShape2D:
+		# Sub-resources are shared between scene instances: give this instance its own shape
+		collision_shape.shape = collision_shape.shape.duplicate()
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = wall_size
 	SpriteLoaderClass.apply_object_sprite(self, "climbable_wall", [color_rect, grip_stripe], wall_size, true)

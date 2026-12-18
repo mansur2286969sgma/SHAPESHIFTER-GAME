@@ -17,6 +17,8 @@ func _ready() -> void:
 	collision_layer = 0
 	collision_mask = 1
 	if collision_shape and collision_shape.shape is RectangleShape2D:
+		# Sub-resources are shared between scene instances: give this instance its own shape
+		collision_shape.shape = collision_shape.shape.duplicate()
 		var rect := collision_shape.shape as RectangleShape2D
 		rect.size = zone_size
 	body_entered.connect(_on_body_entered)
