@@ -1,6 +1,27 @@
-# Shapeshifter — 2D Platformer Prototype (Godot 4)
+# Shapeshifter (Godot 4)
 
-A gray-box 2D platformer prototype built in **Godot 4 (GDScript)** to test whether **chaining animal transformations** with a stamina-refund mechanic feels fun and responsive.
+A pixel-art 2D platformer about **shapeshifting**: switch between 7 forms (Human, Bear, Fox, Bird, Fish, Tiger, Mole) to get through four levels, find secrets, buy upgrades in the village and beat the Yeti on the Peak. Chaining transformations smartly refunds stamina.
+
+## Play
+
+Download the latest build from **[Releases](https://github.com/mansur2286969sgma/SHAPESHIFTER-GAME/releases)**: unzip and run `Shapeshifter.exe` (Windows) or `Shapeshifter.x86_64` (Linux). No install needed.
+
+**Controls**: A/D move · Space jump · J attack · K special (dash / throw / turbo) · L bird dive · E pick up · hold Q form wheel · 1–4 quick forms · Esc pause. Gamepad works too; keys can be changed in **Settings**.
+
+| Level | Highlights |
+| :--- | :--- |
+| 1. Forest | Human, Bear, Fox, Bird basics |
+| 2. Coast | Fish and Tiger, water and ropes |
+| 3. Peak | All forms, upgrade secrets, **Yeti boss** at the summit |
+| 4. Caves | The **Mole** digs through soft dirt; flooded tunnels, shafts, a dirt maze |
+
+Extras: 3-star rating per level, 12 achievements, 14 upgrades, sparks & stomps, chiptune music.
+
+### Building the game yourself
+`export_presets.cfg` has Windows and Linux presets. With the 4.7.2 export templates installed: **Project → Export → Export Project**, or from the command line:
+```
+godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
+```
 
 ---
 
@@ -54,6 +75,16 @@ A gray-box 2D platformer prototype built in **Godot 4 (GDScript)** to test wheth
 - Forest sets `current_level_id`, so *Return to Village* shows in the pause menu there too.
 - Debug "[Form] Held: ..." label above the player is hidden (`show_debug_label` on the Player to turn it back on).
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
+
+---
+
+## v4: Mole, Caves, Yeti, Settings
+
+- **Mole** form: push into soft dirt (left/right/down/up) to dig through it; [J] digs instantly. Upgrades: *Fast Dig*, *Rock Claws* (also cracks breakable walls). Dirt = `DirtField` (`scripts/objects/dirt_field.gd`) made of 24px cells.
+- **Level 4 "Caves"** (`scenes/levels/level_4.tscn`, door in the village after the Peak).
+- **Yeti boss** (`scripts/objects/yeti_boss.gd`) behind the Peak summit: ice armor breaks only under a Bear smash, then it's stunned and vulnerable. Charges, throws snowballs, slams the ground (jump the shockwaves). Goal appears after the fight; fainting resets it.
+- **Settings** (main menu): music / SFX volume, fullscreen, reduce screen shake, key rebinding. Saved in `user://settings.cfg` (`scripts/autoloads/settings.gd`). **Gamepad**: stick/D-pad move, A jump, X attack, B special, Y pick up, LB form wheel, RB dive, Start pause.
+- **Achievements** (12, toast popups, list in the main menu), death flash, first-time controls card, new sound effects.
 
 ---
 

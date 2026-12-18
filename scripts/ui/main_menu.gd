@@ -29,6 +29,8 @@ func _ready() -> void:
 		continue_btn.pressed.connect(_on_continue_pressed)
 	if anim_viewer_btn:
 		anim_viewer_btn.pressed.connect(_on_anim_viewer_pressed)
+		# Developer tool: only in the editor / debug builds
+		anim_viewer_btn.visible = OS.is_debug_build()
 	if quit_btn:
 		quit_btn.pressed.connect(_on_quit_pressed)
 	if confirm_yes_btn:
