@@ -144,11 +144,21 @@ def generate_all_sfx() -> int:
         "boss_hit.wav": synth_tone(0.18, 260.0, 120.0, "square", 0.46, noise_mix=0.35),
         "ice_break.wav": synth_tone(0.3, 1800.0, 400.0, "saw", 0.34, noise_mix=0.6),
         "ui_click.wav": synth_tone(0.04, 880.0, 880.0, "square", 0.22),
+        # --- v8 additions
+        "berry.wav": synth_notes([(784.0, 0.05, "triangle", 0.34), (987.77, 0.05, "triangle", 0.36), (1174.66, 0.12, "sine", 0.38)]),
+        "seed_spit.wav": synth_tone(0.1, 900.0, 300.0, "square", 0.28, noise_mix=0.35),
+        "shadow_shift.wav": synth_tone(0.45, 520.0, 130.0, "triangle", 0.42, noise_mix=0.15, vib_hz=14.0, vib_depth=60.0),
     }
 
+    import sys
+    only = set(sys.argv[1:])  # e.g. python3 generate_sfx.py berry.wav
+    n = 0
     for fname, samples in sfx_defs.items():
+        if only and fname not in only:
+            continue
         write_wav(fname, samples)
-    return len(sfx_defs)
+        n += 1
+    return n
 
 
 if __name__ == "__main__":

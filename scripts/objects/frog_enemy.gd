@@ -123,6 +123,7 @@ func take_damage(amount: int, _source: String) -> void:
 
 func _die() -> void:
 	is_dead = true
+	GameState.stat_add("enemies")
 	if collision_shape:
 		collision_shape.set_deferred("disabled", true)
 	if get_parent():

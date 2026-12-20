@@ -21,6 +21,8 @@ var _forms: Dictionary = {}
 var _slot_buttons: Array = []
 var _animal_buttons: Dictionary = {}
 var _open: bool = false
+var _skin_buttons: Dictionary = {}
+var _skin_hint: Label
 
 func _ready() -> void:
 	layer = 30
@@ -139,8 +141,8 @@ func _build() -> void:
 	vb.add_child(sep)
 
 	_grid = GridContainer.new()
-	_grid.columns = 6
-	_grid.add_theme_constant_override("h_separation", 4)
+	_grid.columns = maxi(1, FormRegistryClass.FORM_ORDER.size() - 1)
+	_grid.add_theme_constant_override("h_separation", 3)
 	_grid.add_theme_constant_override("v_separation", 4)
 	var center := CenterContainer.new()
 	center.add_child(_grid)
@@ -148,11 +150,37 @@ func _build() -> void:
 	for fid in FormRegistryClass.FORM_ORDER:
 		if fid == "human" or not _forms.has(fid):
 			continue
-		var b := _make_card(Vector2(40, 50))
+		var b := _make_card(Vector2(36, 50))
 		var form_id: String = fid
 		b.pressed.connect(func(): _assign(form_id))
 		_grid.add_child(b)
 		_animal_buttons[fid] = b
+
+	# Skins
+	var skin_row := HBoxContainer.new()
+	skin_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	skin_row.add_theme_constant_override("separation", 3)
+	var sl := Label.new()
+	sl.text = "Look:"
+	sl.add_theme_font_size_override("font_size", 7)
+	skin_row.add_child(sl)
+	for id in GameState.SKINS:
+		var skb := Button.new()
+		skb.text = GameState.SKINS[id][0]
+		skb.add_theme_font_size_override("font_size", 6)
+		skb.custom_minimum_size = Vector2(40, 12)
+		var sid: String = id
+		skb.pressed.connect(func(): GameState.set_skin(sid); _refresh())
+		skb.mouse_entered.connect(func(): _show_skin_hint(sid))
+		skb.focus_entered.connect(func(): _show_skin_hint(sid))
+		skin_row.add_child(skb)
+		_skin_buttons[id] = skb
+	vb.add_child(skin_row)
+	_skin_hint = Label.new()
+	_skin_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_skin_hint.add_theme_font_size_override("font_size", 6)
+	_skin_hint.add_theme_color_override("font_color", Color(0.95, 0.8, 0.5))
+	vb.add_child(_skin_hint)
 
 	_hint = Label.new()
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -277,3 +305,17 @@ func _refresh() -> void:
 		_style_card(b, Color(0.55, 0.85, 1.0) if slot > 0 else Color(0.3, 0.32, 0.42), 2 if slot > 0 else 1)
 	if _hint:
 		_hint.text = tr("Now choosing for key %d. Click an animal (or arrows + Enter).") % active_slot
+	for id in _skin_buttons:
+		var b: Button = _skin_buttons[id]
+		var unlocked := GameState.is_skin_unlocked(id)
+		b.disabled = not unlocked
+		b.text = tr(GameState.SKINS[id][0])
+		b.modulate = Color(1.0, 0.85, 0.4) if GameState.skin == id else Color.WHITE
+
+func _show_skin_hint(id: String) -> void:
+	if _skin_hint == null:
+		return
+	if GameState.is_skin_unlocked(id):
+		_skin_hint.text = ""
+	else:
+		_skin_hint.text = tr("Locked: %s") % tr(GameState.SKINS[id][1])

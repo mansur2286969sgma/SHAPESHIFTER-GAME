@@ -37,25 +37,113 @@ func _ready() -> void:
 		confirm_yes_btn.pressed.connect(_on_confirm_yes)
 	if confirm_no_btn:
 		confirm_no_btn.pressed.connect(_on_confirm_no)
+	_focus_default()
+
+## Keyboard / gamepad: something is always focused in the menu.
+func _focus_default() -> void:
+	if continue_btn and not continue_btn.disabled:
+		continue_btn.grab_focus.call_deferred()
+	elif new_game_btn:
+		new_game_btn.grab_focus.call_deferred()
 
 func _on_new_game_pressed() -> void:
 	if SaveManager.has_save() and confirm_panel:
 		confirm_panel.visible = true
+		if confirm_no_btn:
+			confirm_no_btn.grab_focus.call_deferred()
 	else:
-		_start_new_game()
+		_choose_difficulty()
 
 func _on_confirm_yes() -> void:
 	if confirm_panel:
 		confirm_panel.visible = false
-	_start_new_game()
+	_choose_difficulty()
 
 func _on_confirm_no() -> void:
 	if confirm_panel:
 		confirm_panel.visible = false
+	_focus_default()
 
-func _start_new_game() -> void:
-	GameState.start_new_game()
-	SceneLoader.change_scene(GameState.HUB_SCENE)
+## Normal / Hard picker shown before a new game starts.
+func _choose_difficulty() -> void:
+	var old := get_node_or_null("DifficultyPanel")
+	if old:
+		old.queue_free()
+	var dim_old := get_node_or_null("DifficultyDim")
+	if dim_old:
+		dim_old.queue_free()
+	var dim := ColorRect.new()
+	dim.name = "DifficultyDim"
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.z_index = 19
+	add_child(dim)
+	var panel := PanelContainer.new()
+	panel.name = "DifficultyPanel"
+	panel.tree_exited.connect(func(): if is_instance_valid(dim): dim.queue_free())
+	panel.z_index = 20
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.06, 0.07, 0.11, 0.98)
+	sb.border_color = Color(0.95, 0.78, 0.35)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -120
+	panel.offset_right = 120
+	panel.offset_top = -62
+	panel.offset_bottom = 62
+	add_child(panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 5)
+	panel.add_child(vb)
+	var t := Label.new()
+	t.text = "Choose difficulty"
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 11)
+	t.add_theme_color_override("font_color", Color(1.0, 0.88, 0.5))
+	vb.add_child(t)
+	var specs := [
+		["Normal", "The game as intended. Berries heal you.", false],
+		["Hard", "Tougher enemies and bosses, they hit harder. No berries.", true],
+	]
+	var first: Button = null
+	for spec in specs:
+		var b := Button.new()
+		b.text = spec[0]
+		b.add_theme_font_size_override("font_size", 9)
+		var hard: bool = spec[2]
+		b.pressed.connect(func():
+			panel.queue_free()
+			_start_new_game(hard))
+		vb.add_child(b)
+		var d := Label.new()
+		d.text = spec[1]
+		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		d.add_theme_font_size_override("font_size", 6)
+		d.add_theme_color_override("font_color", Color(0.7, 0.72, 0.8))
+		vb.add_child(d)
+		if first == null:
+			first = b
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.add_theme_font_size_override("font_size", 8)
+	cancel.pressed.connect(func():
+		panel.queue_free()
+		_focus_default())
+	vb.add_child(cancel)
+	first.grab_focus.call_deferred()
+
+func _start_new_game(hard: bool = false) -> void:
+	GameState.start_new_game(hard)
+	SceneLoader.change_scene("res://scenes/ui/story_intro.tscn")
 
 func _on_continue_pressed() -> void:
 	GameState.continue_game()
@@ -97,6 +185,10 @@ func _add_menu_background() -> void:
 	add_child(fx)
 	fx.set_deferred("z_index", 0)
 	move_child(fx, idx + 4)
+	var parade := MenuParade.new()
+	parade.name = "Parade"
+	add_child(parade)
+	move_child(parade, idx + 5)
 
 ## "Settings" and "Achievements" buttons (added in code, styled like the others)
 func _add_extra_buttons() -> void:
@@ -108,13 +200,21 @@ func _add_extra_buttons() -> void:
 	settings_btn.text = "Settings"
 	vbox.add_child(settings_btn)
 	vbox.move_child(settings_btn, quit_btn.get_index())
-	settings_btn.pressed.connect(func(): SettingsPanel.open(self).closed.connect(_refresh_achievements_button))
+	settings_btn.pressed.connect(func(): SettingsPanel.open(self).closed.connect(func():
+		_refresh_achievements_button()
+		settings_btn.grab_focus.call_deferred()))
 	var ach_btn: Button = quit_btn.duplicate()
 	ach_btn.name = "AchievementsButton"
 	ach_btn.text = tr("Achievements (%d/%d)") % [_achievements_unlocked_count(), GameState.ACHIEVEMENTS.size()]
 	vbox.add_child(ach_btn)
 	vbox.move_child(ach_btn, quit_btn.get_index())
 	ach_btn.pressed.connect(_show_achievements)
+	var stats_btn: Button = quit_btn.duplicate()
+	stats_btn.name = "StatsButton"
+	stats_btn.text = "Statistics"
+	vbox.add_child(stats_btn)
+	vbox.move_child(stats_btn, quit_btn.get_index())
+	stats_btn.pressed.connect(func(): _show_stats(stats_btn))
 
 func _refresh_achievements_button() -> void:
 	var b = get_node_or_null("Center/VBox/AchievementsButton")
@@ -158,6 +258,89 @@ func _show_achievements() -> void:
 	back.add_theme_font_size_override("font_size", 8)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(panel.queue_free)
+	vb.add_child(back)
+	add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	back.grab_focus()
+
+## Lifetime statistics from the save file.
+func _show_stats(return_focus: Button) -> void:
+	var data: Dictionary = SaveManager.load_game() if SaveManager.has_save() else {}
+	var st: Dictionary = data.get("stats", {})
+	var g := func(k: String) -> int: return int(float(st.get(k, 0.0)))
+	var pt := int(float(st.get("play_time", 0.0)))
+	var fav := ""
+	var fav_n := 0.0
+	for k in st:
+		if str(k).begins_with("form_") and float(st[k]) > fav_n:
+			fav_n = float(st[k])
+			fav = str(k).substr(5)
+	var stars := 0
+	for lid in GameState.LEVEL_ORDER:
+		stars += int(data.get("best_stars", {}).get(lid, 0))
+	var crystals := 0
+	var crystals_total := 0
+	for lid in GameState.LEVEL_ORDER:
+		crystals += (data.get("collected_ids", {}).get(lid, []) as Array).size()
+		crystals_total += int(GameState.LEVEL_TOTAL_COLLECTIBLES.get(lid, 0))
+	var rows: Array = [
+		[tr("Play time"), "%d:%02d:%02d" % [pt / 3600, (pt / 60) % 60, pt % 60]],
+		[tr("Difficulty"), tr("Hard") if data.get("hard_mode", false) else tr("Normal")],
+		[tr("Levels finished"), "%d / %d" % [(data.get("completed_levels", []) as Array).size(), GameState.LEVEL_ORDER.size()]],
+		[tr("Stars"), "%d / %d" % [stars, GameState.LEVEL_ORDER.size() * 3]],
+		[tr("Crystals"), "%d / %d" % [crystals, crystals_total]],
+		[tr("Enemies defeated"), str(g.call("enemies"))],
+		[tr("Falls"), str(g.call("falls"))],
+		[tr("Form switches"), str(g.call("switches"))],
+		[tr("Berries eaten"), str(g.call("berries"))],
+		[tr("Favorite form"), tr(fav.capitalize()) if fav != "" else "—"],
+	]
+	var br := float(data.get("best_times", {}).get("boss_rush", 0.0))
+	if br > 0.0:
+		rows.append([tr("Boss Rush best"), "%d:%04.1f" % [int(br) / 60, fmod(br, 60.0)]])
+	var panel := PanelContainer.new()
+	panel.z_index = 20
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.09, 1.0)
+	sb.content_margin_left = 60
+	sb.content_margin_right = 60
+	sb.content_margin_top = 14
+	sb.content_margin_bottom = 12
+	panel.add_theme_stylebox_override("panel", sb)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 4)
+	panel.add_child(vb)
+	var t := Label.new()
+	t.text = "STATISTICS"
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 11)
+	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	vb.add_child(t)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 30)
+	grid.add_theme_constant_override("v_separation", 3)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vb.add_child(grid)
+	for r in rows:
+		var k := Label.new()
+		k.text = r[0]
+		k.add_theme_font_size_override("font_size", 8)
+		k.add_theme_color_override("font_color", Color(0.75, 0.78, 0.88))
+		grid.add_child(k)
+		var v := Label.new()
+		v.text = r[1]
+		v.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		v.add_theme_font_size_override("font_size", 8)
+		v.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8))
+		grid.add_child(v)
+	var back := Button.new()
+	back.text = "Back"
+	back.add_theme_font_size_override("font_size", 8)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back.pressed.connect(func():
+		panel.queue_free()
+		return_focus.grab_focus.call_deferred())
 	vb.add_child(back)
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

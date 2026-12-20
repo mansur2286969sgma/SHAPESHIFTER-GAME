@@ -85,6 +85,9 @@ func _ready() -> void:
 		add_child(tml)
 	
 	Spark.populate.call_deferred(self)
+	BerryBush.populate.call_deferred(self)
+	(func(): Lighting.apply(self)).call_deferred()
+	SpitterPlant.populate.call_deferred(self, 2)
 	AmbientFX.add_to(self, "spores", 40)
 	print("[CavesLevel] Loaded. Collectibles: ", total_collectibles)
 
@@ -96,6 +99,7 @@ func _physics_process(delta: float) -> void:
 
 func respawn_player() -> void:
 	GameState.level_deaths += 1
+	GameState.stat_add("falls")
 	get_tree().call_group("hud", "flash_death")
 	if player:
 		if player.has_method("respawn_at"):

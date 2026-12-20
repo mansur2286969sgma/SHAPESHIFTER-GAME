@@ -556,7 +556,7 @@ hint_text = "Sheer cliff! Tiger: hold toward the wall + [W].\nBird can fly up to
 
 [node name="Hint_Wind" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(840, 120)
-hint_text = "STRONG WIND: no flying here!\nFox dash [K] across the gap."
+hint_text = "STRONG WIND: no flying here!\nFox dash [K] or Squirrel glide across the gap."
 
 [node name="Hint_BearWall" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(1360, 120)

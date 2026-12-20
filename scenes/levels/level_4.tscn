@@ -484,7 +484,7 @@ hint_text = "Cracked wall: Bear smash [J]\n(or Mole with ROCK CLAWS)."
 
 [node name="Hint_Gap" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(3620, 180)
-hint_text = "Cave draft: no flying!\nFox dash [K] across."
+hint_text = "Cave draft: no flying!\nFox dash [K] or Squirrel glide across."
 
 [node name="Hint_Maze" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(4340, 180)

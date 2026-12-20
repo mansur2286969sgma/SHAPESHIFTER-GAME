@@ -23,6 +23,7 @@ SCALES = {
     "minor": [0, 2, 3, 5, 7, 8, 10],
     "dorian": [0, 2, 3, 5, 7, 9, 10],
     "mixolydian": [0, 2, 4, 5, 7, 9, 10],
+    "lydian": [0, 2, 4, 6, 7, 9, 11],
 }
 NOTE = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
 
@@ -208,6 +209,7 @@ TRACKS = {
     "coast_exploration": dict(seed=21, bpm=108, key="A", scale="mixolydian", prog=[0, 6, 3, 0, 0, 6, 3, 4], arp=4, drums="full", swing=0.33, bass=[0, 3, 8, 11], pentatonic=True, bars=16),
     "peak_exploration": dict(seed=42, bpm=96, key="E", scale="minor", prog=[0, 3, 5, 4], arp=2, pad=True, drums="light", pentatonic=True, echo=True, lead_tone=0.22, duty=0.25, bars=16),
     "caves_exploration": dict(seed=64, bpm=88, key="B", scale="minor", prog=[0, 5, 3, 4, 0, 5, 6, 4], arp=4, pad=True, drums="light", pentatonic=True, echo=True, lead_tone=0.2, duty=0.125, bars=16),
+    "sky_exploration": dict(seed=77, bpm=104, key="G", scale="lydian", prog=[0, 1, 4, 0, 5, 1, 3, 4], arp=4, pad=True, drums="light", pentatonic=False, echo=True, lead_tone=0.25, duty=0.25, bars=16),
     "combat": dict(seed=99, bpm=140, key="C", scale="minor", prog=[0, 5, 6, 0, 0, 5, 3, 4], arp=2, drums="drive", bass=[0, 2, 4, 6, 8, 10, 12, 14], octave_bass=True, lead_oct=1, duty=0.5, lead_gain=0.12, bars=16),
     "boss": dict(seed=666, bpm=152, key="D", scale="minor", prog=[0, 0, 5, 6, 0, 0, 3, 4], arp=2, drums="drive", bass=[0, 2, 4, 6, 8, 10, 12, 14], octave_bass=True, lead_oct=1, duty=0.25, lead_gain=0.13, bars=16),
     "level_complete": dict(seed=5, bpm=112, key="C", scale="major", prog=[0, 3, 4, 0], arp=2, pad=True, drums="light", pentatonic=True, echo=True, duty=0.25, bars=8),
@@ -232,5 +234,9 @@ def write(name, data):
 
 
 if __name__ == "__main__":
+    import sys
+    only = set(sys.argv[1:])  # e.g. python3 generate_music.py sky_exploration
     for name, cfg in TRACKS.items():
+        if only and name not in only:
+            continue
         print("->", write(name, compose(cfg)))

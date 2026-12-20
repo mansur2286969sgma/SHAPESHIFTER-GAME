@@ -51,6 +51,9 @@ var _start_pos: Vector2
 func _ready() -> void:
 	add_to_group("enemies")
 	add_to_group("boss")
+	if GameState.hard_mode:
+		max_health = int(max_health * 1.3)
+		contact_damage += 1
 	current_health = max_health
 	_start_pos = global_position
 	if collision_shape:
@@ -306,6 +309,10 @@ func _die() -> void:
 		for k in 3:
 			ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(randf_range(-20, 20), randf_range(-30, 10)), 18, Color(0.9, 0.95, 1.0), Color(0.6, 0.8, 1.0), 60.0, 200.0, 0.8, 3, 200.0)
 	defeated_boss.emit()
+	# Finishing blow in slow motion
+	Engine.time_scale = 0.3
+	Settings.rumble(0.8, 1.0, 0.6)
+	get_tree().create_timer(0.9, true, false, true).timeout.connect(func(): Engine.time_scale = 1.0)
 	GameState.unlock_achievement("yeti")
 	var tw = create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 1.2)

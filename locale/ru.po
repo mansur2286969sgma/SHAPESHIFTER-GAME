@@ -27,14 +27,26 @@ msgstr "3. Вершина"
 msgid "4. Caves"
 msgstr "4. Пещеры"
 
+msgid "5. Sky Ruins"
+msgstr "5. Небесные руины"
+
 msgid "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-4  quick forms     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
 msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака     K  способность     E  поднять     ESC  пауза\n1-4  быстрые формы     Q (держать)  колесо форм     Q (нажать)  прошлая форма     Колёсико мыши  след. форма\nПрыгай врагам на голову!  Собирай искры ✦ для выносливости."
 
 msgid "A Dive [L] that hits an enemy costs no HP."
 msgstr "Пике [L] во врага не отнимает здоровье."
 
+msgid "A huge gap! Only wings can carry you across."
+msgstr "Огромная пропасть! Перенесут только крылья."
+
+msgid "A ruined wall: Bear smash [J]."
+msgstr "Разрушенная стена: удар Медведя [J]."
+
 msgid "A shapeshifting adventure"
 msgstr "Приключение с превращениями"
+
+msgid "A sky pool! Fish: hit the gate at the bottom\nto open the door."
+msgstr "Небесный пруд! Рыба: ударь ворота на дне,\nчтобы открыть дверь."
 
 msgid "A wall of dirt! Dig through as the Mole.\nDig UP for a hidden gem."
 msgstr "Стена земли! Прокопай её Кротом.\nКопни ВВЕРХ — там спрятан кристалл."
@@ -45,11 +57,23 @@ msgstr "ДОСТИЖЕНИЯ  %d / %d"
 msgid "ARMOR SHATTERED!"
 msgstr "БРОНЯ РАЗБИТА!"
 
+msgid "Above the Clouds"
+msgstr "Выше облаков"
+
 msgid "Achievements (%d/%d)"
 msgstr "Достижения (%d/%d)"
 
+msgid "Achievements: %d / %d"
+msgstr "Достижения: %d / %d"
+
 msgid "Animation Viewer"
 msgstr "Просмотр анимаций"
+
+msgid "Any key: back to the village"
+msgstr "Любая клавиша: в деревню"
+
+msgid "Any key: next   Esc: skip"
+msgstr "Любая клавиша: дальше   Esc: пропустить"
 
 msgid "Attack"
 msgstr "Атака"
@@ -66,6 +90,9 @@ msgstr "ТЕСНО: НЕ ХВАТАЕТ МЕСТА"
 msgid "BOARD"
 msgstr "ДОСКА"
 
+msgid "BOSS RUSH"
+msgstr "БИТВА С БОССАМИ"
+
 msgid "BOUGHT"
 msgstr "КУПЛЕНО"
 
@@ -80,6 +107,18 @@ msgstr "Медведь"
 
 msgid "Bear Smash"
 msgstr "Удар Медведя"
+
+msgid "Beat the Boss Rush."
+msgstr "Пройди битву с боссами."
+
+msgid "Berries eaten"
+msgstr "Съедено ягод"
+
+msgid "Best times total: %d:%02d"
+msgstr "Сумма лучших времён: %d:%02d"
+
+msgid "Best: %s   %s"
+msgstr "Рекорд: %s   %s"
 
 msgid "Big Spender"
 msgstr "Транжира"
@@ -101,6 +140,12 @@ msgstr "Пике птицы"
 
 msgid "Boing!"
 msgstr "Бдыщ!"
+
+msgid "Boss Rush"
+msgstr "Битва с боссами"
+
+msgid "Boss Rush best"
+msgstr "Рекорд битвы с боссами"
 
 msgid "Buy 5 upgrades."
 msgstr "Купи 5 улучшений."
@@ -129,14 +174,23 @@ msgstr "ТРЕСК! (%d/%d)"
 msgid "Cancel"
 msgstr "Отмена"
 
-msgid "Cave draft: no flying!\nFox dash [K] across."
-msgstr "Пещерный сквозняк: летать нельзя!\nПерескочи рывком Лисы [K]."
+msgid "Cave draft: no flying!\nFox dash [K] or Squirrel glide across."
+msgstr "Пещерный сквозняк: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
 
 msgid "Chain: INACTIVE"
 msgstr "Цепочка: нет"
 
+msgid "Champion"
+msgstr "Чемпион"
+
 msgid "Checkpoint!"
 msgstr "Чекпоинт!"
+
+msgid "Choose difficulty"
+msgstr "Выбери сложность"
+
+msgid "Classic"
+msgstr "Обычный"
 
 msgid "Claws [J] +1 damage, cut metal Chains."
 msgstr "Когти [J] +1 урона, режут железные цепи."
@@ -144,8 +198,17 @@ msgstr "Когти [J] +1 урона, режут железные цепи."
 msgid "Climb 60% faster, stronger wall-jumps."
 msgstr "Лазает на 60% быстрее, сильнее прыжки от стен."
 
+msgid "Climbs green walls [W]. Claws [J] cut ropes and nets."
+msgstr "Лазает по зелёным стенам [W]. Когти [J] режут верёвки и сети."
+
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Cloud dirt: dig through as the Mole."
+msgstr "Облачная земля: прокопай её Кротом."
+
+msgid "Collect 10 stars."
+msgstr "Собери 10 звёзд."
 
 msgid "Collectibles: %d / %d"
 msgstr "Кристаллы: %d / %d"
@@ -164,6 +227,12 @@ msgstr "Треснувшая стена: удар Медведя [J]\n(или К
 
 msgid "Cracked wall: Bear smash [J]."
 msgstr "Треснувшая стена: удар Медведя [J]."
+
+msgid "Crystals"
+msgstr "Кристаллы"
+
+msgid "Crystals: %d / %d"
+msgstr "Кристаллы: %d / %d"
 
 msgid "DEEP WATER"
 msgstr "ГЛУБОКАЯ ВОДА"
@@ -189,8 +258,20 @@ msgstr "В глубине"
 msgid "Deep sea! Shift to Fish [Q] to swim the tunnel & hit the gate!"
 msgstr "Глубоко! Стань Рыбой [Q], проплыви туннель и ударь ворота!"
 
+msgid "Defeat the Shadow in the Sky Ruins."
+msgstr "Победи Тень в Небесных руинах."
+
+msgid "Defeat the Shadow."
+msgstr "Победи Тень."
+
 msgid "Defeat the Yeti on the summit."
 msgstr "Победи Йети на вершине."
+
+msgid "Defeat the Yeti."
+msgstr "Победи Йети."
+
+msgid "Difficulty"
+msgstr "Сложность"
 
 msgid "Dig [J] also breaks cracked walls."
 msgstr "Копание [J] ломает и треснувшие стены."
@@ -200,6 +281,9 @@ msgstr "Прокопай 10 блоков земли Кротом."
 
 msgid "Dig through dirt three times faster."
 msgstr "Копает землю в три раза быстрее."
+
+msgid "Digs through soft dirt: push into it, [S] digs down, [W] up."
+msgstr "Копает мягкую землю: упрись в неё, [S] — вниз, [W] — вверх."
 
 msgid "Dive Break"
 msgstr "Пробивное пике"
@@ -222,6 +306,9 @@ msgstr "Готово"
 msgid "Double Dash"
 msgstr "Двойной рывок"
 
+msgid "Double Jump"
+msgstr "Двойной прыжок"
+
 msgid "Down / dive"
 msgstr "Вниз / нырок"
 
@@ -231,8 +318,14 @@ msgstr "В ЯРОСТИ!"
 msgid "Elder"
 msgstr "Старейшина"
 
+msgid "Enemies defeated"
+msgstr "Побеждено врагов"
+
 msgid "Enemy"
 msgstr "Враг"
+
+msgid "Every shifter could borrow their shapes: the strength of the Bear,\nthe speed of the Fox, the wings of the Bird."
+msgstr "Каждый оборотень мог взять их облик: силу Медведя,\nскорость Лисы, крылья Птицы."
 
 msgid "FISH GATE"
 msgstr "ВОРОТА РЫБЫ"
@@ -240,17 +333,35 @@ msgstr "ВОРОТА РЫБЫ"
 msgid "FORM UPGRADES"
 msgstr "УЛУЧШЕНИЯ ФОРМ"
 
+msgid "FORMS"
+msgstr "ФОРМЫ"
+
 msgid "FREE SWITCH"
 msgstr "БЕСПЛАТНАЯ СМЕНА"
 
 msgid "FREE SWITCHING ZONE (0 Cost)"
 msgstr "ЗОНА БЕСПЛАТНОЙ СМЕНЫ (0)"
 
+msgid "Falls"
+msgstr "Падения"
+
+msgid "Falls: %d"
+msgstr "Падения: %d"
+
 msgid "Fast Dig"
 msgstr "Быстрое копание"
 
 msgid "Fast ramming burst [K] underwater."
 msgstr "Быстрый таран [K] под водой."
+
+msgid "Fast. Air dash [K] across wide gaps. Fits through low tunnels."
+msgstr "Быстрая. Рывок в воздухе [K] через широкие пропасти. Пролезает в низкие туннели."
+
+msgid "Favorite form"
+msgstr "Любимая форма"
+
+msgid "Find all 31 crystals."
+msgstr "Найди все 31 кристалл."
 
 msgid "Finish a level without falling or fainting."
 msgstr "Пройди уровень, ни разу не упав и не потеряв сознание."
@@ -267,11 +378,20 @@ msgstr "Пройди Лес."
 msgid "Finish the Peak."
 msgstr "Пройди Вершину."
 
+msgid "Finish the Sky Ruins in Hard mode."
+msgstr "Пройди Небесные руины на сложном уровне."
+
+msgid "Finish the Sky Ruins."
+msgstr "Пройди Небесные руины."
+
 msgid "Fish"
 msgstr "Рыба"
 
 msgid "Fist Punch"
 msgstr "Удар кулаком"
+
+msgid "Flies freely [W] / [Space]. Dive [L] hits hard but hurts you too."
+msgstr "Свободно летает [W] / [Пробел]. Пике [L] бьёт сильно, но ранит и тебя."
 
 msgid "Flight Time: %.1fs"
 msgstr "Полёт: %.1fс"
@@ -282,11 +402,17 @@ msgstr "Полёт: ∞"
 msgid "Flooded tunnel! Swim through as the Fish."
 msgstr "Затопленный туннель! Проплыви Рыбой."
 
+msgid "Form switches"
+msgstr "Смен формы"
+
 msgid "Form wheel (hold)"
 msgstr "Колесо форм (держать)"
 
 msgid "Form: %s (Cost: %d)"
 msgstr "Форма: %s (цена: %d)"
+
+msgid "Forms"
+msgstr "Формы"
 
 msgid "Fox"
 msgstr "Лиса"
@@ -315,6 +441,9 @@ msgstr "ФИНИШ"
 msgid "GOAL REACHED!"
 msgstr "ЦЕЛЬ ДОСТИГНУТА!"
 
+msgid "Gamepad vibration"
+msgstr "Вибрация геймпада"
+
 msgid "Gamepad: stick/D-pad move, A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive, Start pause"
 msgstr "Геймпад: стик/крестовина — движение, A — прыжок, X — атака, B — способность, Y — поднять, LB — колесо форм, LT/RT — смена формы, RB — пике птицы, Start — пауза"
 
@@ -327,11 +456,20 @@ msgstr "Пропасть 2: Птица [4] -> Медведь [2]"
 msgid "Get 3 stars on a level."
 msgstr "Получи 3 звезды на уровне."
 
+msgid "Glide slower and further."
+msgstr "Планирует медленнее и дальше."
+
+msgid "Golden"
+msgstr "Золотой"
+
 msgid "Grab 10 sparks in a row."
 msgstr "Собери 10 искр подряд."
 
 msgid "Grate Breaker"
 msgstr "Ломатель решёток"
+
+msgid "Guardian of the Summit"
+msgstr "Страж вершины"
 
 msgid "HP"
 msgstr "ОЗ"
@@ -341,6 +479,15 @@ msgstr "ОЗ %d · Сила %d"
 
 msgid "HP FULL!"
 msgstr "ЗДОРОВЬЕ ПОЛНОЕ!"
+
+msgid "Hard"
+msgstr "Сложная"
+
+msgid "Hardened"
+msgstr "Закалённый"
+
+msgid "Have you found every crystal? The totem says there are 31 of them!"
+msgstr "Ты нашёл все кристаллы? Тотем говорит, их 31!"
 
 msgid "Heavy Smash"
 msgstr "Тяжёлый удар"
@@ -366,17 +513,35 @@ msgstr "Подсказка"
 msgid "Hold [Q] for the form wheel (Fish/Tiger)!\nPick your main animals at the village totem."
 msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлавных зверей выбирай у тотема в деревне."
 
+msgid "Hold [Space] in the air to glide, even through storm winds. Small and fragile."
+msgstr "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая."
+
 msgid "Human"
 msgstr "Человек"
 
 msgid "I spotted 5 shiny crystals hidden across the Forest branches!"
 msgstr "Я видел 5 блестящих кристаллов, спрятанных на ветках в Лесу!"
 
+msgid "Immune! Use the %s"
+msgstr "Не берёт! Нужен %s"
+
+msgid "In the Caves, dig UP in the dirt maze. Trust me."
+msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. Поверь мне."
+
 msgid "Into the Woods"
 msgstr "В лес"
 
+msgid "It flies! Use the BIRD or throw a stone as the HUMAN."
+msgstr "Летает! Бей ПТИЦЕЙ или кинь камень ЧЕЛОВЕКОМ."
+
+msgid "It leaps from the walls! Only the FOX is quick enough."
+msgstr "Прыгает со стен! Успеет только ЛИСА."
+
 msgid "Jump"
 msgstr "Прыжок"
+
+msgid "Jump once more in the air."
+msgstr "Ещё один прыжок в воздухе."
 
 msgid "KEYS  (click, then press a key)"
 msgstr "КЛАВИШИ  (нажми кнопку, потом нужную клавишу)"
@@ -393,11 +558,29 @@ msgstr "МАЛО ЖЕТОНОВ"
 msgid "Language"
 msgstr "Язык"
 
+msgid "Levels finished"
+msgstr "Пройдено уровней"
+
+msgid "Light Bringer"
+msgstr "Несущий свет"
+
 msgid "Locked"
 msgstr "Закрыто"
 
+msgid "Locked: %s"
+msgstr "Закрыто: %s"
+
 msgid "Locked: complete the previous level"
 msgstr "Закрыто: пройди прошлый уровень"
+
+msgid "Long Glide"
+msgstr "Дальний полёт"
+
+msgid "Long ago, the village of Mossvale lived in peace with the animal spirits."
+msgstr "Давным-давно деревня Моховая жила в мире с духами зверей."
+
+msgid "Look:"
+msgstr "Облик:"
 
 msgid "Low Tunnel (Fox fits; 1/2 blocked)"
 msgstr "Низкий туннель (пролезет Лиса; 1/2 нет)"
@@ -413,6 +596,9 @@ msgstr "Крот"
 
 msgid "Mole Claws"
 msgstr "Когти Крота"
+
+msgid "Mossvale celebrates its shifter.\nBut the world is big, and there is always another shape to learn..."
+msgstr "Моховая празднует своего оборотня.\nНо мир большой, и всегда найдётся новый облик..."
 
 msgid "Move left"
 msgstr "Влево"
@@ -465,6 +651,12 @@ msgstr "Нужен Тигр!"
 msgid "New Game"
 msgstr "Новая игра"
 
+msgid "Night lighting"
+msgstr "Ночное освещение"
+
+msgid "Normal"
+msgstr "Обычная"
+
 msgid "Normal (No Climb)"
 msgstr "Обычная (не залезть)"
 
@@ -473,6 +665,12 @@ msgstr "Выбираем для клавиши %d. Нажми на зверя (�
 
 msgid "OK"
 msgstr "МОЖНО"
+
+msgid "On the Coast, one crystal hides in an underwater cave. Swim deep!"
+msgstr "На Побережье один кристалл спрятан в подводной пещере. Ныряй глубже!"
+
+msgid "On the Peak, thin ice hides a secret. A Bird dive could crack it."
+msgstr "На Вершине тонкий лёд скрывает тайник. Пике Птицы его расколет."
 
 msgid "Open"
 msgstr "Открыто"
@@ -501,8 +699,14 @@ msgstr "Выбери форму\nКороткий Q: прошлая"
 msgid "Pick up / talk"
 msgstr "Поднять / говорить"
 
+msgid "Play time"
+msgstr "Время в игре"
+
 msgid "Progress Board"
 msgstr "Доска прогресса"
+
+msgid "Punch [J]. Picks up sticks and stones [E]; with THROW they fly [K]."
+msgstr "Удар [J]. Поднимает палки и камни [E]; с БРОСКОМ кидает их [K]."
 
 msgid "Push faster; moves Extra-Heavy crates."
 msgstr "Толкает быстрее и двигает сверхтяжёлые ящики."
@@ -558,14 +762,23 @@ msgstr "Каменные когти"
 msgid "Rope holds a bridge! Cut it with Tiger claws [J]!"
 msgstr "Верёвка держит мост! Перережь её когтями Тигра [J]!"
 
+msgid "Round 2"
+msgstr "Раунд 2"
+
 msgid "SETTINGS"
 msgstr "НАСТРОЙКИ"
 
 msgid "SFX"
 msgstr "Звуки"
 
+msgid "SHADOW"
+msgstr "ТЕНЬ"
+
 msgid "SHALLOW WATER"
 msgstr "МЕЛКОВОДЬЕ"
+
+msgid "SHAPESHIFTER  —  made by Mansur"
+msgstr "SHAPESHIFTER  —  игра Мансура"
 
 msgid "SHAPESHIFTER PROTOTYPE"
 msgstr "ПРОТОТИП ОБОРОТНЯ"
@@ -573,11 +786,14 @@ msgstr "ПРОТОТИП ОБОРОТНЯ"
 msgid "START / CHECKPOINT"
 msgstr "СТАРТ / ЧЕКПОИНТ"
 
+msgid "STATISTICS"
+msgstr "СТАТИСТИКА"
+
 msgid "STM"
 msgstr "ВЫН"
 
-msgid "STRONG WIND: no flying here!\nFox dash [K] across the gap."
-msgstr "СИЛЬНЫЙ ВЕТЕР: летать нельзя!\nПерескочи пропасть рывком Лисы [K]."
+msgid "STRONG WIND: no flying here!\nFox dash [K] or Squirrel glide across the gap."
+msgstr "СИЛЬНЫЙ ВЕТЕР: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
 
 msgid "Save exists. Overwrite?"
 msgstr "Сохранение уже есть. Перезаписать?"
@@ -588,8 +804,17 @@ msgstr "Разведчик"
 msgid "Sea Legs"
 msgstr "Морской волк"
 
+msgid "Seed"
+msgstr "Семечко"
+
 msgid "Settings"
 msgstr "Настройки"
+
+msgid "Shadow"
+msgstr "Тень"
+
+msgid "Shadowy"
+msgstr "Теневой"
 
 msgid "Sharp Eye"
 msgstr "Зоркий глаз"
@@ -606,8 +831,17 @@ msgstr "Небесный камень"
 msgid "Smash [J] +2 damage, breaks Reinforced Walls."
 msgstr "Удар [J] +2 урона, ломает укреплённые стены."
 
+msgid "Smash [J] breaks cracked walls. Pushes heavy crates. Lots of hearts."
+msgstr "Удар [J] ломает треснувшие стены. Толкает тяжёлые ящики. Много сердец."
+
+msgid "Snow"
+msgstr "Снежный"
+
 msgid "Snowball"
 msgstr "Снежок"
+
+msgid "So you came, little shifter..."
+msgstr "Пришёл всё-таки, маленький оборотень..."
 
 msgid "Soft Landing"
 msgstr "Мягкая посадка"
@@ -629,6 +863,30 @@ msgstr "Цепочка искр"
 
 msgid "Special (dash / throw / turbo)"
 msgstr "Способность (рывок / бросок / турбо)"
+
+msgid "Speedrun timer"
+msgstr "Таймер спидрана"
+
+msgid "Spitter"
+msgstr "Плевун"
+
+msgid "Squirrel"
+msgstr "Белка"
+
+msgid "Squirrel Bite"
+msgstr "Укус Белки"
+
+msgid "Starlight"
+msgstr "Звёздный"
+
+msgid "Stars"
+msgstr "Звёзды"
+
+msgid "Stars: %d / %d"
+msgstr "Звёзды: %d / %d"
+
+msgid "Statistics"
+msgstr "Статистика"
 
 msgid "Stick"
 msgstr "Палка"
@@ -654,6 +912,9 @@ msgstr "Удар камнем"
 msgid "Stone Throw"
 msgstr "Бросок камня"
 
+msgid "Storm winds: no flying!\nFox dash [K] or Squirrel glide across."
+msgstr "Штормовой ветер: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
+
 msgid "Strong Claws"
 msgstr "Крепкие когти"
 
@@ -663,23 +924,74 @@ msgstr "Сильный толчок"
 msgid "Summit"
 msgstr "Покоритель вершин"
 
+msgid "Swims in deep water. Turbo [K] rams gates. Leaps out at the shore."
+msgstr "Плавает на глубине. Турбо [K] таранит ворота. Выпрыгивает на берег."
+
 msgid "TARGET"
 msgstr "МИШЕНЬ"
 
 msgid "TEST ROOM: WATER & CLIMB (Hold Q for Wheel)"
 msgstr "ТЕСТОВАЯ КОМНАТА: ВОДА И ЛАЗАНЬЕ (держи Q — колесо)"
 
+msgid "THE END"
+msgstr "КОНЕЦ"
+
 msgid "Tall shaft: Tiger climbs, Bird flies."
 msgstr "Высокая шахта: Тигр лезет, Птица летит."
+
+msgid "Thanks for playing!"
+msgstr "Спасибо за игру!"
 
 msgid "The Forest is open! Use [1-4] to shift forms and reach the goal."
 msgstr "Лес открыт! Меняй формы на [1-4] и доберись до финиша."
 
+msgid "The Peak is cold and windy. They say something huge lives at the summit..."
+msgstr "На Вершине холодно и ветрено. Говорят, на самом верху живёт что-то огромное..."
+
+msgid "The Shadow"
+msgstr "Тень"
+
+msgid "The Shadow breaks apart into light.\nIt was only the spirits' fear, given a shape."
+msgstr "Тень рассыпается светом.\nЭто был лишь страх духов, принявший облик."
+
+msgid "The Shadow turns into light!"
+msgstr "Тень превращается в свет!"
+
+msgid "The Shadow waits ahead.\nThe icon over its head shows the only form that can hurt it!"
+msgstr "Впереди ждёт Тень.\nИконка над её головой — единственная форма, которая её ранит!"
+
+msgid "The Sky Ruins float on the wind. Every form will be needed there."
+msgstr "Небесные руины парят на ветру. Там пригодится каждая форма."
+
+msgid "The Stolen Light"
+msgstr "Украденный свет"
+
 msgid "The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES (2, then 3 when enraged).\nWhile it is stunned, hit hard: it shakes free after 3 hits."
 msgstr "Вершину охраняет ЙЕТИ!\nЛедяную броню раскалывают УДАРЫ МЕДВЕДЯ (2, а в ярости 3).\nПока он оглушён, бей сильнее всего: после 3 ударов он вырывается."
 
+msgid "The Yeti, then the Shadow. Fainting starts over."
+msgstr "Сначала Йети, потом Тень. Обморок — всё сначала."
+
+msgid "The animal spirits are free again\nand they return to the forests, seas and mountains."
+msgstr "Духи зверей снова свободны\nи возвращаются в леса, моря и горы."
+
+msgid "The game as intended. Berries heal you."
+msgstr "Игра как задумано. Ягоды лечат."
+
 msgid "The ice is too thick right now!"
 msgstr "Лёд пока слишком толстый!"
+
+msgid "The old tower: Tiger climbs [W].\nThe wind keeps birds away."
+msgstr "Старая башня: Тигр лезет [W].\nВетер не пускает птиц."
+
+msgid "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter."
+msgstr "Путь в Небесные руины открыт. Тень ждёт тебя. Будь смелым, оборотень."
+
+msgid "Then the Shadow came. It stole the light of the spirits\nand hid in the ruins above the clouds."
+msgstr "Но пришла Тень. Она украла свет духов\nи спряталась в руинах над облаками."
+
+msgid "Thick hide! Only TIGER claws hurt it."
+msgstr "Толстая шкура! Ранят только когти ТИГРА."
 
 msgid "Thin ice here... a Bird DIVE BREAK\ncould crack it."
 msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего расколет."
@@ -702,8 +1014,14 @@ msgstr "Коготь Тигра"
 msgid "Time: %02d:%04.1f"
 msgstr "Время: %02d:%04.1f"
 
+msgid "Time: %s"
+msgstr "Время: %s"
+
 msgid "Tokens: 0"
 msgstr "Жетоны: 0"
+
+msgid "Too fast! Only a BEAR smash stops it."
+msgstr "Слишком быстрая! Остановит только удар МЕДВЕДЯ."
 
 msgid "Too heavy to move...\nunless the Bear has STRONG PUSH."
 msgstr "Слишком тяжело...\nесли только у Медведя нет СИЛЬНОГО ТОЛЧКА."
@@ -711,8 +1029,14 @@ msgstr "Слишком тяжело...\nесли только у Медведя 
 msgid "Too heavy! (Need Strong Push)"
 msgstr "Слишком тяжело! (нужен Сильный толчок)"
 
+msgid "Tougher enemies and bosses, they hit harder. No berries."
+msgstr "Враги и боссы крепче и бьют больнее. Ягод нет."
+
 msgid "True Shapeshifter"
 msgstr "Настоящий оборотень"
+
+msgid "Try again!"
+msgstr "Ещё раз!"
 
 msgid "Tunnel Vision"
 msgstr "Землекоп"
@@ -741,6 +1065,9 @@ msgstr "Вверх / взлёт"
 msgid "Upgrade Keeper"
 msgstr "Мастер улучшений"
 
+msgid "Upgrades: %s"
+msgstr "Улучшения: %s"
+
 msgid "VILLAGE HUB"
 msgstr "ДЕРЕВНЯ"
 
@@ -762,8 +1089,14 @@ msgstr "Добро пожаловать в Пещеры!\nПуть закрыв�
 msgid "Welcome to the Peak!\nThe steel wall behind you needs Bear + HEAVY SMASH."
 msgstr "Добро пожаловать на Вершину!\nСтальную стену позади ломает Медведь с ТЯЖЁЛЫМ УДАРОМ."
 
+msgid "Welcome to the Sky Ruins!\nFalling into the clouds sends you back to the last checkpoint."
+msgstr "Добро пожаловать в Небесные руины!\nУпадёшь в облака — вернёшься на последний чекпоинт."
+
 msgid "Welcome to the village!"
 msgstr "Добро пожаловать в деревню!"
+
+msgid "Well done! The Coast waits beyond the dunes. The Fish and the Tiger will help you there."
+msgstr "Молодец! За дюнами ждёт Побережье. Там помогут Рыба и Тигр."
 
 msgid "Wide gap! Press [3] for Fox, then [K] to Dash!"
 msgstr "Широкая пропасть! Нажми [3] — Лиса, потом [K] — рывок!"
@@ -776,6 +1109,15 @@ msgstr "Йети"
 
 msgid "Yeti Tamer"
 msgstr "Укротитель Йети"
+
+msgid "You are the last young shifter.\nFind the spirits, grow stronger and climb to the Sky Ruins."
+msgstr "Ты — последний юный оборотень.\nНайди духов, стань сильнее и поднимись в Небесные руины."
+
+msgid "You beat the Yeti?! The Caves below are dark, but the Mole knows the way."
+msgstr "Ты победил Йети?! Внизу тёмные Пещеры, но Крот знает дорогу."
+
+msgid "You brought the light back. The spirits are free. Thank you, shifter!"
+msgstr "Ты вернул свет. Духи свободны. Спасибо, оборотень!"
 
 msgid "[E] Enter"
 msgstr "[E] Войти"

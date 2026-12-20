@@ -41,7 +41,10 @@ func _ready() -> void:
 	checks.add_theme_constant_override("separation", 16)
 	root.add_child(checks)
 	for spec in [["Fullscreen", Settings.fullscreen, func(on): Settings.set_fullscreen(on)],
-			["Reduce screen shake", GameState.reduce_screen_shake, func(on): GameState.set_reduce_screen_shake(on)]]:
+			["Reduce screen shake", GameState.reduce_screen_shake, func(on): GameState.set_reduce_screen_shake(on)],
+			["Speedrun timer", Settings.show_timer, func(on): Settings.set_show_timer(on)],
+			["Night lighting", Settings.lighting, func(on): Settings.set_lighting(on)],
+			["Gamepad vibration", Settings.vibration, func(on): Settings.set_vibration(on)]]:
 		var c := CheckBox.new()
 		c.text = spec[0]
 		c.add_theme_font_size_override("font_size", 7)

@@ -90,6 +90,8 @@ func _ready() -> void:
 		add_child(tml)
 	
 	Spark.populate.call_deferred(self)
+	BerryBush.populate.call_deferred(self)
+	(func(): Lighting.apply(self)).call_deferred()
 	if not GameState.tutorial_seen:
 		GameState.tutorial_seen = true
 		get_tree().call_group.call_deferred("hud", "show_controls_tutorial")
@@ -105,6 +107,7 @@ func _physics_process(delta: float) -> void:
 
 func respawn_player() -> void:
 	GameState.level_deaths += 1
+	GameState.stat_add("falls")
 	get_tree().call_group("hud", "flash_death")
 	if player:
 		if player.has_method("respawn_at"):

@@ -22,6 +22,9 @@ func get_default_data() -> Dictionary:
 		"reduce_screen_shake": false,
 		"music_volume": 0.8,
 		"sfx_volume": 0.85,
+		"hard_mode": false,
+		"skin": "",
+		"stats": {},
 	}
 
 func has_save() -> bool:
@@ -138,6 +141,18 @@ func load_game() -> Dictionary:
 		clean["tutorial_seen"] = raw["tutorial_seen"]
 	if raw.get("dirt_dug") is int or raw.get("dirt_dug") is float:
 		clean["dirt_dug"] = maxi(0, int(raw["dirt_dug"]))
+	
+	if raw.get("stats") is Dictionary:
+		var st := {}
+		for k in raw["stats"]:
+			var v = raw["stats"][k]
+			if k is String and (v is int or v is float):
+				st[k] = maxf(0.0, float(v))
+		clean["stats"] = st
+	if raw.get("hard_mode") is bool:
+		clean["hard_mode"] = raw["hard_mode"]
+	if raw.get("skin") is String:
+		clean["skin"] = raw["skin"]
 	
 	if raw.get("reduce_screen_shake") is bool:
 		clean["reduce_screen_shake"] = bool(raw["reduce_screen_shake"])

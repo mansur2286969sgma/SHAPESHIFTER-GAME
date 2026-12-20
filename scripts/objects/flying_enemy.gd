@@ -137,6 +137,7 @@ func _show_feedback(text: String) -> void:
 
 func _die() -> void:
 	is_dead = true
+	GameState.stat_add("enemies")
 	if get_parent():
 		preload("res://scripts/effects/particle_burst.gd").spawn_at(get_parent(), global_position, 14, Color(0.6, 0.45, 0.85), Color(1.0, 0.95, 0.7), 50.0, 150.0, 0.45, 3, 260.0)
 	var am = get_node_or_null("/root/AudioManager")

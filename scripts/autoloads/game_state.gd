@@ -7,13 +7,15 @@ const UpgradeCatalogClass = preload("res://scripts/upgrades/upgrade_catalog.gd")
 const MAIN_MENU_SCENE: String = "res://scenes/ui/main_menu.tscn"
 const HUB_SCENE: String = "res://scenes/levels/hub_village.tscn"
 
-const LEVEL_ORDER: Array[String] = ["forest", "level_2", "level_3", "level_4"]
+const LEVEL_ORDER: Array[String] = ["forest", "level_2", "level_3", "level_4", "level_5"]
 
 const LEVEL_SCENES: Dictionary = {
 	"forest": "res://scenes/levels/forest_level.tscn",
 	"level_2": "res://scenes/levels/coast_level.tscn",
 	"level_3": "res://scenes/levels/level_3.tscn",
 	"level_4": "res://scenes/levels/level_4.tscn",
+	"level_5": "res://scenes/levels/level_5.tscn",
+	"boss_rush": "res://scenes/levels/boss_rush.tscn",
 	"water_climb": "res://scenes/levels/water_climb_room.tscn",
 }
 
@@ -22,6 +24,8 @@ const LEVEL_NAMES: Dictionary = {
 	"level_2": "2. Coast",
 	"level_3": "3. Peak",
 	"level_4": "4. Caves",
+	"level_5": "5. Sky Ruins",
+	"boss_rush": "Boss Rush",
 }
 
 const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
@@ -29,6 +33,7 @@ const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
 	"level_2": 6,
 	"level_3": 8,
 	"level_4": 6,
+	"level_5": 6,
 }
 
 ## Target times (seconds) for the third star
@@ -37,6 +42,7 @@ const LEVEL_PAR_TIMES: Dictionary = {
 	"level_2": 210.0,
 	"level_3": 200.0,
 	"level_4": 240.0,
+	"level_5": 300.0,
 }
 
 ## id -> [title, description]
@@ -53,6 +59,10 @@ const ACHIEVEMENTS: Dictionary = {
 	"big_spender": ["Big Spender", "Buy 5 upgrades."],
 	"yeti": ["Yeti Tamer", "Defeat the Yeti on the summit."],
 	"digger": ["Tunnel Vision", "Dig through 10 dirt blocks as the Mole."],
+	"shadow": ["Light Bringer", "Defeat the Shadow in the Sky Ruins."],
+	"sky": ["Above the Clouds", "Finish the Sky Ruins."],
+	"hardened": ["Hardened", "Finish the Sky Ruins in Hard mode."],
+	"boss_rush": ["Champion", "Beat the Boss Rush."],
 }
 
 signal achievement_unlocked(id: String, title: String)
@@ -70,6 +80,12 @@ var achievements: Array = []
 var tutorial_seen: bool = false
 var level_deaths: int = 0
 var dirt_dug: int = 0
+## Hard mode (chosen at New Game): tougher enemies and bosses, no healing berries
+var hard_mode: bool = false
+## Player skin id ("" = normal); see SKINS
+var skin: String = ""
+## Lifetime statistics: enemies, falls, switches, berries, form_<id>, play_time (seconds)
+var stats: Dictionary = {}
 var quick_slots: Array = ["human", "bear", "fox", "bird"]
 var tokens: int = 0
 var unlocked_upgrades: Array = []
@@ -79,6 +95,8 @@ var music_volume: float = 0.8
 var sfx_volume: float = 0.85
 var upgrade_catalog: Resource = UpgradeCatalogClass.new()
 var current_level_id: String = ""
+## Set when the final level is cleared for the first time: the village then plays the ending.
+var pending_ending: bool = false
 
 ## Difficulty per level: enemy health multiplier, contact damage, speed multiplier.
 const LEVEL_DIFFICULTY: Dictionary = {
@@ -86,6 +104,7 @@ const LEVEL_DIFFICULTY: Dictionary = {
 	"level_2": {"hp": 1.25, "dmg": 1, "speed": 1.1},
 	"level_3": {"hp": 1.5, "dmg": 2, "speed": 1.15},
 	"level_4": {"hp": 1.75, "dmg": 2, "speed": 1.2},
+	"level_5": {"hp": 2.0, "dmg": 2, "speed": 1.25},
 }
 
 ## Difficulty for the level a node belongs to (looks at the scene root's level_id).
@@ -96,15 +115,90 @@ func difficulty_for(node: Node) -> Dictionary:
 		lid = str(root.level_id)
 	if lid == "":
 		lid = current_level_id
-	return LEVEL_DIFFICULTY.get(lid, {"hp": 1.0, "dmg": 1, "speed": 1.0})
+	var d: Dictionary = LEVEL_DIFFICULTY.get(lid, {"hp": 1.0, "dmg": 1, "speed": 1.0}).duplicate()
+	if hard_mode:
+		d["hp"] = float(d["hp"]) * 1.5
+		d["dmg"] = int(d["dmg"]) + 1
+		d["speed"] = float(d["speed"]) * 1.15
+	return d
+
+## Skins: id -> [name, unlock description, shader index]
+const SKINS: Dictionary = {
+	"": ["Classic", "", 0],
+	"snow": ["Snow", "Defeat the Yeti.", 3],
+	"star": ["Starlight", "Collect 10 stars.", 4],
+	"shadow": ["Shadowy", "Defeat the Shadow.", 2],
+	"gold": ["Golden", "Find all 31 crystals.", 1],
+}
+
+func stat_add(key: String, amount: float = 1.0) -> void:
+	stats[key] = float(stats.get(key, 0.0)) + amount
+
+func stat(key: String) -> float:
+	return float(stats.get(key, 0.0))
+
+## Most used form (by switches into it)
+func favorite_form() -> String:
+	var best := ""
+	var n := 0.0
+	for k in stats:
+		if str(k).begins_with("form_") and float(stats[k]) > n:
+			n = float(stats[k])
+			best = str(k).substr(5)
+	return best
+
+func total_stars() -> int:
+	var n := 0
+	for lid in LEVEL_ORDER:
+		n += get_best_stars(lid)
+	return n
+
+func total_crystals() -> Array:
+	var have := 0
+	var all := 0
+	for lid in LEVEL_ORDER:
+		have += get_collected_for_level(lid).size()
+		all += int(LEVEL_TOTAL_COLLECTIBLES.get(lid, 0))
+	return [have, all]
+
+func is_skin_unlocked(id: String) -> bool:
+	match id:
+		"":
+			return true
+		"snow":
+			return has_achievement("yeti")
+		"star":
+			return total_stars() >= 10
+		"shadow":
+			return has_achievement("shadow")
+		"gold":
+			var c := total_crystals()
+			return c[0] >= c[1] and c[1] > 0
+	return false
+
+signal skin_changed(id: String)
+
+func set_skin(id: String) -> void:
+	if not SKINS.has(id) or not is_skin_unlocked(id):
+		return
+	skin = id
+	skin_changed.emit(id)
+	save_progress()
 
 func _ready() -> void:
 	# Initialize with default state (or load if needed)
 	reset_runtime_state()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
-# Debug hotkey (F9) to unlock all levels and grant +10 Nature Tokens — easy to remove later.
+## Play time counts while a level or the village is running (not menus, not paused).
+func _process(delta: float) -> void:
+	var cur := get_tree().current_scene
+	if cur is Node2D and not get_tree().paused:
+		stats["play_time"] = float(stats.get("play_time", 0.0)) + delta
+
+# Debug hotkey (F9) to unlock all levels and grant +10 Nature Tokens — editor / debug builds only.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("debug_unlock_all"):
+	if OS.is_debug_build() and event.is_action_pressed("debug_unlock_all"):
 		unlock_all_levels()
 		add_tokens(10)
 		var cur = get_tree().current_scene
@@ -121,6 +215,9 @@ func reset_runtime_state() -> void:
 	achievements = []
 	tutorial_seen = false
 	dirt_dug = 0
+	hard_mode = false
+	skin = ""
+	stats = {}
 	quick_slots = defaults["quick_slots"].duplicate()
 	tokens = defaults["tokens"]
 	unlocked_upgrades = defaults["unlocked_upgrades"].duplicate()
@@ -137,8 +234,9 @@ func reset_runtime_state() -> void:
 	tokens_changed.emit(tokens)
 	upgrades_changed.emit()
 
-func start_new_game() -> void:
+func start_new_game(hard: bool = false) -> void:
 	reset_runtime_state()
+	hard_mode = hard
 	save_progress()
 
 func continue_game() -> void:
@@ -151,6 +249,9 @@ func continue_game() -> void:
 	achievements = data.get("achievements", []).duplicate()
 	tutorial_seen = bool(data.get("tutorial_seen", false))
 	dirt_dug = int(data.get("dirt_dug", 0))
+	hard_mode = bool(data.get("hard_mode", false))
+	skin = str(data.get("skin", ""))
+	stats = data.get("stats", {}).duplicate()
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
 	normalize_quick_slots()
 	tokens = int(data.get("tokens", 0))
@@ -180,6 +281,9 @@ func save_progress() -> void:
 		"achievements": achievements,
 		"tutorial_seen": tutorial_seen,
 		"dirt_dug": dirt_dug,
+		"hard_mode": hard_mode,
+		"skin": skin,
+		"stats": stats,
 		"quick_slots": quick_slots,
 		"tokens": tokens,
 		"unlocked_upgrades": unlocked_upgrades,
@@ -295,6 +399,8 @@ func normalize_quick_slots() -> void:
 func is_level_unlocked(level_id: String) -> bool:
 	if level_id == "water_climb":
 		return true
+	if level_id == "boss_rush":
+		return is_level_completed("level_5")
 	return level_id in unlocked_levels
 
 func is_level_completed(level_id: String) -> bool:
@@ -347,13 +453,17 @@ func record_level_completion(level_id: String, time_taken: float, newly_collecte
 	last_stars = stars
 	if stars > int(best_stars.get(level_id, 0)):
 		best_stars[level_id] = stars
-	var done_ids := {"forest": "forest_done", "level_2": "coast_done", "level_3": "peak_done", "level_4": "caves_done"}
+	var done_ids := {"forest": "forest_done", "level_2": "coast_done", "level_3": "peak_done", "level_4": "caves_done", "level_5": "sky"}
 	if done_ids.has(level_id):
 		unlock_achievement(done_ids[level_id])
 	if stars >= 3:
 		unlock_achievement("three_stars")
 	if level_deaths == 0:
 		unlock_achievement("untouchable")
+	if hard_mode and level_id == "level_5":
+		unlock_achievement("hardened")
+	if level_id == "level_5" and not ("boss_rush" in unlocked_levels):
+		unlocked_levels.append("boss_rush")
 	
 	save_progress()
 
@@ -374,7 +484,7 @@ static func stars_text(n: int) -> String:
 ## ---------------------------------------------------------------------------
 ## Achievements
 ## ---------------------------------------------------------------------------
-const FormRegistryAll: Array = ["human", "bear", "fox", "bird", "fish", "tiger", "mole"]
+const FormRegistryAll: Array = ["human", "bear", "fox", "bird", "fish", "tiger", "mole", "squirrel"]
 
 func has_achievement(id: String) -> bool:
 	return id in achievements

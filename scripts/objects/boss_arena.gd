@@ -10,6 +10,9 @@ extends Area2D
 @export var gate_x: float = 4920.0
 @export var gate_top: float = -260.0
 @export var gate_bottom: float = -80.0
+@export var boss_title: String = "YETI"
+@export var gate_color: Color = Color(0.7, 0.88, 1.0, 0.75)
+@export var boss_subtitle: String = "Guardian of the Summit"
 
 var _boss: Node = null
 var _goal: Node = null
@@ -42,12 +45,23 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_active = true
 	_close_gate()
-	get_tree().call_group("hud", "show_boss_bar", "YETI", _boss.max_health if _boss else 12)
+	get_tree().call_group("hud", "show_boss_bar", tr(boss_title), _boss.max_health if _boss else 12)
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_boss_music"):
 		am.set_boss_music(true)
-	if _boss and _boss.has_method("activate"):
-		_boss.activate()
+	BossArena.play_intro(self, body, _boss, boss_title, boss_subtitle)
+
+## Cinematic: freeze the hero, pan the camera to the boss, show its title, then fight.
+static func play_intro(host: Node, player: Node, boss: Node, title: String, subtitle: String) -> void:
+	host.get_tree().call_group("hud", "show_boss_intro", host.tr(title), host.tr(subtitle))
+	if player and player.has_method("focus_camera_on") and boss is Node2D:
+		player.focus_camera_on((boss as Node2D).global_position + Vector2(0, -20), 1.6)
+	PlayerInput.locked = true
+	Settings.rumble(0.3, 0.5, 0.4)
+	host.get_tree().create_timer(1.7, true, false, true).timeout.connect(func():
+		PlayerInput.locked = false
+		if is_instance_valid(boss) and boss.has_method("activate"):
+			boss.activate())
 
 func _close_gate() -> void:
 	if _gate:
@@ -60,7 +74,7 @@ func _close_gate() -> void:
 	cs.shape = r
 	_gate.add_child(cs)
 	var vis := ColorRect.new()
-	vis.color = Color(0.7, 0.88, 1.0, 0.75)
+	vis.color = gate_color
 	vis.size = r.size
 	vis.position = -r.size / 2.0
 	_gate.add_child(vis)

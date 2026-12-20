@@ -43,6 +43,7 @@ var player_ref: CharacterBody2D = null
 var _hearts: Array = []
 var _heart_full: Texture2D = null
 var _heart_empty: Texture2D = null
+var _heart_half: Texture2D = null
 var _slot_icons: Array = []
 var _slot_styles: Array = []
 
@@ -112,6 +113,10 @@ func _toggle_pause() -> void:
 	get_tree().paused = will_pause
 	if pause_menu:
 		pause_menu.visible = will_pause
+	if will_pause:
+		_refresh_pause_stats()
+		if resume_button:
+			resume_button.grab_focus.call_deferred()
 	if music_slider:
 		music_slider.value = GameState.music_volume
 	if sfx_slider:
@@ -177,12 +182,21 @@ func update_hp(current: int, max_val: int) -> void:
 		tr.stretch_mode = TextureRect.STRETCH_KEEP
 		row.add_child(tr)
 		_hearts.append(tr)
+	# Health is a fraction shared between forms: show it in half hearts.
+	var halves := current * 2
+	if player_ref and "hp_frac" in player_ref:
+		halves = 0 if player_ref.hp_frac <= 0.0 else maxi(1, int(floor(player_ref.hp_frac * max_val * 2.0 + 0.001)))
 	for i in _hearts.size():
 		var h: TextureRect = _hearts[i]
 		h.visible = i < max_val
 		var was_full: bool = h.texture == _heart_full
-		h.texture = _heart_full if i < current else _heart_empty
-		if was_full and i >= current:
+		var tex := _heart_empty
+		if halves >= (i + 1) * 2:
+			tex = _heart_full
+		elif halves == i * 2 + 1 and _heart_half:
+			tex = _heart_half
+		h.texture = tex
+		if was_full and tex != _heart_full:
 			# Lost heart: little pop
 			h.pivot_offset = Vector2(4, 4)
 			h.scale = Vector2(1.6, 1.6)
@@ -334,13 +348,17 @@ func update_tokens(amount: int) -> void:
 func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_screen:
 		end_screen.visible = true
+		if return_village_button:
+			return_village_button.grab_focus.call_deferred()
 	if end_time_label:
 		var mins = int(time_taken) / 60
 		var secs = fmod(time_taken, 60.0)
 		end_time_label.text = tr("Time: %02d:%04.1f") % [mins, secs]
 	if end_collectibles_label:
 		end_collectibles_label.text = tr("Collectibles: %d / %d") % [found, total]
-	_show_stars()
+		end_collectibles_label.visible = total > 0
+	if total > 0:
+		_show_stars()
 
 func _show_stars() -> void:
 	var vbox = get_node_or_null("EndScreen/Margin/VBox")
@@ -387,6 +405,7 @@ func _show_stars() -> void:
 func _restyle_hud() -> void:
 	_heart_full = _make_heart(Color(0.93, 0.27, 0.33), Color(1.0, 0.62, 0.62))
 	_heart_empty = _make_heart(Color(0.22, 0.2, 0.26), Color(0.32, 0.3, 0.36))
+	_heart_half = _make_heart(Color(0.93, 0.27, 0.33), Color(1.0, 0.62, 0.62), 4, Color(0.22, 0.2, 0.26))
 	for n in ["Margin/VBox/HPContainer/HPLabel", "Margin/VBox/HPContainer/HPBar", "Margin/VBox/HPContainer/HPValLabel",
 			"Margin/VBox/StaminaContainer/StaminaValLabel", "Margin/VBox/FormLabel"]:
 		var node = get_node_or_null(n)
@@ -460,7 +479,7 @@ func _form_icon(f: Resource) -> Texture2D:
 	return at
 
 ## 8x7 pixel heart
-static func _make_heart(col: Color, hi: Color) -> Texture2D:
+static func _make_heart(col: Color, hi: Color, split_x: int = 99, empty_col: Color = Color.BLACK) -> Texture2D:
 	var rows = [
 		".##.##..",
 		"#h######",
@@ -478,7 +497,10 @@ static func _make_heart(col: Color, hi: Color) -> Texture2D:
 			var ch: String = rows[y][x]
 			if ch == ".":
 				continue
-			img.set_pixel(x, y, hi if ch == "h" else col)
+			if x >= split_x:
+				img.set_pixel(x, y, empty_col)
+			else:
+				img.set_pixel(x, y, hi if ch == "h" else col)
 	# 1px outline around the shape
 	var out := img.duplicate()
 	for y in 8:
@@ -619,7 +641,134 @@ func update_boss_bar(hp: int, max_hp: int) -> void:
 		_boss_bar.max_value = max_hp
 		create_tween().tween_property(_boss_bar, "value", float(hp), 0.2)
 
+## Big boss title card ("YETI — Guardian of the Summit")
+func show_boss_intro(title: String, subtitle: String) -> void:
+	var box := VBoxContainer.new()
+	box.name = "BossIntro"
+	box.anchor_left = 0.0
+	box.anchor_right = 1.0
+	box.anchor_top = 0.3
+	box.anchor_bottom = 0.3
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(box)
+	var t := Label.new()
+	t.text = title
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 22)
+	t.add_theme_color_override("font_color", Color(1.0, 0.86, 0.5))
+	t.add_theme_color_override("font_outline_color", Color.BLACK)
+	t.add_theme_constant_override("outline_size", 5)
+	box.add_child(t)
+	var s := Label.new()
+	s.text = subtitle
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.add_theme_font_size_override("font_size", 9)
+	s.add_theme_color_override("font_color", Color(0.85, 0.85, 0.95))
+	s.add_theme_color_override("font_outline_color", Color.BLACK)
+	s.add_theme_constant_override("outline_size", 3)
+	box.add_child(s)
+	box.modulate.a = 0.0
+	box.scale = Vector2(1.0, 1.0)
+	var tw := create_tween().set_ignore_time_scale(true)
+	tw.tween_property(box, "modulate:a", 1.0, 0.25)
+	tw.tween_interval(1.5)
+	tw.tween_property(box, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(box.queue_free)
+
 func hide_boss_bar() -> void:
 	if _boss_bar:
 		_boss_bar.visible = false
 		_boss_label.visible = false
+
+# --- level stats in the pause menu + speedrun timer -------------------------
+
+var _pause_stats: Label = null
+var _timer_label: Label = null
+
+func _level_node() -> Node:
+	var p := get_parent()
+	return p if p and "elapsed_time" in p else null
+
+static func _fmt_time(t: float) -> String:
+	return "%d:%04.1f" % [int(t) / 60, fmod(t, 60.0)]
+
+func _refresh_pause_stats() -> void:
+	var lvl := _level_node()
+	if _pause_stats == null:
+		var vbox := get_node_or_null("PauseMenu/Margin/VBox")
+		if vbox == null:
+			return
+		_pause_stats = Label.new()
+		_pause_stats.name = "PauseStats"
+		_pause_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_pause_stats.add_theme_font_size_override("font_size", 6)
+		_pause_stats.add_theme_color_override("font_color", Color(0.8, 0.85, 0.95))
+		vbox.add_child(_pause_stats)
+		vbox.move_child(_pause_stats, 1)
+		# "Forms" journal button under Resume
+		var fb := Button.new()
+		fb.name = "FormsButton"
+		fb.text = "Forms"
+		if resume_button:
+			fb.add_theme_font_size_override("font_size", resume_button.get_theme_font_size("font_size"))
+		fb.pressed.connect(func():
+			var j := FormJournal.open(self)
+			j.closed.connect(func(): fb.grab_focus.call_deferred()))
+		vbox.add_child(fb)
+		if resume_button:
+			vbox.move_child(fb, resume_button.get_index() + 1)
+		# make room for the stats
+		if pause_menu:
+			pause_menu.offset_top = -122.0
+			pause_menu.offset_bottom = 122.0
+			pause_menu.offset_left = -104.0
+			pause_menu.offset_right = 104.0
+	if lvl == null:
+		_pause_stats.visible = false
+		return
+	_pause_stats.visible = true
+	var lid: String = str(lvl.level_id) if "level_id" in lvl else GameState.current_level_id
+	var lines: Array = [tr(GameState.LEVEL_NAMES.get(lid, ""))]
+	var row: Array = [tr("Time: %s") % _fmt_time(lvl.elapsed_time)]
+	if "collectibles_found" in lvl and "total_collectibles" in lvl:
+		row.append(tr("Crystals: %d / %d") % [lvl.collectibles_found, lvl.total_collectibles])
+	row.append(tr("Falls: %d") % GameState.level_deaths)
+	lines.append("  ·  ".join(row))
+	var best := GameState.get_best_time(lid)
+	if best > 0.0:
+		lines.append(tr("Best: %s   %s") % [_fmt_time(best), GameState.stars_text(GameState.get_best_stars(lid))])
+	_pause_stats.text = "\n".join(lines)
+
+var _progress: LevelProgress = null
+
+func _process(_delta: float) -> void:
+	var lvl := _level_node()
+	if _progress == null and lvl != null and player_ref != null:
+		_progress = LevelProgress.new()
+		_progress.name = "LevelProgress"
+		add_child(_progress)
+		_progress.setup(lvl, player_ref)
+	var want := Settings.show_timer and lvl != null
+	if want and _timer_label == null:
+		_timer_label = Label.new()
+		_timer_label.name = "SpeedrunTimer"
+		_timer_label.anchor_left = 0.5
+		_timer_label.anchor_right = 0.5
+		_timer_label.offset_left = -40
+		_timer_label.offset_right = 40
+		_timer_label.offset_top = 4
+		_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_timer_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_timer_label.add_theme_font_size_override("font_size", 9)
+		_timer_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.75))
+		_timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
+		_timer_label.add_theme_constant_override("outline_size", 3)
+		add_child(_timer_label)
+	if _timer_label:
+		_timer_label.visible = want
+		if want:
+			var t: float = lvl.elapsed_time
+			var par: float = float(GameState.LEVEL_PAR_TIMES.get(str(lvl.level_id) if "level_id" in lvl else "", 0.0))
+			_timer_label.text = _fmt_time(t)
+			_timer_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.75) if par <= 0.0 or t <= par else Color(1.0, 0.55, 0.5))

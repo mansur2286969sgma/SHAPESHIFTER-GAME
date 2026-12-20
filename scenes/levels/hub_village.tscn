@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="8_upgpanel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
-size = Vector2(1500, 40)
+size = Vector2(1800, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(40, 600)
@@ -73,7 +73,7 @@ horizontal_alignment = 1
 [node name="Terrain" type="Node2D" parent="."]
 
 [node name="Ground" type="StaticBody2D" parent="Terrain"]
-position = Vector2(420, 360)
+position = Vector2(570, 360)
 collision_layer = 2
 collision_mask = 5
 
@@ -81,16 +81,16 @@ collision_mask = 5
 shape = SubResource("RectangleShape2D_ground")
 
 [node name="ColorRect" type="ColorRect" parent="Terrain/Ground"]
-offset_left = -750.0
+offset_left = -900.0
 offset_top = -20.0
-offset_right = 750.0
+offset_right = 900.0
 offset_bottom = 20.0
 color = Color(0.22, 0.2, 0.18, 1)
 
 [node name="GrassTop" type="ColorRect" parent="Terrain/Ground"]
-offset_left = -750.0
+offset_left = -900.0
 offset_top = -20.0
-offset_right = 750.0
+offset_right = 900.0
 offset_bottom = -14.0
 color = Color(0.32, 0.55, 0.32, 1)
 
@@ -102,7 +102,7 @@ collision_layer = 2
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="WallRight" type="StaticBody2D" parent="Terrain"]
-position = Vector2(1150, 100)
+position = Vector2(1440, 100)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallRight"]
@@ -155,6 +155,16 @@ door_title = "3. Peak"
 position = Vector2(1060, 298)
 level_id = "level_4"
 door_title = "4. Caves"
+
+[node name="Door_Level5" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(1200, 298)
+level_id = "level_5"
+door_title = "5. Sky Ruins"
+
+[node name="Door_BossRush" parent="Doors" instance=ExtResource("4_door")]
+position = Vector2(1330, 298)
+level_id = "boss_rush"
+door_title = "Boss Rush"
 
 [node name="Door_WaterClimb" parent="Doors" instance=ExtResource("4_door")]
 position = Vector2(-240, 298)

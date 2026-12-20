@@ -542,6 +542,83 @@ def mole(anim, i, n):
     return img
 
 
+# ---------------------------------------------------------------- FLYING SQUIRREL (24x20)
+def squirrel(anim, i, n):
+    img = Image.new("RGBA", (24, 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    t = phase(i, n)
+    fur, fur_dk, fur_hi, belly, skin = C(150, 118, 92), C(108, 82, 64), C(188, 156, 124), C(236, 222, 200), C(200, 160, 150)
+    bob, tail_up, lean = 0, 0, 0
+    if anim == "idle":
+        bob = 1 if i in (1, 2) else 0
+        tail_up = 1 if i % 2 else 0
+    elif anim == "run":
+        bob = 1 if i % 3 == 0 else 0
+        tail_up = int(round(math.sin(t * math.tau)))
+    elif anim == "jump":
+        bob, tail_up = -1, 2
+    elif anim == "fall":
+        tail_up = -1
+    elif anim == "land":
+        bob = [2, 1, 1, 0][i]
+    elif anim == "attack":
+        lean = [0, 2, 2, 0][i]
+    elif anim == "hurt":
+        lean = -1
+    if anim == "glide":
+        # spread flat: membrane between paws, tail streaming behind
+        wob = [0, 1, 0, -1][i % 4]
+        by = 9 + wob
+        d.polygon([(3, by + 1), (20, by), (21, by + 4), (3, by + 5)], fill=fur)
+        d.polygon([(5, by + 4), (19, by + 3), (17, by + 6), (7, by + 7)], fill=fur_dk)
+        d.line([5, by + 2, 18, by + 1], fill=fur_hi)
+        d.ellipse([7, by + 2, 15, by + 5], fill=belly)
+        for x, y in ((3, by + 5), (20, by + 4), (5, by + 7), (18, by + 6)):
+            d.point((x, y), fill=skin)
+        d.ellipse([0, by - 1 - wob, 6, by + 3 - wob], fill=fur)   # tail
+        hx, hy = 17, by - 3
+        d.ellipse([hx, hy, hx + 6, hy + 5], fill=fur)
+        d.point((hx + 4, hy + 2), fill=OUT)
+        d.polygon([(hx + 1, hy + 1), (hx + 2, hy - 2), (hx + 3, hy + 1)], fill=fur)
+        img = outline(img)
+        dd = ImageDraw.Draw(img)
+        for k, y in enumerate((by - 2, by + 8)):
+            dd.line([0, y, 2 + k, y], fill=C(220, 230, 255, a=150))
+        return img
+    by = 9 + bob
+    # big fluffy tail curling up behind
+    d.ellipse([0, by - 6 - tail_up, 8, by + 4 - tail_up], fill=fur)
+    d.ellipse([1, by - 5 - tail_up, 5, by - 1 - tail_up], fill=fur_hi)
+    # legs
+    if anim in ("jump", "fall"):
+        d.line([8, by + 6, 6, by + 9], fill=fur_dk, width=2)
+        d.line([15, by + 6, 17, by + 9], fill=fur_dk, width=2)
+    else:
+        for x, ph in ((8, 0.0), (15, 0.5)):
+            sw = int(round(math.sin((t + ph) * math.tau) * 2)) if anim == "run" else 0
+            d.line([x, by + 6, x + sw, 18], fill=fur_dk, width=2)
+    # body
+    d.ellipse([5 + lean, by, 18 + lean, by + 8], fill=fur)
+    d.ellipse([10 + lean, by + 3, 17 + lean, by + 8], fill=belly)
+    d.line([7 + lean, by + 1, 15 + lean, by + 1], fill=fur_hi)
+    # head
+    hx, hy = 14 + lean, by - 5
+    d.ellipse([hx, hy, hx + 8, hy + 7], fill=fur)
+    d.polygon([(hx + 1, hy + 1), (hx + 2, hy - 3), (hx + 4, hy + 1)], fill=fur)
+    d.point((hx + 2, hy - 1), fill=skin)
+    d.ellipse([hx + 4, hy + 2, hx + 6, hy + 4], fill=OUT if anim != "hurt" else fur_dk)
+    d.point((hx + 5, hy + 2), fill=C(255, 255, 255))
+    d.point((hx + 8, hy + 4), fill=OUT)
+    if anim == "attack" and i in (1, 2):
+        d.line([hx + 7, hy + 6, hx + 10, hy + 6], fill=C(255, 255, 255))
+    img = outline(img)
+    if anim == "hurt":
+        img = tint(img, (255, 90, 90), 0.45 if i < 2 else 0.2)
+    if anim == "transform_intro":
+        img = sparkles(img, i, n)
+    return img
+
+
 SPECS = {
     "human": (human, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6}),
     "bear": (bear, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "smash": 5, "push": 4, "transform_intro": 6}),
@@ -550,12 +627,16 @@ SPECS = {
     "fish": (fish, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "swim": 6, "flop": 4, "transform_intro": 6}),
     "mole": (mole, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dig": 4, "transform_intro": 6}),
     "tiger": (tiger, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "climb": 4, "cut": 4, "transform_intro": 6}),
+    "squirrel": (squirrel, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "glide": 4, "transform_intro": 6}),
 }
 
 
 def main():
     count = 0
+    only = os.environ.get("ONLY", "")  # e.g. ONLY=squirrel to rebuild one form
     for fid, (fn, anims) in SPECS.items():
+        if only and fid not in only.split(","):
+            continue
         variants = [(fid, False)] + ([("human_female", True)] if fid == "human" else [])
         for folder, female in variants:
             for anim, n in anims.items():

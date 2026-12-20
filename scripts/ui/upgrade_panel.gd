@@ -27,11 +27,32 @@ func _ready() -> void:
 func open_panel() -> void:
 	if panel:
 		panel.visible = true
+	PlayerInput.locked = true
 	refresh()
+	if close_btn:
+		close_btn.grab_focus.call_deferred()
 
 func close_panel() -> void:
 	if panel:
+		if not panel.visible:
+			return
 		panel.visible = false
+	var fo := get_viewport().gui_get_focus_owner()
+	if fo:
+		fo.release_focus()
+	# unlock a moment later so the closing key doesn't reach the player
+	get_tree().create_timer(0.12, true, false, true).timeout.connect(func():
+		if not (panel and panel.visible):
+			PlayerInput.locked = false)
+
+func _exit_tree() -> void:
+	if panel and panel.visible:
+		PlayerInput.locked = false
+
+func _input(event: InputEvent) -> void:
+	if panel and panel.visible and (event.is_action_pressed("pause") or event.is_action_pressed("interact")):
+		close_panel()
+		get_viewport().set_input_as_handled()
 
 func refresh() -> void:
 	if token_label:

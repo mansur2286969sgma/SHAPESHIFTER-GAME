@@ -1,0 +1,541 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/sky_level.gd" id="1_sky"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/objects/checkpoint.tscn" id="4_cp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="5_sign"]
+[ext_resource type="PackedScene" path="res://scenes/objects/water_zone.tscn" id="6_water"]
+[ext_resource type="PackedScene" path="res://scenes/objects/underwater_gate.tscn" id="7_ugate"]
+[ext_resource type="PackedScene" path="res://scenes/objects/gate_door.tscn" id="8_gdoor"]
+[ext_resource type="PackedScene" path="res://scenes/objects/climbable_wall.tscn" id="9_climb"]
+[ext_resource type="PackedScene" path="res://scenes/objects/breakable_wall.tscn" id="12_bwall"]
+[ext_resource type="PackedScene" path="res://scenes/objects/patrol_enemy.tscn" id="13_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="14_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/flying_enemy.tscn" id="15_bat"]
+[ext_resource type="PackedScene" path="res://scenes/objects/situation_trigger_zone.tscn" id="16_trig"]
+[ext_resource type="PackedScene" path="res://scenes/objects/collectible.tscn" id="17_col"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="19_goal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="20_frog"]
+[ext_resource type="Script" path="res://scripts/objects/dirt_field.gd" id="21_dirt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/shadow_boss.tscn" id="22_shadow"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="23_arena"]
+[ext_resource type="Script" path="res://scripts/objects/bounce_mushroom.gd" id="24_mush"]
+[ext_resource type="Script" path="res://scripts/objects/moving_platform.gd" id="25_mplat"]
+[ext_resource type="PackedScene" path="res://scenes/objects/pickup_item.tscn" id="26_item"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_SkyCeiling"]
+size = Vector2(6120, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_LeftBound"]
+size = Vector2(40, 1180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_RightBound"]
+size = Vector2(60, 1180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_StartIsland"]
+size = Vector2(740, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_IslandB"]
+size = Vector2(600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ArchB"]
+size = Vector2(60, 644)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_IslandD"]
+size = Vector2(580, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_TowerE1"]
+size = Vector2(600, 460)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_PillarE1"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_PoolFloor"]
+size = Vector2(260, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_TowerE2"]
+size = Vector2(640, 460)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_DoorCeiling"]
+size = Vector2(24, 404)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_DirtCeiling"]
+size = Vector2(96, 404)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_IslandG"]
+size = Vector2(450, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ArenaIsland"]
+size = Vector2(1150, 80)
+
+[node name="SkyLevel" type="Node2D"]
+script = ExtResource("1_sky")
+fall_death_y = 640.0
+camera_limit_left = -360
+camera_limit_top = -440
+camera_limit_right = 5760
+camera_limit_bottom = 600
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = -800.0
+offset_top = -900.0
+offset_right = 2800.0
+offset_bottom = 1200.0
+color = Color(0.09, 0.06, 0.17, 1)
+
+[node name="FarLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.12)
+
+[node name="MidLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.4, 0.22)
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="SkyCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2700, -460)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SkyCeiling"]
+shape = SubResource("RectangleShape2D_SkyCeiling")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/SkyCeiling"]
+offset_left = -3060
+offset_top = -20
+offset_right = 3060
+offset_bottom = 20
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="LeftBound" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-340, 110)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/LeftBound"]
+shape = SubResource("RectangleShape2D_LeftBound")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/LeftBound"]
+offset_left = -20
+offset_top = -590
+offset_right = 20
+offset_bottom = 590
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="RightBound" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5730, 110)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/RightBound"]
+shape = SubResource("RectangleShape2D_RightBound")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/RightBound"]
+offset_left = -30
+offset_top = -590
+offset_right = 30
+offset_bottom = 590
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="StartIsland" type="StaticBody2D" parent="Terrain"]
+position = Vector2(50, 380)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/StartIsland"]
+shape = SubResource("RectangleShape2D_StartIsland")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/StartIsland"]
+offset_left = -370
+offset_top = -40
+offset_right = 370
+offset_bottom = 40
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="IslandB" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1200, 340)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/IslandB"]
+shape = SubResource("RectangleShape2D_IslandB")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/IslandB"]
+offset_left = -300
+offset_top = -40
+offset_right = 300
+offset_bottom = 40
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="ArchB" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1200, -118)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ArchB"]
+shape = SubResource("RectangleShape2D_ArchB")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ArchB"]
+offset_left = -30
+offset_top = -322
+offset_right = 30
+offset_bottom = 322
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="IslandD" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2010, 340)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/IslandD"]
+shape = SubResource("RectangleShape2D_IslandD")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/IslandD"]
+offset_left = -290
+offset_top = -40
+offset_right = 290
+offset_bottom = 40
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="TowerE1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2600, 290)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TowerE1"]
+shape = SubResource("RectangleShape2D_TowerE1")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/TowerE1"]
+offset_left = -300
+offset_top = -230
+offset_right = 300
+offset_bottom = 230
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="PillarE1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(2680, 36)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/PillarE1"]
+shape = SubResource("RectangleShape2D_PillarE1")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/PillarE1"]
+offset_left = -20
+offset_top = -24
+offset_right = 20
+offset_bottom = 24
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="PoolFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3030, 360)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/PoolFloor"]
+shape = SubResource("RectangleShape2D_PoolFloor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/PoolFloor"]
+offset_left = -130
+offset_top = -160
+offset_right = 130
+offset_bottom = 160
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="TowerE2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3480, 290)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/TowerE2"]
+shape = SubResource("RectangleShape2D_TowerE2")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/TowerE2"]
+offset_left = -320
+offset_top = -230
+offset_right = 320
+offset_bottom = 230
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="DoorCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3200, -238)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/DoorCeiling"]
+shape = SubResource("RectangleShape2D_DoorCeiling")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/DoorCeiling"]
+offset_left = -12
+offset_top = -202
+offset_right = 12
+offset_bottom = 202
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="DirtCeiling" type="StaticBody2D" parent="Terrain"]
+position = Vector2(3500, -238)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/DirtCeiling"]
+shape = SubResource("RectangleShape2D_DirtCeiling")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/DirtCeiling"]
+offset_left = -48
+offset_top = -202
+offset_right = 48
+offset_bottom = 202
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="IslandG" type="StaticBody2D" parent="Terrain"]
+position = Vector2(4025, 240)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/IslandG"]
+shape = SubResource("RectangleShape2D_IslandG")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/IslandG"]
+offset_left = -225
+offset_top = -40
+offset_right = 225
+offset_bottom = 40
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="ArenaIsland" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5125, 240)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ArenaIsland"]
+shape = SubResource("RectangleShape2D_ArenaIsland")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ArenaIsland"]
+offset_left = -575
+offset_top = -40
+offset_right = 575
+offset_bottom = 40
+color = Color(0.47, 0.44, 0.59, 1)
+
+[node name="Dirt" type="Node2D" parent="."]
+
+[node name="Dirt_Wall" type="Node2D" parent="Dirt"]
+position = Vector2(3500, 12)
+script = ExtResource("21_dirt")
+field_size = Vector2(96, 96)
+
+[node name="StartSpawn" type="Marker2D" parent="."]
+position = Vector2(-200, 316)
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="CP_Start" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(-200, 316)
+is_active = true
+
+[node name="CP_B" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(960, 276)
+
+[node name="CP_D" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(1780, 276)
+
+[node name="CP_Tower" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(2360, 36)
+
+[node name="CP_Pool" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(3260, 36)
+
+[node name="CP_G" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(3860, 176)
+
+[node name="CP_Arena" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(4620, 176)
+
+[node name="Hints" type="Node2D" parent="."]
+
+[node name="Hint_Start" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(-60, 320)
+hint_text = "Welcome to the Sky Ruins!\nFalling into the clouds sends you back to the last checkpoint."
+
+[node name="Hint_BirdGap" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(340, 320)
+hint_text = "A huge gap! Only wings can carry you across."
+
+[node name="Hint_Bear" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(1080, 280)
+hint_text = "A ruined wall: Bear smash [J]."
+
+[node name="Hint_Wind" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(1440, 280)
+hint_text = "Storm winds: no flying!\nFox dash [K] or Squirrel glide across."
+
+[node name="Hint_Tower" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(2180, 280)
+hint_text = "The old tower: Tiger climbs [W].\nThe wind keeps birds away."
+
+[node name="Hint_Pool" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(2830, 40)
+hint_text = "A sky pool! Fish: hit the gate at the bottom\nto open the door."
+
+[node name="Hint_Dirt" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(3390, 40)
+hint_text = "Cloud dirt: dig through as the Mole."
+
+[node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(4660, 180)
+hint_text = "The Shadow waits ahead.\nThe icon over its head shows the only form that can hurt it!"
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="BearWall" parent="Obstacles" instance=ExtResource("12_bwall")]
+position = Vector2(1200, 252)
+wall_size = Vector2(24, 96)
+
+[node name="ClimbWall_Tower" parent="Obstacles" instance=ExtResource("9_climb")]
+position = Vector2(2286, 180)
+wall_size = Vector2(28, 240)
+
+[node name="PoolDoor" parent="Obstacles" instance=ExtResource("8_gdoor")]
+position = Vector2(3200, 12)
+door_size = Vector2(24, 96)
+
+[node name="Mushroom" type="Area2D" parent="Obstacles"]
+position = Vector2(4150, 200)
+script = ExtResource("24_mush")
+
+[node name="Platform_Gap" type="AnimatableBody2D" parent="Obstacles"]
+position = Vector2(4290, 206)
+script = ExtResource("25_mplat")
+size = Vector2(64, 12)
+travel = Vector2(220, 0)
+period = 4.5
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="NoFly_Wind" parent="Zones" instance=ExtResource("14_nofly")]
+position = Vector2(1610, -60)
+zone_size = Vector2(300, 760)
+
+[node name="NoFly_Tower" parent="Zones" instance=ExtResource("14_nofly")]
+position = Vector2(2110, -70)
+zone_size = Vector2(380, 740)
+
+[node name="NoFly_Pool" parent="Zones" instance=ExtResource("14_nofly")]
+position = Vector2(3040, -190)
+zone_size = Vector2(320, 500)
+
+[node name="DeepWater_Pool" parent="Zones" instance=ExtResource("6_water")]
+position = Vector2(3030, 130)
+is_deep = true
+zone_size = Vector2(260, 140)
+
+[node name="UnderwaterGate_Pool" parent="Zones" instance=ExtResource("7_ugate")]
+position = Vector2(3040, 180)
+target_door_path = NodePath("../../Obstacles/PoolDoor")
+
+[node name="Trigger_TigerTower" parent="Zones" instance=ExtResource("16_trig")]
+position = Vector2(2340, 40)
+required_form_id = "tiger"
+source_name = "tiger_climb_ledge"
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy_B" parent="Enemies" instance=ExtResource("13_enemy")]
+position = Vector2(1380, 286)
+patrol_distance = 60
+
+[node name="Enemy_D" parent="Enemies" instance=ExtResource("13_enemy")]
+position = Vector2(2020, 286)
+patrol_distance = 90
+
+[node name="Enemy_E2" parent="Enemies" instance=ExtResource("13_enemy")]
+position = Vector2(3680, 46)
+patrol_distance = 60
+
+[node name="Enemy_G" parent="Enemies" instance=ExtResource("13_enemy")]
+position = Vector2(3980, 186)
+patrol_distance = 80
+
+[node name="Bat_BirdGap" parent="Enemies" instance=ExtResource("15_bat")]
+position = Vector2(660, 260)
+patrol_distance = 120
+
+[node name="Bat_Tower" parent="Enemies" instance=ExtResource("15_bat")]
+position = Vector2(2560, -20)
+patrol_distance = 90
+
+[node name="Bat_Platforms" parent="Enemies" instance=ExtResource("15_bat")]
+position = Vector2(4400, 110)
+patrol_distance = 90
+
+[node name="Frog_Start" parent="Enemies" instance=ExtResource("20_frog")]
+position = Vector2(240, 332)
+
+[node name="Frog_E1" parent="Enemies" instance=ExtResource("20_frog")]
+position = Vector2(2480, 52)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Collectible_BirdGap" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(660, 160)
+
+[node name="Collectible_Wind" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(1610, 238)
+
+[node name="Collectible_Pillar" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(2680, -6)
+
+[node name="Collectible_Pool" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(3130, 186)
+
+[node name="Collectible_Dirt" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(3524, 48)
+
+[node name="Collectible_Mushroom" parent="Collectibles" instance=ExtResource("17_col")]
+position = Vector2(4150, 60)
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="Stone_Arena1" parent="Items" instance=ExtResource("26_item")]
+position = Vector2(4900, 192)
+item_type = "stone"
+item_name = "Stone"
+item_color = Color(0.55, 0.55, 0.62, 1)
+item_size = Vector2(10, 8)
+
+[node name="Stone_Arena2" parent="Items" instance=ExtResource("26_item")]
+position = Vector2(5560, 192)
+item_type = "stone"
+item_name = "Stone"
+item_color = Color(0.55, 0.55, 0.62, 1)
+item_size = Vector2(10, 8)
+
+[node name="Shadow" parent="." instance=ExtResource("22_shadow")]
+position = Vector2(5320, 175)
+arena_left = 4760.0
+arena_right = 5700.0
+
+[node name="BossArena" type="Area2D" parent="."]
+position = Vector2(4820, 140)
+script = ExtResource("23_arena")
+boss_path = NodePath("../Shadow")
+goal_path = NodePath("../GoalFlag")
+gate_x = 4745.0
+gate_top = -200.0
+gate_bottom = 200.0
+boss_title = "SHADOW"
+gate_color = Color(0.55, 0.3, 0.85, 0.8)
+boss_subtitle = "The Stolen Light"
+
+[node name="GoalFlag" parent="." instance=ExtResource("19_goal")]
+position = Vector2(5640, 168)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-200, 316)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

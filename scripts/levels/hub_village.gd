@@ -9,7 +9,7 @@ const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 @export var fall_death_y: float = 600.0
 @export var camera_limit_left: int = -350
 @export var camera_limit_top: int = -400
-@export var camera_limit_right: int = 1200
+@export var camera_limit_right: int = 1470
 @export var camera_limit_bottom: int = 550
 
 @onready var player: Node2D = $Player
@@ -23,6 +23,9 @@ const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
 func _ready() -> void:
 	GameState.current_level_id = ""
+	if GameState.pending_ending:
+		GameState.pending_ending = false
+		_play_ending()
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("village")
@@ -34,11 +37,19 @@ func _ready() -> void:
 	
 	if hud and player and hud.has_method("setup_player"):
 		hud.setup_player(player)
+	# The village is safe: fainting (e.g. from Bird dives) just puts you back at the spawn
+	if player and player.has_signal("player_died"):
+		player.player_died.connect(func():
+			get_tree().call_group("hud", "flash_death")
+			if spawn_point:
+				player.respawn_at(spawn_point.global_position))
 	
 	if dialogue_panel:
 		dialogue_panel.visible = false
 	if close_btn:
 		close_btn.pressed.connect(func(): dialogue_panel.visible = false)
+	
+	_update_story_dialogue()
 	
 	# Connect NPCs (including Upgrade Keeper)
 	var npcs = get_node_or_null("NPCs")
@@ -76,6 +87,7 @@ func _ready() -> void:
 	_add_background()
 	_build_playground()
 	_add_form_totem()
+	(func(): Lighting.apply(self)).call_deferred()
 
 func _physics_process(_delta: float) -> void:
 	if player and player.global_position.y > fall_death_y and spawn_point:
@@ -182,3 +194,38 @@ func _build_playground() -> void:
 		var s := Spark.new()
 		s.position = p
 		pg.add_child(s)
+
+## Elder and Scout lines follow the story progress.
+const ELDER_LINES := {
+	"": "The Forest is open! Use [1-4] to shift forms and reach the goal.",
+	"forest": "Well done! The Coast waits beyond the dunes. The Fish and the Tiger will help you there.",
+	"level_2": "The Peak is cold and windy. They say something huge lives at the summit...",
+	"level_3": "You beat the Yeti?! The Caves below are dark, but the Mole knows the way.",
+	"level_4": "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter.",
+	"level_5": "You brought the light back. The spirits are free. Thank you, shifter!",
+}
+const SCOUT_LINES := {
+	"": "I spotted 5 shiny crystals hidden across the Forest branches!",
+	"forest": "On the Coast, one crystal hides in an underwater cave. Swim deep!",
+	"level_2": "On the Peak, thin ice hides a secret. A Bird dive could crack it.",
+	"level_3": "In the Caves, dig UP in the dirt maze. Trust me.",
+	"level_4": "The Sky Ruins float on the wind. Every form will be needed there.",
+	"level_5": "Have you found every crystal? The totem says there are 31 of them!",
+}
+
+func _update_story_dialogue() -> void:
+	var last := ""
+	for lid in GameState.LEVEL_ORDER:
+		if GameState.is_level_completed(lid):
+			last = lid
+	var elder = get_node_or_null("NPCs/NPC_Elder")
+	if elder and "dialogue_line" in elder:
+		elder.dialogue_line = ELDER_LINES.get(last, ELDER_LINES[""])
+	var scout = get_node_or_null("NPCs/NPC_Scout")
+	if scout and "dialogue_line" in scout:
+		scout.dialogue_line = SCOUT_LINES.get(last, SCOUT_LINES[""])
+
+func _play_ending() -> void:
+	while SceneLoader.is_transitioning:
+		await get_tree().process_frame
+	SceneLoader.change_scene("res://scenes/ui/story_ending.tscn")

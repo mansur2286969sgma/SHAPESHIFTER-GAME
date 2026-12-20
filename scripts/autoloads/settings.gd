@@ -29,6 +29,12 @@ const PAD_AXES: Array = [
 ]
 
 var fullscreen: bool = false
+## Speedrun timer in the HUD
+var show_timer: bool = false
+## Night lighting (CanvasModulate + 2D lights)
+var lighting: bool = true
+## Gamepad vibration
+var vibration: bool = true
 ## "" = follow the system language (Russian if the OS is Russian, otherwise English)
 var language: String = ""
 var _default_keys: Dictionary = {}
@@ -107,6 +113,25 @@ func set_language(code: String) -> void:
 	apply_language()
 	save_settings()
 
+func set_lighting(on: bool) -> void:
+	lighting = on
+	save_settings()
+
+func set_vibration(on: bool) -> void:
+	vibration = on
+	save_settings()
+
+## Short gamepad rumble (no-op without a gamepad or when vibration is off)
+func rumble(weak: float, strong: float, duration: float) -> void:
+	if not vibration:
+		return
+	for d in Input.get_connected_joypads():
+		Input.start_joy_vibration(d, weak, strong, duration)
+
+func set_show_timer(on: bool) -> void:
+	show_timer = on
+	save_settings()
+
 func set_fullscreen(on: bool) -> void:
 	fullscreen = on
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
@@ -117,6 +142,9 @@ func save_settings() -> void:
 	cf.set_value("audio", "music", GameState.music_volume)
 	cf.set_value("audio", "sfx", GameState.sfx_volume)
 	cf.set_value("video", "fullscreen", fullscreen)
+	cf.set_value("video", "show_timer", show_timer)
+	cf.set_value("video", "lighting", lighting)
+	cf.set_value("input", "vibration", vibration)
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
 	cf.set_value("general", "language", language)
 	for a in REBINDABLE:
@@ -140,6 +168,9 @@ func load_settings() -> void:
 			am.set_music_volume(GameState.music_volume)
 		if am.has_method("set_sfx_volume"):
 			am.set_sfx_volume(GameState.sfx_volume)
+	show_timer = bool(cf.get_value("video", "show_timer", false))
+	lighting = bool(cf.get_value("video", "lighting", true))
+	vibration = bool(cf.get_value("input", "vibration", true))
 	if bool(cf.get_value("video", "fullscreen", false)):
 		fullscreen = true
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

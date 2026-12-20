@@ -33,6 +33,8 @@ func get_all_upgrades() -> Array:
 		_make("bird_dive_break", "bird", "Dive Break", "Dive [L] impact shatters breakable walls.", bird_dive_break_cost, "dive_break"),
 		_make("fish_turbo_swim", "fish", "Turbo Swim", "Fast ramming burst [K] underwater.", fish_turbo_swim_cost, "turbo_swim"),
 		_make("fish_grate_breaker", "fish", "Grate Breaker", "Turbo Swim smashes breakable walls & grates.", fish_grate_breaker_cost, "grate_breaker"),
+		_make("squirrel_long_glide", "squirrel", "Long Glide", "Glide slower and further.", 2, "long_glide"),
+		_make("squirrel_double_jump", "squirrel", "Double Jump", "Jump once more in the air.", 2, "double_jump"),
 		_make("tiger_strong_claws", "tiger", "Strong Claws", "Claws [J] +1 damage, cut metal Chains.", tiger_strong_claws_cost, "strong_claws"),
 		_make("tiger_wall_run", "tiger", "Wall Run", "Climb 60% faster, stronger wall-jumps.", tiger_wall_run_cost, "wall_run"),
 		_make("mole_fast_dig", "mole", "Fast Dig", "Dig through dirt three times faster.", mole_fast_dig_cost, "fast_dig"),

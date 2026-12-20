@@ -76,6 +76,12 @@ signal stomped(enemy: Node)
 var available_forms: Dictionary = {}
 var current_form: Resource = null
 var previous_form_id: String = ""
+## Flying Squirrel glide state
+var is_gliding: bool = false
+## Cinematic camera focus (boss intros)
+var _cam_focus_pos: Vector2 = Vector2.ZERO
+var _cam_focus_timer: float = 0.0
+var _squirrel_air_jumps: int = 0
 var transform_cooldown_timer: float = 0.0
 
 # Stamina, Health & Refund state
@@ -205,6 +211,8 @@ func _ready() -> void:
 	
 	apply_form(current_form, false)
 	_sync_hp()
+	_apply_skin(GameState.skin)
+	GameState.skin_changed.connect(_apply_skin)
 	
 	# Setup attack area signals
 	attack_area.monitoring = false
@@ -445,6 +453,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y += effective_gravity * delta
 			if dash_tracking_gap:
 				_check_dash_over_gap()
+		_process_squirrel_glide(input_axis, delta)
 	
 	# Physics move
 	move_and_slide()
@@ -520,6 +529,11 @@ func set_free_switching(enabled: bool) -> void:
 	free_switching = enabled
 	free_switching_changed.emit(enabled)
 
+## Point the camera at a spot for a moment (boss intros), then glide back.
+func focus_camera_on(world_pos: Vector2, duration: float) -> void:
+	_cam_focus_pos = world_pos
+	_cam_focus_timer = duration
+
 func set_camera_limits(left: int, top: int, right: int, bottom: int) -> void:
 	if camera:
 		camera.limit_left = left
@@ -593,6 +607,29 @@ func heal_full() -> void:
 		_sync_hp()
 		_show_feedback("HP FULL!", Color(0.3, 1.0, 0.5))
 
+const SKIN_SHADER = preload("res://assets/shaders/player_skin.gdshader")
+
+## Unlockable skins are a palette shader on the sprite (works for every form).
+func _apply_skin(id: String) -> void:
+	if anim_sprite == null:
+		return
+	var idx: int = int(GameState.SKINS.get(id, ["", "", 0])[2])
+	if idx == 0:
+		anim_sprite.material = null
+		return
+	var m := ShaderMaterial.new()
+	m.shader = SKIN_SHADER
+	m.set_shader_parameter("skin", idx)
+	anim_sprite.material = m
+
+## Heal part of the shared health (berries).
+func heal_fraction(amount: float) -> void:
+	if hp_frac <= 0.0:
+		return
+	hp_frac = minf(1.0, hp_frac + amount)
+	_sync_hp()
+	_flash_color(Color(1.0, 0.5, 0.6, 0.25), Color(1.3, 0.95, 1.0), 0.2)
+
 ## Recompute hearts for the current form from the shared health fraction.
 func _sync_hp() -> void:
 	if current_form and "max_hp" in current_form:
@@ -613,6 +650,7 @@ func take_player_damage(amount: int, source: String = "") -> void:
 		invuln_timer = hurt_invuln_duration
 	_anim_hurt_timer = 0.25
 	_play_sfx("hurt")
+	Settings.rumble(0.4, 0.7, 0.25)
 	hp_frac = maxf(0.0, hp_frac - float(amount) / float(maxi(1, max_hp)))
 	if hp_frac < 0.001:
 		hp_frac = 0.0
@@ -745,6 +783,8 @@ func request_transformation_by_id(form_id: String) -> bool:
 	
 	# Apply form
 	apply_form(target_form, true)
+	GameState.stat_add("switches")
+	GameState.stat_add("form_" + target_form.form_id)
 	
 	# If transformed away from Human while holding an item, drop it
 	if held_item and not current_form.can_pick_up:
@@ -893,6 +933,8 @@ func _update_animation(delta: float) -> void:
 		target_anim = "land"
 	elif current_form.form_id == "bird" and not is_on_floor():
 		target_anim = "fly"
+	elif is_gliding:
+		target_anim = "glide"
 	elif current_form.form_id == "fish":
 		if in_deep_water:
 			target_anim = "swim"
@@ -1080,6 +1122,39 @@ func perform_fox_bite() -> void:
 	attack_cooldown_timer = 0.2
 	_play_sfx("human_punch")
 	_trigger_attack_hitbox(22.0, current_form.collider_size.y, _form_val("bite_damage", 1), "Fox Bite", Color(1.0, 0.6, 0.2, 0.85))
+
+## Flying Squirrel: hold jump while falling to glide (works in storm winds too).
+## Upgrades: Long Glide (slower fall, faster glide) and Double Jump.
+func _process_squirrel_glide(input_axis: float, delta: float) -> void:
+	is_gliding = false
+	if current_form == null or current_form.form_id != "squirrel":
+		return
+	if is_on_floor() or is_climbing or in_deep_water:
+		_squirrel_air_jumps = 1 if _has_upg("squirrel_double_jump") else 0
+		return
+	# Double jump
+	if jump_buffer_timer > 0.0 and coyote_timer <= 0.0 and _squirrel_air_jumps > 0:
+		_squirrel_air_jumps -= 1
+		jump_buffer_timer = 0.0
+		velocity.y = current_form.jump_velocity * 0.85
+		_play_sfx("jump")
+		_spawn_dust_puff(3)
+		return
+	if PlayerInput.is_action_pressed("jump") and velocity.y > 0.0:
+		is_gliding = true
+		var long_glide := _has_upg("squirrel_long_glide")
+		var max_fall: float = _form_val("glide_fall_speed", 60.0) * (0.6 if long_glide else 1.0)
+		var speed: float = _form_val("glide_speed", 210.0) * (1.2 if long_glide else 1.0)
+		velocity.y = minf(velocity.y, max_fall)
+		var target := (input_axis if input_axis != 0.0 else facing_direction * 0.7) * speed
+		velocity.x = move_toward(velocity.x, target, 900.0 * delta)
+
+func perform_squirrel_bite() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	attack_cooldown_timer = 0.18
+	_play_sfx("human_punch")
+	_trigger_attack_hitbox(16.0, current_form.collider_size.y, _form_val("bite_damage", 1), "Squirrel Bite", Color(0.8, 0.65, 0.45, 0.85))
 
 ## Tiger Form: Fast Claw Attack & Wall Climb Helper
 func perform_tiger_claw() -> void:
@@ -1356,6 +1431,7 @@ func _on_attack_body_entered(body: Node2D) -> void:
 	
 	if body.has_method("take_damage"):
 		body.take_damage(damage, hit_name)
+		Settings.rumble(0.15, 0.25, 0.08)
 		_play_sfx("attack_hit")
 		if is_heavy_hit:
 			trigger_hitstop(hitstop_duration)
@@ -1545,6 +1621,7 @@ func _try_stomp(enemy: Node) -> bool:
 	stomp_count += 1
 	GameState.unlock_achievement("first_stomp")
 	velocity.y = -460.0 if PlayerInput.is_action_pressed("jump") else -320.0
+	Settings.rumble(0.2, 0.3, 0.1)
 	coyote_timer = 0.0
 	_stomp_grace = 0.2
 	_sprite_squash = Vector2(1.3, 0.75)
@@ -1573,7 +1650,13 @@ func collect_spark(amount: float) -> void:
 
 func _update_juice(delta: float) -> void:
 	# Camera looks ahead in the direction you're moving
-	if camera:
+	if camera and _cam_focus_timer > 0.0:
+		_cam_focus_timer -= delta
+		camera.position = camera.position.lerp(_cam_focus_pos - global_position, minf(1.0, 5.0 * delta))
+		if _cam_focus_timer <= 0.0:
+			_cam_look = camera.position.x
+	elif camera:
+		camera.position.y = move_toward(camera.position.y, 0.0, 400.0 * delta)
 		var target: float = 0.0
 		if absf(velocity.x) > 40.0:
 			target = signf(velocity.x) * 34.0

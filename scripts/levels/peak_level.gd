@@ -85,6 +85,9 @@ func _ready() -> void:
 		add_child(tml)
 	
 	Spark.populate.call_deferred(self)
+	BerryBush.populate.call_deferred(self)
+	(func(): Lighting.apply(self)).call_deferred()
+	SpitterPlant.populate.call_deferred(self, 3)
 	AmbientFX.add_to(self, "snow", 90)
 	print("[PeakLevel] Loaded. Collectibles: ", total_collectibles)
 
@@ -96,6 +99,7 @@ func _physics_process(delta: float) -> void:
 
 func respawn_player() -> void:
 	GameState.level_deaths += 1
+	GameState.stat_add("falls")
 	get_tree().call_group("hud", "flash_death")
 	get_tree().call_group("boss_arena", "reset_fight")
 	if player:
