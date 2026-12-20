@@ -457,6 +457,7 @@ func _physics_process(delta: float) -> void:
 		_process_squirrel_glide(input_axis, delta)
 	
 	# Physics move
+	_last_fall_speed = velocity.y
 	move_and_slide()
 	_process_mole_digging(delta)
 	
@@ -468,14 +469,19 @@ func _physics_process(delta: float) -> void:
 			visuals_node.scale = Vector2(1.2, 0.8)
 		_spawn_dust_puff(6)
 		_play_sfx("land")
+		if current_form and current_form.form_id == "bear" and _last_fall_speed > 420.0 and get_parent():
+			ShockRing.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), Color(0.85, 0.8, 0.7), 22.0, 0.25, 1.0)
+			trigger_screen_shake(screen_shake_intensity * 0.3, 0.1)
 	elif not is_on_floor() and _was_on_floor and velocity.y < 0.0:
 		_sprite_squash = Vector2(0.82, 1.2)
+		_spawn_dust_puff(3)
 		if not _using_sprites and visuals_node:
 			visuals_node.scale = Vector2(0.85, 1.2)
 	
 	var is_running_now: bool = is_on_floor() and absf(velocity.x) > 35.0
 	if is_running_now and not _was_running_on_floor and _was_on_floor:
 		_spawn_dust_puff(4)
+	_process_footsteps(is_running_now, delta)
 	_was_running_on_floor = is_running_now
 	_was_on_floor = is_on_floor()
 	
@@ -969,6 +975,9 @@ func _start_first_transform_intro() -> void:
 		Engine.time_scale = first_transform_slowmo_scale
 	_flash_transformation()
 	_play_sfx("transform_first")
+	if get_parent():
+		ShockRing.spawn(get_parent(), global_position, current_form.form_color.lightened(0.3), 48.0, 0.5, 3.0)
+		ShockRing.spawn(get_parent(), global_position, Color.WHITE, 30.0, 0.35, 1.0)
 	if visuals_node:
 		visuals_node.scale = Vector2(1.35, 1.35)
 		var tw = create_tween()
@@ -991,9 +1000,35 @@ func _end_transform_intro() -> void:
 	if visuals_node:
 		visuals_node.scale = Vector2.ONE
 
+## Footstep sounds (heavier for the Bear) and a little dust every other step.
+var _step_dist: float = 0.0
+var _last_fall_speed: float = 0.0
+var _step_count: int = 0
+
+func _process_footsteps(running: bool, delta: float) -> void:
+	if current_form == null or current_form.form_id in ["fish", "bird"] or in_deep_water:
+		return
+	var heavy: bool = current_form.form_id == "bear"
+	var stride: float = 30.0 if heavy else (16.0 if current_form.form_id in ["squirrel", "fox"] else 26.0)
+	if not running:
+		_step_dist = stride * 0.6
+		return
+	_step_dist += absf(velocity.x) * delta
+	if _step_dist < stride:
+		return
+	_step_dist = 0.0
+	_step_count += 1
+	var am = get_node_or_null("/root/AudioManager")
+	if am and am.has_method("play_sfx_pitch"):
+		am.play_sfx_pitch("step_heavy" if heavy else "step", randf_range(0.88, 1.15), -4.0 if heavy else -8.0)
+	if _step_count % 2 == 0 or heavy:
+		_spawn_dust_puff(3 if heavy else 2)
+
 func _start_short_transform() -> void:
 	_short_transform_timer = short_transform_duration
 	_flash_transformation()
+	if get_parent():
+		ShockRing.spawn(get_parent(), global_position, current_form.form_color.lightened(0.3), 26.0, 0.25, 2.0)
 	_play_sfx("transform_short")
 	if visuals_node:
 		visuals_node.scale = Vector2(1.18, 0.85)

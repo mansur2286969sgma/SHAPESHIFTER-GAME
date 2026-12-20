@@ -148,6 +148,9 @@ def generate_all_sfx() -> int:
         "berry.wav": synth_notes([(784.0, 0.05, "triangle", 0.34), (987.77, 0.05, "triangle", 0.36), (1174.66, 0.12, "sine", 0.38)]),
         "seed_spit.wav": synth_tone(0.1, 900.0, 300.0, "square", 0.28, noise_mix=0.35),
         "shadow_shift.wav": synth_tone(0.45, 520.0, 130.0, "triangle", 0.42, noise_mix=0.15, vib_hz=14.0, vib_depth=60.0),
+        # --- v16: footsteps (quiet)
+        "step.wav": synth_tone(0.045, 180.0, 120.0, "triangle", 0.16, noise_mix=0.75),
+        "step_heavy.wav": synth_tone(0.1, 90.0, 55.0, "triangle", 0.3, noise_mix=0.55),
         # --- v11: Great Burrower
         "worm_rumble.wav": synth_tone(0.6, 55.0, 45.0, "triangle", 0.5, noise_mix=0.8, vib_hz=18.0, vib_depth=8.0),
         "worm_burst.wav": synth_tone(0.35, 200.0, 50.0, "saw", 0.5, noise_mix=0.65),

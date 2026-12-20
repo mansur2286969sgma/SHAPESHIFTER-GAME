@@ -105,6 +105,7 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - **Falling leaves** in the Forest and the village, **cloud wisps** drifting through the Sky Ruins (new `AmbientFX` kinds `leaves`, `wisps`).
 - **Cave drips** (`scripts/effects/cave_drips.gd`): drops form under the rock near the camera, fall and splash on the floor. Ceilings and floors are found with raycasts, nothing placed by hand.
 - **Water** (`scripts/effects/water_surface_fx.gd`): every water zone gets a wavy surface line, drifting glints and (deep water) rising bubbles.
+- **Hero feel**: footstep sounds (a heavy thud for the Bear, quicker steps for the Fox and Squirrel) with a little dust; dust on jump take-off; a coloured shock ring on every transformation (a bigger double ring for a first transformation); a Bear landing from high up leaves a ring and a small shake (`scripts/effects/shock_ring.gd`, sfx `step`, `step_heavy`).
 
 ## v15: Boss sprites
 
