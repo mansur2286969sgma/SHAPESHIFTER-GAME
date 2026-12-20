@@ -1,7 +1,7 @@
 class_name BossRush
 extends Node2D
 
-## Boss Rush (unlocked after the Sky Ruins): the Yeti, the Great Burrower, then the Shadow, back to back on one
+## Boss Rush (unlocked after the Sky Ruins): Thornback, the Yeti, the Great Burrower, then the Shadow, back to back on one
 ## arena, against the clock. Fainting restarts the whole rush. Best time is saved.
 
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
@@ -10,9 +10,11 @@ const HudScene = preload("res://scenes/ui/hud.tscn")
 const YetiScene = preload("res://scenes/objects/yeti_boss.tscn")
 const ShadowScene = preload("res://scenes/objects/shadow_boss.tscn")
 const BurrowerScene = preload("res://scenes/objects/burrower_boss.tscn")
+const BoarScene = preload("res://scenes/objects/boar_boss.tscn")
 
 ## [scene, title, subtitle]
 const STAGES := [
+	[BoarScene, "THORNBACK", "Old Boar of the Woods"],
 	[YetiScene, "YETI", "Guardian of the Summit"],
 	[BurrowerScene, "GREAT BURROWER", "Terror of the Deep"],
 	[ShadowScene, "SHADOW", "The Stolen Light"],
@@ -51,7 +53,7 @@ func _ready() -> void:
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("exploration", "sky")
 	Lighting.apply(self)
-	_banner(tr("BOSS RUSH"), tr("Three bosses in a row. Fainting starts over."))
+	_banner(tr("BOSS RUSH"), tr("Four bosses in a row. Fainting starts over."))
 	get_tree().create_timer(2.0).timeout.connect(_begin)
 
 func _build_world() -> void:
@@ -126,6 +128,8 @@ func _spawn_stage() -> void:
 	_boss.arena_left = ARENA_L
 	_boss.arena_right = ARENA_R
 	_boss.position = Vector2(ARENA_R - 160, FLOOR_Y - 40)
+	if _boss is BoarBoss:
+		_boss.position.y = FLOOR_Y - 20
 	if _boss is BurrowerBoss:
 		_boss.floor_y = FLOOR_Y
 		_boss.ceiling_y = FLOOR_Y - 280.0
@@ -142,7 +146,7 @@ func _on_boss_defeated() -> void:
 	if _stage >= STAGES.size():
 		_finish()
 		return
-	_banner(tr("Round %d") % (_stage + 1), tr("The Great Burrower") if _stage == 1 else tr("The Shadow"))
+	_banner(tr("Round %d") % (_stage + 1), tr(["", "The Yeti", "The Great Burrower", "The Shadow"][_stage]))
 	if player.has_method("heal_fraction"):
 		player.heal_fraction(0.5)
 	get_tree().create_timer(2.5).timeout.connect(func():

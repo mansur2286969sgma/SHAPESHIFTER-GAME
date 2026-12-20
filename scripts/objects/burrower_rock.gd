@@ -36,6 +36,10 @@ func _physics_process(delta: float) -> void:
 		_burst()
 
 func _draw() -> void:
+	if has_meta("thorn"):
+		draw_colored_polygon(PackedVector2Array([Vector2(-5, 3), Vector2(5, 3), Vector2(0, -6)]), Color(0.4, 0.65, 0.3))
+		draw_line(Vector2(0, -6), Vector2(0, 2), Color(0.7, 0.9, 0.5), 1.0)
+		return
 	draw_circle(Vector2.ZERO, 5.0, Color(0.45, 0.4, 0.48))
 	draw_circle(Vector2(-1, -1), 3.0, Color(0.6, 0.55, 0.62))
 	draw_rect(Rect2(1, 1, 2, 2), Color(0.85, 0.7, 1.0))

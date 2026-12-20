@@ -218,4 +218,9 @@ RU = {
 "Worm Wrangler": "Укротитель червя", "Defeat the Great Burrower deep in the caves.": "Победи Великого Землероя в глубине пещер.",
 "Three bosses in a row. Fainting starts over.": "Три босса подряд. Обморок — всё сначала.", "Round %d": "Раунд %d",
 "The GREAT BURROWER lurks below!\nIts hide is too tough. Stand on a glowing STONE SLAB:\nwhen it bursts up there it gets stuck. Then strike (the Mole hits twice as hard)!": "Внизу таится ВЕЛИКИЙ ЗЕМЛЕРОЙ!\nЕго шкура слишком прочная. Встань на светящуюся КАМЕННУЮ ПЛИТУ:\nвыскочив под ней, он застрянет. Тогда бей (Крот бьёт вдвое сильнее)!",
+"THORNBACK": "КОЛЮЧИЙ ВЕПРЬ", "Old Boar of the Woods": "Старый вепрь леса", "SNORT!": "ХРЮ-У!", "Again!": "Ещё раз!",
+"BONK! It's dazed - attack!": "БУМ! Он оглушён — бей!", "Ouch, thorns! Make it crash into a wall.": "Ай, колючки! Заставь его врезаться в стену.",
+"Thorn in the Side": "Колючка в боку", "Defeat Thornback in the Forest.": "Победи Колючего Вепря в Лесу.",
+"Four bosses in a row. Fainting starts over.": "Четыре босса подряд. Обморок — всё сначала.", "The Yeti": "Йети",
+"THORNBACK the boar guards the way out!\nIts thorns hurt anyone who hits it. Dodge its charge\n(jump or fly over) so it rams the wall, then attack while it is dazed!": "Выход охраняет КОЛЮЧИЙ ВЕПРЬ!\nЕго колючки ранят того, кто его бьёт. Увернись от рывка\n(перепрыгни или перелети), чтобы он врезался в стену, и бей, пока он оглушён!",
 }

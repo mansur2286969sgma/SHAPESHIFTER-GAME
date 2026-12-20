@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/boar_boss.gd" id="1_boar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boar"]
+size = Vector2(46, 30)
+
+[node name="BoarBoss" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_boar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_boar")

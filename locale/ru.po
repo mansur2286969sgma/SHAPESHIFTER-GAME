@@ -69,6 +69,9 @@ msgstr "Достижения (%d/%d)"
 msgid "Achievements: %d / %d"
 msgstr "Достижения: %d / %d"
 
+msgid "Again!"
+msgstr "Ещё раз!"
+
 msgid "Animation Viewer"
 msgstr "Просмотр анимаций"
 
@@ -92,6 +95,9 @@ msgstr "ТЕСНО: НЕ ХВАТАЕТ МЕСТА"
 
 msgid "BOARD"
 msgstr "ДОСКА"
+
+msgid "BONK! It's dazed - attack!"
+msgstr "БУМ! Он оглушён — бей!"
 
 msgid "BOSS RUSH"
 msgstr "БИТВА С БОССАМИ"
@@ -264,6 +270,9 @@ msgstr "В глубине"
 msgid "Deep sea! Shift to Fish [Q] to swim the tunnel & hit the gate!"
 msgstr "Глубоко! Стань Рыбой [Q], проплыви туннель и ударь ворота!"
 
+msgid "Defeat Thornback in the Forest."
+msgstr "Победи Колючего Вепря в Лесу."
+
 msgid "Defeat the Great Burrower deep in the caves."
 msgstr "Победи Великого Землероя в глубине пещер."
 
@@ -422,6 +431,9 @@ msgstr "Форма: %s (цена: %d)"
 
 msgid "Forms"
 msgstr "Формы"
+
+msgid "Four bosses in a row. Fainting starts over."
+msgstr "Четыре босса подряд. Обморок — всё сначала."
 
 msgid "Fox"
 msgstr "Лиса"
@@ -684,6 +696,9 @@ msgstr "Выбираем для клавиши %d. Нажми на зверя (�
 msgid "OK"
 msgstr "МОЖНО"
 
+msgid "Old Boar of the Woods"
+msgstr "Старый вепрь леса"
+
 msgid "On the Coast, one crystal hides in an underwater cave. Swim deep!"
 msgstr "На Побережье один кристалл спрятан в подводной пещере. Ныряй глубже!"
 
@@ -695,6 +710,9 @@ msgstr "Открыто"
 
 msgid "Ouch!"
 msgstr "Ай!"
+
+msgid "Ouch, thorns! Make it crash into a wall."
+msgstr "Ай, колючки! Заставь его врезаться в стену."
 
 msgid "Overwrite"
 msgstr "Перезаписать"
@@ -806,6 +824,9 @@ msgstr "ПРОТОТИП ОБОРОТНЯ"
 
 msgid "SKREEEE!"
 msgstr "СКРИИИИ!"
+
+msgid "SNORT!"
+msgstr "ХРЮ-У!"
 
 msgid "START / CHECKPOINT"
 msgstr "СТАРТ / ЧЕКПОИНТ"
@@ -960,6 +981,12 @@ msgstr "ТЕСТОВАЯ КОМНАТА: ВОДА И ЛАЗАНЬЕ (держи 
 msgid "THE END"
 msgstr "КОНЕЦ"
 
+msgid "THORNBACK"
+msgstr "КОЛЮЧИЙ ВЕПРЬ"
+
+msgid "THORNBACK the boar guards the way out!\nIts thorns hurt anyone who hits it. Dodge its charge\n(jump or fly over) so it rams the wall, then attack while it is dazed!"
+msgstr "Выход охраняет КОЛЮЧИЙ ВЕПРЬ!\nЕго колючки ранят того, кто его бьёт. Увернись от рывка\n(перепрыгни или перелети), чтобы он врезался в стену, и бей, пока он оглушён!"
+
 msgid "Tall shaft: Tiger climbs, Bird flies."
 msgstr "Высокая шахта: Тигр лезет, Птица летит."
 
@@ -1002,6 +1029,9 @@ msgstr "Украденный свет"
 msgid "The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES (2, then 3 when enraged).\nWhile it is stunned, hit hard: it shakes free after 3 hits."
 msgstr "Вершину охраняет ЙЕТИ!\nЛедяную броню раскалывают УДАРЫ МЕДВЕДЯ (2, а в ярости 3).\nПока он оглушён, бей сильнее всего: после 3 ударов он вырывается."
 
+msgid "The Yeti"
+msgstr "Йети"
+
 msgid "The Yeti, then the Shadow. Fainting starts over."
 msgstr "Сначала Йети, потом Тень. Обморок — всё сначала."
 
@@ -1028,6 +1058,9 @@ msgstr "Толстая шкура! Ранят только когти ТИГРА
 
 msgid "Thin ice here... a Bird DIVE BREAK\ncould crack it."
 msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего расколет."
+
+msgid "Thorn in the Side"
+msgstr "Колючка в боку"
 
 msgid "Three bosses in a row. Fainting starts over."
 msgstr "Три босса подряд. Обморок — всё сначала."

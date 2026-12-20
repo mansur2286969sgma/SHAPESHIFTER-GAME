@@ -15,6 +15,11 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/collectible.tscn" id="13_col"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="14_goal"]
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="99_frog"]
+[ext_resource type="PackedScene" path="res://scenes/objects/boar_boss.tscn" id="30_boar"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="31_arena"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arena_floor"]
+size = Vector2(830, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_start_floor"]
 size = Vector2(1160, 40)
@@ -75,7 +80,7 @@ size = Vector2(120, 70)
 
 [node name="ForestLevel" type="Node2D"]
 script = ExtResource("1_forest")
-camera_limit_right = 5600
+camera_limit_right = 6380
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -422,6 +427,28 @@ offset_right = 280.0
 offset_bottom = -14.0
 color = Color(0.28, 0.52, 0.3, 1)
 
+[node name="ArenaFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5925, 280)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ArenaFloor"]
+shape = SubResource("RectangleShape2D_arena_floor")
+
+[node name="Body" type="ColorRect" parent="Terrain/ArenaFloor"]
+offset_left = -415.0
+offset_top = -20.0
+offset_right = 415.0
+offset_bottom = 20.0
+color = Color(0.18, 0.24, 0.19, 1)
+
+[node name="GrassTop" type="ColorRect" parent="Terrain/ArenaFloor"]
+offset_left = -415.0
+offset_top = -20.0
+offset_right = 415.0
+offset_bottom = -14.0
+color = Color(0.28, 0.52, 0.3, 1)
+
 [node name="DivePitPlatform" type="StaticBody2D" parent="Terrain"]
 position = Vector2(4850, 380)
 collision_layer = 2
@@ -437,7 +464,7 @@ offset_bottom = 10.0
 color = Color(0.2, 0.24, 0.2, 1)
 
 [node name="WallRightBound" type="StaticBody2D" parent="Terrain"]
-position = Vector2(5530, 50)
+position = Vector2(6360, 50)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallRightBound"]
@@ -546,6 +573,9 @@ position = Vector2(3920, 236)
 
 [node name="CP_AfterTwoWay" parent="Checkpoints" instance=ExtResource("4_cp")]
 position = Vector2(5060, 236)
+
+[node name="CP_Arena" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(5420, 236)
 
 [node name="Hints" type="Node2D" parent="."]
 
@@ -663,8 +693,29 @@ position = Vector2(3810, -4)
 [node name="Collectible_Secret" parent="Collectibles" instance=ExtResource("13_col")]
 position = Vector2(-230, 320)
 
+[node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(5470, 240)
+hint_text = "THORNBACK the boar guards the way out!\nIts thorns hurt anyone who hits it. Dodge its charge\n(jump or fly over) so it rams the wall, then attack while it is dazed!"
+
+[node name="Thornback" parent="." instance=ExtResource("30_boar")]
+position = Vector2(6150, 240)
+arena_left = 5530.0
+arena_right = 6340.0
+
+[node name="BossArena" type="Area2D" parent="."]
+position = Vector2(5570, 160)
+script = ExtResource("31_arena")
+boss_path = NodePath("../Thornback")
+goal_path = NodePath("../GoalFlag")
+gate_x = 5522.0
+gate_top = -240.0
+gate_bottom = 260.0
+boss_title = "THORNBACK"
+gate_color = Color(0.4, 0.6, 0.3, 0.85)
+boss_subtitle = "Old Boar of the Woods"
+
 [node name="GoalFlag" parent="." instance=ExtResource("14_goal")]
-position = Vector2(5440, 224)
+position = Vector2(6280, 224)
 
 [node name="Items" type="Node2D" parent="."]
 

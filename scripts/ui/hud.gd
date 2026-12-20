@@ -605,6 +605,9 @@ var _boss_bar: ProgressBar = null
 var _boss_label: Label = null
 
 func show_boss_bar(boss_name: String, max_hp: int) -> void:
+	var tut := get_node_or_null("ControlsTutorial")
+	if tut:
+		tut.queue_free()
 	if _boss_bar == null:
 		_boss_label = Label.new()
 		_boss_label.add_theme_font_size_override("font_size", 8)
