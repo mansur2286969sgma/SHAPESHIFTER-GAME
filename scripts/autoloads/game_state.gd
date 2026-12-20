@@ -39,7 +39,7 @@ const LEVEL_TOTAL_COLLECTIBLES: Dictionary = {
 ## Target times (seconds) for the third star
 const LEVEL_PAR_TIMES: Dictionary = {
 	"forest": 200.0,
-	"level_2": 210.0,
+	"level_2": 270.0,
 	"level_3": 200.0,
 	"level_4": 300.0,
 	"level_5": 300.0,
@@ -58,6 +58,7 @@ const ACHIEVEMENTS: Dictionary = {
 	"untouchable": ["Untouchable", "Finish a level without falling or fainting."],
 	"big_spender": ["Big Spender", "Buy 5 upgrades."],
 	"boar": ["Thorn in the Side", "Defeat Thornback in the Forest."],
+	"crab": ["Crab Cracker", "Defeat Shelljaw on the Coast."],
 	"yeti": ["Yeti Tamer", "Defeat the Yeti on the summit."],
 	"burrower": ["Worm Wrangler", "Defeat the Great Burrower deep in the caves."],
 	"digger": ["Tunnel Vision", "Dig through 10 dirt blocks as the Mole."],

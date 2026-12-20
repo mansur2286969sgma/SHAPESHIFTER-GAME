@@ -171,11 +171,17 @@ msgstr "Купить (%d)"
 msgid "CANNOT TRANSFORM: BLOCKED!"
 msgstr "НЕЛЬЗЯ ПРЕВРАТИТЬСЯ: ТЕСНО!"
 
+msgid "CLACK CLACK!"
+msgstr "КЛАЦ-КЛАЦ!"
+
 msgid "CLANG! It's stuck - attack!"
 msgstr "ДЗЫНЬ! Застрял — бей!"
 
 msgid "CLINK! (Bear smash breaks the ice)"
 msgstr "ДЗЫНЬ! (лёд ломает только удар Медведя)"
+
+msgid "CLINK! The shell is too hard."
+msgstr "ДЗИНЬ! Панцирь слишком твёрдый."
 
 msgid "COMBO %.1fs"
 msgstr "КОМБО %.1fс"
@@ -231,6 +237,9 @@ msgstr "Продолжить"
 msgid "Cost: %d"
 msgstr "Цена: %d"
 
+msgid "Crab Cracker"
+msgstr "Колун крабов"
+
 msgid "Cracked wall! Press [2] for Bear, then [J] to smash!"
 msgstr "Треснувшая стена! Нажми [2] — Медведь, потом [J] — удар!"
 
@@ -269,6 +278,9 @@ msgstr "В глубине"
 
 msgid "Deep sea! Shift to Fish [Q] to swim the tunnel & hit the gate!"
 msgstr "Глубоко! Стань Рыбой [Q], проплыви туннель и ударь ворота!"
+
+msgid "Defeat Shelljaw on the Coast."
+msgstr "Победи Клешнечелюста на Побережье."
 
 msgid "Defeat Thornback in the Forest."
 msgstr "Победи Колючего Вепря в Лесу."
@@ -347,6 +359,9 @@ msgstr "Каждый оборотень мог взять их облик: си�
 
 msgid "FISH GATE"
 msgstr "ВОРОТА РЫБЫ"
+
+msgid "FLIPPED! Hit its soft belly!"
+msgstr "ПЕРЕВЁРНУТ! Бей в мягкое брюхо!"
 
 msgid "FORM UPGRADES"
 msgstr "УЛУЧШЕНИЯ ФОРМ"
@@ -575,6 +590,9 @@ msgstr "КЛАВИШИ  (нажми кнопку, потом нужную кла
 
 msgid "Key 1 is always the Human. Choose animals for keys 2, 3 and 4."
 msgstr "Клавиша 1 — всегда Человек. Выбери зверей для клавиш 2, 3 и 4."
+
+msgid "King of the Tide"
+msgstr "Король прилива"
 
 msgid "LEVEL COMPLETE!"
 msgstr "УРОВЕНЬ ПРОЙДЕН!"
@@ -822,6 +840,12 @@ msgstr "SHAPESHIFTER  —  игра Мансура"
 msgid "SHAPESHIFTER PROTOTYPE"
 msgstr "ПРОТОТИП ОБОРОТНЯ"
 
+msgid "SHELLJAW"
+msgstr "КЛЕШНЕЧЕЛЮСТ"
+
+msgid "SHELLJAW the King Crab rules this beach!\nOn land its shell is too hard. When it hides in the TIDE POOL,\nswim into it as the FISH to flip it out, then hit its belly (Tiger claws x2)!"
+msgstr "Этим пляжем правит КЛЕШНЕЧЕЛЮСТ, король крабов!\nНа суше его панцирь не пробить. Когда он прячется в ПРИЛИВНОМ ОМУТЕ,\nврежься в него РЫБОЙ, чтобы выбросить на берег, и бей в брюхо (когти Тигра x2)!"
+
 msgid "SKREEEE!"
 msgstr "СКРИИИИ!"
 
@@ -969,6 +993,9 @@ msgstr "Сильный толчок"
 msgid "Summit"
 msgstr "Покоритель вершин"
 
+msgid "Swim into it as the Fish!"
+msgstr "Врежься в него Рыбой!"
+
 msgid "Swims in deep water. Turbo [K] rams gates. Leaps out at the shore."
 msgstr "Плавает на глубине. Турбо [K] таранит ворота. Выпрыгивает на берег."
 
@@ -1080,6 +1107,9 @@ msgstr "Тигр"
 msgid "Tiger Claw"
 msgstr "Коготь Тигра"
 
+msgid "Tiger claws x2!"
+msgstr "Когти Тигра x2!"
+
 msgid "Time: %02d:%04.1f"
 msgstr "Время: %02d:%04.1f"
 
@@ -1145,6 +1175,9 @@ msgstr "ДЕРЕВНЯ"
 
 msgid "Villager"
 msgstr "Житель"
+
+msgid "WHOOSH!"
+msgstr "ВЖУХ!"
 
 msgid "WIND: can't fly here!"
 msgstr "ВЕТЕР: здесь не полетать!"

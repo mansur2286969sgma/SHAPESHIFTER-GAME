@@ -100,6 +100,7 @@ func respawn_player() -> void:
 	GameState.level_deaths += 1
 	GameState.stat_add("falls")
 	get_tree().call_group("hud", "flash_death")
+	get_tree().call_group("boss_arena", "reset_fight")
 	if player:
 		if player.has_method("respawn_at"):
 			player.respawn_at(current_checkpoint_pos)

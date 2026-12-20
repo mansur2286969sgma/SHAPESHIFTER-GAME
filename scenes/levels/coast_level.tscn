@@ -20,6 +20,17 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/puzzle_reset_button.tscn" id="18_reset"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="19_goal"]
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="99_frog"]
+[ext_resource type="PackedScene" path="res://scenes/objects/crab_boss.tscn" id="30_crab"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="31_arena"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_BeachL"]
+size = Vector2(350, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_PoolFloor"]
+size = Vector2(280, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_BeachR"]
+size = Vector2(380, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_start_beach"]
 size = Vector2(700, 40)
@@ -92,7 +103,7 @@ size = Vector2(220, 30)
 
 [node name="CoastLevel" type="Node2D"]
 script = ExtResource("1_coast")
-camera_limit_right = 6850
+camera_limit_right = 7760
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
@@ -495,8 +506,74 @@ offset_right = 360.0
 offset_bottom = -12.0
 color = Color(0.76, 0.68, 0.48, 1)
 
+[node name="BeachL" type="StaticBody2D" parent="Terrain"]
+position = Vector2(6885.0, 360.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/BeachL"]
+shape = SubResource("RectangleShape2D_BeachL")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/BeachL"]
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = 100.0
+color = Color(0.26, 0.27, 0.3, 1)
+
+[node name="SandTop" type="ColorRect" parent="Terrain/BeachL"]
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = -92.0
+color = Color(0.76, 0.68, 0.48, 1)
+
+[node name="PoolFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(7200.0, 415.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/PoolFloor"]
+shape = SubResource("RectangleShape2D_PoolFloor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/PoolFloor"]
+offset_left = -140.0
+offset_top = -45.0
+offset_right = 140.0
+offset_bottom = 45.0
+color = Color(0.26, 0.27, 0.3, 1)
+
+[node name="SandTop" type="ColorRect" parent="Terrain/PoolFloor"]
+offset_left = -140.0
+offset_top = -45.0
+offset_right = 140.0
+offset_bottom = -37.0
+color = Color(0.76, 0.68, 0.48, 1)
+
+[node name="BeachR" type="StaticBody2D" parent="Terrain"]
+position = Vector2(7530.0, 360.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/BeachR"]
+shape = SubResource("RectangleShape2D_BeachR")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/BeachR"]
+offset_left = -190.0
+offset_top = -100.0
+offset_right = 190.0
+offset_bottom = 100.0
+color = Color(0.26, 0.27, 0.3, 1)
+
+[node name="SandTop" type="ColorRect" parent="Terrain/BeachR"]
+offset_left = -190.0
+offset_top = -100.0
+offset_right = 190.0
+offset_bottom = -92.0
+color = Color(0.76, 0.68, 0.48, 1)
+
 [node name="WallRightBound" type="StaticBody2D" parent="Terrain"]
-position = Vector2(6730, 100)
+position = Vector2(7740, 100)
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/WallRightBound"]
@@ -602,6 +679,9 @@ position = Vector2(4150, 236)
 
 [node name="CP_BeforeEnd" parent="Checkpoints" instance=ExtResource("4_cp")]
 position = Vector2(6040, 236)
+
+[node name="CP_Arena" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(6600, 236)
 
 [node name="Hints" type="Node2D" parent="."]
 
@@ -742,6 +822,11 @@ patrol_distance = 80.0
 
 [node name="Zones" type="Node2D" parent="."]
 
+[node name="DeepWater_TidePool" parent="Zones" instance=ExtResource("6_water")]
+position = Vector2(7200, 315)
+is_deep = true
+zone_size = Vector2(280, 110)
+
 [node name="DeepWater_Intro" parent="Zones" instance=ExtResource("6_water")]
 position = Vector2(670, 420)
 is_deep = true
@@ -820,8 +905,28 @@ position = Vector2(460, 578)
 [node name="Collectible_SecretCliff" parent="Collectibles" instance=ExtResource("17_col")]
 position = Vector2(6440, -90)
 
+[node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(6650, 240)
+hint_text = "SHELLJAW the King Crab rules this beach!\nOn land its shell is too hard. When it hides in the TIDE POOL,\nswim into it as the FISH to flip it out, then hit its belly (Tiger claws x2)!"
+
+[node name="Shelljaw" parent="." instance=ExtResource("30_crab")]
+position = Vector2(7500, 247)
+pool_floor_y = 370.0
+
+[node name="BossArena" type="Area2D" parent="."]
+position = Vector2(6760, 160)
+script = ExtResource("31_arena")
+boss_path = NodePath("../Shelljaw")
+goal_path = NodePath("../GoalFlag")
+gate_x = 6714.0
+gate_top = -240.0
+gate_bottom = 260.0
+boss_title = "SHELLJAW"
+gate_color = Color(0.5, 0.75, 0.9, 0.85)
+boss_subtitle = "King of the Tide"
+
 [node name="GoalFlag" parent="." instance=ExtResource("19_goal")]
-position = Vector2(6640, 224)
+position = Vector2(7660, 224)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(-120, 316)

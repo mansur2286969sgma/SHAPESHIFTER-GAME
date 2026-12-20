@@ -19,7 +19,8 @@ func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta
 	var from := global_position
 	global_position += velocity * delta
-	rotation += delta * 6.0
+	if not has_meta("bubble"):
+		rotation += delta * 6.0
 	var ps = get_tree().get_nodes_in_group("player")
 	if not ps.is_empty():
 		var p = ps[0]
@@ -36,6 +37,11 @@ func _physics_process(delta: float) -> void:
 		_burst()
 
 func _draw() -> void:
+	if has_meta("bubble"):
+		draw_arc(Vector2.ZERO, 5.0, 0.0, TAU, 12, Color(0.7, 0.95, 1.0, 0.9), 1.5)
+		draw_circle(Vector2.ZERO, 4.0, Color(0.4, 0.75, 1.0, 0.35))
+		draw_rect(Rect2(-2, -3, 2, 2), Color(1, 1, 1, 0.9))
+		return
 	if has_meta("thorn"):
 		draw_colored_polygon(PackedVector2Array([Vector2(-5, 3), Vector2(5, 3), Vector2(0, -6)]), Color(0.4, 0.65, 0.3))
 		draw_line(Vector2(0, -6), Vector2(0, 2), Color(0.7, 0.9, 0.5), 1.0)
@@ -46,5 +52,6 @@ func _draw() -> void:
 
 func _burst() -> void:
 	if get_parent():
-		ParticleBurstClass.spawn_at(get_parent(), global_position, 7, Color(0.5, 0.45, 0.52), Color(0.75, 0.7, 0.8), 30.0, 110.0, 0.35, 2, 300.0)
+		var c1 := Color(0.6, 0.9, 1.0) if has_meta("bubble") else Color(0.5, 0.45, 0.52)
+		ParticleBurstClass.spawn_at(get_parent(), global_position, 7, c1, Color(0.75, 0.7, 0.8), 30.0, 110.0, 0.35, 2, 300.0)
 	queue_free()

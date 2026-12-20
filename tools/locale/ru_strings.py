@@ -223,4 +223,9 @@ RU = {
 "Thorn in the Side": "Колючка в боку", "Defeat Thornback in the Forest.": "Победи Колючего Вепря в Лесу.",
 "Four bosses in a row. Fainting starts over.": "Четыре босса подряд. Обморок — всё сначала.", "The Yeti": "Йети",
 "THORNBACK the boar guards the way out!\nIts thorns hurt anyone who hits it. Dodge its charge\n(jump or fly over) so it rams the wall, then attack while it is dazed!": "Выход охраняет КОЛЮЧИЙ ВЕПРЬ!\nЕго колючки ранят того, кто его бьёт. Увернись от рывка\n(перепрыгни или перелети), чтобы он врезался в стену, и бей, пока он оглушён!",
+"SHELLJAW": "КЛЕШНЕЧЕЛЮСТ", "King of the Tide": "Король прилива", "CLACK CLACK!": "КЛАЦ-КЛАЦ!",
+"FLIPPED! Hit its soft belly!": "ПЕРЕВЁРНУТ! Бей в мягкое брюхо!", "WHOOSH!": "ВЖУХ!",
+"Swim into it as the Fish!": "Врежься в него Рыбой!", "CLINK! The shell is too hard.": "ДЗИНЬ! Панцирь слишком твёрдый.",
+"Tiger claws x2!": "Когти Тигра x2!", "Crab Cracker": "Колун крабов", "Defeat Shelljaw on the Coast.": "Победи Клешнечелюста на Побережье.",
+"SHELLJAW the King Crab rules this beach!\nOn land its shell is too hard. When it hides in the TIDE POOL,\nswim into it as the FISH to flip it out, then hit its belly (Tiger claws x2)!": "Этим пляжем правит КЛЕШНЕЧЕЛЮСТ, король крабов!\nНа суше его панцирь не пробить. Когда он прячется в ПРИЛИВНОМ ОМУТЕ,\nврежься в него РЫБОЙ, чтобы выбросить на берег, и бей в брюхо (когти Тигра x2)!",
 }

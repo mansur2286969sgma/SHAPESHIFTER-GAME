@@ -1,6 +1,6 @@
 # Shapeshifter (Godot 4)
 
-A pixel-art 2D platformer about **shapeshifting**: switch between 7 forms (Human, Bear, Fox, Bird, Fish, Tiger, Mole) to get through four levels, find secrets, buy upgrades in the village and beat the Yeti on the Peak. Chaining transformations smartly refunds stamina.
+A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human, Bear, Fox, Bird, Fish, Tiger, Mole, Squirrel) to get through five levels, find secrets, buy upgrades in the village and beat a boss at the end of every level. Chaining transformations smartly refunds stamina.
 
 ## Play
 
@@ -98,6 +98,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v13: Shelljaw — every level has a boss
+
+- **Coast boss** (`scripts/objects/crab_boss.gd`): SHELLJAW the King Crab. On the beach its shell is too hard; it scuttles at you and snaps (a raised claw and a red "!" warn you). Then it leaps into the **tide pool** and fires bubbles. Swim into it as the **Fish** and it gets flipped onto the beach, belly up: now everything hurts it, and the Tiger's claws do double. New beach arena with a tide pool at the end of the Coast; achievement *Crab Cracker*.
+- Every level now ends with a boss: Thornback (Forest), Shelljaw (Coast), Yeti (Peak), Great Burrower (Caves), Shadow (Sky Ruins). The Boss Rush skips Shelljaw (its arena has no tide pool).
+- Par times adjusted for the new boss fights.
 
 ## v12: Thornback
 
