@@ -30,6 +30,7 @@ ext = [
     ("Script", "res://scripts/objects/bounce_mushroom.gd", "24_mush"),
     ("Script", "res://scripts/objects/moving_platform.gd", "25_mplat"),
     ("PackedScene", "res://scenes/objects/pickup_item.tscn", "26_item"),
+    ("Script", "res://scripts/objects/updraft_zone.gd", "27_updraft"),
 ]
 
 STONE = "Color(0.47, 0.44, 0.59, 1)"
@@ -105,7 +106,7 @@ for name, x, top, active in [("CP_Start", -200, 340, True), ("CP_B", 960, 300, F
 node("Hints", "Node2D")
 hints = [
     ("Hint_Start", -60, 340, "Welcome to the Sky Ruins!\\nFalling into the clouds sends you back to the last checkpoint."),
-    ("Hint_BirdGap", 340, 340, "A huge gap! Only wings can carry you across."),
+    ("Hint_BirdGap", 340, 340, "A huge gap! Fly across as the Bird,\\nor glide [Space] as the Squirrel into the warm updraft."),
     ("Hint_Bear", 1080, 300, "A ruined wall: Bear smash [J]."),
     ("Hint_Wind", 1440, 300, "Storm winds: no flying!\\nFox dash [K] or Squirrel glide across."),
     ("Hint_Tower", 2180, 300, "The old tower: Tiger climbs [W].\\nThe wind keeps birds away."),
@@ -127,6 +128,7 @@ node("Zones", "Node2D")
 node("NoFly_Wind", None, "Zones", "14_nofly", {"position": V(1610, -60), "zone_size": V(300, 760)})
 node("NoFly_Tower", None, "Zones", "14_nofly", {"position": V(2110, -70), "zone_size": V(380, 740)})
 node("NoFly_Pool", None, "Zones", "14_nofly", {"position": V(3040, -190), "zone_size": V(320, 500)})
+node("Updraft_BirdGap", "Area2D", "Zones", props={"position": V(530, 200), "script": 'ExtResource("27_updraft")', "zone_size": V(90, 360)})
 node("DeepWater_Pool", None, "Zones", "6_water", {"position": V(3030, 130), "is_deep": "true", "zone_size": V(260, 140)})
 node("UnderwaterGate_Pool", None, "Zones", "7_ugate", {"position": V(3040, 180), "target_door_path": 'NodePath("../../Obstacles/PoolDoor")'})
 node("Trigger_TigerTower", None, "Zones", "16_trig", {"position": V(2340, 40), "required_form_id": '"tiger"', "source_name": '"tiger_climb_ledge"'})

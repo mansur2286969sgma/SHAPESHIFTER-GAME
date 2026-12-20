@@ -77,6 +77,7 @@ var available_forms: Dictionary = {}
 var current_form: Resource = null
 var previous_form_id: String = ""
 ## Flying Squirrel glide state
+var in_updraft: bool = false  # set by UpdraftZone while inside rising air
 var is_gliding: bool = false
 ## Cinematic camera focus (boss intros)
 var _cam_focus_pos: Vector2 = Vector2.ZERO
@@ -1140,7 +1141,7 @@ func _process_squirrel_glide(input_axis: float, delta: float) -> void:
 		_play_sfx("jump")
 		_spawn_dust_puff(3)
 		return
-	if PlayerInput.is_action_pressed("jump") and velocity.y > 0.0:
+	if PlayerInput.is_action_pressed("jump") and (velocity.y > 0.0 or in_updraft):
 		is_gliding = true
 		var long_glide := _has_upg("squirrel_long_glide")
 		var max_fall: float = _form_val("glide_fall_speed", 60.0) * (0.6 if long_glide else 1.0)

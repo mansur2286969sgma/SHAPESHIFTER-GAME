@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/sky_level.gd" id="1_sky"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://scripts/objects/bounce_mushroom.gd" id="24_mush"]
 [ext_resource type="Script" path="res://scripts/objects/moving_platform.gd" id="25_mplat"]
 [ext_resource type="PackedScene" path="res://scenes/objects/pickup_item.tscn" id="26_item"]
+[ext_resource type="Script" path="res://scripts/objects/updraft_zone.gd" id="27_updraft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_SkyCeiling"]
 size = Vector2(6120, 40)
@@ -364,7 +365,7 @@ hint_text = "Welcome to the Sky Ruins!\nFalling into the clouds sends you back t
 
 [node name="Hint_BirdGap" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(340, 320)
-hint_text = "A huge gap! Only wings can carry you across."
+hint_text = "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft."
 
 [node name="Hint_Bear" parent="Hints" instance=ExtResource("5_sign")]
 position = Vector2(1080, 280)
@@ -428,6 +429,11 @@ zone_size = Vector2(380, 740)
 [node name="NoFly_Pool" parent="Zones" instance=ExtResource("14_nofly")]
 position = Vector2(3040, -190)
 zone_size = Vector2(320, 500)
+
+[node name="Updraft_BirdGap" type="Area2D" parent="Zones"]
+position = Vector2(530, 200)
+script = ExtResource("27_updraft")
+zone_size = Vector2(90, 360)
 
 [node name="DeepWater_Pool" parent="Zones" instance=ExtResource("6_water")]
 position = Vector2(3030, 130)

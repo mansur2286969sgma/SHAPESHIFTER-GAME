@@ -152,6 +152,7 @@ RU = {
 "Immune! Use the %s": "Не берёт! Нужен %s", "The Shadow turns into light!": "Тень превращается в свет!",
 "Welcome to the Sky Ruins!\nFalling into the clouds sends you back to the last checkpoint.": "Добро пожаловать в Небесные руины!\nУпадёшь в облака — вернёшься на последний чекпоинт.",
 "A huge gap! Only wings can carry you across.": "Огромная пропасть! Перенесут только крылья.",
+    "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft.": "Огромная пропасть! Перелети Птицей\nили спланируй [Space] Белкой в тёплый восходящий поток.",
 "A ruined wall: Bear smash [J].": "Разрушенная стена: удар Медведя [J].",
 "Storm winds: no flying!\nFox dash [K] or Squirrel glide across.": "Штормовой ветер: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой.",
 "The old tower: Tiger climbs [W].\nThe wind keeps birds away.": "Старая башня: Тигр лезет [W].\nВетер не пускает птиц.",

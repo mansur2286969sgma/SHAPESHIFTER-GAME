@@ -36,6 +36,9 @@ msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака    
 msgid "A Dive [L] that hits an enemy costs no HP."
 msgstr "Пике [L] во врага не отнимает здоровье."
 
+msgid "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft."
+msgstr "Огромная пропасть! Перелети Птицей\nили спланируй [Space] Белкой в тёплый восходящий поток."
+
 msgid "A huge gap! Only wings can carry you across."
 msgstr "Огромная пропасть! Перенесут только крылья."
 
