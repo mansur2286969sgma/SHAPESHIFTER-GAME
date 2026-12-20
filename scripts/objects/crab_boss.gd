@@ -8,6 +8,7 @@ extends CharacterBody2D
 ## Enraged at half health: faster snaps, more bubbles, shorter beach time.
 
 const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
 signal health_changed(hp: int, max_hp: int)
 signal defeated_boss()
@@ -42,6 +43,7 @@ var _vel := Vector2.ZERO
 var _leap_target := Vector2.ZERO
 var _bubble_t: float = 0.0
 var _start_pos: Vector2
+var _anim: AnimatedSprite2D = null
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -64,6 +66,20 @@ func _ready() -> void:
 	var rect = get_node_or_null("ColorRect")
 	if rect:
 		rect.visible = false
+	var sf = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/crab", Vector2i(90, 40), {
+		"idle": {"frames": 2, "fps": 3.0, "loop": true},
+		"walk": {"frames": 4, "fps": 12.0, "loop": true},
+		"wind": {"frames": 1, "fps": 1.0, "loop": true},
+		"snap": {"frames": 2, "fps": 12.0, "loop": false},
+		"flipped": {"frames": 4, "fps": 14.0, "loop": true},
+	})
+	if sf:
+		_anim = AnimatedSprite2D.new()
+		_anim.sprite_frames = sf
+		_anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_anim.show_behind_parent = true
+		add_child(_anim)
+		_anim.play("idle")
 
 func activate() -> void:
 	if state == S.IDLE and not is_dead:
@@ -328,63 +344,37 @@ func _die() -> void:
 
 # ---------------------------------------------------------------- drawing (procedural pixel crab)
 
-func _draw() -> void:
-	var shell := Color(0.82, 0.3, 0.22)
-	var dark := Color(0.55, 0.16, 0.12)
-	var belly := Color(0.95, 0.82, 0.62)
+func _update_sprite() -> void:
+	var want := "idle"
+	match state:
+		S.WALK:
+			want = "walk"
+		S.SNAP_WIND:
+			want = "wind"
+		S.SNAP:
+			want = "snap"
+		S.FLIPPED:
+			want = "flipped"
+	if _anim.animation != want:
+		_anim.play(want)
+	_anim.flip_h = _dir < 0.0
+	# the crab's body sits 5px left of the frame centre (room for the big claw)
+	_anim.position = Vector2(5.0 if _anim.flip_h else -5.0, -5.0)
+	var m := Color.WHITE
 	if _enraged:
-		shell = Color(0.9, 0.22, 0.28)
+		m = Color(1.2, 0.85, 0.9)
 	if _hurt_flash > 0.0:
-		shell = Color(1.7, 1.3, 1.2)
-	var hw := body_size.x * 0.5
+		m = Color(2.2, 1.6, 1.5)
+	if state == S.POOL:
+		m *= Color(0.75, 0.9, 1.1)
+	_anim.modulate = m
+
+func _draw() -> void:
 	var hh := body_size.y * 0.5
-	var walk := sin(_anim_t * 16.0) * 2.0 if state == S.WALK else 0.0
-	if state == S.FLIPPED:
-		walk = sin(_anim_t * 22.0) * 3.0
-	# legs (3 per side)
-	for sgn: float in [-1.0, 1.0]:
-		for i in 3:
-			var bx := sgn * (hw - 6.0 - i * 6.0)
-			var k := walk if (i % 2 == 0) else -walk
-			var knee := Vector2(bx + sgn * 6.0, hh - 2.0 + k)
-			draw_line(Vector2(bx, hh - 6.0), knee, dark, 2.0)
-			draw_line(knee, knee + Vector2(sgn * 3.0, 6.0), dark, 2.0)
-	# shell
-	draw_rect(Rect2(-hw + 4.0, -hh + 4.0, body_size.x - 8.0, body_size.y - 8.0), shell)
-	draw_rect(Rect2(-hw, -hh + 8.0, body_size.x, body_size.y - 14.0), shell)
-	draw_rect(Rect2(-hw + 6.0, -hh + 4.0, body_size.x - 12.0, 3.0), shell.lightened(0.25))
-	for i in 4:
-		draw_rect(Rect2(-hw + 8.0 + i * 9.0, -hh + 9.0, 3.0, 3.0), dark)
-	draw_rect(Rect2(-hw + 6.0, hh - 8.0, body_size.x - 12.0, 3.0), belly if state == S.FLIPPED else dark)
-	# eyes on stalks
-	for sgn: float in [-1.0, 1.0]:
-		var e := Vector2(sgn * 7.0, -hh - 4.0)
-		draw_line(Vector2(sgn * 6.0, -hh + 4.0), e, dark, 2.0)
-		var ec := Color(0.05, 0.05, 0.05)
-		draw_circle(e, 2.5, Color(1, 1, 0.9))
-		if state == S.FLIPPED:
-			draw_line(e - Vector2(2, 2), e + Vector2(2, 2), ec, 1.0)
-		else:
-			draw_circle(e + Vector2(_dir, 0), 1.2, ec if not _enraged else Color(0.9, 0.1, 0.1))
-	# claws: the front one is raised while winding up a snap
-	for sgn: float in [-1.0, 1.0]:
-		var front := sgn == _dir
-		var base := Vector2(sgn * (hw + 2.0), -2.0)
-		var lift := 0.0
-		var open := 0.25
-		if front and state == S.SNAP_WIND:
-			lift = -10.0
-			open = 0.7
-		elif front and state == S.SNAP:
-			base += Vector2(sgn * 10.0, 0.0)
-			open = 0.0
-		var c := base + Vector2(sgn * 8.0, lift)
-		draw_line(Vector2(sgn * (hw - 4.0), 0.0), c, shell, 3.0)
-		draw_circle(c, 6.0, shell)
-		var tip_a := c + Vector2(sgn * 8.0, -4.0 - open * 6.0)
-		var tip_b := c + Vector2(sgn * 8.0, 3.0)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -3), tip_a, c + Vector2(sgn * 4.0, 0)]), shell.lightened(0.1))
-		draw_colored_polygon(PackedVector2Array([c + Vector2(0, 2), tip_b, c + Vector2(sgn * 4.0, 0)]), shell.darkened(0.1))
+	if _anim:
+		_update_sprite()
+	else:
+		draw_rect(Rect2(-body_size * 0.5, body_size), Color(0.82, 0.3, 0.22))
 	# warning "!" before a snap
 	if state == S.SNAP_WIND:
 		draw_rect(Rect2(_dir * 14.0 - 1.5, -hh - 22.0, 3.0, 8.0), Color(1.0, 0.4, 0.3))

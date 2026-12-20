@@ -9,6 +9,7 @@ extends CharacterBody2D
 ## stalactites loose from the ceiling.
 
 const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
 signal health_changed(hp: int, max_hp: int)
 signal defeated_boss()
@@ -55,6 +56,9 @@ var _hurt_flash: float = 0.0
 var _facing: float = -1.0
 var _start_pos: Vector2
 var _light: PointLight2D = null
+var _tex_head: Texture2D = null
+var _tex_head_stuck: Texture2D = null
+var _tex_seg: Texture2D = null
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -259,6 +263,11 @@ func _breach() -> void:
 		_t = stuck_time * (0.85 if _enraged else 1.0)
 		_hits = 0
 		global_position = Vector2(slabs[slab], floor_y - 26.0)
+		# body goes straight down into the ground under the stuck head
+		_trail.clear()
+		for k in 60:
+			_trail.append(global_position + Vector2(0, k * 3.0))
+		_segs = _compute_segments()
 		_set_hittable(true)
 		_play("worm_clang", 0.0)
 		_feedback(tr("CLANG! It's stuck - attack!"), Color(1.0, 0.9, 0.4))
@@ -436,6 +445,10 @@ func _draw() -> void:
 			continue
 		var r := _seg_radius(s)
 		var lp := to_local(c)
+		if _tex_seg:
+			var sz := Vector2.ONE * r * 2.0 * 24.0 / 21.0
+			draw_texture_rect(_tex_seg, Rect2(lp - sz * 0.5, sz), false, _tint())
+			continue
 		draw_circle(lp, r, body_col)
 		draw_circle(lp + Vector2(0, r * 0.35), r * 0.55, belly.darkened(0.15))
 		draw_arc(lp, r, 0.0, TAU, 12, ring_col, 1.0)
@@ -451,6 +464,19 @@ func _draw() -> void:
 	if state in [S.STUCK, S.SPIT, S.SPIT_RISE, S.IDLE]:
 		dir = Vector2(_facing * 0.35, -1.0).normalized()
 	var side := Vector2(-dir.y, dir.x)
+	var htex := _tex_head_stuck if state == S.STUCK else _tex_head
+	if htex:
+		# 2-frame sheet (mandibles closed / open), drawn rotated along the travel direction
+		var fr := 1 if fmod(_anim_t, 0.5 if state == S.SPIT else 0.8) < (0.25 if state == S.SPIT else 0.4) else 0
+		var hs := HEAD_R * 2.0 * 40.0 / 30.0
+		draw_set_transform(h, dir.angle() + PI * 0.5, Vector2.ONE)
+		draw_texture_rect_region(htex, Rect2(Vector2(-hs, -hs) * 0.5 + Vector2(0, -2), Vector2(hs, hs)), Rect2(fr * 40, 0, 40, 40), _tint())
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if state == S.STUCK:
+			for j in 3:
+				var a2 := _anim_t * 4.0 + j * TAU / 3.0
+				draw_circle(h + Vector2(cos(a2) * 16.0, -HEAD_R - 8.0 + sin(a2) * 4.0), 2.0, Color(1.0, 0.95, 0.5))
+		return
 	draw_circle(h, HEAD_R, body_col)
 	draw_arc(h, HEAD_R, 0.0, TAU, 14, ring_col, 1.0)
 	# armored brow plates
@@ -478,6 +504,13 @@ func _draw() -> void:
 		for j in 3:
 			var a := _anim_t * 4.0 + j * TAU / 3.0
 			draw_circle(h + Vector2(cos(a) * 16.0, -HEAD_R - 8.0 + sin(a) * 4.0), 2.0, Color(1.0, 0.95, 0.5))
+
+func _tint() -> Color:
+	if _hurt_flash > 0.0:
+		return Color(2.0, 1.6, 1.5)
+	if _enraged:
+		return Color(1.25, 0.8, 0.8)
+	return Color.WHITE
 
 # ---------------------------------------------------------------- helpers
 

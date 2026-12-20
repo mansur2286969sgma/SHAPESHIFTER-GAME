@@ -8,6 +8,7 @@ extends CharacterBody2D
 ## Other attack: a HOP that throws thorns up in an arc. When enraged it charges twice in a row.
 
 const ParticleBurstClass = preload("res://scripts/effects/particle_burst.gd")
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
 signal health_changed(hp: int, max_hp: int)
 signal defeated_boss()
@@ -37,6 +38,7 @@ var _anim_t: float = 0.0
 var _hurt_flash: float = 0.0
 var _dust_t: float = 0.0
 var _start_pos: Vector2
+var _anim: AnimatedSprite2D = null
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
@@ -59,6 +61,21 @@ func _ready() -> void:
 	var rect = get_node_or_null("ColorRect")
 	if rect:
 		rect.visible = false
+	var sf = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/boar", Vector2i(56, 40), {
+		"idle": {"frames": 2, "fps": 3.0, "loop": true},
+		"scrape": {"frames": 2, "fps": 10.0, "loop": true},
+		"run": {"frames": 4, "fps": 14.0, "loop": true},
+		"dazed": {"frames": 2, "fps": 3.0, "loop": true},
+		"hop": {"frames": 2, "fps": 5.0, "loop": false},
+	})
+	if sf:
+		_anim = AnimatedSprite2D.new()
+		_anim.sprite_frames = sf
+		_anim.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_anim.position = Vector2(0, -3)
+		_anim.show_behind_parent = true
+		add_child(_anim)
+		_anim.play("idle")
 
 func activate() -> void:
 	if state == S.IDLE and not is_dead:
@@ -271,61 +288,34 @@ func _die() -> void:
 
 # ---------------------------------------------------------------- drawing (procedural pixel boar)
 
-func _draw() -> void:
-	var f := _dir if _dir != 0.0 else 1.0
-	var hide := Color(0.42, 0.3, 0.24)
-	var dark := Color(0.28, 0.19, 0.15)
-	var belly := Color(0.6, 0.47, 0.36)
-	if _enraged:
-		hide = Color(0.52, 0.28, 0.22)
-	if _hurt_flash > 0.0:
-		hide = Color(1.6, 1.3, 1.2)
-	var bob := 0.0
-	var leg_a := 0.0
+func _update_sprite() -> void:
+	var want := "idle"
 	match state:
-		S.CHARGE:
-			leg_a = sin(_anim_t * 26.0) * 5.0
-			bob = absf(sin(_anim_t * 26.0)) * -2.0
 		S.SCRAPE:
-			leg_a = sin(_anim_t * 18.0) * 3.0
-		S.CHOOSE, S.RECOVER:
-			bob = sin(_anim_t * 3.0) * 1.0
-	var tilt := 0.0
-	if state == S.DAZED:
-		tilt = 0.12 * sin(_anim_t * 4.0)
-	draw_set_transform(Vector2(0, bob), tilt, Vector2(f, 1.0))
-	var hw := body_size.x * 0.5
+			want = "scrape"
+		S.CHARGE:
+			want = "run"
+		S.DAZED:
+			want = "dazed"
+		S.HOP:
+			want = "hop"
+	if _anim.animation != want:
+		_anim.play(want)
+	_anim.flip_h = _dir < 0.0
+	var m := Color.WHITE
+	if _enraged:
+		m = Color(1.25, 0.8, 0.75)
+	if _hurt_flash > 0.0:
+		m = Color(2.2, 1.6, 1.5)
+	_anim.modulate = m
+	_anim.rotation = 0.12 * sin(_anim_t * 4.0) if state == S.DAZED else 0.0
+
+func _draw() -> void:
 	var hh := body_size.y * 0.5
-	# legs
-	for lx in [-hw + 8.0, -hw + 16.0, hw - 16.0, hw - 8.0]:
-		var off: float = leg_a if int(lx) % 2 == 0 else -leg_a
-		draw_rect(Rect2(lx - 3.0 + off * 0.4, hh - 8.0, 6.0, 10.0), dark)
-	# body
-	draw_rect(Rect2(-hw, -hh + 4.0, body_size.x, body_size.y - 10.0), hide)
-	draw_circle(Vector2(-hw + 6.0, -hh + 12.0), 9.0, hide)
-	draw_rect(Rect2(-hw + 4.0, hh - 12.0, body_size.x - 10.0, 5.0), belly)
-	# thorny back
-	for i in 7:
-		var x := -hw + 4.0 + i * 6.0
-		var h := 7.0 + (i % 2) * 3.0
-		var pts := PackedVector2Array([Vector2(x - 3, -hh + 5), Vector2(x + 3, -hh + 5), Vector2(x + 1, -hh + 5 - h)])
-		draw_colored_polygon(pts, Color(0.35, 0.55, 0.25) if not _enraged else Color(0.7, 0.35, 0.2))
-	# head + snout
-	draw_rect(Rect2(hw - 10.0, -hh + 6.0, 16.0, 16.0), hide)
-	draw_rect(Rect2(hw + 4.0, -hh + 13.0, 7.0, 8.0), Color(0.75, 0.55, 0.5))
-	draw_rect(Rect2(hw + 8.0, -hh + 15.0, 2.0, 2.0), dark)
-	# ear
-	draw_colored_polygon(PackedVector2Array([Vector2(hw - 8, -hh + 6), Vector2(hw - 2, -hh + 6), Vector2(hw - 6, -hh - 1)]), dark)
-	# tusks
-	draw_line(Vector2(hw + 3.0, -hh + 19.0), Vector2(hw + 9.0, -hh + 12.0), Color(0.95, 0.92, 0.8), 2.0)
-	# eye
-	var eye := Color(1.0, 0.3, 0.2) if (_enraged or state == S.CHARGE or state == S.SCRAPE) else Color(0.1, 0.08, 0.06)
-	if state == S.DAZED:
-		draw_line(Vector2(hw - 5.0, -hh + 9.0), Vector2(hw - 1.0, -hh + 13.0), eye, 1.0)
-		draw_line(Vector2(hw - 5.0, -hh + 13.0), Vector2(hw - 1.0, -hh + 9.0), eye, 1.0)
+	if _anim:
+		_update_sprite()
 	else:
-		draw_rect(Rect2(hw - 4.0, -hh + 10.0, 3.0, 3.0), eye)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		_draw_fallback()
 	# dazed stars
 	if state == S.DAZED:
 		for j in 3:
@@ -335,6 +325,9 @@ func _draw() -> void:
 	if state == S.SCRAPE and fmod(_anim_t, 0.3) < 0.18:
 		draw_rect(Rect2(-1.5, -hh - 20.0, 3.0, 8.0), Color(1.0, 0.4, 0.3))
 		draw_rect(Rect2(-1.5, -hh - 10.0, 3.0, 3.0), Color(1.0, 0.4, 0.3))
+
+func _draw_fallback() -> void:
+	draw_rect(Rect2(-body_size * 0.5, body_size), Color(0.42, 0.3, 0.24))
 
 # ---------------------------------------------------------------- helpers
 

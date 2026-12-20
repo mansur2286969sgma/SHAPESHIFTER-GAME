@@ -99,6 +99,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v15: Boss sprites
+
+- Thornback, Shelljaw and the Great Burrower now use real pixel-art sprite sheets (same outlined style as the Yeti) instead of shapes drawn in code: `tools/art/bosses_v2.py` writes `assets/sprites/enemies/{boar,crab,worm}/`.
+  - Boar: idle, scrape (red eye, dust), run (4 frames), dazed (X eyes, wobble), hop.
+  - Crab: idle, sideways walk (4 frames), raised claw wind-up, snap, flipped (legs flailing). Tinted blue under water.
+  - Worm: head (mandibles open/close, rotated along its path), stuck head (X eyes), textured body segments. When it's stuck in a slab its body now goes straight down into the ground.
+- Enraged bosses get a red tint, hits flash them white.
+
 ## v14: New Game+
 
 - After the Sky Ruins are cleared, the main menu shows **New Game+ (NG+1)**. A panel explains it before you start.
