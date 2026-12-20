@@ -25,6 +25,7 @@ func get_default_data() -> Dictionary:
 		"hard_mode": false,
 		"skin": "",
 		"stats": {},
+		"ng_plus": 0,
 	}
 
 func has_save() -> bool:
@@ -153,6 +154,8 @@ func load_game() -> Dictionary:
 		clean["hard_mode"] = raw["hard_mode"]
 	if raw.get("skin") is String:
 		clean["skin"] = raw["skin"]
+	if raw.get("ng_plus") is int or raw.get("ng_plus") is float:
+		clean["ng_plus"] = clampi(int(raw["ng_plus"]), 0, 99)
 	
 	if raw.get("reduce_screen_shake") is bool:
 		clean["reduce_screen_shake"] = bool(raw["reduce_screen_shake"])

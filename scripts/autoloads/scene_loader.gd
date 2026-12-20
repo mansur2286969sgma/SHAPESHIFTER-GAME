@@ -50,6 +50,8 @@ func _title_for(scene_path: String) -> Array:
 			var sub := ""
 			if stars > 0:
 				sub = "★".repeat(stars) + "☆".repeat(3 - stars)
+			if GameState.ng_plus > 0:
+				sub = (GameState.ng_label() + "   " + sub).strip_edges()
 			return [tr(GameState.LEVEL_NAMES.get(lid, "")), sub]
 	return ["", ""]
 

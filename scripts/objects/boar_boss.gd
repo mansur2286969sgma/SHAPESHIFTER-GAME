@@ -47,6 +47,9 @@ func _ready() -> void:
 		max_health = int(max_health * 1.3)
 		contact_damage += 1
 		daze_time *= 0.8
+	# New Game+: tougher every cycle
+	max_health = int(round(max_health * GameState.boss_hp_mult()))
+	contact_damage += GameState.boss_dmg_bonus()
 	current_health = max_health
 	_start_pos = global_position
 	z_index = 2

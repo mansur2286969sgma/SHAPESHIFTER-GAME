@@ -54,6 +54,9 @@ func _ready() -> void:
 	if GameState.hard_mode:
 		max_health = int(max_health * 1.3)
 		contact_damage += 1
+	# New Game+: tougher every cycle
+	max_health = int(round(max_health * GameState.boss_hp_mult()))
+	contact_damage += GameState.boss_dmg_bonus()
 	current_health = max_health
 	_start_pos = global_position
 	if collision_shape:

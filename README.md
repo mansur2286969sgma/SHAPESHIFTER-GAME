@@ -99,6 +99,16 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v14: New Game+
+
+- After the Sky Ruins are cleared, the main menu shows **New Game+ (NG+1)**. A panel explains it before you start.
+- **You keep**: all 8 forms (unlocked from the start), upgrades, tokens, skins, achievements, records and the Boss Rush.
+- **Starts over**: levels lock again from the Forest; crystals can be collected again and give tokens again.
+- **Tougher every cycle** (capped at NG+3): enemies get +40% health per cycle and +1 damage, and move a bit faster; bosses get +35% health per cycle, and from NG+2 hit harder.
+- An "NG+1" badge in the HUD and on the level title card; the village Elder greets you differently.
+- **Prism skin** (rainbow bands with a sweeping glint) for finishing the Sky Ruins in New Game+. New achievements: *Once More*, *Full Circle*, *Crystal Hoarder* (the Golden skin now stays unlocked through NG+).
+- Save field `ng_plus`.
+
 ## v13: Shelljaw — every level has a boss
 
 - **Coast boss** (`scripts/objects/crab_boss.gd`): SHELLJAW the King Crab. On the beach its shell is too hard; it scuttles at you and snaps (a raised claw and a red "!" warn you). Then it leaps into the **tide pool** and fires bubbles. Swim into it as the **Fish** and it gets flipped onto the beach, belly up: now everything hurts it, and the Tiger's claws do double. New beach arena with a tide pool at the end of the Coast; achievement *Crab Cracker*.

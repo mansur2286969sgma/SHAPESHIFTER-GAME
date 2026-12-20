@@ -141,6 +141,75 @@ func _choose_difficulty() -> void:
 	vb.add_child(cancel)
 	first.grab_focus.call_deferred()
 
+## Explains New Game+ and asks for confirmation.
+func _show_ng_plus_panel() -> void:
+	if get_node_or_null("NGPanel"):
+		return
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.z_index = 19
+	add_child(dim)
+	var panel := PanelContainer.new()
+	panel.name = "NGPanel"
+	panel.tree_exited.connect(func(): if is_instance_valid(dim): dim.queue_free())
+	panel.z_index = 20
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.07, 0.05, 0.11, 0.98)
+	sb.border_color = Color(1.0, 0.55, 0.95)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
+	sb.content_margin_left = 14
+	sb.content_margin_right = 14
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -140
+	panel.offset_right = 140
+	panel.offset_top = -78
+	panel.offset_bottom = 78
+	add_child(panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 5)
+	panel.add_child(vb)
+	var t := Label.new()
+	t.text = "New Game+"
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 12)
+	t.add_theme_color_override("font_color", Color(1.0, 0.65, 0.95))
+	vb.add_child(t)
+	var d := Label.new()
+	d.text = "Start the journey again from the Forest.\nYou KEEP: all 8 forms, upgrades, tokens, skins, achievements and records.\nLevels lock again and crystals can be found again (new tokens!).\nEnemies have more health and hit harder, bosses are tougher.\nFinish the Sky Ruins again to unlock the Prism skin."
+	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.add_theme_font_size_override("font_size", 7)
+	d.add_theme_color_override("font_color", Color(0.85, 0.85, 0.95))
+	vb.add_child(d)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	vb.add_child(row)
+	var go := Button.new()
+	go.text = "Start New Game+"
+	go.add_theme_font_size_override("font_size", 9)
+	go.pressed.connect(func():
+		panel.queue_free()
+		GameState.continue_game()
+		GameState.start_new_game_plus()
+		SceneLoader.change_scene(GameState.HUB_SCENE))
+	row.add_child(go)
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.add_theme_font_size_override("font_size", 9)
+	cancel.pressed.connect(func():
+		panel.queue_free()
+		_focus_default())
+	row.add_child(cancel)
+	go.grab_focus.call_deferred()
+
 func _start_new_game(hard: bool = false) -> void:
 	GameState.start_new_game(hard)
 	SceneLoader.change_scene("res://scenes/ui/story_intro.tscn")
@@ -195,6 +264,17 @@ func _add_extra_buttons() -> void:
 	var vbox = get_node_or_null("Center/VBox")
 	if vbox == null or quit_btn == null:
 		return
+	# New Game+ (after the Sky Ruins were cleared on this save)
+	if SaveManager.has_save():
+		var data: Dictionary = SaveManager.load_game()
+		if "level_5" in data.get("completed_levels", []):
+			var ng_btn: Button = quit_btn.duplicate()
+			ng_btn.name = "NewGamePlusButton"
+			ng_btn.text = tr("New Game+ (NG+%d)") % (int(data.get("ng_plus", 0)) + 1)
+			ng_btn.add_theme_color_override("font_color", Color(1.0, 0.6, 0.95))
+			vbox.add_child(ng_btn)
+			vbox.move_child(ng_btn, continue_btn.get_index() + 1 if continue_btn else 1)
+			ng_btn.pressed.connect(_show_ng_plus_panel)
 	var settings_btn: Button = quit_btn.duplicate()
 	settings_btn.name = "SettingsButton"
 	settings_btn.text = "Settings"

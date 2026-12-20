@@ -744,8 +744,30 @@ func _refresh_pause_stats() -> void:
 	_pause_stats.text = "\n".join(lines)
 
 var _progress: LevelProgress = null
+var _ng_badge: Label = null
+
+## Small "NG+1" badge in the corner during New Game+
+func _update_ng_badge() -> void:
+	if GameState.ng_plus <= 0 or _ng_badge != null:
+		return
+	_ng_badge = Label.new()
+	_ng_badge.name = "NGBadge"
+	_ng_badge.text = GameState.ng_label()
+	_ng_badge.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_ng_badge.anchor_left = 1.0
+	_ng_badge.anchor_right = 1.0
+	_ng_badge.offset_left = -60
+	_ng_badge.offset_right = -6
+	_ng_badge.offset_top = 28
+	_ng_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_ng_badge.add_theme_font_size_override("font_size", 8)
+	_ng_badge.add_theme_color_override("font_color", Color(1.0, 0.55, 0.95))
+	_ng_badge.add_theme_color_override("font_outline_color", Color.BLACK)
+	_ng_badge.add_theme_constant_override("outline_size", 3)
+	add_child(_ng_badge)
 
 func _process(_delta: float) -> void:
+	_update_ng_badge()
 	var lvl := _level_node()
 	if _progress == null and lvl != null and player_ref != null:
 		_progress = LevelProgress.new()

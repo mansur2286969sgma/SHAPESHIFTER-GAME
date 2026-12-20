@@ -228,4 +228,11 @@ RU = {
 "Swim into it as the Fish!": "Врежься в него Рыбой!", "CLINK! The shell is too hard.": "ДЗИНЬ! Панцирь слишком твёрдый.",
 "Tiger claws x2!": "Когти Тигра x2!", "Crab Cracker": "Колун крабов", "Defeat Shelljaw on the Coast.": "Победи Клешнечелюста на Побережье.",
 "SHELLJAW the King Crab rules this beach!\nOn land its shell is too hard. When it hides in the TIDE POOL,\nswim into it as the FISH to flip it out, then hit its belly (Tiger claws x2)!": "Этим пляжем правит КЛЕШНЕЧЕЛЮСТ, король крабов!\nНа суше его панцирь не пробить. Когда он прячется в ПРИЛИВНОМ ОМУТЕ,\nврежься в него РЫБОЙ, чтобы выбросить на берег, и бей в брюхо (когти Тигра x2)!",
+"New Game+ (NG+%d)": "Новая игра+ (NG+%d)", "New Game+": "Новая игра+", "Start New Game+": "Начать Новую игру+",
+"Start the journey again from the Forest.\nYou KEEP: all 8 forms, upgrades, tokens, skins, achievements and records.\nLevels lock again and crystals can be found again (new tokens!).\nEnemies have more health and hit harder, bosses are tougher.\nFinish the Sky Ruins again to unlock the Prism skin.": "Начни путь заново с Леса.\nОСТАЁТСЯ: все 8 форм, улучшения, жетоны, скины, достижения и рекорды.\nУровни снова закрыты, кристаллы можно собрать заново (новые жетоны!).\nУ врагов больше здоровья и они бьют сильнее, боссы крепче.\nПройди Небесные руины ещё раз — получишь скин «Призма».",
+"New Game+ is now open in the main menu!": "В главном меню открылась Новая игра+!",
+"Back again, shifter? The darkness returned, stronger than before. Every beast is tougher now. Show them all your forms!": "Снова здесь, оборотень? Тьма вернулась, сильнее прежнего. Все звери теперь крепче. Покажи им все свои формы!",
+"Prism": "Призма", "Finish New Game+.": "Пройди Новую игру+.",
+"Crystal Hoarder": "Собиратель кристаллов", "Once More": "Ещё разок", "Start New Game+.": "Начни Новую игру+.",
+"Full Circle": "Полный круг", "Finish the Sky Ruins in New Game+.": "Пройди Небесные руины в Новой игре+.",
 }

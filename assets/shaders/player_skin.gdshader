@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Player skins: 0 = normal, 1 = gold, 2 = shadow, 3 = snow, 4 = starlight
+// Player skins: 0 = normal, 1 = gold, 2 = shadow, 3 = snow, 4 = starlight, 5 = prism (NG+)
 uniform int skin = 0;
 
 vec3 hue(float h) {
@@ -19,6 +19,11 @@ void fragment() {
 		o = mix(vec3(0.25, 0.4, 0.6), vec3(0.92, 0.97, 1.0), smoothstep(0.05, 0.8, l));
 	} else if (skin == 4) {
 		o = mix(c.rgb, hue(fract(TIME * 0.25 + UV.y * 0.6)) * (0.4 + 0.8 * l), 0.55);
+	} else if (skin == 5) {
+		// prism: crisp rainbow bands by brightness + a white glint sweeping across
+		float band = floor(l * 5.0) / 5.0;
+		o = hue(fract(band * 0.8 + TIME * 0.15)) * (0.35 + 0.85 * l);
+		o += vec3(0.6) * pow(max(0.0, sin(TIME * 2.0 - UV.x * 10.0 + UV.y * 4.0)), 24.0);
 	}
 	COLOR = vec4(o, c.a);
 }

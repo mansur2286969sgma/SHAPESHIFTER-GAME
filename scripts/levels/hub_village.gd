@@ -221,6 +221,8 @@ func _update_story_dialogue() -> void:
 	var elder = get_node_or_null("NPCs/NPC_Elder")
 	if elder and "dialogue_line" in elder:
 		elder.dialogue_line = ELDER_LINES.get(last, ELDER_LINES[""])
+		if GameState.ng_plus > 0 and last == "":
+			elder.dialogue_line = tr("Back again, shifter? The darkness returned, stronger than before. Every beast is tougher now. Show them all your forms!")
 	var scout = get_node_or_null("NPCs/NPC_Scout")
 	if scout and "dialogue_line" in scout:
 		scout.dialogue_line = SCOUT_LINES.get(last, SCOUT_LINES[""])

@@ -66,6 +66,9 @@ const ACHIEVEMENTS: Dictionary = {
 	"sky": ["Above the Clouds", "Finish the Sky Ruins."],
 	"hardened": ["Hardened", "Finish the Sky Ruins in Hard mode."],
 	"boss_rush": ["Champion", "Beat the Boss Rush."],
+	"collector": ["Crystal Hoarder", "Find all 31 crystals."],
+	"ng_plus": ["Once More", "Start New Game+."],
+	"ng_clear": ["Full Circle", "Finish the Sky Ruins in New Game+."],
 }
 
 signal achievement_unlocked(id: String, title: String)
@@ -85,6 +88,9 @@ var level_deaths: int = 0
 var dirt_dug: int = 0
 ## Hard mode (chosen at New Game): tougher enemies and bosses, no healing berries
 var hard_mode: bool = false
+## New Game+ cycle (0 = first playthrough). Keeps forms, upgrades, tokens and skins;
+## levels lock again and enemies and bosses get tougher every cycle.
+var ng_plus: int = 0
 ## Player skin id ("" = normal); see SKINS
 var skin: String = ""
 ## Lifetime statistics: enemies, falls, switches, berries, form_<id>, play_time (seconds)
@@ -123,7 +129,48 @@ func difficulty_for(node: Node) -> Dictionary:
 		d["hp"] = float(d["hp"]) * 1.5
 		d["dmg"] = int(d["dmg"]) + 1
 		d["speed"] = float(d["speed"]) * 1.15
+	if ng_plus > 0:
+		var k := mini(ng_plus, 3)
+		d["hp"] = float(d["hp"]) * (1.0 + 0.4 * k)
+		d["dmg"] = int(d["dmg"]) + (1 if k >= 1 else 0)
+		d["speed"] = float(d["speed"]) * (1.0 + 0.08 * k)
 	return d
+
+## Boss health multiplier for New Game+ cycles (capped at NG+3)
+func boss_hp_mult() -> float:
+	return 1.0 + 0.35 * mini(ng_plus, 3)
+
+## Extra boss contact damage from NG+2 on
+func boss_dmg_bonus() -> int:
+	return 1 if ng_plus >= 2 else 0
+
+## "NG+2" etc, or "" on the first playthrough
+func ng_label() -> String:
+	return ("NG+%d" % ng_plus) if ng_plus > 0 else ""
+
+func can_start_new_game_plus() -> bool:
+	return is_level_completed("level_5")
+
+## New Game+: start over from the Forest with everything you own, against tougher foes.
+func start_new_game_plus() -> void:
+	ng_plus += 1
+	var had_rush := "boss_rush" in unlocked_levels
+	unlocked_levels = ["forest"]
+	if had_rush:
+		unlocked_levels.append("boss_rush")
+	completed_levels = []
+	collected_ids = {}
+	pending_ending = false
+	tutorial_seen = true
+	# every form is yours from the start in NG+
+	for f in ["human", "bear", "fox", "bird", "fish", "tiger", "mole", "squirrel"]:
+		if not (f in seen_forms):
+			seen_forms.append(f)
+	stat_add("ng_cycles")
+	unlock_achievement("ng_plus")
+	current_level_id = ""
+	quick_slots_changed.emit(quick_slots)
+	save_progress()
 
 ## Skins: id -> [name, unlock description, shader index]
 const SKINS: Dictionary = {
@@ -132,6 +179,7 @@ const SKINS: Dictionary = {
 	"star": ["Starlight", "Collect 10 stars.", 4],
 	"shadow": ["Shadowy", "Defeat the Shadow.", 2],
 	"gold": ["Golden", "Find all 31 crystals.", 1],
+	"prism": ["Prism", "Finish New Game+.", 5],
 }
 
 func stat_add(key: String, amount: float = 1.0) -> void:
@@ -176,7 +224,9 @@ func is_skin_unlocked(id: String) -> bool:
 			return has_achievement("shadow")
 		"gold":
 			var c := total_crystals()
-			return c[0] >= c[1] and c[1] > 0
+			return (c[0] >= c[1] and c[1] > 0) or has_achievement("collector")
+		"prism":
+			return has_achievement("ng_clear")
 	return false
 
 signal skin_changed(id: String)
@@ -219,6 +269,7 @@ func reset_runtime_state() -> void:
 	tutorial_seen = false
 	dirt_dug = 0
 	hard_mode = false
+	ng_plus = 0
 	skin = ""
 	stats = {}
 	quick_slots = defaults["quick_slots"].duplicate()
@@ -253,6 +304,7 @@ func continue_game() -> void:
 	tutorial_seen = bool(data.get("tutorial_seen", false))
 	dirt_dug = int(data.get("dirt_dug", 0))
 	hard_mode = bool(data.get("hard_mode", false))
+	ng_plus = int(data.get("ng_plus", 0))
 	skin = str(data.get("skin", ""))
 	stats = data.get("stats", {}).duplicate()
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
@@ -285,6 +337,7 @@ func save_progress() -> void:
 		"tutorial_seen": tutorial_seen,
 		"dirt_dug": dirt_dug,
 		"hard_mode": hard_mode,
+		"ng_plus": ng_plus,
 		"skin": skin,
 		"stats": stats,
 		"quick_slots": quick_slots,
@@ -465,6 +518,11 @@ func record_level_completion(level_id: String, time_taken: float, newly_collecte
 		unlock_achievement("untouchable")
 	if hard_mode and level_id == "level_5":
 		unlock_achievement("hardened")
+	if ng_plus > 0 and level_id == "level_5":
+		unlock_achievement("ng_clear")
+	var tc := total_crystals()
+	if tc[1] > 0 and tc[0] >= tc[1]:
+		unlock_achievement("collector")
 	if level_id == "level_5" and not ("boss_rush" in unlocked_levels):
 		unlocked_levels.append("boss_rush")
 	

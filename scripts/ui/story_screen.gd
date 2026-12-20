@@ -203,6 +203,8 @@ func _show_credits() -> void:
 		"",
 		tr("SHAPESHIFTER  —  made by Mansur"),
 		tr("Thanks for playing!"),
+		"",
+		tr("New Game+ is now open in the main menu!"),
 	]
 	_text.offset_top = -250
 	_text.text = "\n".join(lines)

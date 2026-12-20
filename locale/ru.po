@@ -108,6 +108,9 @@ msgstr "КУПЛЕНО"
 msgid "Back"
 msgstr "Назад"
 
+msgid "Back again, shifter? The darkness returned, stronger than before. Every beast is tougher now. Show them all your forms!"
+msgstr "Снова здесь, оборотень? Тьма вернулась, сильнее прежнего. Все звери теперь крепче. Покажи им все свои формы!"
+
 msgid "Bat"
 msgstr "Летучая мышь"
 
@@ -248,6 +251,9 @@ msgstr "Треснувшая стена: удар Медведя [J]\n(или К
 
 msgid "Cracked wall: Bear smash [J]."
 msgstr "Треснувшая стена: удар Медведя [J]."
+
+msgid "Crystal Hoarder"
+msgstr "Собиратель кристаллов"
 
 msgid "Crystals"
 msgstr "Кристаллы"
@@ -396,6 +402,9 @@ msgstr "Любимая форма"
 msgid "Find all 31 crystals."
 msgstr "Найди все 31 кристалл."
 
+msgid "Finish New Game+."
+msgstr "Пройди Новую игру+."
+
 msgid "Finish a level without falling or fainting."
 msgstr "Пройди уровень, ни разу не упав и не потеряв сознание."
 
@@ -413,6 +422,9 @@ msgstr "Пройди Вершину."
 
 msgid "Finish the Sky Ruins in Hard mode."
 msgstr "Пройди Небесные руины на сложном уровне."
+
+msgid "Finish the Sky Ruins in New Game+."
+msgstr "Пройди Небесные руины в Новой игре+."
 
 msgid "Finish the Sky Ruins."
 msgstr "Пройди Небесные руины."
@@ -464,6 +476,9 @@ msgstr "Лягушка"
 
 msgid "Frozen lake! Fish [Q]: swim down\nand hit the gate to open the door."
 msgstr "Замёрзшее озеро! Рыба [Q]: плыви вниз\nи ударь ворота, чтобы открыть дверь."
+
+msgid "Full Circle"
+msgstr "Полный круг"
 
 msgid "Fullscreen"
 msgstr "Полный экран"
@@ -699,6 +714,15 @@ msgstr "Нужен Тигр!"
 msgid "New Game"
 msgstr "Новая игра"
 
+msgid "New Game+"
+msgstr "Новая игра+"
+
+msgid "New Game+ (NG+%d)"
+msgstr "Новая игра+ (NG+%d)"
+
+msgid "New Game+ is now open in the main menu!"
+msgstr "В главном меню открылась Новая игра+!"
+
 msgid "Night lighting"
 msgstr "Ночное освещение"
 
@@ -722,6 +746,9 @@ msgstr "На Побережье один кристалл спрятан в по
 
 msgid "On the Peak, thin ice hides a secret. A Bird dive could crack it."
 msgstr "На Вершине тонкий лёд скрывает тайник. Пике Птицы его расколет."
+
+msgid "Once More"
+msgstr "Ещё разок"
 
 msgid "Open"
 msgstr "Открыто"
@@ -755,6 +782,9 @@ msgstr "Поднять / говорить"
 
 msgid "Play time"
 msgstr "Время в игре"
+
+msgid "Prism"
+msgstr "Призма"
 
 msgid "Progress Board"
 msgstr "Доска прогресса"
@@ -953,6 +983,15 @@ msgstr "Звёзды"
 
 msgid "Stars: %d / %d"
 msgstr "Звёзды: %d / %d"
+
+msgid "Start New Game+"
+msgstr "Начать Новую игру+"
+
+msgid "Start New Game+."
+msgstr "Начни Новую игру+."
+
+msgid "Start the journey again from the Forest.\nYou KEEP: all 8 forms, upgrades, tokens, skins, achievements and records.\nLevels lock again and crystals can be found again (new tokens!).\nEnemies have more health and hit harder, bosses are tougher.\nFinish the Sky Ruins again to unlock the Prism skin."
+msgstr "Начни путь заново с Леса.\nОСТАЁТСЯ: все 8 форм, улучшения, жетоны, скины, достижения и рекорды.\nУровни снова закрыты, кристаллы можно собрать заново (новые жетоны!).\nУ врагов больше здоровья и они бьют сильнее, боссы крепче.\nПройди Небесные руины ещё раз — получишь скин «Призма»."
 
 msgid "Statistics"
 msgstr "Статистика"
