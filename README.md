@@ -32,9 +32,9 @@ Later levels are harder: enemies on the Coast have more health; on the Peak, in 
 | 1. Forest | Human, Bear, Fox, Bird basics |
 | 2. Coast | Fish and Tiger, water and ropes |
 | 3. Peak | All forms, upgrade secrets, **Yeti boss** at the summit |
-| 4. Caves | The **Mole** digs through soft dirt; flooded tunnels, shafts, a dirt maze |
+| 4. Caves | The **Mole** digs through soft dirt; flooded tunnels, shafts, a dirt maze, **Great Burrower boss** |
 | 5. Sky Ruins | Every form once, floating islands, **the Shadow** (final boss), ending |
-| Boss Rush | Yeti + Shadow back to back, against the clock (after the ending) |
+| Boss Rush | Yeti, Great Burrower and Shadow back to back, against the clock (after the ending) |
 
 Extras: Normal/Hard difficulty, unlockable skins, story intro and ending, 3-star rating per level, 17 achievements, statistics, Boss Rush, 14 upgrades, healing berries, sparks & stomps, chiptune music.
 
@@ -99,6 +99,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v11: The Great Burrower
+
+- **Caves boss** (`scripts/objects/burrower_boss.gd`): a giant worm swims under the floor (watch the dust trail) and bursts up under the hero. Its hide can't be hurt. Stand on one of the two glowing **stone slabs**: when it bursts up there it smashes its head and gets stuck for a few seconds. Then hit it; the Mole's claws do double damage. It also surfaces at the edge to spit rocks, and when enraged every dive shakes stalactites loose (warning marks on the floor). Body segments are spaced along the head's path, so it stays one connected worm. New arena at the end of the Caves with its own checkpoint; achievement *Worm Wrangler*. It is also round 2 of the Boss Rush.
+- **Updraft** in the Sky Ruins (`scripts/objects/updraft_zone.gd`): warm rising air lifts a gliding Squirrel, so the first big gap can be crossed without the Bird.
+- New sfx: `worm_rumble`, `worm_burst`, `worm_clang`.
+
 ## v10: Presentation
 
 - **Night lighting** (`scripts/effects/lighting.gd`): each level gets a CanvasModulate night tint (the Caves are really dark) and soft 2D lights on the hero, checkpoint lanterns, crystals, berries, mushrooms, doors and the goal. The sky and HUD keep their colours. Toggle: Settings → Night lighting.
@@ -113,7 +119,7 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ## v8: Boss Rush, statistics
 
-- **Boss Rush** (`scenes/levels/boss_rush.tscn`, door at the east end of the village, opens after the Sky Ruins): the Yeti, then the Shadow, back to back against the clock. Fainting restarts the whole rush; the best time is saved (achievement *Champion*).
+- **Boss Rush** (`scenes/levels/boss_rush.tscn`, door at the east end of the village, opens after the Sky Ruins): the Yeti, the Great Burrower and the Shadow, back to back against the clock. Fainting restarts the whole rush; the best time is saved (achievement *Champion*).
 - **Statistics** in the main menu: play time, difficulty, levels, stars, crystals, enemies defeated, falls, form switches, berries, favourite form, Boss Rush best.
 - New sounds for berries, spitter seeds and the Shadow's shape changes (`python3 tools/audio/generate_sfx.py berry.wav ...` regenerates single files).
 - The F9 debug unlock now only works in editor/debug builds.

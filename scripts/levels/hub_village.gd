@@ -208,7 +208,7 @@ const SCOUT_LINES := {
 	"": "I spotted 5 shiny crystals hidden across the Forest branches!",
 	"forest": "On the Coast, one crystal hides in an underwater cave. Swim deep!",
 	"level_2": "On the Peak, thin ice hides a secret. A Bird dive could crack it.",
-	"level_3": "In the Caves, dig UP in the dirt maze. Trust me.",
+	"level_3": "In the Caves, dig UP in the dirt maze. And beware the worm: it hates stone slabs!",
 	"level_4": "The Sky Ruins float on the wind. Every form will be needed there.",
 	"level_5": "Have you found every crystal? The totem says there are 31 of them!",
 }

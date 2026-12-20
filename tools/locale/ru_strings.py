@@ -210,4 +210,12 @@ RU = {
 "Hold [Space] in the air to glide, even through storm winds. Small and fragile.": "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая.",
 "Night lighting": "Ночное освещение", "Gamepad vibration": "Вибрация геймпада",
 "Guardian of the Summit": "Страж вершины", "The Stolen Light": "Украденный свет",
+"In the Caves, dig UP in the dirt maze. And beware the worm: it hates stone slabs!": "В Пещерах копай ВВЕРХ в земляном лабиринте. И берегись червя: он ненавидит каменные плиты!",
+"GREAT BURROWER": "ВЕЛИКИЙ ЗЕМЛЕРОЙ", "Terror of the Deep": "Ужас глубин", "The Great Burrower": "Великий Землерой",
+"SKREEEE!": "СКРИИИИ!", "CLANG! It's stuck - attack!": "ДЗЫНЬ! Застрял — бей!",
+"Too tough! Lure it under a stone slab.": "Слишком прочный! Замани его под каменную плиту.",
+"Mole claws x2!": "Когти Крота x2!",
+"Worm Wrangler": "Укротитель червя", "Defeat the Great Burrower deep in the caves.": "Победи Великого Землероя в глубине пещер.",
+"Three bosses in a row. Fainting starts over.": "Три босса подряд. Обморок — всё сначала.", "Round %d": "Раунд %d",
+"The GREAT BURROWER lurks below!\nIts hide is too tough. Stand on a glowing STONE SLAB:\nwhen it bursts up there it gets stuck. Then strike (the Mole hits twice as hard)!": "Внизу таится ВЕЛИКИЙ ЗЕМЛЕРОЙ!\nЕго шкура слишком прочная. Встань на светящуюся КАМЕННУЮ ПЛИТУ:\nвыскочив под ней, он застрянет. Тогда бей (Крот бьёт вдвое сильнее)!",
 }

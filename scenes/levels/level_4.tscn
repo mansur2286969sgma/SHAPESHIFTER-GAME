@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/caves_level.gd" id="1_caves"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -21,6 +21,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/goal_flag.tscn" id="19_goal"]
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="20_frog"]
 [ext_resource type="Script" path="res://scripts/objects/dirt_field.gd" id="21_dirt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/burrower_boss.tscn" id="22_worm"]
+[ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="23_arena"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_CaveTop"]
 size = Vector2(5640, 40)
@@ -82,12 +84,18 @@ size = Vector2(700, 204)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_MazeFloor"]
 size = Vector2(860, 500)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ArenaFloor"]
+size = Vector2(860, 500)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ArenaTop"]
+size = Vector2(880, 40)
+
 [node name="CavesLevel" type="Node2D"]
 script = ExtResource("1_caves")
 fall_death_y = 760.0
 camera_limit_left = -340
 camera_limit_top = -140
-camera_limit_right = 5300
+camera_limit_right = 6160
 camera_limit_bottom = 700
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
@@ -141,7 +149,7 @@ offset_bottom = 420
 color = Color(0.2, 0.17, 0.24, 1)
 
 [node name="RightBound" type="StaticBody2D" parent="Terrain"]
-position = Vector2(5280, 280)
+position = Vector2(6140, 280)
 collision_layer = 2
 collision_mask = 5
 
@@ -410,6 +418,36 @@ offset_right = 430
 offset_bottom = 250
 color = Color(0.2, 0.17, 0.24, 1)
 
+[node name="ArenaFloor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5690, 450)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ArenaFloor"]
+shape = SubResource("RectangleShape2D_ArenaFloor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ArenaFloor"]
+offset_left = -430
+offset_top = -250
+offset_right = 430
+offset_bottom = 250
+color = Color(0.2, 0.17, 0.24, 1)
+
+[node name="ArenaTop" type="StaticBody2D" parent="Terrain"]
+position = Vector2(5720, -120)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ArenaTop"]
+shape = SubResource("RectangleShape2D_ArenaTop")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/ArenaTop"]
+offset_left = -440
+offset_top = -20
+offset_right = 440
+offset_bottom = 20
+color = Color(0.2, 0.17, 0.24, 1)
+
 [node name="Dirt" type="Node2D" parent="."]
 
 [node name="Dirt_StartPocket" type="Node2D" parent="Dirt"]
@@ -455,6 +493,9 @@ position = Vector2(3990, 176)
 
 [node name="CP_Maze" parent="Checkpoints" instance=ExtResource("4_cp")]
 position = Vector2(4340, 176)
+
+[node name="CP_Arena" parent="Checkpoints" instance=ExtResource("4_cp")]
+position = Vector2(5150, 176)
 
 [node name="Hints" type="Node2D" parent="."]
 
@@ -568,8 +609,30 @@ position = Vector2(3807, 188)
 [node name="Collectible_Maze" parent="Collectibles" instance=ExtResource("17_col")]
 position = Vector2(4652, 154)
 
+[node name="Hint_Arena" parent="Hints" instance=ExtResource("5_sign")]
+position = Vector2(5080, 180)
+hint_text = "The GREAT BURROWER lurks below!\nIts hide is too tough. Stand on a glowing STONE SLAB:\nwhen it bursts up there it gets stuck. Then strike (the Mole hits twice as hard)!"
+
+[node name="Burrower" parent="." instance=ExtResource("22_worm")]
+position = Vector2(5800, 170)
+arena_left = 5290.0
+arena_right = 6110.0
+slabs = PackedFloat32Array(5500, 5900)
+
+[node name="BossArena" type="Area2D" parent="."]
+position = Vector2(5330, 100)
+script = ExtResource("23_arena")
+boss_path = NodePath("../Burrower")
+goal_path = NodePath("../GoalFlag")
+gate_x = 5268.0
+gate_top = -100.0
+gate_bottom = 200.0
+boss_title = "GREAT BURROWER"
+gate_color = Color(0.55, 0.45, 0.35, 0.85)
+boss_subtitle = "Terror of the Deep"
+
 [node name="GoalFlag" parent="." instance=ExtResource("19_goal")]
-position = Vector2(5180, 168)
+position = Vector2(6040, 168)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 position = Vector2(-150, 316)

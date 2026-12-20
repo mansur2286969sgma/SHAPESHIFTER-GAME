@@ -148,6 +148,10 @@ def generate_all_sfx() -> int:
         "berry.wav": synth_notes([(784.0, 0.05, "triangle", 0.34), (987.77, 0.05, "triangle", 0.36), (1174.66, 0.12, "sine", 0.38)]),
         "seed_spit.wav": synth_tone(0.1, 900.0, 300.0, "square", 0.28, noise_mix=0.35),
         "shadow_shift.wav": synth_tone(0.45, 520.0, 130.0, "triangle", 0.42, noise_mix=0.15, vib_hz=14.0, vib_depth=60.0),
+        # --- v11: Great Burrower
+        "worm_rumble.wav": synth_tone(0.6, 55.0, 45.0, "triangle", 0.5, noise_mix=0.8, vib_hz=18.0, vib_depth=8.0),
+        "worm_burst.wav": synth_tone(0.35, 200.0, 50.0, "saw", 0.5, noise_mix=0.65),
+        "worm_clang.wav": synth_notes([(523.25, 0.05, "square", 0.42), (392.0, 0.05, "square", 0.4), (261.63, 0.25, "triangle", 0.42)]),
     }
 
     import sys

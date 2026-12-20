@@ -165,6 +165,9 @@ msgstr "Купить (%d)"
 msgid "CANNOT TRANSFORM: BLOCKED!"
 msgstr "НЕЛЬЗЯ ПРЕВРАТИТЬСЯ: ТЕСНО!"
 
+msgid "CLANG! It's stuck - attack!"
+msgstr "ДЗЫНЬ! Застрял — бей!"
+
 msgid "CLINK! (Bear smash breaks the ice)"
 msgstr "ДЗЫНЬ! (лёд ломает только удар Медведя)"
 
@@ -260,6 +263,9 @@ msgstr "В глубине"
 
 msgid "Deep sea! Shift to Fish [Q] to swim the tunnel & hit the gate!"
 msgstr "Глубоко! Стань Рыбой [Q], проплыви туннель и ударь ворота!"
+
+msgid "Defeat the Great Burrower deep in the caves."
+msgstr "Победи Великого Землероя в глубине пещер."
 
 msgid "Defeat the Shadow in the Sky Ruins."
 msgstr "Победи Тень в Небесных руинах."
@@ -444,6 +450,9 @@ msgstr "ФИНИШ"
 msgid "GOAL REACHED!"
 msgstr "ЦЕЛЬ ДОСТИГНУТА!"
 
+msgid "GREAT BURROWER"
+msgstr "ВЕЛИКИЙ ЗЕМЛЕРОЙ"
+
 msgid "Gamepad vibration"
 msgstr "Вибрация геймпада"
 
@@ -528,6 +537,9 @@ msgstr "Я видел 5 блестящих кристаллов, спрятан�
 msgid "Immune! Use the %s"
 msgstr "Не берёт! Нужен %s"
 
+msgid "In the Caves, dig UP in the dirt maze. And beware the worm: it hates stone slabs!"
+msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. И берегись червя: он ненавидит каменные плиты!"
+
 msgid "In the Caves, dig UP in the dirt maze. Trust me."
 msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. Поверь мне."
 
@@ -599,6 +611,9 @@ msgstr "Крот"
 
 msgid "Mole Claws"
 msgstr "Когти Крота"
+
+msgid "Mole claws x2!"
+msgstr "Когти Крота x2!"
 
 msgid "Mossvale celebrates its shifter.\nBut the world is big, and there is always another shape to learn..."
 msgstr "Моховая празднует своего оборотня.\nНо мир большой, и всегда найдётся новый облик..."
@@ -765,6 +780,9 @@ msgstr "Каменные когти"
 msgid "Rope holds a bridge! Cut it with Tiger claws [J]!"
 msgstr "Верёвка держит мост! Перережь её когтями Тигра [J]!"
 
+msgid "Round %d"
+msgstr "Раунд %d"
+
 msgid "Round 2"
 msgstr "Раунд 2"
 
@@ -785,6 +803,9 @@ msgstr "SHAPESHIFTER  —  игра Мансура"
 
 msgid "SHAPESHIFTER PROTOTYPE"
 msgstr "ПРОТОТИП ОБОРОТНЯ"
+
+msgid "SKREEEE!"
+msgstr "СКРИИИИ!"
 
 msgid "START / CHECKPOINT"
 msgstr "СТАРТ / ЧЕКПОИНТ"
@@ -942,11 +963,20 @@ msgstr "КОНЕЦ"
 msgid "Tall shaft: Tiger climbs, Bird flies."
 msgstr "Высокая шахта: Тигр лезет, Птица летит."
 
+msgid "Terror of the Deep"
+msgstr "Ужас глубин"
+
 msgid "Thanks for playing!"
 msgstr "Спасибо за игру!"
 
 msgid "The Forest is open! Use [1-4] to shift forms and reach the goal."
 msgstr "Лес открыт! Меняй формы на [1-4] и доберись до финиша."
+
+msgid "The GREAT BURROWER lurks below!\nIts hide is too tough. Stand on a glowing STONE SLAB:\nwhen it bursts up there it gets stuck. Then strike (the Mole hits twice as hard)!"
+msgstr "Внизу таится ВЕЛИКИЙ ЗЕМЛЕРОЙ!\nЕго шкура слишком прочная. Встань на светящуюся КАМЕННУЮ ПЛИТУ:\nвыскочив под ней, он застрянет. Тогда бей (Крот бьёт вдвое сильнее)!"
+
+msgid "The Great Burrower"
+msgstr "Великий Землерой"
 
 msgid "The Peak is cold and windy. They say something huge lives at the summit..."
 msgstr "На Вершине холодно и ветрено. Говорят, на самом верху живёт что-то огромное..."
@@ -999,6 +1029,9 @@ msgstr "Толстая шкура! Ранят только когти ТИГРА
 msgid "Thin ice here... a Bird DIVE BREAK\ncould crack it."
 msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего расколет."
 
+msgid "Three bosses in a row. Fainting starts over."
+msgstr "Три босса подряд. Обморок — всё сначала."
+
 msgid "Throw"
 msgstr "Бросок"
 
@@ -1031,6 +1064,9 @@ msgstr "Слишком тяжело...\nесли только у Медведя 
 
 msgid "Too heavy! (Need Strong Push)"
 msgstr "Слишком тяжело! (нужен Сильный толчок)"
+
+msgid "Too tough! Lure it under a stone slab."
+msgstr "Слишком прочный! Замани его под каменную плиту."
 
 msgid "Tougher enemies and bosses, they hit harder. No berries."
 msgstr "Враги и боссы крепче и бьют больнее. Ягод нет."
@@ -1103,6 +1139,9 @@ msgstr "Молодец! За дюнами ждёт Побережье. Там п
 
 msgid "Wide gap! Press [3] for Fox, then [K] to Dash!"
 msgstr "Широкая пропасть! Нажми [3] — Лиса, потом [K] — рывок!"
+
+msgid "Worm Wrangler"
+msgstr "Укротитель червя"
 
 msgid "YETI"
 msgstr "ЙЕТИ"

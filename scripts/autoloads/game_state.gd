@@ -58,6 +58,7 @@ const ACHIEVEMENTS: Dictionary = {
 	"untouchable": ["Untouchable", "Finish a level without falling or fainting."],
 	"big_spender": ["Big Spender", "Buy 5 upgrades."],
 	"yeti": ["Yeti Tamer", "Defeat the Yeti on the summit."],
+	"burrower": ["Worm Wrangler", "Defeat the Great Burrower deep in the caves."],
 	"digger": ["Tunnel Vision", "Dig through 10 dirt blocks as the Mole."],
 	"shadow": ["Light Bringer", "Defeat the Shadow in the Sky Ruins."],
 	"sky": ["Above the Clouds", "Finish the Sky Ruins."],

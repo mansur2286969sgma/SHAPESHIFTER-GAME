@@ -1,7 +1,7 @@
 class_name BossRush
 extends Node2D
 
-## Boss Rush (unlocked after the Sky Ruins): the Yeti, then the Shadow, back to back on one
+## Boss Rush (unlocked after the Sky Ruins): the Yeti, the Great Burrower, then the Shadow, back to back on one
 ## arena, against the clock. Fainting restarts the whole rush. Best time is saved.
 
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
@@ -9,6 +9,14 @@ const PlayerScene = preload("res://scenes/player/player.tscn")
 const HudScene = preload("res://scenes/ui/hud.tscn")
 const YetiScene = preload("res://scenes/objects/yeti_boss.tscn")
 const ShadowScene = preload("res://scenes/objects/shadow_boss.tscn")
+const BurrowerScene = preload("res://scenes/objects/burrower_boss.tscn")
+
+## [scene, title, subtitle]
+const STAGES := [
+	[YetiScene, "YETI", "Guardian of the Summit"],
+	[BurrowerScene, "GREAT BURROWER", "Terror of the Deep"],
+	[ShadowScene, "SHADOW", "The Stolen Light"],
+]
 
 @export var level_id: String = "boss_rush"
 
@@ -43,7 +51,7 @@ func _ready() -> void:
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("exploration", "sky")
 	Lighting.apply(self)
-	_banner(tr("BOSS RUSH"), tr("The Yeti, then the Shadow. Fainting starts over."))
+	_banner(tr("BOSS RUSH"), tr("Three bosses in a row. Fainting starts over."))
 	get_tree().create_timer(2.0).timeout.connect(_begin)
 
 func _build_world() -> void:
@@ -113,28 +121,32 @@ func _begin() -> void:
 func _spawn_stage() -> void:
 	if _boss and is_instance_valid(_boss):
 		_boss.queue_free()
-	var scene: PackedScene = YetiScene if _stage == 0 else ShadowScene
-	_boss = scene.instantiate()
+	var spec: Array = STAGES[_stage]
+	_boss = (spec[0] as PackedScene).instantiate()
 	_boss.arena_left = ARENA_L
 	_boss.arena_right = ARENA_R
 	_boss.position = Vector2(ARENA_R - 160, FLOOR_Y - 40)
+	if _boss is BurrowerBoss:
+		_boss.floor_y = FLOOR_Y
+		_boss.ceiling_y = FLOOR_Y - 280.0
+		_boss.slabs = PackedFloat32Array([280.0, 620.0])
 	add_child(_boss)
 	_boss.defeated_boss.connect(_on_boss_defeated)
 	_boss.health_changed.connect(func(hp, mx): get_tree().call_group("hud", "update_boss_bar", hp, mx))
-	get_tree().call_group("hud", "show_boss_bar", tr("YETI") if _stage == 0 else tr("SHADOW"), _boss.max_health)
-	BossArena.play_intro.call_deferred(self, player, _boss, "YETI" if _stage == 0 else "SHADOW", "Guardian of the Summit" if _stage == 0 else "The Stolen Light")
+	get_tree().call_group("hud", "show_boss_bar", tr(spec[1]), _boss.max_health)
+	BossArena.play_intro.call_deferred(self, player, _boss, spec[1], spec[2])
 
 func _on_boss_defeated() -> void:
 	get_tree().call_group("hud", "hide_boss_bar")
 	_stage += 1
-	if _stage >= 2:
+	if _stage >= STAGES.size():
 		_finish()
 		return
-	_banner(tr("Round 2"), tr("The Shadow"))
+	_banner(tr("Round %d") % (_stage + 1), tr("The Great Burrower") if _stage == 1 else tr("The Shadow"))
 	if player.has_method("heal_fraction"):
 		player.heal_fraction(0.5)
 	get_tree().create_timer(2.5).timeout.connect(func():
-		if not is_completed and _running and _stage == 1:
+		if not is_completed and _running and _stage < STAGES.size():
 			_spawn_stage())
 
 func _finish() -> void:
@@ -156,8 +168,9 @@ func _restart() -> void:
 	GameState.stat_add("falls")
 	get_tree().call_group("hud", "flash_death")
 	get_tree().call_group("hud", "hide_boss_bar")
-	for n in get_tree().get_nodes_in_group("yeti_projectiles"):
-		n.queue_free()
+	for g in ["yeti_projectiles", "boss_projectiles"]:
+		for n in get_tree().get_nodes_in_group(g):
+			n.queue_free()
 	if _boss and is_instance_valid(_boss):
 		_boss.queue_free()
 	_boss = null
