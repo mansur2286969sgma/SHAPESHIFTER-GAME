@@ -96,6 +96,8 @@ func _ready() -> void:
 		GameState.tutorial_seen = true
 		get_tree().call_group.call_deferred("hud", "show_controls_tutorial")
 	AmbientFX.add_to(self, "fireflies", 36)
+	AmbientFX.add_to(self, "leaves", 16)
+	GrassTufts.add_to(self)
 	print("[ForestLevel] Loaded. Collectibles: ", total_collectibles)
 
 func _physics_process(delta: float) -> void:

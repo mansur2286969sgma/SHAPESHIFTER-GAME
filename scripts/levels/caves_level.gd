@@ -89,6 +89,7 @@ func _ready() -> void:
 	(func(): Lighting.apply(self)).call_deferred()
 	SpitterPlant.populate.call_deferred(self, 2)
 	AmbientFX.add_to(self, "spores", 40)
+	CaveDrips.add_to(self)
 	print("[CavesLevel] Loaded. Collectibles: ", total_collectibles)
 
 func _physics_process(delta: float) -> void:

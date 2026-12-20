@@ -5,6 +5,9 @@ extends Node2D
 ##   "fireflies" - slow glowing dots (forest / village at night)
 ##   "snow"      - falling snowflakes (peak)
 ##   "spray"     - drifting sea-spray specks (coast)
+##   "spores"    - glowing cave spores (caves)
+##   "leaves"    - tumbling leaves (forest / village)
+##   "wisps"     - small cloud wisps drifting past (sky ruins)
 ## Particles live in a box around the camera and wrap around, so the effect is endless and cheap.
 
 @export var kind: String = "fireflies"
@@ -27,7 +30,7 @@ static func add_to(level: Node, fx_kind: String, n: int = 40) -> AmbientFX:
 
 func _ready() -> void:
 	top_level = true
-	z_index = 30 if kind == "snow" else 3
+	z_index = 30 if kind in ["snow", "leaves"] else 3
 	_rng.randomize()
 	for i in count:
 		var p0 := Vector2(_rng.randf_range(0.0, BOX.x), _rng.randf_range(0.0, BOX.y))
@@ -58,6 +61,10 @@ func _process(delta: float) -> void:
 				vel = Vector2(-12.0 * s, sin(_t + ph) * 4.0)
 			"spores":
 				vel = Vector2(sin(_t * 0.5 + ph) * 5.0, -6.0 * s)
+			"leaves":
+				vel = Vector2(sin(_t * 1.3 + ph) * 18.0 + 8.0, 14.0 * s + cos(_t * 2.1 + ph) * 6.0)
+			"wisps":
+				vel = Vector2(-10.0 * s - 4.0, sin(_t * 0.3 + ph) * 2.0)
 			_:
 				vel = Vector2(sin(_t * 0.7 + ph) * 8.0, cos(_t * 0.5 + ph * 1.7) * 6.0)
 		# Particles live in world space (so they don't slide with the camera) and wrap around the box
@@ -84,6 +91,20 @@ func _draw() -> void:
 				var col := Color(0.4, 0.9, 1.0, a2) if s < 1.0 else Color(0.75, 0.55, 1.0, a2)
 				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(col.r, col.g, col.b, a2 * 0.2))
 				draw_rect(Rect2(p, Vector2(1, 1)), col)
+			"leaves":
+				# a 3px leaf that tumbles (flips between wide and thin)
+				var ph2: float = float(q["ph"])
+				var flip := absf(sin(_t * 3.0 + ph2 * 2.0))
+				var cols := [Color(0.55, 0.72, 0.3, 0.85), Color(0.82, 0.62, 0.25, 0.85), Color(0.7, 0.4, 0.2, 0.85)]
+				var lc: Color = cols[int(ph2 * 10.0) % 3]
+				var w: float = 1.0 + round(flip * 2.0)
+				draw_rect(Rect2(p, Vector2(w, 2)), lc)
+				draw_rect(Rect2(p + Vector2(w, 0), Vector2(1, 1)), lc.darkened(0.3))
+			"wisps":
+				var wa := 0.10 + 0.08 * s
+				var wl := 18.0 * s + 10.0
+				draw_rect(Rect2(p, Vector2(wl, 2)), Color(0.9, 0.88, 1.0, wa))
+				draw_rect(Rect2(p + Vector2(wl * 0.2, -1), Vector2(wl * 0.5, 1)), Color(0.95, 0.94, 1.0, wa * 0.8))
 			_:
 				var a := 0.35 + 0.65 * absf(sin(_t * 1.6 + float(q["ph"])))
 				draw_rect(Rect2(p - Vector2(1, 1), Vector2(3, 3)), Color(0.85, 1.0, 0.5, a * 0.25))

@@ -39,6 +39,10 @@ func _ready() -> void:
 	if spr:
 		spr.modulate.a = 0.65
 		spr.z_index = 5
+	var fx := WaterSurfaceFX.new()
+	fx.size = zone_size
+	fx.deep = is_deep
+	add_child(fx)
 
 func _on_body_entered(body: Node2D) -> void:
 	if is_deep and body.is_in_group("player") and body.has_method("set_in_deep_water"):

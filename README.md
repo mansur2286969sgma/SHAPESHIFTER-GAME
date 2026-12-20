@@ -99,6 +99,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v16: Living world
+
+- **Grass** (`scripts/effects/grass_tufts.gd`): blades along every grass strip in the Forest and the village sway in the wind and bend away from the hero's feet.
+- **Falling leaves** in the Forest and the village, **cloud wisps** drifting through the Sky Ruins (new `AmbientFX` kinds `leaves`, `wisps`).
+- **Cave drips** (`scripts/effects/cave_drips.gd`): drops form under the rock near the camera, fall and splash on the floor. Ceilings and floors are found with raycasts, nothing placed by hand.
+- **Water** (`scripts/effects/water_surface_fx.gd`): every water zone gets a wavy surface line, drifting glints and (deep water) rising bubbles.
+
 ## v15: Boss sprites
 
 - Thornback, Shelljaw and the Great Burrower now use real pixel-art sprite sheets (same outlined style as the Yeti) instead of shapes drawn in code: `tools/art/bosses_v2.py` writes `assets/sprites/enemies/{boar,crab,worm}/`.

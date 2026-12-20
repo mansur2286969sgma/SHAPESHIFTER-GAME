@@ -82,6 +82,7 @@ func _ready() -> void:
 	BerryBush.populate.call_deferred(self)
 	(func(): Lighting.apply(self)).call_deferred()
 	AmbientFX.add_to(self, "fireflies", 40)
+	AmbientFX.add_to(self, "wisps", 14)
 	print("[SkyLevel] Loaded. Collectibles: ", total_collectibles)
 
 func _physics_process(delta: float) -> void:

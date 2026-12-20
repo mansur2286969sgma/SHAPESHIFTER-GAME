@@ -67,6 +67,8 @@ func _ready() -> void:
 	
 	refresh_doors()
 	AmbientFX.add_to(self, "fireflies", 24)
+	AmbientFX.add_to(self, "leaves", 10)
+	GrassTufts.add_to(self)
 	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
 	var env = get_node_or_null("Environment")
 	if env:
