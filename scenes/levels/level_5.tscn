@@ -24,6 +24,18 @@
 [ext_resource type="Script" path="res://scripts/objects/moving_platform.gd" id="25_mplat"]
 [ext_resource type="PackedScene" path="res://scenes/objects/pickup_item.tscn" id="26_item"]
 [ext_resource type="Script" path="res://scripts/objects/updraft_zone.gd" id="27_updraft"]
+[ext_resource type="Script" path="res://scripts/objects/trial_room.gd" id="tr_room"]
+[ext_resource type="Script" path="res://scripts/objects/trial_portal.gd" id="tr_portal"]
+[ext_resource type="Script" path="res://scripts/objects/spikes.gd" id="tr_spikes"]
+[ext_resource type="Script" path="res://scripts/objects/trial_chest.gd" id="tr_chest"]
+[ext_resource type="Script" path="res://scripts/objects/grapple_ring.gd" id="tr_ring"]
+[ext_resource type="Script" path="res://scripts/objects/pogo_lantern.gd" id="tr_lantern"]
+[ext_resource type="Script" path="res://scripts/objects/spring_pad.gd" id="tr_spring"]
+[ext_resource type="Script" path="res://scripts/objects/crumble_platform.gd" id="tr_crumble"]
+[ext_resource type="Script" path="res://scripts/objects/dash_crystal.gd" id="tr_crystal"]
+[ext_resource type="Script" path="res://scripts/objects/spark.gd" id="tr_spark"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="tr_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="tr_sign"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_SkyCeiling"]
 size = Vector2(6120, 40)
@@ -69,6 +81,30 @@ size = Vector2(450, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ArenaIsland"]
 size = Vector2(1150, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_floor"]
+size = Vector2(1340, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_ceil"]
+size = Vector2(1340, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_wallL"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_wallR"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_b0"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_b1"]
+size = Vector2(56, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_b2"]
+size = Vector2(56, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_sky_grand_sky_grand_b3"]
+size = Vector2(180, 110)
 
 [node name="SkyLevel" type="Node2D"]
 script = ExtResource("1_sky")
@@ -545,3 +581,273 @@ position = Vector2(5640, 168)
 position = Vector2(-200, 316)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="TrialRoom_sky_grand" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1340, 360)
+
+[node name="TrialRoom_sky_grand" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1340, 360)
+
+[node name="TrialRoom_sky_grand" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1340, 360)
+
+[node name="TrialRoom_sky_grand" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1340, 360)
+
+[node name="Trial_sky_grand_floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(650.0, -2890.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_floor"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_floor"]
+offset_left = -670.0
+offset_top = -30.0
+offset_right = 670.0
+offset_bottom = 30.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(650.0, -3220.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_ceil"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_ceil"]
+offset_left = -670.0
+offset_top = -20.0
+offset_right = 670.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_wallL" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-20.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_wallL"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_wallL")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_wallL"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_wallR" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1320.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_wallR"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_wallR")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_wallR"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_b0" type="StaticBody2D" parent="Terrain"]
+position = Vector2(620.0, -2930.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_b0"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_b0")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_b0"]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_b1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(800.0, -2950.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_b1"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_b1")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_b1"]
+offset_left = -28.0
+offset_top = -30.0
+offset_right = 28.0
+offset_bottom = 30.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_b2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1000.0, -2965.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_b2"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_b2")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_b2"]
+offset_left = -28.0
+offset_top = -45.0
+offset_right = 28.0
+offset_bottom = 45.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_sky_grand_b3" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1210.0, -2975.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_sky_grand_b3"]
+shape = SubResource("RectangleShape2D_tr_sky_grand_sky_grand_b3")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_sky_grand_b3"]
+offset_left = -90.0
+offset_top = -55.0
+offset_right = 90.0
+offset_bottom = 55.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="TrialRoom_sky_grand" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1340, 360)
+
+[node name="Trial_NoFly_sky_grand" parent="TrialRoom_sky_grand" instance=ExtResource("tr_nofly")]
+position = Vector2(650.0, -3040.0)
+zone_size = Vector2(1300, 320)
+
+[node name="Trial_Spikes_sky_grand_0" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(180.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_1" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(260.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_2" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(340.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_3" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(420.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_4" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(500.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_5" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(740.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_6" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(900.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_7" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(1060.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_sky_grand_8" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(1110.0, -2920)
+script = ExtResource("tr_spikes")
+width = 20.0
+
+[node name="Trial_Ring_sky_grand_0" type="Node2D" parent="TrialRoom_sky_grand"]
+position = Vector2(200, -3030)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Ring_sky_grand_1" type="Node2D" parent="TrialRoom_sky_grand"]
+position = Vector2(340, -3035)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Ring_sky_grand_2" type="Node2D" parent="TrialRoom_sky_grand"]
+position = Vector2(480, -3035)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Crystal_sky_grand_3" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(900, -3050)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Sign_sky_grand" parent="TrialRoom_sky_grand" instance=ExtResource("tr_sign")]
+position = Vector2(70, -2920)
+hint_text = "SKY GAUNTLET\nHuman: hook the rings to the island.\nThen Tiger: double jump, grab the crystal, jump again!"
+always_visible = true
+
+[node name="Trial_Chest_sky_grand" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(1210, -2920)
+script = ExtResource("tr_chest")
+trial_id = "sky_grand"
+tokens = 2
+title = "Trial cleared!"
+
+[node name="Trial_Portal_sky_grand" type="Area2D" parent="."]
+position = Vector2(-110, 340)
+script = ExtResource("tr_portal")
+target_path = NodePath("../TrialRoom_sky_grand/Trial_Arrive_sky_grand")
+label_text = "Trial: Sky Gauntlet"
+trial_id = "sky_grand"
+
+[node name="Trial_Arrive_sky_grand" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(30, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_sky_grand")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Exit_sky_grand" type="Area2D" parent="TrialRoom_sky_grand"]
+position = Vector2(1265, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_sky_grand")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Teaser_Lantern" type="Area2D" parent="."]
+position = Vector2(40, 250)
+script = ExtResource("tr_lantern")
+
+[node name="Trial_Teaser_Ring" type="Node2D" parent="."]
+position = Vector2(160, 205)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Teaser_Crystal" type="Area2D" parent="."]
+position = Vector2(280, 230)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Teaser_Spark0" type="Area2D" parent="."]
+position = Vector2(120, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark1" type="Area2D" parent="."]
+position = Vector2(142, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark2" type="Area2D" parent="."]
+position = Vector2(164, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark3" type="Area2D" parent="."]
+position = Vector2(186, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark4" type="Area2D" parent="."]
+position = Vector2(208, 150)
+script = ExtResource("tr_spark")

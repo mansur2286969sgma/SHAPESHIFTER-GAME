@@ -99,6 +99,25 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v18: Platforming (Hollow Knight / Silksong / Celeste style)
+
+**New moves**
+- **Tiger double jump**: one extra jump in the air (also if you turn into the Tiger mid-air).
+- **Pogo strike**: in the air hold **Down + attack** to strike down. Hitting an enemy, a glow-lantern or spikes bounces you up and gives back your air moves. The strike stays active for a few frames, so fast falls don't skip targets.
+- **Bear slam**: the Bear's down strike is a slam straight down; the landing shockwave hurts enemies around and breaks cracked walls/floors below. Hitting something on the way down bounces you.
+- **Grapple hook (Human)**: RMB near a ring zips you to it and flings you past it, Silksong style. The ring you just used is skipped until you land or reach another one. With no ring in reach, RMB is still the dodge dash (or a throw when you hold a stick/stone).
+
+**New objects** (`scripts/objects/`)
+- `spring_pad.gd` (straight or angled springs), `crumble_platform.gd` (breaks a moment after you land, comes back), `dash_crystal.gd` (Celeste-style refill: air dash, double jump and the dash cooldown), `pogo_lantern.gd`, `grapple_ring.gd`, `spikes.gd` (hurt and put you back where you stood a moment earlier, with a short control freeze; pogo-able), `trial_chest.gd`, `trial_portal.gd`, `trial_room.gd`.
+
+**Trials** (`tools/levels/build_trials.py`)
+- Every level and the village has a **trial portal** near the start (press E). It leads to a closed room high above the level (no-fly zone, spikes, its own camera limits) with a reward chest (2 tokens, once; reset in New Game+) and an exit portal:
+  - Village: *Ring Run* (Human grapple), Forest: *Lantern Hop* (pogo), Coast: *Tiger Leaps* (double jump), Peak: *Crystal Dash* (Fox + crystals), Caves: *Crumbling Way*, Sky Ruins: *Sky Gauntlet* (rings, then Tiger + crystal).
+  - Achievements *Daredevil* (first trial) and *Peak Performance* (all six).
+- On the main path: a pogo lantern, a grapple ring and a dash crystal with sparks right after each level's start, and rings, a lantern and a crystal in the village playground. All optional.
+- Every trial is cleared by a bot with normal inputs (and can't be cleared without its animal, or by flying over).
+- Note: `build_sky.py` rewrites level 5, so run `build_trials.py` after it.
+
 ## v17: Combat & movement overhaul
 
 **Controls**

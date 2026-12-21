@@ -8,12 +8,36 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/collectibles_board.tscn" id="6_board"]
 [ext_resource type="Script" path="res://scripts/objects/upgrade_keeper_npc.gd" id="7_upgnpc"]
 [ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="8_upgpanel"]
+[ext_resource type="Script" path="res://scripts/objects/trial_room.gd" id="tr_room"]
+[ext_resource type="Script" path="res://scripts/objects/trial_portal.gd" id="tr_portal"]
+[ext_resource type="Script" path="res://scripts/objects/spikes.gd" id="tr_spikes"]
+[ext_resource type="Script" path="res://scripts/objects/trial_chest.gd" id="tr_chest"]
+[ext_resource type="Script" path="res://scripts/objects/grapple_ring.gd" id="tr_ring"]
+[ext_resource type="Script" path="res://scripts/objects/pogo_lantern.gd" id="tr_lantern"]
+[ext_resource type="Script" path="res://scripts/objects/spring_pad.gd" id="tr_spring"]
+[ext_resource type="Script" path="res://scripts/objects/crumble_platform.gd" id="tr_crumble"]
+[ext_resource type="Script" path="res://scripts/objects/dash_crystal.gd" id="tr_crystal"]
+[ext_resource type="Script" path="res://scripts/objects/spark.gd" id="tr_spark"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="tr_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="tr_sign"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1800, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_hub_rings_hub_rings_floor"]
+size = Vector2(960, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_hub_rings_hub_rings_ceil"]
+size = Vector2(960, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_hub_rings_hub_rings_wallL"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_hub_rings_hub_rings_wallR"]
+size = Vector2(40, 380)
 
 [node name="HubVillage" type="Node2D"]
 script = ExtResource("1_hub")
@@ -225,3 +249,176 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 7
 text = "Close"
+
+[node name="TrialRoom_hub_rings" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 960, 360)
+
+[node name="TrialRoom_hub_rings" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 960, 360)
+
+[node name="TrialRoom_hub_rings" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 960, 360)
+
+[node name="TrialRoom_hub_rings" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 960, 360)
+
+[node name="Trial_hub_rings_floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(460.0, -2890.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_hub_rings_floor"]
+shape = SubResource("RectangleShape2D_tr_hub_rings_hub_rings_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_hub_rings_floor"]
+offset_left = -480.0
+offset_top = -30.0
+offset_right = 480.0
+offset_bottom = 30.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_hub_rings_ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(460.0, -3220.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_hub_rings_ceil"]
+shape = SubResource("RectangleShape2D_tr_hub_rings_hub_rings_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_hub_rings_ceil"]
+offset_left = -480.0
+offset_top = -20.0
+offset_right = 480.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_hub_rings_wallL" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-20.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_hub_rings_wallL"]
+shape = SubResource("RectangleShape2D_tr_hub_rings_hub_rings_wallL")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_hub_rings_wallL"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_hub_rings_wallR" type="StaticBody2D" parent="Terrain"]
+position = Vector2(940.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_hub_rings_wallR"]
+shape = SubResource("RectangleShape2D_tr_hub_rings_hub_rings_wallR")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_hub_rings_wallR"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="TrialRoom_hub_rings" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 960, 360)
+
+[node name="Trial_NoFly_hub_rings" parent="TrialRoom_hub_rings" instance=ExtResource("tr_nofly")]
+position = Vector2(460.0, -3040.0)
+zone_size = Vector2(920, 320)
+
+[node name="Trial_Spikes_hub_rings_0" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(180.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_1" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(260.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_2" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(340.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_3" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(420.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_4" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(500.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_5" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(580.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_6" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(660.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_hub_rings_7" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(730.0, -2920)
+script = ExtResource("tr_spikes")
+width = 60.0
+
+[node name="Trial_Ring_hub_rings_0" type="Node2D" parent="TrialRoom_hub_rings"]
+position = Vector2(200, -3030)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Ring_hub_rings_1" type="Node2D" parent="TrialRoom_hub_rings"]
+position = Vector2(340, -3035)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Ring_hub_rings_2" type="Node2D" parent="TrialRoom_hub_rings"]
+position = Vector2(480, -3035)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Ring_hub_rings_3" type="Node2D" parent="TrialRoom_hub_rings"]
+position = Vector2(620, -3035)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Sign_hub_rings" parent="TrialRoom_hub_rings" instance=ExtResource("tr_sign")]
+position = Vector2(70, -2920)
+hint_text = "RING RUN (Human)\nHook the rings with [K] and fly from ring to ring.\nDon't touch the spikes!"
+always_visible = true
+
+[node name="Trial_Chest_hub_rings" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(830, -2920)
+script = ExtResource("tr_chest")
+trial_id = "hub_rings"
+tokens = 2
+title = "Trial cleared!"
+
+[node name="Trial_Portal_hub_rings" type="Area2D" parent="."]
+position = Vector2(300, 340)
+script = ExtResource("tr_portal")
+target_path = NodePath("../TrialRoom_hub_rings/Trial_Arrive_hub_rings")
+label_text = "Trial: Ring Run"
+trial_id = "hub_rings"
+
+[node name="Trial_Arrive_hub_rings" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(30, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_hub_rings")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Exit_hub_rings" type="Area2D" parent="TrialRoom_hub_rings"]
+position = Vector2(885, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_hub_rings")
+label_text = "Leave the trial"
+is_exit = true

@@ -9,8 +9,14 @@ msgstr "%d УДАРОВ"
 msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!"
 msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ в комбо!"
 
+msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ!   В воздухе: ВНИЗ + атака — удар вниз (пого)"
+
 msgid "%s [%s] | Collectibles: %d/%d | Best: %s"
 msgstr "%s [%s] | Кристаллы: %d/%d | Рекорд: %s"
+
+msgid "+%d tokens"
+msgstr "+%d жетона"
 
 msgid "+REFUND! (+%d)"
 msgstr "+ВОЗВРАТ! (+%d)"
@@ -204,6 +210,12 @@ msgstr "УПРАВЛЕНИЕ  (нажми на слот, потом клавиш
 msgid "CRACK! (%d/%d)"
 msgstr "ТРЕСК! (%d/%d)"
 
+msgid "CRUMBLING WAY\nThe stone ledges break after a moment: keep moving!\nThe spring throws you across."
+msgstr "РУШАЩИЙСЯ ПУТЬ\nКаменные уступы рассыпаются через миг: не стой на месте!\nПружина перебросит тебя дальше."
+
+msgid "CRYSTAL DASH (Fox)\nJump and dash [K]. Each green crystal gives the\nair dash back: dash, crystal, dash again!"
+msgstr "КРИСТАЛЬНЫЙ РЫВОК (Лиса)\nПрыжок и рывок [K]. Каждый зелёный кристалл возвращает\nрывок в воздухе: рывок, кристалл, снова рывок!"
+
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -227,6 +239,12 @@ msgstr "Обычный"
 
 msgid "Claws [J] +1 damage, cut metal Chains."
 msgstr "Когти [J] +1 урона, режут железные цепи."
+
+msgid "Clear a platforming trial."
+msgstr "Пройди платформенное испытание."
+
+msgid "Clear every platforming trial."
+msgstr "Пройди все платформенные испытания."
 
 msgid "Climb 60% faster, stronger wall-jumps."
 msgstr "Лазает на 60% быстрее, сильнее прыжки от стен."
@@ -278,6 +296,9 @@ msgstr "ГЛУБОКАЯ ВОДА"
 
 msgid "DEFEATED"
 msgstr "ПОБЕЖДЁН"
+
+msgid "Daredevil"
+msgstr "Сорвиголова"
 
 msgid "Dash Strike"
 msgstr "Рывок-удар"
@@ -627,6 +648,9 @@ msgstr "Клавиша 1 — всегда Человек. Выбери звер�
 msgid "King of the Tide"
 msgstr "Король прилива"
 
+msgid "LANTERN HOP\nIn the air hold DOWN and press [J] to strike down:\nbounce from lantern to lantern over the spikes!"
+msgstr "ФОНАРИ\nВ воздухе держи ВНИЗ и жми [J] — удар вниз:\nотскакивай от фонаря к фонарю над шипами!"
+
 msgid "LEVEL COMPLETE!"
 msgstr "УРОВЕНЬ ПРОЙДЕН!"
 
@@ -638,6 +662,9 @@ msgstr "МАЛО ЖЕТОНОВ"
 
 msgid "Language"
 msgstr "Язык"
+
+msgid "Leave the trial"
+msgstr "Покинуть испытание"
 
 msgid "Levels finished"
 msgstr "Пройдено уровней"
@@ -795,6 +822,9 @@ msgstr "Открыто"
 msgid "Ouch!"
 msgstr "Ай!"
 
+msgid "Ouch! Back to safe ground"
+msgstr "Ай! Обратно на безопасное место"
+
 msgid "Ouch, thorns! Make it crash into a wall."
 msgstr "Ай, колючки! Заставь его врезаться в стену."
 
@@ -809,6 +839,9 @@ msgstr "ПАУЗА"
 
 msgid "Pause"
 msgstr "Пауза"
+
+msgid "Peak Performance"
+msgstr "На пике формы"
 
 msgid "Perfectionist"
 msgstr "Перфекционист"
@@ -863,6 +896,9 @@ msgstr "ВОЗВРАТ!"
 
 msgid "RESPAWNED"
 msgstr "ВОЗРОЖДЕНИЕ"
+
+msgid "RING RUN (Human)\nHook the rings with [K] and fly from ring to ring.\nDon't touch the spikes!"
+msgstr "КОЛЬЦА (Человек)\nЦепляйся крюком [K] за кольца и лети от кольца к кольцу.\nНе касайся шипов!"
 
 msgid "RMB"
 msgstr "ПКМ"
@@ -929,6 +965,9 @@ msgstr "Этим пляжем правит КЛЕШНЕЧЕЛЮСТ, корол�
 
 msgid "SKREEEE!"
 msgstr "СКРИИИИ!"
+
+msgid "SKY GAUNTLET\nHuman: hook the rings to the island.\nThen Tiger: double jump, grab the crystal, jump again!"
+msgstr "НЕБЕСНЫЙ ВЫЗОВ\nЧеловеком: крюком по кольцам до острова.\nПотом Тигром: двойной прыжок, кристалл, снова прыжок!"
 
 msgid "SNORT!"
 msgstr "ХРЮ-У!"
@@ -1119,6 +1158,9 @@ msgstr "КОЛЮЧИЙ ВЕПРЬ"
 msgid "THORNBACK the boar guards the way out!\nIts thorns hurt anyone who hits it. Dodge its charge\n(jump or fly over) so it rams the wall, then attack while it is dazed!"
 msgstr "Выход охраняет КОЛЮЧИЙ ВЕПРЬ!\nЕго колючки ранят того, кто его бьёт. Увернись от рывка\n(перепрыгни или перелети), чтобы он врезался в стену, и бей, пока он оглушён!"
 
+msgid "TIGER LEAPS (Tiger)\nThe Tiger can jump again in mid-air.\nJump, then jump again at the top!"
+msgstr "ПРЫЖКИ ТИГРА (Тигр)\nТигр может прыгнуть ещё раз в воздухе.\nПрыгни и прыгни снова в верхней точке!"
+
 msgid "Tall shaft: Tiger climbs, Bird flies."
 msgstr "Высокая шахта: Тигр лезет, Птица летит."
 
@@ -1238,6 +1280,27 @@ msgstr "Слишком прочный! Замани его под каменну
 
 msgid "Tougher enemies and bosses, they hit harder. No berries."
 msgstr "Враги и боссы крепче и бьют больнее. Ягод нет."
+
+msgid "Trial cleared!"
+msgstr "Испытание пройдено!"
+
+msgid "Trial: Crumbling Way"
+msgstr "Испытание: Рушащийся путь"
+
+msgid "Trial: Crystal Dash"
+msgstr "Испытание: Кристальный рывок"
+
+msgid "Trial: Lantern Hop"
+msgstr "Испытание: Фонари"
+
+msgid "Trial: Ring Run"
+msgstr "Испытание: Кольца"
+
+msgid "Trial: Sky Gauntlet"
+msgstr "Испытание: Небесный вызов"
+
+msgid "Trial: Tiger Leaps"
+msgstr "Испытание: Прыжки тигра"
 
 msgid "True Shapeshifter"
 msgstr "Настоящий оборотень"

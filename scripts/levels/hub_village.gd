@@ -196,6 +196,16 @@ func _build_playground() -> void:
 		var s := Spark.new()
 		s.position = p
 		pg.add_child(s)
+	# Platforming toys (rings for the Human's grapple, a pogo lantern, a dash crystal)
+	# leading to extra sparks high above the village
+	for spec in [[GrappleRing, Vector2(560, 110)], [GrappleRing, Vector2(700, 90)], [PogoLantern, Vector2(860, 150)], [DashCrystal, Vector2(1000, 110)]]:
+		var o: Node2D = spec[0].new()
+		o.position = spec[1]
+		pg.add_child(o)
+	for k in 6:
+		var s2 := Spark.new()
+		s2.position = Vector2(620 + k * 70, 60 - (k % 2) * 8)
+		pg.add_child(s2)
 
 ## Elder and Scout lines follow the story progress.
 const ELDER_LINES := {

@@ -22,6 +22,18 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="20_frog"]
 [ext_resource type="PackedScene" path="res://scenes/objects/yeti_boss.tscn" id="21_yeti"]
 [ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="22_arena"]
+[ext_resource type="Script" path="res://scripts/objects/trial_room.gd" id="tr_room"]
+[ext_resource type="Script" path="res://scripts/objects/trial_portal.gd" id="tr_portal"]
+[ext_resource type="Script" path="res://scripts/objects/spikes.gd" id="tr_spikes"]
+[ext_resource type="Script" path="res://scripts/objects/trial_chest.gd" id="tr_chest"]
+[ext_resource type="Script" path="res://scripts/objects/grapple_ring.gd" id="tr_ring"]
+[ext_resource type="Script" path="res://scripts/objects/pogo_lantern.gd" id="tr_lantern"]
+[ext_resource type="Script" path="res://scripts/objects/spring_pad.gd" id="tr_spring"]
+[ext_resource type="Script" path="res://scripts/objects/crumble_platform.gd" id="tr_crumble"]
+[ext_resource type="Script" path="res://scripts/objects/dash_crystal.gd" id="tr_crystal"]
+[ext_resource type="Script" path="res://scripts/objects/spark.gd" id="tr_spark"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="tr_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="tr_sign"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_LeftBound"]
 size = Vector2(40, 1000)
@@ -97,6 +109,18 @@ size = Vector2(100, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_RightBound"]
 size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_peak_crystals_peak_crystals_floor"]
+size = Vector2(1020, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_peak_crystals_peak_crystals_ceil"]
+size = Vector2(1020, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_peak_crystals_peak_crystals_wallL"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_peak_crystals_peak_crystals_wallR"]
+size = Vector2(40, 380)
 
 [node name="PeakLevel" type="Node2D"]
 script = ExtResource("1_peak")
@@ -737,3 +761,205 @@ hint_text = "The YETI guards the summit!\nCrack its ice armor with BEAR SMASHES 
 position = Vector2(-150, 316)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="TrialRoom_peak_crystals" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1020, 360)
+
+[node name="TrialRoom_peak_crystals" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1020, 360)
+
+[node name="TrialRoom_peak_crystals" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1020, 360)
+
+[node name="TrialRoom_peak_crystals" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1020, 360)
+
+[node name="Trial_peak_crystals_floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(490.0, -2890.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_peak_crystals_floor"]
+shape = SubResource("RectangleShape2D_tr_peak_crystals_peak_crystals_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_peak_crystals_floor"]
+offset_left = -510.0
+offset_top = -30.0
+offset_right = 510.0
+offset_bottom = 30.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_peak_crystals_ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(490.0, -3220.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_peak_crystals_ceil"]
+shape = SubResource("RectangleShape2D_tr_peak_crystals_peak_crystals_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_peak_crystals_ceil"]
+offset_left = -510.0
+offset_top = -20.0
+offset_right = 510.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_peak_crystals_wallL" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-20.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_peak_crystals_wallL"]
+shape = SubResource("RectangleShape2D_tr_peak_crystals_peak_crystals_wallL")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_peak_crystals_wallL"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_peak_crystals_wallR" type="StaticBody2D" parent="Terrain"]
+position = Vector2(1000.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_peak_crystals_wallR"]
+shape = SubResource("RectangleShape2D_tr_peak_crystals_peak_crystals_wallR")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_peak_crystals_wallR"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="TrialRoom_peak_crystals" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1020, 360)
+
+[node name="Trial_NoFly_peak_crystals" parent="TrialRoom_peak_crystals" instance=ExtResource("tr_nofly")]
+position = Vector2(490.0, -3040.0)
+zone_size = Vector2(980, 320)
+
+[node name="Trial_Spikes_peak_crystals_0" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(170.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_1" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(250.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_2" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(330.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_3" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(410.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_4" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(490.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_5" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(570.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_6" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(650.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_7" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(730.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_peak_crystals_8" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(810.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Crystal_peak_crystals_0" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(360, -3004)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Crystal_peak_crystals_1" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(600, -3000)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Sign_peak_crystals" parent="TrialRoom_peak_crystals" instance=ExtResource("tr_sign")]
+position = Vector2(70, -2920)
+hint_text = "CRYSTAL DASH (Fox)\nJump and dash [K]. Each green crystal gives the\nair dash back: dash, crystal, dash again!"
+always_visible = true
+
+[node name="Trial_Chest_peak_crystals" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(890, -2920)
+script = ExtResource("tr_chest")
+trial_id = "peak_crystals"
+tokens = 2
+title = "Trial cleared!"
+
+[node name="Trial_Portal_peak_crystals" type="Area2D" parent="."]
+position = Vector2(20, 340)
+script = ExtResource("tr_portal")
+target_path = NodePath("../TrialRoom_peak_crystals/Trial_Arrive_peak_crystals")
+label_text = "Trial: Crystal Dash"
+trial_id = "peak_crystals"
+
+[node name="Trial_Arrive_peak_crystals" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(30, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_peak_crystals")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Exit_peak_crystals" type="Area2D" parent="TrialRoom_peak_crystals"]
+position = Vector2(945, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_peak_crystals")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Teaser_Lantern" type="Area2D" parent="."]
+position = Vector2(170, 250)
+script = ExtResource("tr_lantern")
+
+[node name="Trial_Teaser_Ring" type="Node2D" parent="."]
+position = Vector2(290, 205)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Teaser_Crystal" type="Area2D" parent="."]
+position = Vector2(410, 230)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Teaser_Spark0" type="Area2D" parent="."]
+position = Vector2(250, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark1" type="Area2D" parent="."]
+position = Vector2(272, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark2" type="Area2D" parent="."]
+position = Vector2(294, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark3" type="Area2D" parent="."]
+position = Vector2(316, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark4" type="Area2D" parent="."]
+position = Vector2(338, 150)
+script = ExtResource("tr_spark")

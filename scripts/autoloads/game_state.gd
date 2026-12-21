@@ -70,6 +70,8 @@ const ACHIEVEMENTS: Dictionary = {
 	"ng_plus": ["Once More", "Start New Game+."],
 	"ng_clear": ["Full Circle", "Finish the Sky Ruins in New Game+."],
 	"wild_style": ["Wild Style", "Reach rank S in a combo by mixing animals."],
+	"trial_first": ["Daredevil", "Clear a platforming trial."],
+	"trial_all": ["Peak Performance", "Clear every platforming trial."],
 }
 
 signal achievement_unlocked(id: String, title: String)
@@ -92,6 +94,10 @@ var hard_mode: bool = false
 ## New Game+ cycle (0 = first playthrough). Keeps forms, upgrades, tokens and skins;
 ## levels lock again and enemies and bosses get tougher every cycle.
 var ng_plus: int = 0
+## Platforming trials already cleared (trial id -> true)
+var trials_done: Dictionary = {}
+## How many trials exist (hub + one per level)
+const TRIAL_COUNT := 6
 ## Player skin id ("" = normal); see SKINS
 var skin: String = ""
 ## Lifetime statistics: enemies, falls, switches, berries, form_<id>, play_time (seconds)
@@ -161,6 +167,7 @@ func start_new_game_plus() -> void:
 		unlocked_levels.append("boss_rush")
 	completed_levels = []
 	collected_ids = {}
+	trials_done = {}
 	pending_ending = false
 	tutorial_seen = true
 	# every form is yours from the start in NG+
@@ -271,6 +278,7 @@ func reset_runtime_state() -> void:
 	dirt_dug = 0
 	hard_mode = false
 	ng_plus = 0
+	trials_done = {}
 	skin = ""
 	stats = {}
 	quick_slots = defaults["quick_slots"].duplicate()
@@ -306,6 +314,7 @@ func continue_game() -> void:
 	dirt_dug = int(data.get("dirt_dug", 0))
 	hard_mode = bool(data.get("hard_mode", false))
 	ng_plus = int(data.get("ng_plus", 0))
+	trials_done = data.get("trials_done", {}) if data.get("trials_done", {}) is Dictionary else {}
 	skin = str(data.get("skin", ""))
 	stats = data.get("stats", {}).duplicate()
 	quick_slots = data.get("quick_slots", ["human", "bear", "fox", "bird"]).duplicate()
@@ -339,6 +348,7 @@ func save_progress() -> void:
 		"dirt_dug": dirt_dug,
 		"hard_mode": hard_mode,
 		"ng_plus": ng_plus,
+		"trials_done": trials_done,
 		"skin": skin,
 		"stats": stats,
 		"quick_slots": quick_slots,
@@ -547,6 +557,21 @@ static func stars_text(n: int) -> String:
 ## Achievements
 ## ---------------------------------------------------------------------------
 const FormRegistryAll: Array = ["human", "bear", "fox", "bird", "fish", "tiger", "mole", "squirrel"]
+
+func is_trial_done(id: String) -> bool:
+	return trials_done.has(id)
+
+## A platforming trial was cleared: tokens once, plus an achievement when all of them are done
+func complete_trial(id: String, reward_tokens: int) -> void:
+	if trials_done.has(id):
+		return
+	trials_done[id] = true
+	stat_add("trials")
+	add_tokens(reward_tokens)
+	unlock_achievement("trial_first")
+	if trials_done.size() >= TRIAL_COUNT:
+		unlock_achievement("trial_all")
+	save_progress()
 
 func has_achievement(id: String) -> bool:
 	return id in achievements

@@ -45,7 +45,9 @@ func attack(player: CharacterBody2D) -> void:
 
 ## Special: throws the held Stick/Stone (needs the "Throw Item" upgrade), otherwise a dodge dash
 func special_action(player: CharacterBody2D) -> void:
-	# Holding a stick/stone: throw it; otherwise a dodge dash
+	# A grapple ring in reach: hook it. Holding a stick/stone: throw it. Otherwise a dodge dash.
+	if player.has_method("try_grapple") and player.try_grapple():
+		return
 	if player.held_item != null and player.has_method("perform_human_throw"):
 		player.perform_human_throw()
 	elif player.has_method("perform_generic_dash"):

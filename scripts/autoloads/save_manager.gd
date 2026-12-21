@@ -26,6 +26,7 @@ func get_default_data() -> Dictionary:
 		"skin": "",
 		"stats": {},
 		"ng_plus": 0,
+		"trials_done": {},
 	}
 
 func has_save() -> bool:
@@ -154,6 +155,8 @@ func load_game() -> Dictionary:
 		clean["hard_mode"] = raw["hard_mode"]
 	if raw.get("skin") is String:
 		clean["skin"] = raw["skin"]
+	if raw.get("trials_done") is Dictionary:
+		clean["trials_done"] = raw["trials_done"]
 	if raw.get("ng_plus") is int or raw.get("ng_plus") is float:
 		clean["ng_plus"] = clampi(int(raw["ng_plus"]), 0, 99)
 	

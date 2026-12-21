@@ -22,6 +22,18 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/frog_enemy.tscn" id="99_frog"]
 [ext_resource type="PackedScene" path="res://scenes/objects/crab_boss.tscn" id="30_crab"]
 [ext_resource type="Script" path="res://scripts/objects/boss_arena.gd" id="31_arena"]
+[ext_resource type="Script" path="res://scripts/objects/trial_room.gd" id="tr_room"]
+[ext_resource type="Script" path="res://scripts/objects/trial_portal.gd" id="tr_portal"]
+[ext_resource type="Script" path="res://scripts/objects/spikes.gd" id="tr_spikes"]
+[ext_resource type="Script" path="res://scripts/objects/trial_chest.gd" id="tr_chest"]
+[ext_resource type="Script" path="res://scripts/objects/grapple_ring.gd" id="tr_ring"]
+[ext_resource type="Script" path="res://scripts/objects/pogo_lantern.gd" id="tr_lantern"]
+[ext_resource type="Script" path="res://scripts/objects/spring_pad.gd" id="tr_spring"]
+[ext_resource type="Script" path="res://scripts/objects/crumble_platform.gd" id="tr_crumble"]
+[ext_resource type="Script" path="res://scripts/objects/dash_crystal.gd" id="tr_crystal"]
+[ext_resource type="Script" path="res://scripts/objects/spark.gd" id="tr_spark"]
+[ext_resource type="PackedScene" path="res://scenes/objects/no_fly_zone.tscn" id="tr_nofly"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hint_sign.tscn" id="tr_sign"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_BeachL"]
 size = Vector2(350, 200)
@@ -100,6 +112,30 @@ size = Vector2(140, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_secret_uw_floor"]
 size = Vector2(220, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_floor"]
+size = Vector2(1000, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_ceil"]
+size = Vector2(1000, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_wallL"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_wallR"]
+size = Vector2(40, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_b0"]
+size = Vector2(56, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_b1"]
+size = Vector2(56, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_b2"]
+size = Vector2(56, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tr_coast_tiger_coast_tiger_b3"]
+size = Vector2(140, 110)
 
 [node name="CoastLevel" type="Node2D"]
 script = ExtResource("1_coast")
@@ -938,3 +974,252 @@ position = Vector2(1160, 332)
 
 [node name="Frog_TW4" parent="Enemies" instance=ExtResource("99_frog")]
 position = Vector2(5420, 252)
+
+[node name="TrialRoom_coast_tiger" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1000, 360)
+
+[node name="TrialRoom_coast_tiger" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1000, 360)
+
+[node name="TrialRoom_coast_tiger" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1000, 360)
+
+[node name="TrialRoom_coast_tiger" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1000, 360)
+
+[node name="Trial_coast_tiger_floor" type="StaticBody2D" parent="Terrain"]
+position = Vector2(480.0, -2890.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_floor"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_floor")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_floor"]
+offset_left = -500.0
+offset_top = -30.0
+offset_right = 500.0
+offset_bottom = 30.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_ceil" type="StaticBody2D" parent="Terrain"]
+position = Vector2(480.0, -3220.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_ceil"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_ceil")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_ceil"]
+offset_left = -500.0
+offset_top = -20.0
+offset_right = 500.0
+offset_bottom = 20.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_wallL" type="StaticBody2D" parent="Terrain"]
+position = Vector2(-20.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_wallL"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_wallL")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_wallL"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_wallR" type="StaticBody2D" parent="Terrain"]
+position = Vector2(980.0, -3050.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_wallR"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_wallR")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_wallR"]
+offset_left = -20.0
+offset_top = -190.0
+offset_right = 20.0
+offset_bottom = 190.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_b0" type="StaticBody2D" parent="Terrain"]
+position = Vector2(300.0, -2945.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_b0"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_b0")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_b0"]
+offset_left = -28.0
+offset_top = -25.0
+offset_right = 28.0
+offset_bottom = 25.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_b1" type="StaticBody2D" parent="Terrain"]
+position = Vector2(500.0, -2965.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_b1"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_b1")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_b1"]
+offset_left = -28.0
+offset_top = -45.0
+offset_right = 28.0
+offset_bottom = 45.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_b2" type="StaticBody2D" parent="Terrain"]
+position = Vector2(690.0, -2945.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_b2"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_b2")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_b2"]
+offset_left = -28.0
+offset_top = -25.0
+offset_right = 28.0
+offset_bottom = 25.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="Trial_coast_tiger_b3" type="StaticBody2D" parent="Terrain"]
+position = Vector2(890.0, -2975.0)
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Trial_coast_tiger_b3"]
+shape = SubResource("RectangleShape2D_tr_coast_tiger_coast_tiger_b3")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Trial_coast_tiger_b3"]
+offset_left = -70.0
+offset_top = -55.0
+offset_right = 70.0
+offset_bottom = 55.0
+color = Color(0.24, 0.22, 0.3, 1)
+
+[node name="TrialRoom_coast_tiger" type="Node2D" parent="."]
+script = ExtResource("tr_room")
+bounds = Rect2(-20, -3220, 1000, 360)
+
+[node name="Trial_NoFly_coast_tiger" parent="TrialRoom_coast_tiger" instance=ExtResource("tr_nofly")]
+position = Vector2(480.0, -3040.0)
+zone_size = Vector2(960, 320)
+
+[node name="Trial_Spikes_coast_tiger_0" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(170.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_1" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(250.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_2" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(410.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_3" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(570.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_4" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(650.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_5" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(730.0, -2920)
+script = ExtResource("tr_spikes")
+width = 80.0
+
+[node name="Trial_Spikes_coast_tiger_6" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(795.0, -2920)
+script = ExtResource("tr_spikes")
+width = 50.0
+
+[node name="Trial_Crumble_coast_tiger_0" type="StaticBody2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(400, -2990)
+script = ExtResource("tr_crumble")
+platform_size = Vector2(44, 10)
+
+[node name="Trial_Sign_coast_tiger" parent="TrialRoom_coast_tiger" instance=ExtResource("tr_sign")]
+position = Vector2(70, -2920)
+hint_text = "TIGER LEAPS (Tiger)\nThe Tiger can jump again in mid-air.\nJump, then jump again at the top!"
+always_visible = true
+
+[node name="Trial_Chest_coast_tiger" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(870, -2920)
+script = ExtResource("tr_chest")
+trial_id = "coast_tiger"
+tokens = 2
+title = "Trial cleared!"
+
+[node name="Trial_Portal_coast_tiger" type="Area2D" parent="."]
+position = Vector2(-240, 340)
+script = ExtResource("tr_portal")
+target_path = NodePath("../TrialRoom_coast_tiger/Trial_Arrive_coast_tiger")
+label_text = "Trial: Tiger Leaps"
+trial_id = "coast_tiger"
+
+[node name="Trial_Arrive_coast_tiger" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(30, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_coast_tiger")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Exit_coast_tiger" type="Area2D" parent="TrialRoom_coast_tiger"]
+position = Vector2(925, -2920)
+script = ExtResource("tr_portal")
+target_path = NodePath("../../Trial_Portal_coast_tiger")
+label_text = "Leave the trial"
+is_exit = true
+
+[node name="Trial_Teaser_Lantern" type="Area2D" parent="."]
+position = Vector2(-90, 250)
+script = ExtResource("tr_lantern")
+
+[node name="Trial_Teaser_Ring" type="Node2D" parent="."]
+position = Vector2(30, 205)
+script = ExtResource("tr_ring")
+
+[node name="Trial_Teaser_Crystal" type="Area2D" parent="."]
+position = Vector2(150, 230)
+script = ExtResource("tr_crystal")
+
+[node name="Trial_Teaser_Spark0" type="Area2D" parent="."]
+position = Vector2(-10, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark1" type="Area2D" parent="."]
+position = Vector2(12, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark2" type="Area2D" parent="."]
+position = Vector2(34, 150)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark3" type="Area2D" parent="."]
+position = Vector2(56, 144)
+script = ExtResource("tr_spark")
+
+[node name="Trial_Teaser_Spark4" type="Area2D" parent="."]
+position = Vector2(78, 150)
+script = ExtResource("tr_spark")

@@ -349,8 +349,18 @@ func _physics_process(delta: float) -> void:
 		air_dashes_used = 0
 		_air_dash_used = false
 		_last_wall_jump_dir = 0
-		if not in_deep_water:
+		_air_jumps_left = _max_air_jumps()
+		_last_ring = null
+		if _slamming:
+			_land_slam()
+		if not in_deep_water and _hazard_touch <= 0:
 			last_safe_ground_pos = global_position
+			_safe_hist_t -= delta
+			if _safe_hist_t <= 0.0:
+				_safe_hist_t = 0.1
+				_safe_history.append(global_position)
+				if _safe_history.size() > 12:
+					_safe_history.pop_front()
 	else:
 		coyote_timer = maxf(0.0, coyote_timer - delta)
 	
@@ -469,6 +479,7 @@ func _physics_process(delta: float) -> void:
 			_play_sfx("jump")
 		else:
 			_process_wall_slide_jump(PlayerInput.get_axis("move_left", "move_right"), delta)
+			_try_air_jump()
 		
 		# Variable jump height: release early to cut jump short
 		if PlayerInput.is_action_just_released("jump") and velocity.y < 0.0:
@@ -486,6 +497,12 @@ func _physics_process(delta: float) -> void:
 				_check_dash_over_gap()
 		_process_squirrel_glide(input_axis, delta)
 	
+	# Grapple zip (Human) and Bear slam override normal movement
+	if _grappling:
+		_process_grapple(delta)
+	elif _slamming:
+		velocity = Vector2(0.0, SLAM_SPEED)
+		_pogo_probe(true)
 	# Physics move
 	_last_fall_speed = velocity.y
 	move_and_slide()
@@ -545,7 +562,13 @@ func _physics_process(delta: float) -> void:
 	
 	# Actions
 	# Attack with a short input buffer, so mashing during recovery chains the next hit cleanly
-	if PlayerInput.is_action_just_pressed("attack"):
+	if PlayerInput.is_action_just_pressed("attack") and _wants_down_strike():
+		_attack_buffer = 0.0
+		if current_form.form_id == "bear":
+			_start_slam()
+		else:
+			perform_down_strike()
+	elif PlayerInput.is_action_just_pressed("attack"):
 		if attack_cooldown_timer <= 0.0:
 			current_form.attack(self)
 		else:
@@ -628,6 +651,8 @@ func emit_flight_status() -> void:
 	flight_status_changed.emit(is_bird, is_limited, flight_time_remaining, max_t, in_no_fly_zone)
 
 func respawn_at(pos: Vector2) -> void:
+	_slamming = false
+	_end_grapple(false)
 	if is_dashing:
 		_end_dash()
 	_cancel_dive_state()
@@ -869,6 +894,9 @@ func can_fit_form_at(form: Resource, test_pos: Vector2) -> bool:
 	return results.is_empty()
 
 func apply_form(form: Resource, is_transform: bool = false) -> void:
+	_slamming = false
+	if _grappling:
+		_end_grapple(true)
 	if current_form and current_form.has_method("on_exit"):
 		current_form.on_exit(self)
 	
@@ -1594,6 +1622,14 @@ func style_rank() -> int:
 	return r
 
 func _process_combat_timers(delta: float) -> void:
+	if _down_strike_cd > 0.0:
+		_down_strike_cd -= delta
+	if _down_strike_active > 0.0:
+		_down_strike_active -= delta
+		if is_on_floor():
+			_down_strike_active = 0.0
+		else:
+			_pogo_probe(false)
 	if _combo_step_timer > 0.0:
 		_combo_step_timer -= delta
 		if _combo_step_timer <= 0.0:
@@ -1763,6 +1799,272 @@ func perform_generic_dash() -> void:
 	_sprite_squash = Vector2(1.25, 0.8)
 	_play_sfx("fox_dash")
 	_spawn_dust_puff(3)
+
+# ---------------------------------------------------------------- Platforming v3: air jumps, pogo, slam, grapple, hazards
+
+const POGO_VELOCITY := 420.0
+const SLAM_SPEED := 760.0
+const GRAPPLE_RANGE := 150.0
+const GRAPPLE_SPEED := 560.0
+
+var _air_jumps_left: int = 0
+var _slamming: bool = false
+var _grappling: bool = false
+var _grapple_target: Node2D = null
+var _grapple_t: float = 0.0
+var _rope: Line2D = null
+## the ring you just swung from is skipped until you land or reach another one
+var _last_ring: Node2D = null
+var _hazard_touch: int = 0
+## safe ground positions from the last ~1.2 s (for hazard respawns)
+var _safe_history: Array = []
+var _safe_hist_t: float = 0.0
+var _down_strike_cd: float = 0.0
+## the down strike stays active for a few frames (so fast falls don't skip past targets)
+var _down_strike_active: float = 0.0
+
+## Extra jumps in the air: only the Tiger uses it (one per airtime, also if you turn into the
+## Tiger mid-air). The Squirrel's double jump comes from its upgrade, see glide.
+func _max_air_jumps() -> int:
+	return 1
+
+func _try_air_jump() -> void:
+	if jump_buffer_timer <= 0.0 or coyote_timer > 0.0 or is_on_floor() or _air_jumps_left <= 0:
+		return
+	if current_form == null or current_form.form_id != "tiger":
+		return
+	_air_jumps_left -= 1
+	jump_buffer_timer = 0.0
+	velocity.y = current_form.jump_velocity * 0.92
+	_sprite_squash = Vector2(0.75, 1.3)
+	_play_sfx("jump")
+	if get_parent():
+		ShockRing.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), Color(1.0, 0.75, 0.3), 16.0, 0.22, 2.0)
+		ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), 6, Color(1.0, 0.8, 0.4), Color(1, 1, 0.8), 30.0, 90.0, 0.3, 2, 120.0, Vector2.DOWN, 60.0)
+
+## Dash crystals, springs, pogo bounces and grapple launches all give back the air moves
+func refill_air_actions() -> void:
+	_air_dash_used = false
+	air_dashes_used = 0
+	dash_cooldown_timer = 0.0
+	_air_jumps_left = _max_air_jumps()
+	if current_form and current_form.form_id == "squirrel" and _has_upg("squirrel_double_jump"):
+		_squirrel_air_jumps = 1
+
+## Launch the hero (springs, pogo): sets the speed and refreshes air moves
+func launch(v: Vector2) -> void:
+	velocity = v
+	coyote_timer = 0.0
+	_slamming = false
+	_end_grapple(false)
+	refill_air_actions()
+	_sprite_squash = Vector2(0.75, 1.35)
+
+func _wants_down_strike() -> bool:
+	if is_on_floor() or current_form == null or is_climbing or in_deep_water or _grappling:
+		return false
+	if current_form.form_id in ["bird", "fish", "mole"]:
+		return false
+	return PlayerInput.is_action_pressed("move_down")
+
+## Hollow-Knight style downward strike: hits what's below you and bounces you up
+## off enemies, pogo lanterns and spikes.
+func perform_down_strike() -> void:
+	if _down_strike_cd > 0.0:
+		return
+	_down_strike_cd = 0.28
+	_play_sfx("human_punch")
+	_anim_attack_timer = 0.18
+	_anim_attack_name = "attack"
+	# visual slash below the feet
+	if attack_visual:
+		attack_visual.size = Vector2(current_form.collider_size.x + 14.0, 18.0)
+		attack_visual.position = Vector2(-attack_visual.size.x * 0.5, current_form.collider_size.y * 0.5)
+		attack_visual.color = Color(1.0, 0.95, 0.6, 0.85)
+		attack_visual.visible = true
+		var tw = create_tween()
+		tw.tween_interval(0.1)
+		tw.tween_callback(func(): attack_visual.visible = false)
+	_down_strike_active = 0.14
+	if _pogo_probe(false):
+		_down_strike_active = 0.0
+
+## Check right below the feet: damage enemies, bounce off pogo targets.
+## For the Bear slam (slam = true) it keeps checking every frame while falling.
+func _pogo_probe(slam: bool) -> bool:
+	if current_form == null:
+		return false
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(current_form.collider_size.x + 14.0, 30.0 if not slam else 16.0)
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape
+	q.transform = Transform2D(0.0, global_position + Vector2(0.0, current_form.collider_size.y * 0.5 + shape.size.y * 0.5 - 8.0))
+	q.collision_mask = 0xFFFF
+	q.collide_with_areas = true
+	q.collide_with_bodies = true
+	q.exclude = [get_rid()]
+	var bounced := false
+	for hit in get_world_2d().direct_space_state.intersect_shape(q, 16):
+		var c = hit["collider"]
+		if c == null or c == self:
+			continue
+		if c.has_method("take_damage") and (c.is_in_group("enemies") or c.is_in_group("boss")):
+			var dmg: int = (3 if current_form.form_id == "bear" else 1) + (1 if current_form.form_id == "tiger" else 0)
+			c.take_damage(dmg, "Down Strike")
+			_register_style_hit(false, false)
+			bounced = true
+		elif c.is_in_group("pogo"):
+			if c.has_method("on_pogo"):
+				c.on_pogo(self)
+			bounced = true
+	if bounced:
+		_down_strike_active = 0.0
+		_slamming = false
+		launch(Vector2(velocity.x, -POGO_VELOCITY * (1.1 if slam else 1.0)))
+		trigger_hitstop(hitstop_duration * 0.7)
+		_play_sfx("attack_hit")
+		if get_parent():
+			ShockRing.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5 + 6.0), Color(1.0, 0.95, 0.6), 18.0, 0.2, 2.0)
+		GameState.stat_add("pogos")
+	return bounced
+
+## Bear: down + attack in the air = SLAM straight down; landing sends a shockwave that hurts
+## enemies around and breaks cracked walls / floors right below.
+func _start_slam() -> void:
+	if _slamming:
+		return
+	_slamming = true
+	velocity = Vector2(0.0, SLAM_SPEED)
+	_play_sfx("bear_push")
+	_sprite_squash = Vector2(0.8, 1.25)
+
+func _land_slam() -> void:
+	_slamming = false
+	trigger_screen_shake(screen_shake_intensity * 1.1, screen_shake_duration)
+	trigger_hitstop(hitstop_duration)
+	_play_sfx("bear_smash")
+	var feet := global_position + Vector2(0, current_form.collider_size.y * 0.5)
+	if get_parent():
+		ShockRing.spawn(get_parent(), feet, Color(0.95, 0.8, 0.55), 46.0, 0.35, 3.0)
+		ParticleBurstClass.spawn_at(get_parent(), feet, 14, Color(0.7, 0.6, 0.5), Color(0.95, 0.9, 0.8), 60.0, 170.0, 0.4, 3, 300.0, Vector2.UP, 80.0)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(96.0, 40.0)
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape
+	q.transform = Transform2D(0.0, feet + Vector2(0, -8.0))
+	q.collision_mask = 0xFFFF
+	q.collide_with_bodies = true
+	q.exclude = [get_rid()]
+	for hit in get_world_2d().direct_space_state.intersect_shape(q, 16):
+		var c = hit["collider"]
+		if c == null or c == self:
+			continue
+		if c.has_method("take_damage") and (c.is_in_group("enemies") or c.is_in_group("boss")):
+			c.take_damage(4 if _has_upg("bear_heavy_smash") else 3, "Bear Slam")
+			if c.has_method("apply_knockback") and not c.is_in_group("boss"):
+				c.apply_knockback(Vector2(signf(c.global_position.x - global_position.x + 0.01) * 260.0, -220.0))
+			_register_style_hit(true, false)
+		elif c.has_method("try_break") and c.global_position.y > global_position.y:
+			if c.try_break(true):
+				situation_changed.emit("broke_wall")
+	GameState.stat_add("slams")
+
+## Human: grapple hook to the nearest ring in reach (RMB). Returns true if it fired.
+func try_grapple() -> bool:
+	if current_form == null or current_form.form_id != "human" or _grappling:
+		return false
+	var best: Node2D = null
+	var best_d := GRAPPLE_RANGE
+	for r in get_tree().get_nodes_in_group("grapple_rings"):
+		if not is_instance_valid(r) or r == _last_ring:
+			continue
+		var d: Vector2 = r.global_position - global_position
+		if d.length() > best_d or d.y > 40.0:
+			continue
+		# prefer rings ahead of you or above you
+		if d.x * facing_direction < -30.0 and absf(d.x) > absf(d.y):
+			continue
+		var ray := PhysicsRayQueryParameters2D.create(global_position, r.global_position)
+		ray.collision_mask = 2
+		ray.exclude = [get_rid()]
+		if not get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
+			continue
+		best = r
+		best_d = d.length()
+	if best == null:
+		return false
+	_grappling = true
+	_grapple_target = best
+	_last_ring = best
+	_grapple_t = 0.7
+	_slamming = false
+	if is_dashing:
+		_end_dash(true)
+	if _rope == null:
+		_rope = Line2D.new()
+		_rope.width = 1.5
+		_rope.default_color = Color(0.85, 0.8, 0.65)
+		_rope.top_level = true
+		_rope.z_index = 4
+		add_child(_rope)
+	_rope.visible = true
+	_play_sfx("human_throw")
+	if best.has_method("on_grapple"):
+		best.on_grapple()
+	return true
+
+func _process_grapple(delta: float) -> void:
+	_grapple_t -= delta
+	if _grapple_target == null or not is_instance_valid(_grapple_target) or _grapple_t <= 0.0:
+		_end_grapple(true)
+		return
+	var to: Vector2 = _grapple_target.global_position - global_position
+	if _rope:
+		_rope.points = PackedVector2Array([global_position, _grapple_target.global_position])
+	if to.length() < 14.0 or (is_on_wall() or is_on_ceiling()) and _grapple_t < 0.6:
+		_end_grapple(true)
+		return
+	velocity = to.normalized() * GRAPPLE_SPEED
+	facing_direction = signf(to.x) if absf(to.x) > 2.0 else facing_direction
+	update_facing_visuals()
+
+func _end_grapple(fling: bool) -> void:
+	if not _grappling:
+		return
+	_grappling = false
+	if _rope:
+		_rope.visible = false
+	if fling:
+		# fling past the ring, Silksong style
+		var dir := velocity.normalized() if velocity.length() > 1.0 else Vector2(facing_direction, -1.0).normalized()
+		velocity = Vector2(dir.x * 300.0, minf(dir.y * 300.0, 0.0) - 260.0)
+		refill_air_actions()
+		_sprite_squash = Vector2(0.8, 1.25)
+	_grapple_target = null
+
+## Spikes and other hazards: lose some health and go back to the last safe ground
+func hazard_hit(amount: int = 1) -> void:
+	if invuln_timer > 0.0 or is_transform_intro:
+		return
+	_slamming = false
+	_end_grapple(false)
+	_break_style()
+	trigger_screen_shake(screen_shake_intensity * 0.6, screen_shake_duration)
+	take_player_damage(amount, "Spikes")
+	if current_hp > 0:
+		velocity = Vector2.ZERO
+		# go back to where you stood a moment ago, well away from the spikes
+		var back: Vector2 = last_safe_ground_pos
+		for i in range(_safe_history.size() - 1, -1, -1):
+			var pos: Vector2 = _safe_history[i]
+			if pos.distance_to(global_position) > 56.0:
+				back = pos
+				break
+		global_position = back
+		_safe_history.clear()
+		invuln_timer = 0.8
+		_wall_jump_lock = 0.35   # brief freeze of the controls
+		_show_feedback(tr("Ouch! Back to safe ground"), Color(1.0, 0.5, 0.4))
 
 ## Pick up, Drop, and Interactable handling
 func handle_interact() -> void:

@@ -589,7 +589,7 @@ func show_controls_tutorial() -> void:
 	var l := Label.new()
 	var B := func(a: String) -> String: return Settings.binding_text(a, 0)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	l.text = tr("%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dash"), B.call("interact"), B.call("form_next"), B.call("form_wheel")]
+	l.text = tr("%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dash"), B.call("interact"), B.call("form_next"), B.call("form_wheel")]
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
