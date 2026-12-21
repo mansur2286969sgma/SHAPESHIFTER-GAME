@@ -2,15 +2,16 @@ class_name FormWheel
 extends Control
 
 ## Radial wheel for picking any unlocked form.
-## Hold Q: the hero freezes in place (movement keys steer the wheel instead),
-## time slows down for everything else. Pick with WASD / arrows / stick / mouse,
-## release Q to transform. A quick tap of Q swaps back to the previous form.
+## Hold Q: time slows down a little and the wheel opens; the hero keeps moving.
+## Pick by pointing the mouse at an animal (or anywhere in its direction), by scrolling
+## the mouse wheel, or with the gamepad stick (which holds the hero still while choosing).
+## Release Q to transform. A quick tap of Q swaps back to the previous form.
 ## Number keys 1-4 still transform instantly (and close the wheel).
 
 const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
-@export var slow_mo_scale: float = 0.3
+@export var slow_mo_scale: float = 0.55
 @export var wheel_radius: float = 64.0
 @export var deadzone_radius: float = 12.0
 @export var tap_time: float = 0.2
@@ -25,6 +26,7 @@ var _open_time: float = 0.0
 var _suppress_until_release: bool = false
 var _mouse_at_open: Vector2 = Vector2.ZERO
 var _mouse_active: bool = false
+var _last_mouse: Vector2 = Vector2.ZERO
 
 @onready var items_container: Control = $Center/Items
 @onready var center_label: Label = $Center/CenterLabel
@@ -189,8 +191,9 @@ func _open_wheel() -> void:
 	selected_index = -1
 	_open_time = 0.0
 	_mouse_at_open = get_viewport().get_mouse_position()
+	_last_mouse = _mouse_at_open
 	_mouse_active = false
-	PlayerInput.locked = true
+	PlayerInput.locked = false
 	Engine.time_scale = slow_mo_scale
 	_rebuild_wheel()
 	# Snappy pop-in (runs in real time)
@@ -223,24 +226,64 @@ func _close_wheel(apply_selection: bool) -> void:
 			player_ref.swap_to_previous_form()
 	selected_index = -1
 
+## Mouse wheel inside the open wheel steps the selection around the ring.
+func _input(event: InputEvent) -> void:
+	if not is_open or unlocked_forms.is_empty():
+		return
+	var step := 0
+	if event.is_action_pressed("form_next"):
+		step = 1
+	elif event.is_action_pressed("form_prev"):
+		step = -1
+	if step != 0:
+		if selected_index < 0:
+			selected_index = _current_index()
+		selected_index = (selected_index + step + unlocked_forms.size()) % unlocked_forms.size()
+		_mouse_active = false
+		_last_mouse = get_viewport().get_mouse_position()
+		get_viewport().set_input_as_handled()
+		_update_visuals()
+
+func _current_index() -> int:
+	if player_ref:
+		for i in unlocked_forms.size():
+			if unlocked_forms[i] == player_ref.current_form:
+				return i
+	return 0
+
 func _update_selection() -> void:
 	if unlocked_forms.is_empty():
 		return
 
 	var dir := Vector2.ZERO
-	var stick := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	# Gamepad stick only (WASD keeps moving the hero)
+	var stick := Vector2.ZERO
+	if not Input.get_connected_joypads().is_empty():
+		stick = Vector2(Input.get_joy_axis(0, JOY_AXIS_LEFT_X), Input.get_joy_axis(0, JOY_AXIS_LEFT_Y))
 	if stick.length() > 0.35:
 		dir = stick.normalized()
 		_mouse_active = false
+		PlayerInput.locked = true
 	else:
 		var mouse_pos := get_viewport().get_mouse_position()
-		if not _mouse_active and mouse_pos.distance_to(_mouse_at_open) > 4.0:
+		if mouse_pos.distance_to(_last_mouse) > 3.0:
 			_mouse_active = true
+			_last_mouse = mouse_pos
 		if _mouse_active:
-			var center_pos := get_viewport_rect().size / 2.0
-			var mouse_offset := mouse_pos - center_pos
-			if mouse_offset.length() >= deadzone_radius:
-				dir = mouse_offset.normalized()
+			# Pointing right at an animal's card picks it
+			var hovered := -1
+			for i in range(item_nodes.size()):
+				var panel: Control = item_nodes[i]["panel"]
+				if panel.get_global_rect().grow(4.0).has_point(mouse_pos):
+					hovered = i
+			if hovered >= 0:
+				selected_index = hovered
+			else:
+				# ...or anywhere in its direction from the wheel centre
+				var center_pos := get_viewport_rect().size / 2.0
+				var mouse_offset := mouse_pos - center_pos
+				if mouse_offset.length() >= deadzone_radius:
+					dir = mouse_offset.normalized()
 
 	# Selection is sticky: tapping a direction and releasing it keeps the choice.
 	if dir != Vector2.ZERO:
@@ -272,4 +315,4 @@ func _update_visuals() -> void:
 			var f = unlocked_forms[selected_index]
 			center_label.text = "%s\n%s\n%s" % [tr(f.display_name), tr("HP %d · STR %d") % [f.max_hp, f.power], tr("Cost: %d") % int(f.stamina_cost)]
 		else:
-			center_label.text = tr("Pick a form\nTap Q: last form")
+			center_label.text = tr("Point or scroll\nrelease Q")

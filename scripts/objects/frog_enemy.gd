@@ -53,9 +53,21 @@ func _ready() -> void:
 		if color_rect:
 			color_rect.visible = false
 
+## Knockback from the hero's combo hits (decays quickly)
+var _kb: Vector2 = Vector2.ZERO
+
+func apply_knockback(v: Vector2) -> void:
+	if is_dead:
+		return
+	_kb = v
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if _kb != Vector2.ZERO:
+		velocity = _kb
+		_kb = Vector2.ZERO
+		_wait = maxf(_wait, 0.5)
 	var p: Node2D = null
 	var players = get_tree().get_nodes_in_group("player")
 	if not players.is_empty() and is_instance_valid(players[0]):

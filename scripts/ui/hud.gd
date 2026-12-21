@@ -155,6 +155,11 @@ func setup_player(player: CharacterBody2D) -> void:
 		player.flight_status_changed.connect(update_flight_status)
 	if player.has_signal("spark_collected"):
 		player.spark_collected.connect(_on_spark_streak)
+	if get_node_or_null("StyleMeter") == null:
+		var sm := StyleMeter.new()
+		sm.name = "StyleMeter"
+		add_child(sm)
+		sm.bind_player(player)
 	
 	# Initial updates
 	if "current_hp" in player and "max_hp" in player:
@@ -582,7 +587,9 @@ func show_controls_tutorial() -> void:
 	sb.content_margin_bottom = 5
 	panel.add_theme_stylebox_override("panel", sb)
 	var l := Label.new()
-	l.text = "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-4  quick forms     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
+	var B := func(a: String) -> String: return Settings.binding_text(a, 0)
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = tr("%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dash"), B.call("interact"), B.call("form_next"), B.call("form_wheel")]
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

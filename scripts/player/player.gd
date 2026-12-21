@@ -25,6 +25,10 @@ signal attacked(attack_name: String, damage: int)
 signal situation_changed(source: String)
 signal spark_collected(streak: int)
 signal stomped(enemy: Node)
+## Combat style meter: rank 0..4 (D C B A S), hits in the chain, animals used, 0..1 time left
+signal style_changed(rank: int, hits: int, forms: int, time_frac: float)
+## A free, instant animal switch right after a hit (from -> to)
+signal switch_cancelled(from_id: String, to_id: String)
 
 @export_group("Physics Tuning")
 @export var gravity: float = 1200.0
@@ -37,7 +41,7 @@ signal stomped(enemy: Node)
 @export var stamina_regen_rate: float = 15.0
 @export var free_switching: bool = false
 @export var chain_window_duration: float = 2.0
-@export var transform_cooldown: float = 0.2
+@export var transform_cooldown: float = 0.12
 
 @export_group("Transformation Animation")
 @export var first_transform_duration: float = 1.2
@@ -256,6 +260,7 @@ func _physics_process(delta: float) -> void:
 		transform_cooldown_timer -= delta
 	if attack_cooldown_timer > 0.0:
 		attack_cooldown_timer -= delta
+	_process_combat_timers(delta)
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer -= delta
 	if dive_cooldown_timer > 0.0:
@@ -342,6 +347,8 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		coyote_timer = coyote_time_duration
 		air_dashes_used = 0
+		_air_dash_used = false
+		_last_wall_jump_dir = 0
 		if not in_deep_water:
 			last_safe_ground_pos = global_position
 	else:
@@ -362,10 +369,12 @@ func _physics_process(delta: float) -> void:
 					_hud.form_wheel.cancel_wheel()
 			request_transformation(_slot)
 			break
-	if Input.is_action_just_pressed("form_next"):
-		cycle_quick_slot(1)
-	elif Input.is_action_just_pressed("form_prev"):
-		cycle_quick_slot(-1)
+	# Mouse wheel: next / previous quick form (inside the open form wheel it moves the selection instead)
+	if not Input.is_action_pressed("form_wheel"):
+		if Input.is_action_just_pressed("form_next"):
+			cycle_quick_slot(1)
+		elif Input.is_action_just_pressed("form_prev"):
+			cycle_quick_slot(-1)
 	
 	# Deep water rules for non-Fish forms
 	if in_deep_water and current_form.form_id != "fish":
@@ -414,9 +423,10 @@ func _physics_process(delta: float) -> void:
 		_process_turbo_swim(delta)
 	elif is_dashing:
 		dash_timer -= delta
-		velocity.x = facing_direction * _form_val("dash_speed", 680.0)
+		velocity.x = facing_direction * (_generic_dash_speed if _generic_dash else _form_val("dash_speed", 680.0))
 		velocity.y = 0.0
-		_check_dash_over_gap()
+		if not _generic_dash:
+			_check_dash_over_gap()
 		if dash_timer <= 0.0:
 			_end_dash()
 	elif current_form.handle_movement(self, delta):
@@ -428,12 +438,28 @@ func _physics_process(delta: float) -> void:
 			jump_buffer_timer = 0.0
 		
 		var input_axis := PlayerInput.get_axis("move_left", "move_right")
+		if _wall_jump_lock > 0.0:
+			# just kicked off a wall: no steering back into it for a moment
+			_wall_jump_lock -= delta
+			input_axis = 0.0
+		var max_speed: float = current_form.move_speed
+		var grounded := is_on_floor()
 		if input_axis != 0.0:
 			facing_direction = signf(input_axis)
 			update_facing_visuals()
-			velocity.x = move_toward(velocity.x, input_axis * current_form.move_speed, current_form.acceleration * delta)
-		else:
-			velocity.x = move_toward(velocity.x, 0.0, current_form.friction * delta)
+			var accel: float = current_form.acceleration * ACCEL_MULT
+			if velocity.x != 0.0 and signf(velocity.x) != input_axis:
+				accel *= TURN_MULT   # snappy turnaround
+			if not grounded and absf(velocity.x) > max_speed and signf(velocity.x) == input_axis:
+				# carried momentum (dash / transform / wall jump) fades slowly in the air
+				velocity.x = move_toward(velocity.x, input_axis * max_speed, AIR_MOMENTUM_DECAY * delta)
+			else:
+				velocity.x = move_toward(velocity.x, input_axis * max_speed, accel * delta)
+		elif _wall_jump_lock <= 0.0:
+			var fric: float = current_form.friction * FRICTION_MULT
+			if not grounded:
+				fric *= 0.35
+			velocity.x = move_toward(velocity.x, 0.0, fric * delta)
 		
 		# Jump execution
 		if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
@@ -441,6 +467,8 @@ func _physics_process(delta: float) -> void:
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
 			_play_sfx("jump")
+		else:
+			_process_wall_slide_jump(PlayerInput.get_axis("move_left", "move_right"), delta)
 		
 		# Variable jump height: release early to cut jump short
 		if PlayerInput.is_action_just_released("jump") and velocity.y < 0.0:
@@ -452,6 +480,8 @@ func _physics_process(delta: float) -> void:
 			if velocity.y > 0.0:
 				effective_gravity *= fall_gravity_multiplier
 			velocity.y += effective_gravity * delta
+			if is_wall_sliding:
+				velocity.y = minf(velocity.y, WALL_SLIDE_SPEED)
 			if dash_tracking_gap:
 				_check_dash_over_gap()
 		_process_squirrel_glide(input_axis, delta)
@@ -514,7 +544,14 @@ func _physics_process(delta: float) -> void:
 			_reveal_nearby_secrets()
 	
 	# Actions
+	# Attack with a short input buffer, so mashing during recovery chains the next hit cleanly
 	if PlayerInput.is_action_just_pressed("attack"):
+		if attack_cooldown_timer <= 0.0:
+			current_form.attack(self)
+		else:
+			_attack_buffer = 0.22
+	elif _attack_buffer > 0.0 and attack_cooldown_timer <= 0.0:
+		_attack_buffer = 0.0
 		current_form.attack(self)
 	
 	if PlayerInput.is_action_just_pressed("dash"):
@@ -682,6 +719,7 @@ func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy", en
 		is_climbing = false
 		climb_detach_timer = 0.2
 	velocity = Vector2(dir * hurt_knockback.x, hurt_knockback.y)
+	_break_style()
 	_show_feedback(tr("-%d HP") % amount, Color(1.0, 0.35, 0.3))
 	trigger_screen_shake(screen_shake_intensity * 0.6, screen_shake_duration)
 	take_player_damage(amount, source)
@@ -748,11 +786,13 @@ func request_transformation_by_id(form_id: String) -> bool:
 	if target_form == current_form:
 		return false # Already in this form
 	
-	if transform_cooldown_timer > 0.0:
+	# Switch-cancel: right after landing a hit the next animal switch is instant and free
+	var cancel_switch: bool = _cancel_window > 0.0 and current_form != null
+	if transform_cooldown_timer > 0.0 and not cancel_switch:
 		return false
 	
 	# 1. Stamina Check
-	var cost = 0.0 if free_switching else target_form.stamina_cost
+	var cost = 0.0 if (free_switching or cancel_switch) else target_form.stamina_cost
 	if current_stamina < cost:
 		_show_feedback("NOT ENOUGH STAMINA!", Color(1.0, 0.3, 0.3))
 		transformation_refused.emit(tr("NOT ENOUGH STAMINA (%d needed)") % int(cost))
@@ -800,6 +840,9 @@ func request_transformation_by_id(form_id: String) -> bool:
 		held_item = null
 		update_held_item_visual()
 	
+	if cancel_switch:
+		_on_switch_cancel(previous_form_id, target_form.form_id)
+	
 	# Start Chain Window for Stamina Refund
 	if cost > 0.0:
 		chain_window_active = true
@@ -829,9 +872,9 @@ func apply_form(form: Resource, is_transform: bool = false) -> void:
 	if current_form and current_form.has_method("on_exit"):
 		current_form.on_exit(self)
 	
-	# Cancel active dash if transforming out of Fox
-	if is_dashing and form.form_id != "fox":
-		_end_dash()
+	# Transforming out of a dash keeps all the speed (dash-cancel momentum)
+	if is_dashing and (form.form_id != "fox" or _generic_dash):
+		_end_dash(true)
 		dash_tracking_gap = false
 		dash_crossed_gap = false
 	
@@ -1357,13 +1400,15 @@ func perform_fox_dash() -> void:
 	if body_visual:
 		body_visual.color = Color(1.0, 0.8, 0.35)
 
-func _end_dash() -> void:
+func _end_dash(keep_momentum: bool = false) -> void:
 	is_dashing = false
 	if dash_hitbox:
 		dash_hitbox.set_deferred("monitoring", false)
 	if body_visual and current_form:
 		body_visual.color = current_form.form_color
-	velocity.x *= 0.6
+	if not keep_momentum:
+		velocity.x *= 0.7 if _generic_dash else 0.6
+	_generic_dash = false
 
 func _check_dash_over_gap() -> void:
 	if dash_crossed_gap:
@@ -1404,6 +1449,34 @@ func _on_dash_body_entered(body: Node2D) -> void:
 		situation_changed.emit("damaged_enemy")
 
 func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: String, col: Color) -> void:
+	# --- Combo string: hit 1, hit 2, FINISHER (bigger, longer reach, knocks enemies away)
+	var step: int = combo_step if _combo_step_timer > 0.0 else 0
+	var mult: float = COMBO_STEP_MULT[step]
+	var finisher: bool = step == 2
+	var switch_hit: bool = _switch_strike > 0.0
+	if switch_hit:
+		mult *= 1.5
+		_switch_strike = 0.0
+		col = Color(0.5, 1.0, 1.0, 0.9)
+		_show_feedback(tr("SWITCH STRIKE!"), Color(0.45, 1.0, 1.0))
+		if get_parent():
+			ShockRing.spawn(get_parent(), global_position + Vector2(facing_direction * 14.0, 0), Color(0.5, 1.0, 1.0), 22.0, 0.2, 2.0)
+	mult *= STYLE_DAMAGE_MULT[style_rank()]
+	damage = maxi(1, roundi(float(damage) * mult))
+	if finisher:
+		reach *= 1.3
+		height *= 1.15
+		col = col.lightened(0.35)
+		attack_cooldown_timer *= 1.35
+	combo_step = (step + 1) % 3
+	_combo_step_timer = COMBO_CONTINUE_TIME
+	# Step into the swing (not while climbing, flying, swimming or on a wall)
+	if is_on_floor() and not is_climbing and not in_deep_water:
+		var lunge: float = (150.0 if finisher else 95.0) * (0.7 if current_form.form_id == "bear" else 1.0)
+		if signf(velocity.x) != facing_direction or absf(velocity.x) < lunge:
+			velocity.x = facing_direction * lunge
+	attack_area.set_meta("finisher", finisher)
+	attack_area.set_meta("switch_hit", switch_hit)
 	var shape = attack_collision.shape as RectangleShape2D
 	if shape:
 		shape.size = Vector2(reach, height)
@@ -1466,15 +1539,230 @@ func _on_attack_body_entered(body: Node2D) -> void:
 		return
 	
 	if body.has_method("take_damage"):
+		var finisher: bool = attack_area.get_meta("finisher", false)
+		var switch_hit: bool = attack_area.get_meta("switch_hit", false)
 		body.take_damage(damage, hit_name)
 		Settings.rumble(0.15, 0.25, 0.08)
 		_play_sfx("attack_hit")
-		if is_heavy_hit:
-			trigger_hitstop(hitstop_duration)
-			trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
+		if body.has_method("apply_knockback") and not body.is_in_group("boss"):
+			var kb := Vector2(facing_direction * (300.0 if finisher else 120.0), -200.0 if finisher else -40.0)
+			body.apply_knockback(kb)
+		if is_heavy_hit or finisher or switch_hit:
+			trigger_hitstop(hitstop_duration * (1.4 if finisher else 1.0))
+			trigger_screen_shake(screen_shake_intensity * (1.0 if is_heavy_hit else 0.7), screen_shake_duration)
 		else:
+			trigger_hitstop(hitstop_duration * 0.5)
 			trigger_screen_shake(screen_shake_intensity * 0.45, screen_shake_duration * 0.65)
+		if finisher and get_parent():
+			ShockRing.spawn(get_parent(), body.global_position, current_form.form_color.lightened(0.4), 20.0, 0.2, 2.0)
+		_register_style_hit(finisher, switch_hit)
 		situation_changed.emit("damaged_enemy")
+
+# ---------------------------------------------------------------- Combat v2: strings, switch-cancel, style
+
+## Damage multiplier of hit 1 / hit 2 / finisher in a string
+const COMBO_STEP_MULT := [1.0, 1.2, 2.0]
+## Time after a swing to continue the string
+const COMBO_CONTINUE_TIME := 0.6
+## After a confirmed hit: window for a free, instant animal switch
+const CANCEL_WINDOW := 0.55
+## After a switch-cancel: time to land the boosted SWITCH STRIKE
+const SWITCH_STRIKE_TIME := 1.0
+## Style rank thresholds (points) and damage bonus per rank: D C B A S
+const STYLE_THRESHOLDS := [0, 6, 13, 21, 30]
+const STYLE_DAMAGE_MULT := [1.0, 1.1, 1.2, 1.35, 1.5]
+const STYLE_TIME := 2.6
+const STYLE_TOKENS_PER_LEVEL := 3
+
+var combo_step: int = 0
+var _combo_step_timer: float = 0.0
+var _attack_buffer: float = 0.0
+var _cancel_window: float = 0.0
+var _switch_strike: float = 0.0
+var style_points: int = 0
+var style_hits: int = 0
+var style_forms: Dictionary = {}
+var best_style_hits: int = 0
+var _style_timer: float = 0.0
+var _style_tokens_given: int = 0
+
+func style_rank() -> int:
+	var r := 0
+	for i in STYLE_THRESHOLDS.size():
+		if style_points >= STYLE_THRESHOLDS[i]:
+			r = i
+	return r
+
+func _process_combat_timers(delta: float) -> void:
+	if _combo_step_timer > 0.0:
+		_combo_step_timer -= delta
+		if _combo_step_timer <= 0.0:
+			combo_step = 0
+	if _attack_buffer > 0.0:
+		_attack_buffer -= delta
+	if _cancel_window > 0.0:
+		_cancel_window -= delta
+	if _switch_strike > 0.0:
+		_switch_strike -= delta
+	if _style_timer > 0.0:
+		_style_timer -= delta
+		if _style_timer <= 0.0:
+			_end_style()
+		else:
+			style_changed.emit(style_rank(), style_hits, style_forms.size(), _style_timer / STYLE_TIME)
+
+func _register_style_hit(finisher: bool, switch_hit: bool) -> void:
+	var before := style_rank()
+	style_hits += 1
+	style_points += 1 + (1 if finisher else 0) + (3 if switch_hit else 0)
+	if current_form and not style_forms.has(current_form.form_id):
+		style_forms[current_form.form_id] = true
+		if style_forms.size() > 1:
+			style_points += 2
+	_style_timer = STYLE_TIME
+	_cancel_window = CANCEL_WINDOW
+	best_style_hits = maxi(best_style_hits, style_hits)
+	var after := style_rank()
+	style_changed.emit(after, style_hits, style_forms.size(), 1.0)
+	if after > before and after >= 2:
+		_play_sfx("refund")
+
+## Called by request_transformation_by_id for a free switch right after a hit
+func _on_switch_cancel(from_id: String, to_id: String) -> void:
+	_cancel_window = 0.0
+	_switch_strike = SWITCH_STRIKE_TIME
+	attack_cooldown_timer = 0.0
+	_combo_step_timer = maxf(_combo_step_timer, 0.8)
+	_style_timer = maxf(_style_timer, STYLE_TIME * 0.8)
+	style_points += 1
+	style_changed.emit(style_rank(), style_hits, style_forms.size(), _style_timer / STYLE_TIME)
+	_show_feedback(tr("SWITCH!"), Color(0.5, 1.0, 1.0))
+	switch_cancelled.emit(from_id, to_id)
+	GameState.stat_add("switch_cancels")
+
+## The chain ran out: pay out for good style
+func _end_style() -> void:
+	var rank := style_rank()
+	if rank >= 3:
+		current_stamina = minf(max_stamina, current_stamina + 30.0)
+		stamina_changed.emit(current_stamina, max_stamina)
+	if rank >= 4:
+		GameState.unlock_achievement("wild_style")
+		if _style_tokens_given < STYLE_TOKENS_PER_LEVEL:
+			_style_tokens_given += 1
+			GameState.add_tokens(1)
+			_show_feedback(tr("WILD STYLE! +1 token"), Color(1.0, 0.85, 0.3))
+	if style_hits > 0:
+		GameState.stats["best_combo"] = maxi(int(GameState.stats.get("best_combo", 0)), style_hits)
+	_reset_style()
+
+func _break_style() -> void:
+	if style_hits > 0 and style_rank() >= 1:
+		_show_feedback(tr("STYLE BROKEN"), Color(1.0, 0.5, 0.4))
+	_reset_style()
+
+func _reset_style() -> void:
+	style_points = 0
+	style_hits = 0
+	style_forms.clear()
+	_style_timer = 0.0
+	_cancel_window = 0.0
+	style_changed.emit(0, 0, 0, 0.0)
+
+# ---------------------------------------------------------------- Movement v2: snappier run, wall jumps, dodge dash
+
+const ACCEL_MULT := 1.6
+const FRICTION_MULT := 1.7
+const TURN_MULT := 2.0
+const AIR_MOMENTUM_DECAY := 260.0
+const WALL_SLIDE_SPEED := 85.0
+const WALL_JUMP_LOCK := 0.16
+
+var _wall_jump_lock: float = 0.0
+var _wall_coyote: float = 0.0
+var _wall_dir: int = 0
+var _last_wall_jump_dir: int = 0
+var is_wall_sliding: bool = false
+var _wall_dust_t: float = 0.0
+var _generic_dash: bool = false
+var _generic_dash_speed: float = 400.0
+var _air_dash_used: bool = false
+
+## -1 = wall on the left, 1 = wall on the right, 0 = none (checks 2 px to each side)
+func _touching_wall_dir() -> int:
+	for d in [-1, 1]:
+		if test_move(global_transform, Vector2(d * 2.0, 0.0)):
+			return d
+	return 0
+
+func _can_wall_jump_form() -> bool:
+	if current_form == null or in_deep_water or is_digging or is_climbing:
+		return false
+	return not (current_form.form_id in ["bird", "fish"])
+
+## Wall slide (hold toward a wall while falling) and wall jump (jump next to a wall).
+## You can't kick off the same side twice in a row, so single walls can't be climbed;
+## two walls close together (a chimney) can.
+func _process_wall_slide_jump(input_axis: float, delta: float) -> void:
+	is_wall_sliding = false
+	if is_on_floor() or not _can_wall_jump_form():
+		_wall_coyote = 0.0
+		return
+	var wd := _touching_wall_dir()
+	if wd != 0:
+		_wall_dir = wd
+		_wall_coyote = 0.1
+		if input_axis == float(wd) and velocity.y > 0.0:
+			is_wall_sliding = true
+			velocity.y = minf(velocity.y, WALL_SLIDE_SPEED)
+			_wall_dust_t -= delta
+			if _wall_dust_t <= 0.0:
+				_wall_dust_t = 0.12
+				if get_parent():
+					ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(wd * current_form.collider_size.x * 0.5, 0.0), 2, Color(0.78, 0.74, 0.66, 0.9), Color(0.92, 0.9, 0.84, 0.85), 10.0, 30.0, 0.2, 2, -20.0)
+	else:
+		_wall_coyote = maxf(0.0, _wall_coyote - delta)
+	# Only kick off when falling and not right above the ground; otherwise the press stays
+	# buffered for the landing (so jumping onto ledges next to walls still works)
+	var near_floor := test_move(global_transform, Vector2(0.0, 14.0))
+	if jump_buffer_timer > 0.0 and _wall_coyote > 0.0 and _wall_dir != _last_wall_jump_dir and velocity.y > -40.0 and not near_floor:
+		jump_buffer_timer = 0.0
+		_wall_coyote = 0.0
+		_last_wall_jump_dir = _wall_dir
+		facing_direction = -float(_wall_dir)
+		update_facing_visuals()
+		velocity = Vector2(-_wall_dir * current_form.move_speed * 1.15, current_form.jump_velocity * 0.92)
+		_wall_jump_lock = WALL_JUMP_LOCK
+		_air_dash_used = false
+		_sprite_squash = Vector2(0.8, 1.2)
+		_play_sfx("jump")
+		_spawn_dust_puff(4)
+
+## Dodge dash for every form without its own special: on the ground any time (short cooldown),
+## in the air once per jump. You can't be hurt while dashing.
+func perform_generic_dash() -> void:
+	if is_dashing or in_deep_water or is_climbing or is_diving or current_form == null:
+		return
+	var airborne := not is_on_floor()
+	if airborne:
+		if _air_dash_used:
+			return
+		_air_dash_used = true
+	elif dash_cooldown_timer > 0.0:
+		return
+	var axis := PlayerInput.get_axis("move_left", "move_right")
+	if axis != 0.0:
+		facing_direction = signf(axis)
+		update_facing_visuals()
+	is_dashing = true
+	_generic_dash = true
+	_generic_dash_speed = 330.0 if current_form.form_id == "bear" else 400.0
+	dash_timer = 0.16
+	dash_cooldown_timer = 0.42
+	dash_tracking_gap = false
+	_sprite_squash = Vector2(1.25, 0.8)
+	_play_sfx("fox_dash")
+	_spawn_dust_puff(3)
 
 ## Pick up, Drop, and Interactable handling
 func handle_interact() -> void:

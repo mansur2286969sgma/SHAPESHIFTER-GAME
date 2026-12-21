@@ -77,6 +77,14 @@ func _setup_sprites() -> void:
 		if color_rect:
 			color_rect.visible = false
 
+## Knockback from the hero's combo hits (decays quickly)
+var _kb: Vector2 = Vector2.ZERO
+
+func apply_knockback(v: Vector2) -> void:
+	if is_dead:
+		return
+	_kb = v
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
@@ -85,6 +93,14 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 	
 	velocity.x = direction * move_speed
+	if _kb != Vector2.ZERO:
+		velocity.x = _kb.x
+		if _kb.y < 0.0 and is_on_floor():
+			velocity.y = _kb.y
+			_kb.y = 0.0
+		_kb.x = move_toward(_kb.x, 0.0, 900.0 * delta)
+		if absf(_kb.x) < 5.0:
+			_kb = Vector2.ZERO
 	move_and_slide()
 	
 	# Reverse direction at walls, ledges, or patrol bounds

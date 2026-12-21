@@ -6,14 +6,17 @@ extends Node
 
 const PATH := "user://settings.cfg"
 
-## Actions that can be rebound in the Settings screen, with a readable name
+## Actions that can be rebound in the Settings screen, with a readable name.
+## Every action has two slots; each slot can be a keyboard key or a mouse button (wheel included).
 const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"], ["move_up", "Up / fly up"], ["move_down", "Down / dive"],
-	["jump", "Jump"], ["attack", "Attack"], ["dash", "Special (dash / throw / turbo)"], ["dive_attack", "Bird dive"],
+	["jump", "Jump"], ["attack", "Attack"], ["dash", "Special / dash"], ["dive_attack", "Bird dive"],
 	["interact", "Pick up / talk"], ["form_wheel", "Form wheel (hold)"],
+	["form_next", "Next form"], ["form_prev", "Previous form"],
 	["transform_1", "Quick form 1"], ["transform_2", "Quick form 2"], ["transform_3", "Quick form 3"], ["transform_4", "Quick form 4"],
 	["pause", "Pause"],
 ]
+const SLOTS := 2
 
 ## Gamepad defaults: [action, button index] or [action, axis, direction]
 const PAD_DEFAULTS: Array = [
@@ -42,7 +45,7 @@ var _default_keys: Dictionary = {}
 func _ready() -> void:
 	# Remember the project's default keyboard bindings (for "Reset")
 	for a in REBINDABLE:
-		_default_keys[a[0]] = _key_events(a[0])
+		_default_keys[a[0]] = _kbm_events(a[0])
 	_add_gamepad_defaults()
 	load_settings()
 	apply_language()
@@ -70,35 +73,128 @@ func _add_gamepad_defaults() -> void:
 		ev.axis_value = spec[2]
 		InputMap.action_add_event(spec[0], ev)
 
-## Primary keyboard key of an action, as text
-func key_text(action: String) -> String:
+## Keyboard + mouse events of an action, in slot order (gamepad events are left alone)
+func _kbm_events(action: String) -> Array:
+	var out: Array = []
+	if InputMap.has_action(action):
+		for ev in InputMap.action_get_events(action):
+			if ev is InputEventKey or ev is InputEventMouseButton:
+				out.append(ev.duplicate())
+	return out
+
+func _set_kbm_events(action: String, events: Array) -> void:
 	for ev in InputMap.action_get_events(action):
-		if ev is InputEventKey:
-			var code: int = ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode
-			return OS.get_keycode_string(code)
+		if ev is InputEventKey or ev is InputEventMouseButton:
+			InputMap.action_erase_event(action, ev)
+	for ev in events:
+		if ev != null:
+			InputMap.action_add_event(action, ev)
+
+## Readable name of one input event (keys and mouse buttons)
+func event_text(ev: InputEvent) -> String:
+	if ev is InputEventKey:
+		var code: int = ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode
+		return OS.get_keycode_string(code)
+	if ev is InputEventMouseButton:
+		match ev.button_index:
+			MOUSE_BUTTON_LEFT:
+				return tr("LMB")
+			MOUSE_BUTTON_RIGHT:
+				return tr("RMB")
+			MOUSE_BUTTON_MIDDLE:
+				return tr("MMB")
+			MOUSE_BUTTON_WHEEL_UP:
+				return tr("Wheel up")
+			MOUSE_BUTTON_WHEEL_DOWN:
+				return tr("Wheel down")
+			MOUSE_BUTTON_XBUTTON1:
+				return tr("Mouse 4")
+			MOUSE_BUTTON_XBUTTON2:
+				return tr("Mouse 5")
+		return tr("Mouse %d") % ev.button_index
 	return "-"
 
-## Replace the PRIMARY keyboard key of an action (secondary keys like arrows stay)
-func rebind(action: String, key_event: InputEventKey) -> void:
-	var keys := _key_events(action)
-	for ev in InputMap.action_get_events(action):
-		if ev is InputEventKey:
-			InputMap.action_erase_event(action, ev)
-	var primary := InputEventKey.new()
-	primary.physical_keycode = key_event.physical_keycode if key_event.physical_keycode != 0 else key_event.keycode
-	InputMap.action_add_event(action, primary)
-	for i in range(1, keys.size()):
-		InputMap.action_add_event(action, keys[i])
+## Text of a binding slot (0 = first, 1 = second), "-" if empty
+func binding_text(action: String, slot: int = 0) -> String:
+	var evs := _kbm_events(action)
+	return event_text(evs[slot]) if slot < evs.size() else "-"
+
+## Primary binding of an action as text (kept for older callers)
+func key_text(action: String) -> String:
+	return binding_text(action, 0)
+
+## Replace [J], [K], [E]... in hint texts with what the player actually has bound.
+func format_keys(text: String) -> String:
+	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Space]", "jump"]]:
+		if text.contains(spec[0]):
+			text = text.replace(spec[0], "[%s]" % binding_text(spec[1], 0))
+	return text
+
+## Make a clean copy of a key / mouse event to store as a binding
+func _clean_event(ev: InputEvent) -> InputEvent:
+	if ev is InputEventKey:
+		var k := InputEventKey.new()
+		k.physical_keycode = ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode
+		return k
+	if ev is InputEventMouseButton:
+		var m := InputEventMouseButton.new()
+		m.button_index = ev.button_index
+		m.pressed = true
+		return m
+	return null
+
+## Put a key or mouse button into a slot of an action
+func rebind_slot(action: String, slot: int, ev: InputEvent) -> void:
+	var clean := _clean_event(ev)
+	if clean == null:
+		return
+	var evs := _kbm_events(action)
+	while evs.size() <= slot:
+		evs.append(null)
+	evs[slot] = clean
+	_set_kbm_events(action, evs.filter(func(e): return e != null))
 	save_settings()
+
+func clear_slot(action: String, slot: int) -> void:
+	var evs := _kbm_events(action)
+	if slot < evs.size():
+		evs.remove_at(slot)
+		_set_kbm_events(action, evs)
+		save_settings()
+
+## Old API: replace the primary binding
+func rebind(action: String, key_event: InputEvent) -> void:
+	rebind_slot(action, 0, key_event)
 
 func reset_bindings() -> void:
 	for a in REBINDABLE:
-		for ev in InputMap.action_get_events(a[0]):
-			if ev is InputEventKey:
-				InputMap.action_erase_event(a[0], ev)
+		var evs: Array = []
 		for ev in _default_keys.get(a[0], []):
-			InputMap.action_add_event(a[0], ev.duplicate())
+			evs.append(ev.duplicate())
+		_set_kbm_events(a[0], evs)
 	save_settings()
+
+func _encode(ev: InputEvent) -> String:
+	if ev is InputEventKey:
+		return "k%d" % (ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode)
+	if ev is InputEventMouseButton:
+		return "m%d" % ev.button_index
+	return ""
+
+func _decode(code: String) -> InputEvent:
+	if code.length() < 2:
+		return null
+	var n := int(code.substr(1))
+	if code[0] == "k":
+		var k := InputEventKey.new()
+		k.physical_keycode = n
+		return k
+	if code[0] == "m":
+		var m := InputEventMouseButton.new()
+		m.button_index = n
+		m.pressed = true
+		return m
+	return null
 
 const LANGUAGES: Array = [["", "Auto"], ["en", "English"], ["ru", "Русский"]]
 
@@ -148,10 +244,10 @@ func save_settings() -> void:
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
 	cf.set_value("general", "language", language)
 	for a in REBINDABLE:
-		for ev in InputMap.action_get_events(a[0]):
-			if ev is InputEventKey:
-				cf.set_value("keys", a[0], ev.physical_keycode if ev.physical_keycode != 0 else ev.keycode)
-				break
+		var codes: Array = []
+		for ev in _kbm_events(a[0]):
+			codes.append(_encode(ev))
+		cf.set_value("bindings", a[0], ",".join(codes))
 	cf.save(PATH)
 
 func load_settings() -> void:
@@ -174,7 +270,18 @@ func load_settings() -> void:
 	if bool(cf.get_value("video", "fullscreen", false)):
 		fullscreen = true
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	if cf.has_section("keys"):
+	if cf.has_section("bindings"):
+		for action in cf.get_section_keys("bindings"):
+			if not InputMap.has_action(action):
+				continue
+			var evs: Array = []
+			for code in str(cf.get_value("bindings", action)).split(",", false):
+				var ev := _decode(code)
+				if ev:
+					evs.append(ev)
+			_set_kbm_events(action, evs)
+	elif cf.has_section("keys"):
+		# settings from older versions: only the primary keyboard key was stored
 		for action in cf.get_section_keys("keys"):
 			if not InputMap.has_action(action):
 				continue

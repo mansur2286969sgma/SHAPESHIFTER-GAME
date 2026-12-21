@@ -3,6 +3,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "%d HITS"
+msgstr "%d УДАРОВ"
+
+msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ в комбо!"
+
 msgid "%s [%s] | Collectibles: %d/%d | Best: %s"
 msgstr "%s [%s] | Кристаллы: %d/%d | Рекорд: %s"
 
@@ -71,6 +77,9 @@ msgstr "Достижения: %d / %d"
 
 msgid "Again!"
 msgstr "Ещё раз!"
+
+msgid "Alpha"
+msgstr "Вожак"
 
 msgid "Animation Viewer"
 msgstr "Просмотр анимаций"
@@ -188,6 +197,9 @@ msgstr "ДЗИНЬ! Панцирь слишком твёрдый."
 
 msgid "COMBO %.1fs"
 msgstr "КОМБО %.1fс"
+
+msgid "CONTROLS  (click a slot, then press a key or mouse button · Backspace clears · Esc cancels)"
+msgstr "УПРАВЛЕНИЕ  (нажми на слот, потом клавишу или кнопку мыши · Backspace очищает · Esc отмена)"
 
 msgid "CRACK! (%d/%d)"
 msgstr "ТРЕСК! (%d/%d)"
@@ -399,6 +411,9 @@ msgstr "Быстрая. Рывок в воздухе [K] через широки
 msgid "Favorite form"
 msgstr "Любимая форма"
 
+msgid "Fierce"
+msgstr "Яростно"
+
 msgid "Find all 31 crystals."
 msgstr "Найди все 31 кристалл."
 
@@ -564,6 +579,9 @@ msgstr "Высокий утёс! Стань Тигром [Q], жми к зелё
 msgid "Hint"
 msgstr "Подсказка"
 
+msgid "Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive"
+msgstr "Держи Q и наведи / крути колесо на зверя, отпусти Q — превращение.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике"
+
 msgid "Hold [Q] for the form wheel (Fish/Tiger)!\nPick your main animals at the village totem."
 msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлавных зверей выбирай у тотема в деревне."
 
@@ -612,6 +630,9 @@ msgstr "Король прилива"
 msgid "LEVEL COMPLETE!"
 msgstr "УРОВЕНЬ ПРОЙДЕН!"
 
+msgid "LMB"
+msgstr "ЛКМ"
+
 msgid "LOCKED"
 msgstr "МАЛО ЖЕТОНОВ"
 
@@ -645,6 +666,9 @@ msgstr "Облик:"
 msgid "Low Tunnel (Fox fits; 1/2 blocked)"
 msgstr "Низкий туннель (пролезет Лиса; 1/2 нет)"
 
+msgid "MMB"
+msgstr "СКМ"
+
 msgid "Main Menu"
 msgstr "Главное меню"
 
@@ -662,6 +686,18 @@ msgstr "Когти Крота x2!"
 
 msgid "Mossvale celebrates its shifter.\nBut the world is big, and there is always another shape to learn..."
 msgstr "Моховая празднует своего оборотня.\nНо мир большой, и всегда найдётся новый облик..."
+
+msgid "Mouse %d"
+msgstr "Мышь %d"
+
+msgid "Mouse 4"
+msgstr "Мышь 4"
+
+msgid "Mouse 5"
+msgstr "Мышь 5"
+
+msgid "Mouse: LMB attack, RMB special/dash, wheel switches form (hold Q and scroll or point at an animal, release Q to transform).  Gamepad: stick/D-pad move, A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive, Start pause"
+msgstr "Мышь: ЛКМ атака, ПКМ способность/рывок, колесо меняет форму (держи Q и крути колесо или наведи на зверя, отпусти Q — превращение).  Геймпад: стик/крестовина ход, A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике птицы, Start пауза"
 
 msgid "Move left"
 msgstr "Влево"
@@ -723,6 +759,9 @@ msgstr "Новая игра+ (NG+%d)"
 msgid "New Game+ is now open in the main menu!"
 msgstr "В главном меню открылась Новая игра+!"
 
+msgid "Next form"
+msgstr "Следующая форма"
+
 msgid "Night lighting"
 msgstr "Ночное освещение"
 
@@ -783,6 +822,12 @@ msgstr "Поднять / говорить"
 msgid "Play time"
 msgstr "Время в игре"
 
+msgid "Point or scroll\nrelease Q"
+msgstr "Наведи или крути\nотпусти Q"
+
+msgid "Previous form"
+msgstr "Предыдущая форма"
+
 msgid "Prism"
 msgstr "Призма"
 
@@ -819,8 +864,14 @@ msgstr "ВОЗВРАТ!"
 msgid "RESPAWNED"
 msgstr "ВОЗРОЖДЕНИЕ"
 
+msgid "RMB"
+msgstr "ПКМ"
+
 msgid "ROAAAR!"
 msgstr "РРРААА!"
+
+msgid "Reach rank S in a combo by mixing animals."
+msgstr "Набери ранг S в комбо, чередуя зверей."
 
 msgid "Reduce screen shake"
 msgstr "Меньше тряски экрана"
@@ -894,6 +945,15 @@ msgstr "ВЫН"
 msgid "STRONG WIND: no flying here!\nFox dash [K] or Squirrel glide across the gap."
 msgstr "СИЛЬНЫЙ ВЕТЕР: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
 
+msgid "STYLE BROKEN"
+msgstr "СТИЛЬ СБИТ"
+
+msgid "SWITCH STRIKE!"
+msgstr "УДАР-ПЕРЕХВАТ!"
+
+msgid "SWITCH!"
+msgstr "СМЕНА!"
+
 msgid "Save exists. Overwrite?"
 msgstr "Сохранение уже есть. Перезаписать?"
 
@@ -914,6 +974,9 @@ msgstr "Тень"
 
 msgid "Shadowy"
 msgstr "Теневой"
+
+msgid "Sharp"
+msgstr "Ловко"
 
 msgid "Sharp Eye"
 msgstr "Зоркий глаз"
@@ -962,6 +1025,9 @@ msgstr "Цепочка искр"
 
 msgid "Special (dash / throw / turbo)"
 msgstr "Способность (рывок / бросок / турбо)"
+
+msgid "Special / dash"
+msgstr "Способность / рывок"
 
 msgid "Speedrun timer"
 msgstr "Таймер спидрана"
@@ -1218,11 +1284,20 @@ msgstr "Житель"
 msgid "WHOOSH!"
 msgstr "ВЖУХ!"
 
+msgid "WILD STYLE! +1 token"
+msgstr "ДИКИЙ СТИЛЬ! +1 жетон"
+
+msgid "WILD!"
+msgstr "ДИКИЙ!"
+
 msgid "WIND: can't fly here!"
 msgstr "ВЕТЕР: здесь не полетать!"
 
 msgid "Wall Run"
 msgstr "Бег по стене"
+
+msgid "Warm-up"
+msgstr "Разминка"
 
 msgid "Water & Climb (Test)"
 msgstr "Вода и лазанье (тест)"
@@ -1242,8 +1317,17 @@ msgstr "Добро пожаловать в деревню!"
 msgid "Well done! The Coast waits beyond the dunes. The Fish and the Tiger will help you there."
 msgstr "Молодец! За дюнами ждёт Побережье. Там помогут Рыба и Тигр."
 
+msgid "Wheel down"
+msgstr "Колесо вниз"
+
+msgid "Wheel up"
+msgstr "Колесо вверх"
+
 msgid "Wide gap! Press [3] for Fox, then [K] to Dash!"
 msgstr "Широкая пропасть! Нажми [3] — Лиса, потом [K] — рывок!"
+
+msgid "Wild Style"
+msgstr "Дикий стиль"
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
@@ -1301,6 +1385,9 @@ msgstr "[E] Улучшения"
 
 msgid "press a key..."
 msgstr "нажми клавишу..."
+
+msgid "press..."
+msgstr "нажми..."
 
 msgid "★ REFUND! +%d STAMINA (%s) ★"
 msgstr "★ ВОЗВРАТ! +%d ВЫНОСЛИВОСТИ (%s) ★"

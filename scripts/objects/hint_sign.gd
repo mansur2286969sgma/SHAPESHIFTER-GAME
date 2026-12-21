@@ -17,7 +17,9 @@ var _tween: Tween = null
 
 func _ready() -> void:
 	if label:
-		label.text = hint_text
+		# show the keys the player actually has bound ([J] -> [LMB] etc.)
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.text = Settings.format_keys(tr(hint_text))
 		label.visible = false
 		label.modulate.a = 0.0
 		_style_label(label)

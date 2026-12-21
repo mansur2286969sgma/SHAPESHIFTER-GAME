@@ -43,7 +43,10 @@ func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_human_punch"):
 		player.perform_human_punch()
 
-## [K] throws the held Stick/Stone (needs the "Throw Item" upgrade)
+## Special: throws the held Stick/Stone (needs the "Throw Item" upgrade), otherwise a dodge dash
 func special_action(player: CharacterBody2D) -> void:
-	if player.has_method("perform_human_throw"):
+	# Holding a stick/stone: throw it; otherwise a dodge dash
+	if player.held_item != null and player.has_method("perform_human_throw"):
 		player.perform_human_throw()
+	elif player.has_method("perform_generic_dash"):
+		player.perform_generic_dash()

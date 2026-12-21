@@ -47,9 +47,10 @@ func handle_movement(_player: CharacterBody2D, _delta: float) -> bool:
 func attack(_player: CharacterBody2D) -> void:
 	pass
 
-## Form special action (e.g., Fox dash bound to K).
-func special_action(_player: CharacterBody2D) -> void:
-	pass
+## Form special action (RMB / K). Forms without their own special do a dodge dash.
+func special_action(player: CharacterBody2D) -> void:
+	if player.has_method("perform_generic_dash"):
+		player.perform_generic_dash()
 
 ## Form dive action (bound to L).
 func dive_action(_player: CharacterBody2D) -> void:

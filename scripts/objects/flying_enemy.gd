@@ -63,6 +63,14 @@ func _ready() -> void:
 		if color_rect:
 			color_rect.visible = false
 
+## Knockback from the hero's combo hits (decays quickly)
+var _kb: Vector2 = Vector2.ZERO
+
+func apply_knockback(v: Vector2) -> void:
+	if is_dead:
+		return
+	_kb = v
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
@@ -83,6 +91,10 @@ func _physics_process(delta: float) -> void:
 		target_swoop = (p.global_position - (home + Vector2(_offset_x, 0.0))).limit_length(70.0)
 	_swoop = _swoop.move_toward(target_swoop, swoop_speed * delta)
 	
+	if _kb != Vector2.ZERO:
+		_swoop += _kb * delta
+		_kb = _kb.move_toward(Vector2.ZERO, 900.0 * delta)
+		_swoop = _swoop.limit_length(110.0)
 	global_position = home + Vector2(_offset_x, sin(_t) * bob_amplitude) + _swoop
 	
 	if hurt_anim_timer > 0.0:

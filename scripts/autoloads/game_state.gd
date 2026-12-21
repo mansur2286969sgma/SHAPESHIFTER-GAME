@@ -69,6 +69,7 @@ const ACHIEVEMENTS: Dictionary = {
 	"collector": ["Crystal Hoarder", "Find all 31 crystals."],
 	"ng_plus": ["Once More", "Start New Game+."],
 	"ng_clear": ["Full Circle", "Finish the Sky Ruins in New Game+."],
+	"wild_style": ["Wild Style", "Reach rank S in a combo by mixing animals."],
 }
 
 signal achievement_unlocked(id: String, title: String)

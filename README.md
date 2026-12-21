@@ -99,6 +99,25 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v17: Combat & movement overhaul
+
+**Controls**
+- Mouse by default: **LMB attack**, **RMB special / dash**, **E** pick up / talk, **mouse wheel** next / previous form. J / K still work as second bindings.
+- **Form wheel (hold Q)**: point the mouse at an animal (or anywhere in its direction) or scroll the mouse wheel; **release Q** to transform. Time slows a little, the hero keeps moving. The gamepad stick still works (and holds the hero still while choosing).
+- **Rebinding**: every action has two slots, each can be a key or a mouse button (wheel included). Backspace clears a slot. Hint signs and the controls tutorial show your actual bindings.
+
+**Combat** (`scripts/player/player.gd`, "Combat v2")
+- **3-hit strings** for every animal: hit, hit, FINISHER (x2 damage, longer reach, knocks enemies away, bigger hit-stop). Every swing steps forward. Attack presses during recovery are buffered.
+- **Switch-cancel**: right after landing a hit you can switch animals instantly and for free (no stamina, no cooldown). The next attack is a **SWITCH STRIKE** (x1.5 damage) and the combo keeps going.
+- **Style meter** (`scripts/ui/style_meter.gd`): ranks D, C, B, A, S grow with hits, finishers, switch strikes and the number of different animals in the chain; higher ranks add up to +50% damage. Rank A+ refills stamina when the chain ends; rank S gives a token (up to 3 per level) and the *Wild Style* achievement. Getting hit breaks the chain.
+- Common enemies (patrollers, frogs, bats) get knocked back by hits.
+
+**Movement**
+- Snappier acceleration, braking and turnarounds; speed carried in the air (from dashes, transformations, wall jumps) fades slowly.
+- **Wall slide and wall jump** for every land animal. You can't kick off the same side twice in a row, so single walls (Tiger cliffs, towers) still need the Tiger; chimneys can be climbed.
+- **Dodge dash** (RMB) for every animal without its own special: on the ground any time, in the air once per jump; you can't be hurt while dashing. Fox, Fish and the Human with a held item keep their own specials.
+- **Momentum**: transforming during a dash keeps all the speed.
+
 ## v16: Living world
 
 - **Grass** (`scripts/effects/grass_tufts.gd`): blades along every grass strip in the Forest and the village sway in the wind and bend away from the hero's feet.
