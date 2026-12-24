@@ -11,18 +11,19 @@ const PATH := "user://settings.cfg"
 const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"], ["move_up", "Up / fly up"], ["move_down", "Down / dive"],
 	["jump", "Jump"], ["attack", "Attack"], ["dash", "Ability / dash"], ["dive_attack", "Heavy attack / Bird dive"],
+	["block", "Block (hold)"], ["body_menu", "Body parts"],
 	["interact", "Pick up / talk"], ["form_wheel", "Form wheel (hold)"],
 	["form_next", "Next form"], ["form_prev", "Previous form"],
 	["transform_1", "Quick form 1"], ["transform_2", "Quick form 2"], ["transform_3", "Quick form 3"], ["transform_4", "Quick form 4"],
 	["pause", "Pause"],
 ]
 const SLOTS := 2
-const CONTROLS_VERSION := 3
+const CONTROLS_VERSION := 4
 
 ## Gamepad defaults: [action, button index] or [action, axis, direction]
 const PAD_DEFAULTS: Array = [
 	["jump", JOY_BUTTON_A], ["attack", JOY_BUTTON_X], ["dash", JOY_BUTTON_B], ["interact", JOY_BUTTON_Y],
-	["form_wheel", JOY_BUTTON_LEFT_SHOULDER], ["dive_attack", JOY_BUTTON_RIGHT_SHOULDER], ["pause", JOY_BUTTON_START],
+	["form_wheel", JOY_BUTTON_LEFT_SHOULDER], ["dive_attack", JOY_BUTTON_RIGHT_SHOULDER], ["block", JOY_BUTTON_LEFT_STICK], ["body_menu", JOY_BUTTON_RIGHT_STICK], ["pause", JOY_BUTTON_START],
 	["move_left", JOY_BUTTON_DPAD_LEFT], ["move_right", JOY_BUTTON_DPAD_RIGHT], ["move_up", JOY_BUTTON_DPAD_UP], ["move_down", JOY_BUTTON_DPAD_DOWN],
 	["restart", JOY_BUTTON_BACK],
 ]
@@ -126,7 +127,7 @@ func key_text(action: String) -> String:
 
 ## Replace [J], [K], [E]... in hint texts with what the player actually has bound.
 func format_keys(text: String) -> String:
-	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Space]", "jump"]]:
+	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Space]", "jump"]]:
 		if text.contains(spec[0]):
 			text = text.replace(spec[0], "[%s]" % binding_text(spec[1], 0))
 	return text
@@ -273,12 +274,18 @@ func load_settings() -> void:
 		fullscreen = true
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	if cf.has_section("bindings"):
-		# controls v3: Shift = special, RMB = heavy attack. Older saves keep their other keys.
-		var old_layout := int(cf.get_value("input", "controls_v", 1)) < CONTROLS_VERSION
+		# v3: Shift = special, RMB = heavy attack. v4: the wheel moved to F, Q blocks.
+		# Actions whose default moved are reset once; every other saved key stays.
+		var saved_v := int(cf.get_value("input", "controls_v", 1))
+		var moved: Array = []
+		if saved_v < 3:
+			moved.append_array(["dash", "dive_attack"])
+		if saved_v < 4:
+			moved.append("form_wheel")
 		for action in cf.get_section_keys("bindings"):
 			if not InputMap.has_action(action):
 				continue
-			if old_layout and action in ["dash", "dive_attack"]:
+			if action in moved:
 				continue
 			var evs: Array = []
 			for code in str(cf.get_value("bindings", action)).split(",", false):

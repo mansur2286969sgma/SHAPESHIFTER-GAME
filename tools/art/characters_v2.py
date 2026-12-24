@@ -64,6 +64,18 @@ def phase(i, n):
 
 
 # ---------------------------------------------------------------- HUMAN (24x32)
+# Hand positions (dx, dy from the shoulder) for the poses used with animal body parts.
+# Shared by the hero and by the overlays in body_parts.py, so claws always sit on the hands.
+HUMAN_HANDS = {
+    #            front hand, back hand, lean, crouch, (front leg, back leg)
+    "claw_r": [((-3, -7), (0, 6), -1, 0, (1, -1)), ((7, -5), (-1, 5), 1, 0, (2, -2)), ((9, 3), (-3, 4), 2, 1, (2, -2)), ((5, 7), (-2, 5), 1, 0, (1, -1))],
+    "claw_l": [((-1, 5), (-3, -6), 0, 0, (1, -1)), ((-2, 4), (11, -5), 1, 0, (2, -2)), ((-3, 4), (14, 2), 2, 1, (2, -2)), ((-1, 5), (9, 7), 1, 0, (1, -1))],
+    "claw_heavy": [((-3, -8), (-4, -7), -2, 2, (0, 0)), ((3, -9), (5, -9), 0, 0, (2, -2)), ((9, -1), (13, 2), 3, 1, (3, -3)), ((8, 6), (11, 7), 2, 2, (3, -3)), ((3, 7), (4, 7), 1, 1, (1, -1))],
+    "glide": [((6, -1), (-6, -1), 1, 0, (-3, -4)), ((6, -2), (-6, -2), 1, 0, (-3, -5)), ((6, -1), (-6, -1), 1, 0, (-4, -4)), ((6, 0), (-6, 0), 1, 0, (-4, -5))],
+    "block": [((4, -5), (9, -2), -1, 1, (1, -1)), ((4, -4), (9, -1), -1, 1, (1, -1))],
+}
+
+
 def human(anim, i, n, female=False):
     img = Image.new("RGBA", (24, 32), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -109,6 +121,10 @@ def human(anim, i, n, female=False):
     elif anim == "transform_intro":
         bob = -1 if i % 2 else 0
         arm = -3
+    hands = None
+    if anim in HUMAN_HANDS:
+        front, back, lean, crouch, (leg_a, leg_b) = HUMAN_HANDS[anim][i]
+        hands = (front, back)
 
     top = 4 + bob + crouch
     # legs
@@ -124,7 +140,10 @@ def human(anim, i, n, female=False):
     d.line([tx + 2, top + 11, tx + 7, top + 11], fill=shirt_hi)
     d.rectangle([tx, hip_y - 1, tx + 9, hip_y], fill=C(70, 50, 36))  # belt
     # back arm
-    d.line([tx + 1, top + 12, tx + 1 - arm, top + 18], fill=shirt_dk, width=2)
+    if hands is None:
+        d.line([tx + 1, top + 12, tx + 1 - arm, top + 18], fill=shirt_dk, width=2)
+    else:
+        d.line([tx + 1, top + 12, tx + 1 + hands[1][0], top + 12 + hands[1][1]], fill=shirt_dk, width=2)
     # head
     hx = 7 + lean
     d.rectangle([hx, top, hx + 9, top + 9], fill=skin)
@@ -142,7 +161,11 @@ def human(anim, i, n, female=False):
     d.point((hx + 8, top + 7), fill=skin_dk)
     # front arm (+ punch)
     sx, sy = tx + 7, top + 12
-    if reach > 0:
+    if hands is not None:
+        ex, ey = sx + hands[0][0], sy + hands[0][1]
+        d.line([sx, sy, ex, ey], fill=shirt, width=3)
+        d.rectangle([ex - 1, ey - 1, ex + 1, ey + 1], fill=skin)
+    elif reach > 0:
         ex, ey = sx + 2 + reach, sy + 1
         d.line([sx, sy, ex, ey], fill=shirt, width=3)
         d.rectangle([ex, ey - 1, ex + 2, ey + 1], fill=skin)
@@ -620,7 +643,7 @@ def squirrel(anim, i, n):
 
 
 SPECS = {
-    "human": (human, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6}),
+    "human": (human, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6, "claw_r": 4, "claw_l": 4, "claw_heavy": 5, "glide": 4, "block": 2}),
     "bear": (bear, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "smash": 5, "push": 4, "transform_intro": 6}),
     "fox": (fox, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dash": 4, "transform_intro": 6}),
     "bird": (bird, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "fly": 6, "dive": 4, "transform_intro": 6}),

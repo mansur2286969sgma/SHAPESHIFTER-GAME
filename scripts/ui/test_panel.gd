@@ -1,0 +1,116 @@
+class_name TestPanel
+extends GamePopup
+
+## Test Mode control panel (Tab): cheats, tuning, spawning, travel.
+## Works in the test room and in every level opened from it.
+
+const ENEMIES := [
+	["Walker", "res://scenes/objects/patrol_enemy.tscn"], ["Frog", "res://scenes/objects/frog_enemy.tscn"],
+	["Bat", "res://scenes/objects/flying_enemy.tscn"], ["Spitter", ""], ["Dummy", "res://scenes/objects/dummy_target.tscn"],
+]
+const VALUES := [["damage", "Damage"], ["speed", "Speed"], ["gravity", "Gravity"]]
+const STEPS := [0.5, 0.75, 1.0, 1.5, 2.0, 5.0]
+
+var player: Player
+
+static func open(host: Node, p: Node) -> TestPanel:
+	var t := TestPanel.new()
+	t.player = p
+	host.add_child(t)
+	return t
+
+func _ready() -> void:
+	close_action = "test_panel"
+	build_frame("Test Mode", 360)
+	var cheats := _row("Cheats")
+	for spec in [["god", "No damage"], ["stamina", "Endless stamina"]]:
+		var key: String = spec[0]
+		var c := button(spec[1], func(): pass)
+		c.toggle_mode = true
+		c.button_pressed = GameState.cheats[key]
+		c.toggled.connect(func(on: bool): GameState.cheats[key] = on)
+		cheats.add_child(c)
+	cheats.add_child(button("Heal", func(): player.heal_full()))
+	for spec in VALUES:
+		var key: String = spec[0]
+		var r := _row(spec[1])
+		var group := ButtonGroup.new()
+		for v: float in STEPS:
+			var b := button("x%s" % str(v).trim_suffix(".0"), func(): GameState.cheats[key] = v)
+			b.toggle_mode = true
+			b.button_group = group
+			b.button_pressed = is_equal_approx(GameState.cheats[key], v)
+			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+			b.custom_minimum_size = Vector2(32, 0)
+			r.add_child(b)
+	var en := _row("Enemies")
+	for spec in ENEMIES:
+		en.add_child(button(spec[0], _spawn.bind(spec[1])))
+	en.add_child(button("Clear", _clear_enemies))
+	var it := _row("Items")
+	it.add_child(button("Stick", _spawn_item.bind("stick")))
+	it.add_child(button("Stone", _spawn_item.bind("stone")))
+	var room := get_tree().current_scene
+	if room is TestModeLevel:
+		var bs := _row("Bosses")
+		for i in TestModeLevel.BOSSES.size():
+			bs.add_child(button(TestModeLevel.BOSSES[i][0], func():
+				room.spawn_boss(i)
+				queue_free()))
+	var lv := _row("Go to")
+	lv.add_child(button("Test room", _go.bind(GameState.TEST_SCENE)))
+	lv.add_child(button("Village", _go.bind(GameState.HUB_SCENE)))
+	for id in GameState.LEVEL_ORDER:
+		var b := button(str(GameState.LEVEL_ORDER.find(id) + 1), _go.bind(GameState.LEVEL_SCENES[id]))
+		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		b.custom_minimum_size = Vector2(16, 0)
+		lv.add_child(b)
+	lv.add_child(button("Boss Rush", _go.bind(GameState.LEVEL_SCENES["boss_rush"])))
+	var bottom := HBoxContainer.new()
+	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
+	bottom.add_theme_constant_override("separation", 10)
+	box.add_child(bottom)
+	bottom.add_child(button("Body parts", func():
+		var host := get_parent()
+		queue_free()
+		await tree_exited
+		BodyPanel.open(host)))
+	var done := button("Done", queue_free)
+	bottom.add_child(done)
+	done.grab_focus.call_deferred()
+
+func _row(title: String) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 4)
+	var l := label(title, 7, Color(0.55, 0.85, 1.0))
+	l.custom_minimum_size = Vector2(52, 0)
+	h.add_child(l)
+	box.add_child(h)
+	return h
+
+func _spot() -> Vector2:
+	return player.global_position + Vector2(player.facing_direction * 90.0, -10.0)
+
+func _spawn(path: String) -> void:
+	var e: Node2D = SpitterPlant.new() if path == "" else (load(path) as PackedScene).instantiate()
+	e.position = _spot()
+	e.set_meta("test_spawn", true)
+	player.get_parent().add_child(e)
+
+func _clear_enemies() -> void:
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e.has_meta("test_spawn"):
+			e.queue_free()
+
+func _spawn_item(kind: String) -> void:
+	var it = (load("res://scenes/objects/pickup_item.tscn") as PackedScene).instantiate()
+	it.item_type = kind
+	if kind == "stone":
+		it.item_name = "Stone"
+		it.item_color = Color(0.55, 0.55, 0.62)
+		it.item_size = Vector2(10, 8)
+	it.position = player.global_position + Vector2(player.facing_direction * 24.0, 0)
+	player.get_parent().add_child(it)
+
+func _go(scene: String) -> void:
+	SceneLoader.change_scene(scene)

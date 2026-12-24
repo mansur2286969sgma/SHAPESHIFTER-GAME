@@ -60,6 +60,6 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
 theme_override_font_sizes/font_size = 7
 text = "Pick a form
-Tap Q: last form"
+Tap F: last form"
 horizontal_alignment = 1
 vertical_alignment = 1

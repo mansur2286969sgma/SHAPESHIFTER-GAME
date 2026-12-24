@@ -12,6 +12,9 @@ msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  с
 msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)"
 msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ!   В воздухе: ВНИЗ + атака — удар вниз (пого)"
 
+msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!"
+msgstr "%s / %s  ход     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  блок\nКрылья: нажми и держи %s в воздухе, чтобы планировать     %s  части тела     %s  поднять\nдержи %s + наведи или крути  колесо форм     %s  следующая форма     1-4  быстрые формы\nСмешивай лёгкие и тяжёлые удары и меняй зверей посреди серии: комбо продолжится!"
+
 msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!   In the air: DOWN + attack = pogo"
 msgstr "%s / %s  ходьба     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмешивай лёгкие и тяжёлые удары в связки и меняй зверя посреди связки — комбо продолжится!   В воздухе: ВНИЗ + атака = пого"
 
@@ -114,6 +117,9 @@ msgstr "Любая клавиша: дальше   Esc: пропустить"
 msgid "Apex Predator"
 msgstr "Высший хищник"
 
+msgid "Arms"
+msgstr "Руки"
+
 msgid "At a third of your health or less the Bear hits twice as hard."
 msgstr "При трети здоровья и меньше Медведь бьёт вдвое сильнее."
 
@@ -122,6 +128,9 @@ msgstr "Атака"
 
 msgid "Auto"
 msgstr "Авто"
+
+msgid "BLOCK"
+msgstr "БЛОК"
 
 msgid "BLOCKED"
 msgstr "ЗАНЯТО"
@@ -186,6 +195,18 @@ msgstr "Клевок"
 msgid "Bird dive"
 msgstr "Пике птицы"
 
+msgid "Block (hold)"
+msgstr "Блок (держать)"
+
+msgid "Body"
+msgstr "Тело"
+
+msgid "Body parts"
+msgstr "Части тела"
+
+msgid "Body parts: claws attack, wings glide.\n[Block] blocks, [Body] changes the body."
+msgstr "Части тела: когти бьют, крылья планируют.\n[Block] — блок, [Body] — сменить тело."
+
 msgid "Boing!"
 msgstr "Бдыщ!"
 
@@ -194,6 +215,9 @@ msgstr "Битва с боссами"
 
 msgid "Boss Rush best"
 msgstr "Рекорд битвы с боссами"
+
+msgid "Bosses"
+msgstr "Боссы"
 
 msgid "Brawler"
 msgstr "Драчун"
@@ -255,6 +279,9 @@ msgstr "Цепочка: нет"
 msgid "Champion"
 msgstr "Чемпион"
 
+msgid "Cheats"
+msgstr "Читы"
+
 msgid "Checkpoint!"
 msgstr "Чекпоинт!"
 
@@ -264,8 +291,17 @@ msgstr "Выбери сложность"
 msgid "Classic"
 msgstr "Обычный"
 
+msgid "Claw Rake"
+msgstr "Двойные когти"
+
+msgid "Claw Swipe"
+msgstr "Удар когтями"
+
 msgid "Claws [J] +1 damage, cut metal Chains."
 msgstr "Когти [J] +1 урона, режут железные цепи."
+
+msgid "Clear"
+msgstr "Убрать"
 
 msgid "Clear a platforming trial."
 msgstr "Пройди платформенное испытание."
@@ -329,6 +365,9 @@ msgstr "ПОБЕЖДЁН"
 
 msgid "DOUBLE HEAVY"
 msgstr "ДВОЙНОЙ ТЯЖЁЛЫЙ"
+
+msgid "Damage"
+msgstr "Урон"
 
 msgid "Daredevil"
 msgstr "Сорвиголова"
@@ -429,8 +468,14 @@ msgstr "Апперкот-бур"
 msgid "Drill Uppercut [L] bursts a rock spike out of the ground ahead."
 msgstr "Апперкот-бур [L] выбивает каменный шип из земли впереди."
 
+msgid "Dummy"
+msgstr "Манекен"
+
 msgid "ENRAGED!"
 msgstr "В ЯРОСТИ!"
+
+msgid "Eagle Wings"
+msgstr "Крылья орла"
 
 msgid "Earth Pound"
 msgstr "Удар о землю"
@@ -447,6 +492,12 @@ msgstr "Сотрясатель"
 msgid "Elder"
 msgstr "Старейшина"
 
+msgid "Endless stamina"
+msgstr "Бесконечные силы"
+
+msgid "Enemies"
+msgstr "Враги"
+
 msgid "Enemies defeated"
 msgstr "Побеждено врагов"
 
@@ -458,6 +509,9 @@ msgstr "Каждое попадание в воздухе возвращает �
 
 msgid "Every shifter could borrow their shapes: the strength of the Bear,\nthe speed of the Fox, the wings of the Bird."
 msgstr "Каждый оборотень мог взять их облик: силу Медведя,\nскорость Лисы, крылья Птицы."
+
+msgid "Everything unlocked. Does not touch your story save."
+msgstr "Открыто всё. Не трогает сохранение сюжета."
 
 msgid "FIGHTING"
 msgstr "БОЙ"
@@ -504,6 +558,9 @@ msgstr "Быстрое копание"
 msgid "Fast ramming burst [K] underwater."
 msgstr "Быстрый таран [K] под водой."
 
+msgid "Fast swipes, right paw then left. Heavy attack: both paws at once. No stamina cost."
+msgstr "Быстрые удары: правая лапа, потом левая. Тяжёлая атака — обеими сразу. Выносливость не тратят."
+
 msgid "Fast. Air dash [K] across wide gaps. Fits through low tunnels."
 msgstr "Быстрая. Рывок в воздухе [K] через широкие пропасти. Пролезает в низкие туннели."
 
@@ -548,6 +605,9 @@ msgstr "Рыба"
 
 msgid "Fist Punch"
 msgstr "Удар кулаком"
+
+msgid "Fists"
+msgstr "Кулаки"
 
 msgid "Flies freely [W] / [Space]. Dive [L] hits hard but hurts you too."
 msgstr "Свободно летает [W] / [Пробел]. Пике [L] бьёт сильно, но ранит и тебя."
@@ -633,6 +693,9 @@ msgstr "Получи 3 звезды на уровне."
 msgid "Glide slower and further."
 msgstr "Планирует медленнее и дальше."
 
+msgid "Go to"
+msgstr "Перейти"
+
 msgid "Golden"
 msgstr "Золотой"
 
@@ -644,6 +707,15 @@ msgstr "Крюк достаёт на 60% дальше и возвращает п
 
 msgid "Grate Breaker"
 msgstr "Ломатель решёток"
+
+msgid "Gravity"
+msgstr "Гравитация"
+
+msgid "Great Burrower"
+msgstr "Великий землерой"
+
+msgid "Guard broken!"
+msgstr "Блок пробит!"
 
 msgid "Guardian of the Summit"
 msgstr "Страж вершины"
@@ -668,6 +740,12 @@ msgstr "Ты нашёл все кристаллы? Тотем говорит, и
 
 msgid "Haymaker"
 msgstr "Сокрушительный замах"
+
+msgid "Head"
+msgstr "Голова"
+
+msgid "Heal"
+msgstr "Лечить"
 
 msgid "Heavy Smash"
 msgstr "Тяжёлый удар"
@@ -702,6 +780,9 @@ msgstr "Удары в воздухе наносят на 50% больше уро
 msgid "Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive"
 msgstr "Держи Q и наведи / крути колесо на зверя, отпусти Q — превращение.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике"
 
+msgid "Hold [Q] and point / scroll at an animal, release to transform. [Block] blocks, [Body] opens the body parts.  Gamepad: A jump, X attack, B ability, Y pick up, LB form wheel, LT/RT switch form, RB heavy attack, left stick press: block"
+msgstr "Держи [Q] и наведи / крути колесо на зверя, отпусти — превращение. [Block] — блок, [Body] — части тела.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB тяжёлая атака, нажатие левого стика — блок"
+
 msgid "Hold [Q] for the form wheel (Fish/Tiger)!\nPick your main animals at the village totem."
 msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлавных зверей выбирай у тотема в деревне."
 
@@ -735,8 +816,14 @@ msgstr "Летает! Бей ПТИЦЕЙ или кинь камень ЧЕЛО�
 msgid "It leaps from the walls! Only the FOX is quick enough."
 msgstr "Прыгает со стен! Успеет только ЛИСА."
 
+msgid "Items"
+msgstr "Предметы"
+
 msgid "Jump"
 msgstr "Прыжок"
+
+msgid "Jump off and hold [Space] in the air:\nglide to the other side!"
+msgstr "Прыгни и держи [Space] в воздухе:\nпланируй на ту сторону!"
 
 msgid "Jump once more in the air."
 msgstr "Ещё один прыжок в воздухе."
@@ -788,6 +875,9 @@ msgstr "Изучено."
 
 msgid "Leave the trial"
 msgstr "Покинуть испытание"
+
+msgid "Legs"
+msgstr "Ноги"
 
 msgid "Levels finished"
 msgstr "Пройдено уровней"
@@ -924,11 +1014,20 @@ msgstr "Следующая форма"
 msgid "Night lighting"
 msgstr "Ночное освещение"
 
+msgid "No damage"
+msgstr "Без урона"
+
+msgid "None"
+msgstr "Нет"
+
 msgid "Normal"
 msgstr "Обычная"
 
 msgid "Normal (No Climb)"
 msgstr "Обычная (не залезть)"
+
+msgid "Nothing found yet"
+msgstr "Пока ничего не найдено"
 
 msgid "Now choosing for key %d. Click an animal (or arrows + Enter)."
 msgstr "Выбираем для клавиши %d. Нажми на зверя (или стрелки + Enter)."
@@ -978,6 +1077,9 @@ msgstr "ПАУЗА"
 msgid "PHANTOM!"
 msgstr "ФАНТОМ!"
 
+msgid "Parts work while you are Human. Full animals are on the form wheel."
+msgstr "Части работают, пока ты человек. Полные звери — на колесе форм."
+
 msgid "Pause"
 msgstr "Пауза"
 
@@ -990,8 +1092,8 @@ msgstr "Перфекционист"
 msgid "Phantom"
 msgstr "Фантом"
 
-msgid "Pick a form\nTap Q: last form"
-msgstr "Выбери форму\nКороткий Q: прошлая"
+msgid "Pick a form\nTap F: last form"
+msgstr "Выбери форму\nКороткий F: прошлая"
 
 msgid "Pick up / talk"
 msgstr "Поднять / говорить"
@@ -999,14 +1101,17 @@ msgstr "Поднять / говорить"
 msgid "Play time"
 msgstr "Время в игре"
 
-msgid "Point or scroll\nrelease Q"
-msgstr "Наведи или крути\nотпусти Q"
+msgid "Point or scroll\nrelease [Q]"
+msgstr "Наведи или крути\nотпусти [Q]"
 
 msgid "Pounce"
 msgstr "Прыжок-атака"
 
 msgid "Pounce [L] recovers 25% faster."
 msgstr "Прыжок-атака [L] восстанавливается на 25% быстрее."
+
+msgid "Press and hold jump in the air to glide. Uses stamina. This is not flight: only the full Bird can climb."
+msgstr "Нажми и держи прыжок в воздухе, чтобы планировать. Тратят выносливость. Это не полёт: набирать высоту может только птица."
 
 msgid "Previous form"
 msgstr "Предыдущая форма"
@@ -1182,6 +1287,9 @@ msgstr "Отвесная скала! Тигр: жми к стене + [W].\nПт
 msgid "Shockwave"
 msgstr "Ударная волна"
 
+msgid "Shoulders"
+msgstr "Спина"
+
 msgid "Sky Dancer"
 msgstr "Небесный танцор"
 
@@ -1229,6 +1337,9 @@ msgstr "Способность (рывок / бросок / турбо)"
 
 msgid "Special / dash"
 msgstr "Способность / рывок"
+
+msgid "Speed"
+msgstr "Скорость"
 
 msgid "Speedrun timer"
 msgstr "Таймер спидрана"
@@ -1320,8 +1431,11 @@ msgstr "Плавает на глубине. Турбо [K] таранит вор
 msgid "TARGET"
 msgstr "МИШЕНЬ"
 
-msgid "TEST ROOM: WATER & CLIMB (Hold Q for Wheel)"
-msgstr "ТЕСТОВАЯ КОМНАТА: ВОДА И ЛАЗАНЬЕ (держи Q — колесо)"
+msgid "TEST MODE   %s: panel"
+msgstr "ТЕСТ   %s: панель"
+
+msgid "TEST ROOM: WATER & CLIMB (Hold F for Wheel)"
+msgstr "ТЕСТОВАЯ КОМНАТА: ВОДА И ЛАЗАНЬЕ (держи F — колесо)"
 
 msgid "THE END"
 msgstr "КОНЕЦ"
@@ -1358,6 +1472,12 @@ msgstr "Когти"
 
 msgid "Terror of the Deep"
 msgstr "Ужас глубин"
+
+msgid "Test Mode"
+msgstr "Тестовый режим"
+
+msgid "Test room"
+msgstr "Полигон"
 
 msgid "Thanks for playing!"
 msgstr "Спасибо за игру!"
@@ -1434,6 +1554,9 @@ msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего р
 msgid "Thorn in the Side"
 msgstr "Колючка в боку"
 
+msgid "Thornback"
+msgstr "Колючий вепрь"
+
 msgid "Three bosses in a row. Fainting starts over."
 msgstr "Три босса подряд. Обморок — всё сначала."
 
@@ -1454,6 +1577,9 @@ msgstr "Тигр"
 
 msgid "Tiger Claw"
 msgstr "Коготь Тигра"
+
+msgid "Tiger Claws"
+msgstr "Когти тигра"
 
 msgid "Tiger claws x2!"
 msgstr "Когти Тигра x2!"
@@ -1557,6 +1683,9 @@ msgstr "Улучшения: %s"
 msgid "VILLAGE HUB"
 msgstr "ДЕРЕВНЯ"
 
+msgid "Village"
+msgstr "Деревня"
+
 msgid "Villager"
 msgstr "Житель"
 
@@ -1571,6 +1700,9 @@ msgstr "ДИКИЙ!"
 
 msgid "WIND: can't fly here!"
 msgstr "ВЕТЕР: здесь не полетать!"
+
+msgid "Walker"
+msgstr "Ходок"
 
 msgid "Wall Run"
 msgstr "Бег по стене"
@@ -1610,6 +1742,9 @@ msgstr "Дикий стиль"
 
 msgid "Wing Buffet"
 msgstr "Удар крылом"
+
+msgid "Wings are tired!"
+msgstr "Крылья устали!"
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"

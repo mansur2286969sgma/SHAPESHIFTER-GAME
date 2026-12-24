@@ -110,7 +110,9 @@ func _ready() -> void:
 	var back := _small_button("Back")
 	back.pressed.connect(_close)
 	row.add_child(back)
-	var pad := _label("Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive")
+	var pad := _label("")
+	pad.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	pad.text = Settings.format_keys(tr("Hold [Q] and point / scroll at an animal, release to transform. [Block] blocks, [Body] opens the body parts.  Gamepad: A jump, X attack, B ability, Y pick up, LB form wheel, LT/RT switch form, RB heavy attack, left stick press: block"))
 	pad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pad.custom_minimum_size = Vector2(420, 0)
 	pad.size_flags_horizontal = Control.SIZE_FILL

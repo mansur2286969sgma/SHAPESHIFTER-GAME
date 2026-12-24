@@ -6,7 +6,7 @@ A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human
 
 Download the latest build from **[Releases](https://github.com/mansur2286969sgma/SHAPESHIFTER-GAME/releases)**: unzip and run `Shapeshifter.exe` (Windows) or `Shapeshifter.x86_64` (Linux). No install needed.
 
-**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–4 quick forms · mouse wheel next/previous form · hold Q form wheel · tap Q last form · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
+**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–4 quick forms · mouse wheel next/previous form · hold F form wheel · tap F last form · hold Q block (Human) · B body parts · jump again in the air and hold: glide · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
 
 **Forms**: health is shared as a percentage, but every form has its own max hearts and strength.
 
@@ -98,6 +98,17 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v20: Body parts, block, Test Mode
+
+- **Partial transformations** (`scripts/body/`): the Human wears animal parts, one per slot (head, arms, back, legs). He starts with **Tiger Claws** and **Eagle Wings**. `BodyPart` is data, `BodyPartRegistry` lists the parts, `BodyParts` draws them and runs their attacks and the glide. Full animal forms stay a separate system. The Body screen opens with **B**.
+- **Tiger Claws**: fast right / left swipes, both paws on the heavy attack, no stamina cost. Cutting vines still needs the full Tiger.
+- **Eagle Wings**: press jump again in the air and hold to glide. Costs stamina (`glide_drain`), never gains height, does not work in storm zones.
+- **Block** (`player_guard.gd`, hold **Q**): stops hits from the front for stamina, breaks when it runs out. The form wheel moved to **F**.
+- **Test Mode** (main menu): everything unlocked, own save file (`user://test_mode.json`), **Tab** opens a panel with cheats, damage / speed / gravity, enemies, bosses and level travel.
+- **Art**: `tools/art/body_parts.py` makes the overlay sheets; hand poses are shared with `characters_v2.py`.
+- To add a part: describe it in `body_part_registry.gd`, draw it in `body_parts.py`, unlock it with `GameState.unlock_body_part(id)`.
+- The version before this rework is tagged `v19-old-campaign`.
 
 ## v19: Unified terrain, combat strings, skill tree
 

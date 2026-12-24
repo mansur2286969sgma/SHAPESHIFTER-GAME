@@ -62,7 +62,7 @@ offset_right = 200.0
 offset_bottom = 110.0
 theme_override_colors/font_color = Color(0.4, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 11
-text = "TEST ROOM: WATER & CLIMB (Hold Q for Wheel)"
+text = "TEST ROOM: WATER & CLIMB (Hold F for Wheel)"
 
 [node name="Terrain" type="Node2D" parent="."]
 

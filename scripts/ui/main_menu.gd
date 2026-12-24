@@ -15,6 +15,7 @@ func _ready() -> void:
 	var am = get_node_or_null("/root/AudioManager")
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("menu")
+	GameState.leave_test_mode()
 	_add_menu_background()
 	_add_extra_buttons()
 	if continue_btn:
@@ -275,6 +276,15 @@ func _add_extra_buttons() -> void:
 			vbox.add_child(ng_btn)
 			vbox.move_child(ng_btn, continue_btn.get_index() + 1 if continue_btn else 1)
 			ng_btn.pressed.connect(_show_ng_plus_panel)
+	var test_btn: Button = quit_btn.duplicate()
+	test_btn.name = "TestModeButton"
+	test_btn.text = "Test Mode"
+	test_btn.tooltip_text = "Everything unlocked. Does not touch your story save."
+	vbox.add_child(test_btn)
+	vbox.move_child(test_btn, quit_btn.get_index())
+	test_btn.pressed.connect(func():
+		GameState.start_test_mode()
+		SceneLoader.change_scene(GameState.TEST_SCENE))
 	var settings_btn: Button = quit_btn.duplicate()
 	settings_btn.name = "SettingsButton"
 	settings_btn.text = "Settings"

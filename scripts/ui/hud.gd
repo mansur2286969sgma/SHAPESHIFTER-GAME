@@ -107,6 +107,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
+	elif get_tree().paused or player_ref == null or PlayerInput.locked:
+		return
+	elif event.is_action_pressed("body_menu"):
+		BodyPanel.open(self)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("test_panel") and GameState.test_mode:
+		TestPanel.open(self, player_ref)
+		get_viewport().set_input_as_handled()
 
 func _toggle_pause() -> void:
 	var will_pause = not get_tree().paused
@@ -160,6 +168,9 @@ func setup_player(player: CharacterBody2D) -> void:
 		sm.name = "StyleMeter"
 		add_child(sm)
 		sm.bind_player(player)
+	
+	if GameState.test_mode:
+		_add_test_badge()
 	
 	# Initial updates
 	if "current_hp" in player and "max_hp" in player:
@@ -589,13 +600,13 @@ func show_controls_tutorial() -> void:
 	var l := Label.new()
 	var B := func(a: String) -> String: return Settings.binding_text(a, 0)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	l.text = tr("%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!   In the air: DOWN + attack = pogo") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dive_attack"), B.call("dash"), B.call("interact"), B.call("form_next"), B.call("form_wheel")]
+	l.text = tr("%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dive_attack"), B.call("dash"), B.call("block"), B.call("jump"), B.call("body_menu"), B.call("interact"), B.call("form_wheel"), B.call("form_next")]
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(l)
 	add_child(panel)
-	panel.position = Vector2(60, 214)
+	panel.position = Vector2(60, 204)
 	panel.size = Vector2(360, 0)
 	panel.modulate.a = 0.0
 	var tw = panel.create_tween()
@@ -804,3 +815,18 @@ func _process(_delta: float) -> void:
 			var par: float = float(GameState.LEVEL_PAR_TIMES.get(str(lvl.level_id) if "level_id" in lvl else "", 0.0))
 			_timer_label.text = _fmt_time(t)
 			_timer_label.add_theme_color_override("font_color", Color(1.0, 0.95, 0.75) if par <= 0.0 or t <= par else Color(1.0, 0.55, 0.5))
+
+## Small reminder that nothing here touches the story save
+func _add_test_badge() -> void:
+	if get_node_or_null("TestBadge"):
+		return
+	var l := Label.new()
+	l.name = "TestBadge"
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = tr("TEST MODE   %s: panel") % Settings.binding_text("test_panel", 0)
+	l.add_theme_font_size_override("font_size", 7)
+	l.add_theme_color_override("font_color", Color(0.55, 1.0, 0.75))
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("outline_size", 3)
+	l.position = Vector2(8, 256)
+	add_child(l)

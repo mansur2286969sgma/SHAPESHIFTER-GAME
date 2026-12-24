@@ -28,6 +28,11 @@ func _init() -> void:
 		"pickup": {"frames": 4, "fps": 10.0, "loop": false},
 		"throw": {"frames": 4, "fps": 12.0, "loop": false},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
+		"claw_r": {"frames": 4, "fps": 20.0, "loop": false},
+		"claw_l": {"frames": 4, "fps": 20.0, "loop": false},
+		"claw_heavy": {"frames": 5, "fps": 20.0, "loop": false},
+		"glide": {"frames": 4, "fps": 7.0, "loop": true},
+		"block": {"frames": 2, "fps": 3.0, "loop": true},
 	}
 	move_speed = 240.0
 	acceleration = 1400.0

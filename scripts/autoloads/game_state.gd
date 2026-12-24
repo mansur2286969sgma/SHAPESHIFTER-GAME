@@ -106,6 +106,15 @@ var quick_slots: Array = ["human", "bear", "fox", "bird"]
 var tokens: int = 0
 var unlocked_upgrades: Array = []
 var seen_forms: Array = ["human"]
+## Body parts of animals (partial transformations): owned ids, and what is worn (slot -> id)
+signal body_changed()
+var body_parts: Array = BodyPartRegistry.STARTING.duplicate()
+var body_equipped: Dictionary = BodyPartRegistry.default_equipped()
+## Test Mode: everything unlocked, own save file, cheats from the test panel
+const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
+const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0}
+var test_mode: bool = false
+var cheats: Dictionary = CHEAT_DEFAULTS.duplicate()
 var reduce_screen_shake: bool = false
 var music_volume: float = 0.8
 var sfx_volume: float = 0.85
@@ -285,6 +294,8 @@ func reset_runtime_state() -> void:
 	tokens = defaults["tokens"]
 	unlocked_upgrades = defaults["unlocked_upgrades"].duplicate()
 	seen_forms = defaults["seen_forms"].duplicate()
+	body_parts = defaults["body_parts"].duplicate()
+	body_equipped = defaults["body_equipped"].duplicate()
 	reduce_screen_shake = bool(defaults.get("reduce_screen_shake", false))
 	music_volume = float(defaults.get("music_volume", 0.8))
 	sfx_volume = float(defaults.get("sfx_volume", 0.85))
@@ -322,6 +333,9 @@ func continue_game() -> void:
 	tokens = int(data.get("tokens", 0))
 	unlocked_upgrades = data.get("unlocked_upgrades", []).duplicate()
 	seen_forms = data.get("seen_forms", ["human"]).duplicate()
+	body_parts = data["body_parts"].duplicate()
+	body_equipped = data["body_equipped"].duplicate()
+	body_changed.emit()
 	reduce_screen_shake = bool(data.get("reduce_screen_shake", false))
 	music_volume = float(data.get("music_volume", 0.8))
 	sfx_volume = float(data.get("sfx_volume", 0.85))
@@ -335,6 +349,69 @@ func continue_game() -> void:
 	quick_slots_changed.emit(quick_slots)
 	tokens_changed.emit(tokens)
 	upgrades_changed.emit()
+
+# ------------------------------------------------------------------ body parts
+
+func unlock_body_part(id: String) -> void:
+	if BodyPartRegistry.get_part(id) == null or id in body_parts:
+		return
+	body_parts.append(id)
+	save_progress()
+
+## Wear a part in its slot; "" takes the part in that slot off
+func equip_body_part(slot: String, id: String) -> void:
+	if id == "":
+		body_equipped.erase(slot)
+	else:
+		var part := BodyPartRegistry.get_part(id)
+		if part == null or part.slot != slot or not (id in body_parts):
+			return
+		body_equipped[slot] = id
+	body_changed.emit()
+	if SaveManager.has_save():
+		save_progress()
+
+# ------------------------------------------------------------------ Test Mode
+
+func cheat(key: String) -> bool:
+	return test_mode and bool(cheats.get(key, false))
+
+func cheat_value(key: String) -> float:
+	return float(cheats.get(key, 1.0)) if test_mode else 1.0
+
+func start_test_mode() -> void:
+	test_mode = true
+	cheats = CHEAT_DEFAULTS.duplicate()
+	SaveManager.current_path = SaveManager.TEST_SAVE_PATH
+	if SaveManager.has_save():
+		continue_game()   # keeps the quick slots and body from the last test
+	else:
+		reset_runtime_state()
+	tutorial_seen = true
+	seen_forms = FormRegistryAll.duplicate()
+	unlocked_levels = LEVEL_ORDER.duplicate()
+	completed_levels = LEVEL_ORDER.duplicate()
+	unlocked_levels.append("boss_rush")
+	unlocked_upgrades = []
+	for u in upgrade_catalog.get_all_upgrades():
+		unlocked_upgrades.append(u.id)
+	body_parts = BodyPartRegistry.all().keys()
+	tokens = 999
+	save_progress()
+	tokens_changed.emit(tokens)
+	upgrades_changed.emit()
+
+## Back to the story save (called by the main menu)
+func leave_test_mode() -> void:
+	if not test_mode:
+		return
+	test_mode = false
+	cheats = CHEAT_DEFAULTS.duplicate()
+	SaveManager.current_path = SaveManager.SAVE_PATH
+	if SaveManager.has_save():
+		continue_game()
+	else:
+		reset_runtime_state()
 
 func save_progress() -> void:
 	var data = {
@@ -355,6 +432,8 @@ func save_progress() -> void:
 		"tokens": tokens,
 		"unlocked_upgrades": unlocked_upgrades,
 		"seen_forms": seen_forms,
+		"body_parts": body_parts,
+		"body_equipped": body_equipped,
 		"reduce_screen_shake": reduce_screen_shake,
 		"music_volume": music_volume,
 		"sfx_volume": sfx_volume,
@@ -588,7 +667,7 @@ func has_achievement(id: String) -> bool:
 	return id in achievements
 
 func unlock_achievement(id: String) -> void:
-	if id in achievements or not ACHIEVEMENTS.has(id):
+	if test_mode or id in achievements or not ACHIEVEMENTS.has(id):
 		return
 	achievements.append(id)
 	var title: String = ACHIEVEMENTS[id][0]

@@ -11,6 +11,8 @@ extends Node2D
 ##   "ground" shockwave along the floor, both sides
 ##   "thrust" a long streak forward (pounces)
 ##   "bite"   two closing jaws
+##   "claws"  three parallel claw marks ("claws_up" = rising)
+##   "down"   swipe under the feet (pogo strike)
 
 var kind := "arc"
 var facing := 1.0
@@ -113,6 +115,18 @@ func _draw() -> void:
 				a0 = PI - a0
 				a1 = PI - a1
 			_crescent(Vector2(0, 4), radius, a0, a1, sweep, 0.8, thickness * fade, fade)
+		"claws", "claws_up":
+			var up := kind == "claws_up"
+			for k in 3:
+				var a0 := PI * 0.5 if up else -PI * 0.55
+				var a1 := -PI * 0.5 if up else PI * 0.38
+				if f < 0.0:
+					a0 = PI - a0
+					a1 = PI - a1
+				var s := _ease_out(clampf((p - 0.05 * k) / 0.5, 0.0, 1.0))
+				_crescent(Vector2(-2.0 * f, -3.0 + 3.0 * k), radius * (1.0 - 0.24 * k), a0, a1, s, 0.7, maxf(2.0, thickness * 0.34) * fade, fade)
+		"down":
+			_crescent(Vector2.ZERO, radius, PI * (0.0 if f > 0.0 else 1.0), PI * (1.0 if f > 0.0 else 0.0), sweep, 0.8, thickness * fade, fade)
 		"spin":
 			var a0 := -PI * 0.5
 			var a1 := a0 + TAU * 1.1 * f

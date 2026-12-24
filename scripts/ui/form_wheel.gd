@@ -2,10 +2,10 @@ class_name FormWheel
 extends Control
 
 ## Radial wheel for picking any unlocked form.
-## Hold Q: time slows down a little and the wheel opens; the hero keeps moving.
+## Hold F: time slows down a little and the wheel opens; the hero keeps moving.
 ## Pick by pointing the mouse at an animal (or anywhere in its direction), by scrolling
 ## the mouse wheel, or with the gamepad stick (which holds the hero still while choosing).
-## Release Q to transform. A quick tap of Q swaps back to the previous form.
+## Release F to transform. A quick tap of F swaps back to the previous form.
 ## Number keys 1-4 still transform instantly (and close the wheel).
 
 const FormRegistryClass = preload("res://scripts/forms/form_registry.gd")
@@ -315,4 +315,4 @@ func _update_visuals() -> void:
 			var f = unlocked_forms[selected_index]
 			center_label.text = "%s\n%s\n%s" % [tr(f.display_name), tr("HP %d · STR %d") % [f.max_hp, f.power], tr("Cost: %d") % int(f.stamina_cost)]
 		else:
-			center_label.text = tr("Point or scroll\nrelease Q")
+			center_label.text = Settings.format_keys(tr("Point or scroll\nrelease [Q]"))

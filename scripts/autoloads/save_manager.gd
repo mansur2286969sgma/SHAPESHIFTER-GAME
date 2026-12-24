@@ -4,6 +4,10 @@ extends Node
 ## Safely handles missing or corrupted save files by falling back to defaults.
 
 const SAVE_PATH: String = "user://save_data.json"
+## Test Mode keeps its own file, so nothing done there can touch the story save
+const TEST_SAVE_PATH: String = "user://test_mode.json"
+
+var current_path: String = SAVE_PATH
 
 func get_default_data() -> Dictionary:
 	return {
@@ -27,15 +31,17 @@ func get_default_data() -> Dictionary:
 		"stats": {},
 		"ng_plus": 0,
 		"trials_done": {},
+		"body_parts": BodyPartRegistry.STARTING.duplicate(),
+		"body_equipped": BodyPartRegistry.default_equipped(),
 	}
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(current_path)
 
 func save_game(data: Dictionary) -> bool:
-	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file = FileAccess.open(current_path, FileAccess.WRITE)
 	if file == null:
-		printerr("[SaveManager] Failed to open save file for writing: ", SAVE_PATH)
+		printerr("[SaveManager] Failed to open save file for writing: ", current_path)
 		return false
 	
 	var json_str = JSON.stringify(data, "\t")
@@ -47,7 +53,7 @@ func load_game() -> Dictionary:
 	if not has_save():
 		return get_default_data()
 	
-	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var file = FileAccess.open(current_path, FileAccess.READ)
 	if file == null:
 		printerr("[SaveManager] Failed to open save file; starting fresh.")
 		return get_default_data()
@@ -155,6 +161,20 @@ func load_game() -> Dictionary:
 		clean["hard_mode"] = raw["hard_mode"]
 	if raw.get("skin") is String:
 		clean["skin"] = raw["skin"]
+	# Old saves have no body parts yet: they keep the starting ones from the defaults
+	if raw.get("body_parts") is Array:
+		var parts: Array = BodyPartRegistry.STARTING.duplicate()
+		for id in raw["body_parts"]:
+			if id is String and BodyPartRegistry.get_part(id) != null and not (id in parts):
+				parts.append(id)
+		clean["body_parts"] = parts
+	if raw.get("body_equipped") is Dictionary:
+		var worn := {}
+		for slot in raw["body_equipped"]:
+			var part := BodyPartRegistry.get_part(str(raw["body_equipped"][slot]))
+			if part != null and part.slot == slot and part.id in clean["body_parts"]:
+				worn[slot] = part.id
+		clean["body_equipped"] = worn
 	if raw.get("trials_done") is Dictionary:
 		clean["trials_done"] = raw["trials_done"]
 	if raw.get("ng_plus") is int or raw.get("ng_plus") is float:
@@ -181,4 +201,4 @@ func load_game() -> Dictionary:
 
 func delete_save() -> void:
 	if has_save():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(current_path))

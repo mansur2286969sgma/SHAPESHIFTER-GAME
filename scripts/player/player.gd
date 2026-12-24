@@ -77,6 +77,10 @@ signal switch_cancelled(from_id: String, to_id: String)
 @export var deep_water_return_time: float = 3.0
 
 # Form system state
+## Partial transformations (claws, wings...) and the block; both only work for the Human
+var body: BodyParts = null
+var guard: PlayerGuard = null
+
 var available_forms: Dictionary = {}
 var current_form: Resource = null
 var previous_form_id: String = ""
@@ -214,6 +218,14 @@ func _ready() -> void:
 	hp_frac = 1.0
 	current_stamina = max_stamina
 	
+	body = BodyParts.new()
+	body.name = "BodyParts"
+	add_child(body)
+	body.setup(self)
+	guard = PlayerGuard.new()
+	guard.name = "Guard"
+	add_child(guard)
+	guard.setup(self)
 	apply_form(current_form, false)
 	_sync_hp()
 	_apply_skin(GameState.skin)
@@ -329,8 +341,13 @@ func _physics_process(delta: float) -> void:
 			_update_animation(unscaled_dt)
 			return
 	
-	# Stamina regeneration
-	if current_stamina < max_stamina:
+	guard.update(delta)
+	
+	# Stamina regeneration (not while gliding on the wings or holding a block)
+	if GameState.cheat("stamina"):
+		current_stamina = max_stamina
+		stamina_changed.emit(current_stamina, max_stamina)
+	elif current_stamina < max_stamina and not guard.active and not (is_gliding and body.active()):
 		current_stamina = minf(max_stamina, current_stamina + stamina_regen_rate * delta)
 		stamina_changed.emit(current_stamina, max_stamina)
 	
@@ -452,7 +469,9 @@ func _physics_process(delta: float) -> void:
 			# just kicked off a wall: no steering back into it for a moment
 			_wall_jump_lock -= delta
 			input_axis = 0.0
-		var max_speed: float = current_form.move_speed
+		var max_speed: float = current_form.move_speed * GameState.cheat_value("speed")
+		if guard.active and is_on_floor():
+			max_speed *= guard.move_factor
 		var grounded := is_on_floor()
 		if input_axis != 0.0:
 			facing_direction = signf(input_axis)
@@ -487,7 +506,7 @@ func _physics_process(delta: float) -> void:
 		
 		# Gravity
 		if not is_on_floor():
-			var effective_gravity = gravity
+			var effective_gravity = gravity * GameState.cheat_value("gravity")
 			if velocity.y > 0.0:
 				effective_gravity *= fall_gravity_multiplier
 			velocity.y += effective_gravity * delta
@@ -496,6 +515,7 @@ func _physics_process(delta: float) -> void:
 			if dash_tracking_gap:
 				_check_dash_over_gap()
 		_process_squirrel_glide(input_axis, delta)
+		body.process_glide(input_axis, delta)
 	
 	# Grapple zip (Human) and Bear slam override normal movement
 	if _grappling:
@@ -718,8 +738,18 @@ func _sync_hp() -> void:
 		current_hp = clampi(ceili(hp_frac * max_hp - 0.01), 1, max_hp)
 	hp_changed.emit(current_hp, max_hp)
 
+## Use stamina if there is enough of it
+func spend_stamina(amount: float) -> bool:
+	if GameState.cheat("stamina"):
+		return true
+	if current_stamina < amount:
+		return false
+	current_stamina -= amount
+	stamina_changed.emit(current_stamina, max_stamina)
+	return true
+
 func take_player_damage(amount: int, source: String = "") -> void:
-	if is_transform_intro or amount <= 0:
+	if is_transform_intro or amount <= 0 or GameState.cheat("god"):
 		return
 	# Self-inflicted dive recoil always applies; everything else respects i-frames
 	if source != "Dive Recoil":
@@ -748,6 +778,8 @@ func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy", en
 	if _stomp_grace > 0.0:
 		return false
 	if invuln_timer > 0.0 or is_transform_intro or is_dashing or is_diving or turbo_timer > 0.0:
+		return false
+	if guard.try_block(amount, from_pos):
 		return false
 	var dir: float = signf(global_position.x - from_pos.x)
 	if dir == 0.0:
@@ -1019,6 +1051,8 @@ func _update_animation(delta: float) -> void:
 		target_anim = "climb"
 	elif _anim_attack_timer > 0.0:
 		target_anim = _anim_attack_name
+	elif guard.active:
+		target_anim = "block"
 	elif is_digging:
 		target_anim = "dig"
 	elif _anim_hurt_timer > 0.0:
@@ -1207,6 +1241,8 @@ func update_state_label() -> void:
 ## Human Form: Melee Punch
 func perform_human_punch() -> void:
 	if attack_cooldown_timer > 0.0:
+		return
+	if body.attack_light():
 		return
 	
 	attack_cooldown_timer = _form_val("punch_cooldown", 0.25)
@@ -1523,6 +1559,7 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 	var launch := false
 	var move := ""
 	var fx_kind: String = opts.get("fx", "arc")
+	var claws := fx_kind == "claws"
 	var both_sides: bool = opts.get("both_sides", false)
 	var last := "" if _string.is_empty() else str(_string[-1])
 	if kind == "L":
@@ -1541,7 +1578,8 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 			attack_cooldown_timer *= 0.6
 		if finisher:
 			move = "FINISHER"
-			fx_kind = "heavy"
+			if not claws:
+				fx_kind = "heavy"
 		combo_step = (step + 1) % 3
 	else:
 		var prev2 := _string.slice(maxi(0, _string.size() - 2))
@@ -1555,6 +1593,8 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 			move = "LAUNCHER"
 			if fx_kind == "arc" or fx_kind == "heavy":
 				fx_kind = "upper"
+			elif claws:
+				fx_kind = "claws_up"
 		elif last == "H":
 			mult = 1.3
 			move = "DOUBLE HEAVY"
@@ -1578,6 +1618,7 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 			ShockRing.spawn(get_parent(), global_position + Vector2(facing_direction * 14.0, 0), Color(0.5, 1.0, 1.0), 22.0, 0.2, 2.0)
 	mult *= STYLE_DAMAGE_MULT[style_rank()]
 	mult *= _skill_damage_mult(kind)
+	mult *= GameState.cheat_value("damage")
 	damage = maxi(1, roundi(float(damage) * mult))
 	if finisher:
 		reach *= 1.3
@@ -1623,6 +1664,8 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 	
 	_anim_attack_timer = 0.24 if kind == "H" else 0.2
 	_anim_attack_name = "smash" if current_form.form_id == "bear" else ("cut" if current_form.form_id == "tiger" else ("punch" if current_form.form_id == "human" else "attack"))
+	if opts.has("anim"):
+		_anim_attack_name = opts["anim"]
 	attacked.emit(hit_name, damage)
 
 ## The visible swing: a smooth arc + the body leaning into it
@@ -2018,15 +2061,8 @@ func perform_down_strike() -> void:
 	_play_sfx("human_punch")
 	_anim_attack_timer = 0.18
 	_anim_attack_name = "attack"
-	# visual slash below the feet
-	if attack_visual:
-		attack_visual.size = Vector2(current_form.collider_size.x + 14.0, 18.0)
-		attack_visual.position = Vector2(-attack_visual.size.x * 0.5, current_form.collider_size.y * 0.5)
-		attack_visual.color = Color(1.0, 0.95, 0.6, 0.85)
-		attack_visual.visible = true
-		var tw = create_tween()
-		tw.tween_interval(0.1)
-		tw.tween_callback(func(): attack_visual.visible = false)
+	if get_parent():
+		SlashFX.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5 - 8.0), facing_direction, current_form.collider_size.x * 0.5 + 10.0, Color(1.0, 0.95, 0.7), "down", 0.18)
 	_down_strike_active = 0.14
 	if _pogo_probe(false):
 		_down_strike_active = 0.0
@@ -2582,6 +2618,8 @@ func perform_heavy_attack() -> void:
 		_start_slam()
 		return
 	var m: Dictionary = HEAVY_MOVES.get(fid, HEAVY_MOVES["human"])
+	if not body.heavy_move().is_empty():
+		m = body.heavy_move()   # the worn arms bring their own heavy attack
 	var cd: float = m["cd"]
 	if fid == "tiger" and _has_upg("tiger_frenzy"):
 		cd *= 0.75
