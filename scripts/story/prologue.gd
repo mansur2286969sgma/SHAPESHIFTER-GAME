@@ -1,18 +1,10 @@
 class_name Prologue
-extends Node2D
+extends StoryLevel
 
 ## Chapter 1. The dragon burns the village, bandits take the guide; on the way to their camp
 ## the player learns to move, strike with claws, glide on wings, block and dodge.
 ## Only the Human is available: full animals open later in the story.
 
-const PlayerScene = preload("res://scenes/player/player.tscn")
-const HudScene = preload("res://scenes/ui/hud.tscn")
-const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
-
-const LEVEL_END := 5400.0
-const BOTTOM := 400.0        # lowest line the camera shows
-const WORLD_BOTTOM := 720.0  # the ground is drawn down to here
-const DEATH_Y := 520.0
 ## [left top, right bottom, one-way]
 const SOLIDS := [
 	[Vector2(-60, -500), Vector2(0, 380), false],
@@ -35,88 +27,24 @@ const SOLIDS := [
 const SPAWNS := [Vector2(300, 270), Vector2(1545, 270), Vector2(2610, 134), Vector2(3290, 260), Vector2(4570, 220)]
 const HOUSES := [120.0, 520.0, 800.0]
 
-@export var level_id: String = "prologue"
-
-var player: Player
-var hud: CanvasLayer
-var spawn_index := 0
-var encounters: Array = []
-var finished := false
 var _houses: Array = []
 var _woman: AnimatedSprite2D
 var _folk: AnimatedSprite2D
 var _guide: AnimatedSprite2D
 var _cage: Sprite2D
-var _hint_panel: PanelContainer
-var _hint_label: Label
-var _hint_done := Callable()
-var _hint_queue: Array = []
 var _blocked_once := false
 var _camp_won := false
-var _talking := false
 
-func _ready() -> void:
-	GameState.current_level_id = ""
-	GameState.level_deaths = 0
-	spawn_index = clampi(GameState.story_checkpoint, 0, SPAWNS.size() - 1)
-	_build_world()
-	player = PlayerScene.instantiate()
-	player.position = SPAWNS[spawn_index]
-	add_child(player)
-	hud = HudScene.instantiate()
-	add_child(hud)
-	player.set_camera_limits(0, -260, int(LEVEL_END), int(BOTTOM))
-	hud.setup_player(player)
-	player.player_died.connect(_on_player_died)
-	player.guard.blocked.connect(func(): _blocked_once = true)
-	_build_hint_panel()
-	_build_encounters()
-	Lighting.apply(self)
-	if spawn_index == 0:
-		AudioManager.set_music_state("village")
-		_opening.call_deferred()
-	else:
-		_burn_everything()
-		AudioManager.set_music_state("exploration", "forest")
-		if spawn_index == 2:
-			_wing_hint()
+func _setup() -> void:
+	level_id = "prologue"
+	stage = "prologue"
+	solids = SOLIDS
+	spawns = SPAWNS
+	level_end = 5400.0
 
-# ------------------------------------------------------------------ world
-
-func _build_world() -> void:
-	var pb := ParallaxBackground.new()
-	pb.name = "ParallaxBackground"
-	add_child(pb)
-	for i in 3:
-		var pl := ParallaxLayer.new()
-		pl.motion_scale = [Vector2.ZERO, Vector2(0.2, 0.12), Vector2(0.4, 0.22)][i]
-		pb.add_child(pl)
-	SpriteLoaderClass.apply_parallax_backgrounds(pb, "forest")
-	var terrain := Node2D.new()
-	terrain.name = "Terrain"
-	add_child(terrain)
-	for i in SOLIDS.size():
-		var a: Vector2 = SOLIDS[i][0]
-		var b: Vector2 = SOLIDS[i][1]
-		var body := StaticBody2D.new()
-		body.name = "Solid%d" % i
-		body.collision_layer = 2
-		body.collision_mask = 5
-		body.position = (a + b) * 0.5
-		var cs := CollisionShape2D.new()
-		cs.name = "CollisionShape2D"
-		var r := RectangleShape2D.new()
-		r.size = b - a
-		cs.shape = r
-		cs.one_way_collision = SOLIDS[i][2]
-		body.add_child(cs)
-		terrain.add_child(body)
-	TerrainArt.build(self, "forest", WORLD_BOTTOM, true)
-	TerrainArt.skin_ledges(self, terrain, "forest")
-	# village
+func _decorate() -> void:
 	for i in HOUSES.size():
-		var h := _prop("village_house", HOUSES[i] + 70.0, 300.0, i == 1)
-		_houses.append(h)
+		_houses.append(_prop("village_house", HOUSES[i] + 70.0, 300.0, i == 1))
 	_woman = _person("woman", 390.0, 300.0)
 	_woman.flip_h = true
 	_folk = _person("villager", 640.0, 300.0)
@@ -130,45 +58,34 @@ func _build_world() -> void:
 	_prop("bandit_banner", 5150.0, 290.0)
 	_prop("tent", 4900.0, 290.0)
 	_prop("tent", 5060.0, 290.0, true)
-	var fire := FireFX.make(20.0, 24.0)
-	fire.position = Vector2(4985, 290)
-	add_child(fire)
+	_fire(4985.0, 290.0, 20.0, 24.0)
 	_guide = _person("guide", 5240.0, 283.0, "sit")
 	_guide.flip_h = true
 	_cage = _prop("cage", 5240.0, 291.0)
 	_cage.z_index = 2
-	for i in range(1, SPAWNS.size()):
-		var c = (load("res://scenes/objects/checkpoint.tscn") as PackedScene).instantiate()
-		c.position = SPAWNS[i] + Vector2(-14, 6)
-		c.is_active = i <= spawn_index
-		add_child(c)
-		var idx := i
-		c.checkpoint_activated.connect(func(_p): _reach(idx))
-	AmbientFX.add_to(self, "fireflies", 20)
 
-## Sprite standing on the ground at x
-func _prop(id: String, x: float, ground: float, flip := false) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/%s.png" % id)
-	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.position = Vector2(x, ground - s.texture.get_height() * 0.5 + 1.0)
-	s.flip_h = flip
-	s.z_index = -5
-	add_child(s)
-	return s
+func _begin() -> void:
+	player.guard.blocked.connect(func(): _blocked_once = true)
+	if spawn_index == 0:
+		AudioManager.set_music_state("village")
+		_opening.call_deferred()
+	else:
+		_burn_everything()
+		AudioManager.set_music_state("exploration", "forest")
+		if spawn_index == 2:
+			_wing_hint()
 
-func _person(id: String, x: float, ground: float, anim := "idle") -> AnimatedSprite2D:
-	var a := AnimatedSprite2D.new()
-	a.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	a.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/npcs/" + id, Vector2i(48, 48), {
-		"idle": {"frames": 4, "fps": 5.0}, "talk": {"frames": 4, "fps": 6.0}, "walk": {"frames": 8, "fps": 10.0},
-		"sit": {"frames": 4, "fps": 4.0}, "kneel": {"frames": 4, "fps": 4.0}}) if id in ["guide", "woman"] else \
-		SpriteLoaderClass.build_sprite_frames("res://assets/sprites/npcs/" + id, Vector2i(48, 48), {"idle": {"frames": 4, "fps": 5.0}, "talk": {"frames": 4, "fps": 6.0}})
-	a.position = Vector2(x, ground - 23.0)
-	a.z_index = -1
-	add_child(a)
-	a.play(anim)
-	return a
+func _checkpoint_reached(index: int) -> void:
+	if index == 2:
+		_wing_hint()
+
+func _after_fall() -> void:
+	if spawn_index == 2:
+		_wing_hint()
+
+func _tick(_delta: float) -> void:
+	if _camp_won and not _talking and absf(player.global_position.x - _cage.position.x) < 56.0 and PlayerInput.is_action_just_pressed("interact"):
+		_free_guide()
 
 func _burn_house(i: int, burst := true) -> void:
 	var h: Sprite2D = _houses[i]
@@ -200,9 +117,6 @@ func _hot_sky() -> void:
 		create_tween().tween_property(tint, "color", Color(1.0, 0.74, 0.68), 1.5)
 
 # ------------------------------------------------------------------ opening
-
-func _wait(t: float) -> void:
-	await get_tree().create_timer(t, false).timeout
 
 func _opening() -> void:
 	PlayerInput.locked = true
@@ -273,51 +187,6 @@ func _dragon_pass() -> void:
 	create_tween().tween_property(_woman, "position:x", 400.0, 0.3)
 	_hot_sky()
 
-# ------------------------------------------------------------------ hints
-
-func _build_hint_panel() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 6
-	add_child(layer)
-	var cc := CenterContainer.new()
-	cc.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	cc.offset_top = 30
-	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(cc)
-	_hint_panel = PanelContainer.new()
-	_hint_panel.add_theme_stylebox_override("panel", GamePopup.style(Color(0.06, 0.07, 0.1, 0.88), Color(0.95, 0.85, 0.55, 0.9), 1, 5))
-	_hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hint_panel.visible = false
-	cc.add_child(_hint_panel)
-	_hint_label = GamePopup.label("", 9, Color(1.0, 0.96, 0.84))
-	_hint_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hint_panel.add_child(_hint_label)
-
-## Show a hint until done() is true; further hints wait for their turn
-func _hint(text: String, done: Callable) -> void:
-	_hint_queue.append([text, done])
-	if not _hint_done.is_valid():
-		_next_hint()
-
-func _next_hint() -> void:
-	_hint_done = Callable()
-	_hint_panel.visible = false
-	if _hint_queue.is_empty():
-		return
-	var h: Array = _hint_queue.pop_front()
-	_hint_done = h[1]
-	var t: String = Settings.format_keys(tr(h[0]))
-	t = t.replace("[Left]", "[%s]" % Settings.binding_text("move_left")).replace("[Right]", "[%s]" % Settings.binding_text("move_right"))
-	_hint_label.text = t
-	_hint_panel.visible = true
-	_hint_panel.modulate.a = 0.0
-	create_tween().tween_property(_hint_panel, "modulate:a", 1.0, 0.25)
-
-func _clear_hints() -> void:
-	_hint_queue.clear()
-	_next_hint()
-
 # ------------------------------------------------------------------ fights
 
 func _build_encounters() -> void:
@@ -339,45 +208,9 @@ func _build_encounters() -> void:
 			_hint("The big one ignores light hits. Wait for his swing, then use [L]!", func(): return camp.is_cleared))
 	camp.cleared.connect(_on_camp_won)
 	encounters = [wolves, road, ledge, camp]
-	for e in encounters:
-		# fights before the checkpoint we continue from are already won
-		e.is_cleared = e.right < SPAWNS[spawn_index].x
-		add_child(e)
-
-func _reach(index: int) -> void:
-	if index <= spawn_index:
-		return
-	spawn_index = index
-	GameState.set_story_checkpoint(index)
-	player.heal_full()
-	if index == 2:
-		_wing_hint()
 
 func _wing_hint() -> void:
 	_hint("Too far to jump! Leap off, press [Space] again in the air and hold it: wings open.", func(): return player.global_position.x > 3240.0)
-
-func _on_player_died() -> void:
-	_fall_back()
-
-func _fall_back() -> void:
-	GameState.level_deaths += 1
-	get_tree().call_group("hud", "flash_death")
-	_clear_hints()
-	for e in encounters:
-		e.reset()
-	player.respawn_at(SPAWNS[spawn_index])
-	if spawn_index == 2:
-		_wing_hint()
-
-func _physics_process(_delta: float) -> void:
-	if player == null:
-		return
-	if player.global_position.y > DEATH_Y:
-		_fall_back()
-	if _hint_done.is_valid() and _hint_done.call():
-		_next_hint()
-	if _camp_won and not _talking and absf(player.global_position.x - _cage.position.x) < 56.0 and PlayerInput.is_action_just_pressed("interact"):
-		_free_guide()
 
 # ------------------------------------------------------------------ the guide
 
@@ -415,38 +248,5 @@ func _free_guide() -> void:
 		["hero", "Hero", "Then let's find him."],
 	])
 	_guide.play("idle")
-	_end_chapter()
+	end_chapter("chapter2", "End of chapter one", GameState.story_scene("chapter2"))
 
-func _end_chapter() -> void:
-	finished = true
-	PlayerInput.locked = true
-	GameState.story_stage = "chapter1_done"
-	GameState.story_checkpoint = 0
-	GameState.save_progress()
-	AudioManager.play_sfx("level_complete")
-	var layer := CanvasLayer.new()
-	layer.layer = 50
-	add_child(layer)
-	var black := ColorRect.new()
-	black.color = Color(0.02, 0.02, 0.04, 0.0)
-	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(black)
-	var vb := VBoxContainer.new()
-	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 8)
-	vb.modulate.a = 0.0
-	layer.add_child(vb)
-	for spec in [["End of chapter one", 20, Color(1.0, 0.86, 0.5)], ["To be continued", 10, Color(0.8, 0.82, 0.9)]]:
-		var l := GamePopup.label(spec[0], spec[1], spec[2])
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vb.add_child(l)
-	var b := GamePopup.button("Main Menu", func():
-		SceneLoader.change_scene(GameState.TEST_SCENE if GameState.test_mode else GameState.MAIN_MENU_SCENE))
-	b.custom_minimum_size = Vector2(90, 18)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vb.add_child(b)
-	var tw := create_tween()
-	tw.tween_property(black, "color:a", 1.0, 1.0)
-	tw.tween_property(vb, "modulate:a", 1.0, 0.6)
-	tw.tween_callback(b.grab_focus)

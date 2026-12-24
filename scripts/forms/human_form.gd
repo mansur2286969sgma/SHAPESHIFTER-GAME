@@ -32,6 +32,7 @@ func _init() -> void:
 		"claw_l": {"frames": 5, "fps": 24.0, "loop": false},
 		"claw_heavy": {"frames": 6, "fps": 24.0, "loop": false},
 		"glide": {"frames": 4, "fps": 7.0, "loop": true},
+		"kneel": {"frames": 4, "fps": 4.0, "loop": true},
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
 	}
 	move_speed = 240.0

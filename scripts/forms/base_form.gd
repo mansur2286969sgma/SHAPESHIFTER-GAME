@@ -11,6 +11,8 @@ extends Resource
 @export var collider_size: Vector2 = Vector2(24, 48)
 @export var frame_size: Vector2i = Vector2i(24, 32)
 @export var animations: Dictionary = {}
+## Another sprite folder than form_id (the bear of the rage chapter)
+@export var sprite_folder: String = ""
 
 @export_group("Movement Stats")
 @export var move_speed: float = 240.0

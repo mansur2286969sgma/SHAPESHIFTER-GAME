@@ -19,7 +19,7 @@ func setup(p: Player) -> void:
 	player = p
 
 func _can_guard() -> bool:
-	return player.current_form != null and player.current_form.form_id == "human" \
+	return not player.weak and player.current_form != null and player.current_form.form_id == "human" \
 		and not player.is_dashing and not player.is_gliding and not player.in_deep_water \
 		and not player._grappling and not player.is_transform_intro and player._anim_attack_timer <= 0.0
 

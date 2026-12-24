@@ -352,8 +352,9 @@ def held(d, c, j, anim, i):
             d.point((round(tx + math.cos(q) * 3), round(ty + math.sin(q) * 3)), fill=C("e6e2d8"))
     elif w == "staff":
         gy = max(j["ff"][1], j["bf"][1])
-        d.line([x + 1, y - 17, x, gy], fill=C("8a5f3a"), width=2)
-        d.ellipse([x - 1, y - 20, x + 3, y - 16], fill=c.get("orb", C("a87a4c")))
+        up = 5 if anim == "cast" else 17
+        d.line([x + 1, y - up, x, gy], fill=C("8a5f3a"), width=2)
+        d.ellipse([x - 1, y - up - 3, x + 3, y - up + 1], fill=c.get("orb", C("a87a4c")))
     elif w == "bow":
         d.arc([x - 4, y - 9, x + 4, y + 9], -80, 80, fill=C("a8743f"), width=2)
         back = 5 if anim == "windup" else 0
@@ -447,11 +448,13 @@ PEOPLE = {
     "upgrade_keeper": dict(skin=C("c98d62"), hair=C("3a2a26"), beard=C("3a2a26"), beard_len=2, top=C("a8893c"), sleeve=C("c98d62"), wrap=C("6b4a34"), pants=C("4a4258"),
                            boots=C("3a2a22"), belt=C("3a2a22"), apron=C("7a5438"), wide=3),
 }
+PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
+PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
-              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2}
+              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4}, "bear_man": {"kneel": 4}, "woman": {"kneel": 4}}
+EXTRA = {"guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 

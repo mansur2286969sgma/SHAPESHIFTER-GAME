@@ -22,7 +22,7 @@ func setup(p: Player) -> void:
 	_rebuild()
 
 func active() -> bool:
-	return player != null and player.current_form != null and player.current_form.form_id == "human"
+	return player != null and not player.weak and player.current_form != null and player.current_form.form_id == "human"
 
 func part_in(slot: String) -> BodyPart:
 	return BodyPartRegistry.get_part(str(GameState.body_equipped.get(slot, "")))

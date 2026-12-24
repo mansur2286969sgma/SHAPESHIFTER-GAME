@@ -80,6 +80,10 @@ signal switch_cancelled(from_id: String, to_id: String)
 ## Partial transformations (claws, wings...) and the block; both only work for the Human
 var body: BodyParts = null
 var guard: PlayerGuard = null
+## Story scenes: a pose to hold, no strength to fight, no harm from anything
+var story_anim: String = ""
+var weak: bool = false
+var story_safe: bool = false
 
 var available_forms: Dictionary = {}
 var current_form: Resource = null
@@ -475,6 +479,8 @@ func _physics_process(delta: float) -> void:
 		var max_speed: float = current_form.move_speed * GameState.cheat_value("speed")
 		if guard.active and is_on_floor():
 			max_speed *= guard.move_factor
+		if weak:
+			max_speed *= 0.5
 		var grounded := is_on_floor()
 		if input_axis != 0.0:
 			facing_direction = signf(input_axis)
@@ -582,6 +588,15 @@ func _physics_process(delta: float) -> void:
 		if _sharp_eye_timer <= 0.0:
 			_sharp_eye_timer = 0.3
 			_reveal_nearby_secrets()
+	
+	if weak:
+		_attack_buffer = 0.0
+		if PlayerInput.is_action_just_pressed("interact"):
+			handle_interact()
+		for a in ["attack", "dash", "dive_attack"]:
+			if PlayerInput.is_action_just_pressed(a):
+				_show_feedback(tr("No strength..."), Color(0.7, 0.75, 0.85))
+		return
 	
 	# Actions
 	# Attack with a short input buffer, so mashing during recovery chains the next hit cleanly
@@ -752,7 +767,7 @@ func spend_stamina(amount: float) -> bool:
 	return true
 
 func take_player_damage(amount: int, source: String = "") -> void:
-	if is_transform_intro or amount <= 0 or GameState.cheat("god"):
+	if is_transform_intro or amount <= 0 or GameState.cheat("god") or story_safe:
 		return
 	# Self-inflicted dive recoil always applies; everything else respects i-frames
 	if source != "Dive Recoil":
@@ -1013,7 +1028,7 @@ func on_situation_changed(source: String) -> void:
 func _load_form_sprites(form: Resource) -> void:
 	if not anim_sprite or form == null:
 		return
-	var fid = form.form_id
+	var fid = form.form_id if form.sprite_folder == "" else form.sprite_folder
 	if fid == "human" and "use_female_variant" in form and form.use_female_variant:
 		fid = "human_female"
 	if not _sprite_frames_cache.has(fid):
@@ -1044,7 +1059,9 @@ func _update_animation(delta: float) -> void:
 		return
 	
 	var target_anim: String = "idle"
-	if is_transform_intro:
+	if story_anim != "":
+		target_anim = story_anim
+	elif is_transform_intro:
 		target_anim = "transform_intro"
 	elif is_dashing:
 		target_anim = "dash"

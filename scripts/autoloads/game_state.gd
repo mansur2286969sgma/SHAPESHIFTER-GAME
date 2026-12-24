@@ -369,12 +369,35 @@ func start_story(hard: bool = false) -> void:
 	story_stage = "prologue"
 	save_progress()
 
+## Story stage -> its level
+const STORY_SCENES := {
+	"prologue": PROLOGUE_SCENE,
+	"chapter1_done": "res://scenes/levels/chapter2.tscn",
+	"chapter2": "res://scenes/levels/chapter2.tscn",
+	"chapter2_cave": "res://scenes/levels/chapter2_cave.tscn",
+	"chapter2_ruins": "res://scenes/levels/chapter2_ruins.tscn",
+	"chapter2_done": "res://scenes/levels/chapter2_ruins.tscn",
+}
+
+func story_scene(for_stage: String) -> String:
+	return STORY_SCENES.get(for_stage, PROLOGUE_SCENE)
+
 ## Which scene "Continue" opens
 func continue_scene() -> String:
-	return HUB_SCENE if story_stage == "" else PROLOGUE_SCENE
+	return HUB_SCENE if story_stage == "" else story_scene(story_stage)
 
-func set_story_checkpoint(index: int) -> void:
-	if index > story_checkpoint and story_stage == "prologue":
+func set_story_stage(new_stage: String) -> void:
+	story_stage = new_stage
+	story_checkpoint = 0
+	save_progress()
+
+func set_story_checkpoint(index: int, for_stage: String) -> void:
+	if story_stage == "":
+		return   # looking at the story from Test Mode
+	if story_stage != for_stage:
+		story_stage = for_stage
+		story_checkpoint = 0
+	if index > story_checkpoint:
 		story_checkpoint = index
 		save_progress()
 

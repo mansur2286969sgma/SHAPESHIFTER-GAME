@@ -38,6 +38,9 @@ var max_health := 4
 var current_health := 4
 var enemy_size := Vector2(20, 40)
 var facing := -1.0
+## Shades of the rage chapter: black figures with burning eyes, two hits and gone
+var shade := false
+var max_attackers := MAX_ATTACKERS
 ## Scenes can hold a foe still (cutscenes)
 var asleep := false
 
@@ -71,6 +74,8 @@ func _ready() -> void:
 	add_child(cs)
 	var d: Dictionary = GameState.difficulty_for(self)
 	max_health = ceili(float(stats["hp"]) * float(d.get("hp", 1.0)))
+	if shade:
+		max_health = 3
 	current_health = max_health
 	_speed = float(stats["speed"]) * float(d.get("speed", 1.0))
 	_damage = int(stats["dmg"]) + int(d.get("dmg", 1)) - 1
@@ -144,7 +149,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				AudioManager.notify_combat()
 				facing = signf(to_p.x) if to_p.x != 0.0 else facing
-				var my_turn := _attackers() < MAX_ATTACKERS
+				var my_turn := _attackers() < max_attackers
 				var keep: float = stats["keep"] if my_turn else maxf(float(stats["keep"]), 95.0)
 				if my_turn and _t <= 0.0 and dist <= float(stats["range"]) and absf(to_p.y) < (110.0 if kind == "archer" else 46.0) and is_on_floor():
 					_enter(State.PREPARE, stats["windup"])
@@ -183,7 +188,8 @@ func _physics_process(delta: float) -> void:
 	var glow := 0.0
 	if state == State.PREPARE:
 		glow = 0.35 + 0.35 * sin(_t * 30.0)
-	_sprite.modulate = Color(1, 1, 1).lerp(Color(2.2, 1.5, 0.9), glow) if _flash <= 0.0 else Color(3, 3, 3)
+	var base := Color(0.09, 0.02, 0.06) if shade else Color(1, 1, 1)
+	_sprite.modulate = base.lerp(Color(2.2, 1.5, 0.9) if not shade else Color(0.9, 0.1, 0.1), glow) if _flash <= 0.0 else Color(3, 3, 3)
 	queue_redraw()
 
 func _play_if(anim: String) -> void:
@@ -311,6 +317,11 @@ func _die() -> void:
 
 func _draw() -> void:
 	if is_dead:
+		return
+	if shade:
+		var eye := Vector2(facing * (3.0 if kind != "wolf" else 12.0), -enemy_size.y * 0.5 + (4.0 if kind != "wolf" else 3.0))
+		draw_rect(Rect2(eye, Vector2(2, 2)), Color(1.0, 0.25, 0.15))
+		draw_rect(Rect2(eye + Vector2(facing * 4.0, 0), Vector2(2, 2)), Color(1.0, 0.25, 0.15))
 		return
 	var top := -enemy_size.y * 0.5 - 12.0
 	if _bar_t > 0.0:

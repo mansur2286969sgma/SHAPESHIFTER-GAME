@@ -51,9 +51,8 @@ func _ready() -> void:
 	var fo := _row("Bandits")
 	for spec in FOES:
 		fo.add_child(button(spec[0], _spawn_foe.bind(spec[1])))
-	var it := _row("Items")
-	it.add_child(button("Stick", _spawn_item.bind("stick")))
-	it.add_child(button("Stone", _spawn_item.bind("stone")))
+	fo.add_child(button("Stick", _spawn_item.bind("stick")))
+	fo.add_child(button("Stone", _spawn_item.bind("stone")))
 	var room := get_tree().current_scene
 	if room is TestModeLevel:
 		var bs := _row("Bosses")
@@ -63,7 +62,6 @@ func _ready() -> void:
 				queue_free()))
 	var lv := _row("Go to")
 	lv.add_child(button("Test room", _go.bind(GameState.TEST_SCENE)))
-	lv.add_child(button("Prologue", _go.bind(GameState.PROLOGUE_SCENE)))
 	lv.add_child(button("Village", _go.bind(GameState.HUB_SCENE)))
 	for id in GameState.LEVEL_ORDER:
 		var b := button(str(GameState.LEVEL_ORDER.find(id) + 1), _go.bind(GameState.LEVEL_SCENES[id]))
@@ -71,6 +69,9 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(16, 0)
 		lv.add_child(b)
 	lv.add_child(button("Boss Rush", _go.bind(GameState.LEVEL_SCENES["boss_rush"])))
+	var st := _row("Story")
+	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"]]:
+		st.add_child(button(spec[0], _go.bind(GameState.story_scene(spec[1]))))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 10)

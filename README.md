@@ -99,6 +99,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v22: Chapter two
+
+- **The road** with the guide at your side, an ambush, then the **Wizard** (`wizard_boss.gd`: bolts, fire runes, teleports) and the **Great Bear** (`bear_boss.gd`: smash, charge into the wall, leap). Dying restarts only the current phase.
+- **The rage** (`scripts/story/rage.gd`): touching the mark turns the hero into a huge bear. First the player smashes shades freely; then the shades get faces and holding **Block** keeps the bear back, but not for ever.
+- **The cave** and **the burnt village** close the chapter. The hero is `weak` there: he can only walk.
+- `StoryLevel` is the common base of all story levels (ground, props, people, hints, checkpoints, chapter card); `GameState.STORY_SCENES` maps a saved stage to its level.
+- Art: `tools/art/chapter2_art.py`.
+
 ## v21: New story, chapter one
 
 - **Prologue** (`scenes/levels/prologue.tscn`, `scripts/story/`): a dragon burns the village, bandits take the guide, the hero follows them to their camp. It doubles as the tutorial: running, claws, wings, block, dash, heavy hits. New Game starts here; saves of the old campaign still continue in the old village.
