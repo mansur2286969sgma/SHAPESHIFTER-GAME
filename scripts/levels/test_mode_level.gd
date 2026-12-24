@@ -107,6 +107,9 @@ func _build_world() -> void:
 	var up := UpdraftZone.new()
 	up.zone_size = Vector2(80, 560)
 	_node(up, Vector2(2240, 140))
+	var kinds: Array = WeaponRegistry.ALL.keys()
+	for i in kinds.size():
+		WeaponPickup.spawn(self, Vector2(200 + i * 34, 270), WeaponRegistry.make(kinds[i], true))
 	_sign(Vector2(170, 262), "Body parts: claws attack, wings glide.\n[Block] blocks, [Body] changes the body.")
 	_sign(Vector2(2100, -158), "Jump off and hold [Space] in the air:\nglide to the other side!")
 	AmbientFX.add_to(self, "fireflies", 30)

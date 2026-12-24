@@ -111,7 +111,7 @@ func _burst(part: BodyPart) -> void:
 ## Light attack with the worn arms. False = the Human uses his fists or the held item.
 func attack_light() -> bool:
 	var part := part_in("arms")
-	if not active() or part == null or part.light.is_empty() or player.held_item != null:
+	if not active() or part == null or part.light.is_empty() or player.held_item != null or player.weapons.armed():
 		return false
 	var a := part.light
 	if player._combo_step_timer <= 0.0:

@@ -14,11 +14,12 @@ const REBINDABLE: Array = [
 	["block", "Block (hold)"], ["body_menu", "Body parts"],
 	["interact", "Pick up / talk"], ["form_wheel", "Form wheel (hold)"],
 	["form_next", "Next form"], ["form_prev", "Previous form"],
-	["transform_1", "Quick form 1"], ["transform_2", "Quick form 2"], ["transform_3", "Quick form 3"], ["transform_4", "Quick form 4"],
+	["weapon_1", "Weapon 1"], ["weapon_2", "Weapon 2"], ["weapon_3", "Weapon 3"],
+	["transform_2", "Animal 1"], ["transform_3", "Animal 2"], ["transform_4", "Animal 3"], ["transform_1", "Back to human"],
 	["pause", "Pause"],
 ]
 const SLOTS := 2
-const CONTROLS_VERSION := 4
+const CONTROLS_VERSION := 5
 
 ## Gamepad defaults: [action, button index] or [action, axis, direction]
 const PAD_DEFAULTS: Array = [
@@ -127,7 +128,7 @@ func key_text(action: String) -> String:
 
 ## Replace [J], [K], [E]... in hint texts with what the player actually has bound.
 func format_keys(text: String) -> String:
-	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Space]", "jump"]]:
+	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Weapon1]", "weapon_1"], ["[Space]", "jump"]]:
 		if text.contains(spec[0]):
 			text = text.replace(spec[0], "[%s]" % binding_text(spec[1], 0))
 	return text
@@ -275,6 +276,7 @@ func load_settings() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	if cf.has_section("bindings"):
 		# v3: Shift = special, RMB = heavy attack. v4: the wheel moved to F, Q blocks.
+		# v5: 1-3 draw weapons, 4-6 are the animals.
 		# Actions whose default moved are reset once; every other saved key stays.
 		var saved_v := int(cf.get_value("input", "controls_v", 1))
 		var moved: Array = []
@@ -282,6 +284,8 @@ func load_settings() -> void:
 			moved.append_array(["dash", "dive_attack"])
 		if saved_v < 4:
 			moved.append("form_wheel")
+		if saved_v < 5:
+			moved.append_array(["transform_1", "transform_2", "transform_3", "transform_4"])
 		for action in cf.get_section_keys("bindings"):
 			if not InputMap.has_action(action):
 				continue

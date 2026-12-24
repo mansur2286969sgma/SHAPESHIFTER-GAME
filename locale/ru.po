@@ -4,22 +4,28 @@ msgstr ""
 "Language: ru\n"
 
 msgid "%d HITS"
-msgstr "%d УДАРОВ"
+msgstr "УДАРЫ: %d"
 
-msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!"
-msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ в комбо!"
+msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-3  weapons     4-6  animals\nSwitch animals right after a hit for a free SWITCH STRIKE combo!"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-3  оружие     4-6  звери\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ в комбо!"
 
-msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)"
-msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ!   В воздухе: ВНИЗ + атака — удар вниз (пого)"
+msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-3  weapons     4-6  animals\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-3  оружие     4-6  звери\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ!   В воздухе: ВНИЗ + атака — удар вниз (пого)"
 
-msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!"
-msgstr "%s / %s  ход     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  блок\nКрылья: нажми и держи %s в воздухе, чтобы планировать     %s  части тела     %s  поднять\nдержи %s + наведи или крути  колесо форм     %s  следующая форма     1-4  быстрые формы\nСмешивай лёгкие и тяжёлые удары и меняй зверей посреди серии: комбо продолжится!"
+msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-3  weapons     4-6  animals\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!"
+msgstr "%s / %s  ход     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  блок\nКрылья: нажми и держи %s в воздухе, чтобы планировать     %s  части тела     %s  поднять\nдержи %s + наведи или крути  колесо форм     %s  следующая форма     1-3  оружие     4-6  звери\nСмешивай лёгкие и тяжёлые удары и меняй зверей посреди серии: комбо продолжится!"
 
-msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!   In the air: DOWN + attack = pogo"
-msgstr "%s / %s  ходьба     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмешивай лёгкие и тяжёлые удары в связки и меняй зверя посреди связки — комбо продолжится!   В воздухе: ВНИЗ + атака = пого"
+msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-3  weapons     4-6  animals\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!   In the air: DOWN + attack = pogo"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-3  оружие     4-6  звери\nСмешивай лёгкие и тяжёлые удары в связки и меняй зверя посреди связки — комбо продолжится!   В воздухе: ВНИЗ + атака = пого"
 
 msgid "%s [%s] | Collectibles: %d/%d | Best: %s"
 msgstr "%s [%s] | Кристаллы: %d/%d | Рекорд: %s"
+
+msgid "%s broke!"
+msgstr "%s: сломано!"
+
+msgid "(nearly broken)"
+msgstr "(почти сломано)"
 
 msgid "+%d tokens"
 msgstr "+%d жетона"
@@ -51,8 +57,8 @@ msgstr "5. Небесные руины"
 msgid "A \"!\" over the enemy: he is about to strike. Hold [Block] to block, then hit back!"
 msgstr "«!» над врагом: сейчас он ударит. Держи [Block], чтобы закрыться, и бей в ответ!"
 
-msgid "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-4  quick forms     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
-msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака     K  способность     E  поднять     ESC  пауза\n1-4  быстрые формы     Q (держать)  колесо форм     Q (нажать)  прошлая форма     Колёсико мыши  след. форма\nПрыгай врагам на голову!  Собирай искры ✦ для выносливости."
+msgid "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-3  weapons     4-6  animals     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
+msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака     K  способность     E  поднять     ESC  пауза\n1-3  оружие     4-6  звери     Q (держать)  колесо форм     Q (нажать)  прошлая форма     Колёсико мыши  след. форма\nПрыгай врагам на голову!  Собирай искры ✦ для выносливости."
 
 msgid "A Dive [L] that hits an enemy costs no HP."
 msgstr "Пике [L] во врага не отнимает здоровье."
@@ -123,6 +129,15 @@ msgstr "Засада! Я спрячусь!"
 msgid "And him? Why is he tied up?"
 msgstr "А он? Почему он связан?"
 
+msgid "Animal 1"
+msgstr "Зверь 1"
+
+msgid "Animal 2"
+msgstr "Зверь 2"
+
+msgid "Animal 3"
+msgstr "Зверь 3"
+
 msgid "Animation Viewer"
 msgstr "Просмотр анимаций"
 
@@ -153,6 +168,9 @@ msgstr "Атака"
 msgid "Auto"
 msgstr "Авто"
 
+msgid "Axe"
+msgstr "Топор"
+
 msgid "BLOCK"
 msgstr "БЛОК"
 
@@ -179,6 +197,9 @@ msgstr "Назад"
 
 msgid "Back again, shifter? The darkness returned, stronger than before. Every beast is tougher now. Show them all your forms!"
 msgstr "Снова здесь, оборотень? Тьма вернулась, сильнее прежнего. Все звери теперь крепче. Покажи им все свои формы!"
+
+msgid "Back to human"
+msgstr "Назад в человека"
 
 msgid "Bandit"
 msgstr "Разбойник"
@@ -312,6 +333,9 @@ msgstr "Призван кулоном"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Cat eyes"
+msgstr "Глаза кота"
+
 msgid "Cave"
 msgstr "Пещера"
 
@@ -332,6 +356,9 @@ msgstr "Читы"
 
 msgid "Checkpoint!"
 msgstr "Чекпоинт!"
+
+msgid "Choose animals for keys 4, 5 and 6."
+msgstr "Выбери зверей на клавиши 4, 5 и 6."
 
 msgid "Choose difficulty"
 msgstr "Выбери сложность"
@@ -356,6 +383,9 @@ msgstr "Пройди платформенное испытание."
 
 msgid "Clear every platforming trial."
 msgstr "Пройди все платформенные испытания."
+
+msgid "Cleaver"
+msgstr "Рассекатель"
 
 msgid "Climb 60% faster, stronger wall-jumps."
 msgstr "Лазает на 60% быстрее, сильнее прыжки от стен."
@@ -548,6 +578,9 @@ msgstr "Сотрясатель"
 
 msgid "Elder"
 msgstr "Старейшина"
+
+msgid "Empty slot"
+msgstr "Пустой слот"
 
 msgid "End of chapter one"
 msgstr "Конец первой главы"
@@ -789,6 +822,9 @@ msgstr "Великий медведь"
 msgid "Great Burrower"
 msgstr "Великий землерой"
 
+msgid "Greatsword"
+msgstr "Двуручный меч"
+
 msgid "Guard broken!"
 msgstr "Блок пробит!"
 
@@ -882,6 +918,9 @@ msgstr "Человек"
 msgid "I asked for it. I fear myself. What if it wakes again and hurts them?"
 msgstr "Я сам попросил. Я боюсь себя. Вдруг он снова проснётся и навредит им?"
 
+msgid "I can't see a thing..."
+msgstr "Ничего не вижу..."
+
 msgid "I can't..."
 msgstr "Не могу..."
 
@@ -924,6 +963,9 @@ msgstr "Летает! Бей ПТИЦЕЙ или кинь камень ЧЕЛО�
 msgid "It leaps from the walls! Only the FOX is quick enough."
 msgstr "Прыгает со стен! Успеет только ЛИСА."
 
+msgid "It's about to break!"
+msgstr "Вот-вот сломается!"
+
 msgid "It's... a man?!"
 msgstr "Это... человек?!"
 
@@ -947,9 +989,6 @@ msgstr "Поднимайся по обломкам, прыжок за прыжк
 
 msgid "KEYS  (click, then press a key)"
 msgstr "КЛАВИШИ  (нажми кнопку, потом нужную клавишу)"
-
-msgid "Key 1 is always the Human. Choose animals for keys 2, 3 and 4."
-msgstr "Клавиша 1 — всегда Человек. Выбери зверей для клавиш 2, 3 и 4."
 
 msgid "King of the Tide"
 msgstr "Король прилива"
@@ -1011,6 +1050,9 @@ msgstr "Несущий свет"
 msgid "Light Paws"
 msgstr "Лёгкие лапы"
 
+msgid "Light Sword"
+msgstr "Лёгкий меч"
+
 msgid "Light hits [J] deal 35% more damage."
 msgstr "Лёгкие удары [J] наносят на 35% больше урона."
 
@@ -1035,8 +1077,14 @@ msgstr "Облик:"
 msgid "Low Tunnel (Fox fits; 1/2 blocked)"
 msgstr "Низкий туннель (пролезет Лиса; 1/2 нет)"
 
+msgid "Lunge"
+msgstr "Выпад"
+
 msgid "MMB"
 msgstr "СКМ"
+
+msgid "Mace"
+msgstr "Булава"
 
 msgid "Main Menu"
 msgstr "Главное меню"
@@ -1443,6 +1491,9 @@ msgstr "Ударная волна"
 msgid "Shoulders"
 msgstr "Спина"
 
+msgid "Skull Breaker"
+msgstr "Черепокол"
+
 msgid "Sky Dancer"
 msgstr "Небесный танцор"
 
@@ -1659,8 +1710,8 @@ msgstr "Этот кулон у него на груди... он светится
 msgid "The Bear takes 40% less damage."
 msgstr "Медведь получает на 40% меньше урона."
 
-msgid "The Forest is open! Use [1-4] to shift forms and reach the goal."
-msgstr "Лес открыт! Меняй формы на [1-4] и доберись до финиша."
+msgid "The Forest is open! Use [4-6] to shift forms and reach the goal."
+msgstr "Лес открыт! Меняй формы на [4-6] и доберись до финиша."
 
 msgid "The GREAT BURROWER lurks below!\nIts hide is too tough. Stand on a glowing STONE SLAB:\nwhen it bursts up there it gets stuck. Then strike (the Mole hits twice as hard)!"
 msgstr "Внизу таится ВЕЛИКИЙ ЗЕМЛЕРОЙ!\nЕго шкура слишком прочная. Встань на светящуюся КАМЕННУЮ ПЛИТУ:\nвыскочив под ней, он застрянет. Тогда бей (Крот бьёт вдвое сильнее)!"
@@ -1746,8 +1797,8 @@ msgstr "Это не тени..."
 msgid "These houses... It's my village."
 msgstr "Эти дома... Это моя деревня."
 
-msgid "They are people! Hold [Block] to hold yourself back!"
-msgstr "Это люди! Держи [Block], чтобы сдержать себя!"
+msgid "They are people! Press [Block] again and again to hold yourself back!"
+msgstr "Это люди! Жми [Block] снова и снова, чтобы сдержать себя!"
 
 msgid "Thick Hide"
 msgstr "Толстая шкура"
@@ -1941,6 +1992,18 @@ msgstr "У нас одинаковый знак. Откуда он?"
 msgid "We'll find out. First we have a village to rebuild."
 msgstr "Разберёмся. А сначала надо отстроить деревню."
 
+msgid "Weapon 1"
+msgstr "Оружие 1"
+
+msgid "Weapon 2"
+msgstr "Оружие 2"
+
+msgid "Weapon 3"
+msgstr "Оружие 3"
+
+msgid "Weapons"
+msgstr "Оружие"
+
 msgid "Welcome to the Caves!\nSoft dirt blocks the way. The MOLE digs through it:\njust push into the dirt."
 msgstr "Добро пожаловать в Пещеры!\nПуть закрывает мягкая земля. КРОТ её прокапывает:\nпросто упрись в землю."
 
@@ -1983,6 +2046,9 @@ msgstr "Где я?.. Что я наделал?"
 msgid "Where did they go?"
 msgstr "Куда они ушли?"
 
+msgid "Whirl"
+msgstr "Вихрь"
+
 msgid "Why did they take you?"
 msgstr "Зачем они тебя схватили?"
 
@@ -2012,6 +2078,9 @@ msgstr "Волк! [J] — удар когтями. Жми подряд: трет
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
+
+msgid "Worn"
+msgstr "Почти сломать"
 
 msgid "YETI"
 msgstr "ЙЕТИ"
@@ -2051,6 +2120,9 @@ msgstr "[E] Действие"
 
 msgid "[E] Main animals"
 msgstr "[E] Главные звери"
+
+msgid "[E] Open the chest"
+msgstr "[E] Открыть сундук"
 
 msgid "[E] Pick up %s"
 msgstr "[E] Взять: %s"

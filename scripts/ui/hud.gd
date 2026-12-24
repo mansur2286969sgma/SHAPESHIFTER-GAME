@@ -171,6 +171,12 @@ func setup_player(player: CharacterBody2D) -> void:
 	
 	if GameState.test_mode:
 		_add_test_badge()
+	if player is Player and get_node_or_null("WeaponBar") == null:
+		var wb := WeaponBar.new()
+		wb.name = "WeaponBar"
+		wb.position = Vector2(5, 48)
+		add_child(wb)
+		wb.bind_player(player)
 	
 	# Initial updates
 	if "current_hp" in player and "max_hp" in player:
@@ -244,14 +250,14 @@ func refresh_quick_slots() -> void:
 			if color_rect:
 				color_rect.color = f.form_color
 			if lbl:
-				lbl.text = str(i + 1)
+				lbl.text = Settings.binding_text("transform_%d" % (i + 1)) if i > 0 else ""
 			if i < _slot_icons.size():
 				var icon_tex = _form_icon(f)
 				_slot_icons[i].texture = icon_tex
 				if color_rect:
 					color_rect.visible = icon_tex == null
 		elif lbl:
-			lbl.text = str(i + 1)
+			lbl.text = Settings.binding_text("transform_%d" % (i + 1)) if i > 0 else ""
 	if player_ref and "current_form" in player_ref and player_ref.current_form != null:
 		update_form(player_ref.current_form)
 
@@ -603,7 +609,7 @@ func show_controls_tutorial() -> void:
 	var l := Label.new()
 	var B := func(a: String) -> String: return Settings.binding_text(a, 0)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	l.text = tr("%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dive_attack"), B.call("dash"), B.call("block"), B.call("jump"), B.call("body_menu"), B.call("interact"), B.call("form_wheel"), B.call("form_next")]
+	l.text = tr("%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-3  weapons     4-6  animals\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dive_attack"), B.call("dash"), B.call("block"), B.call("jump"), B.call("body_menu"), B.call("interact"), B.call("form_wheel"), B.call("form_next")]
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

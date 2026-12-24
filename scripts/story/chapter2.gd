@@ -46,6 +46,7 @@ func _decorate() -> void:
 	for spec in [[2690.0, 1], [2810.0, 0], [2950.0, 2], [3090.0, 0], [3230.0, 1], [3350.0, 0]]:
 		_prop("standing_stone_%d" % spec[1], spec[0], 300.0, spec[1] == 1)
 	_guide = _person("guide", 90.0, 300.0)
+	add_child(WeaponChest.make("chapter2_ledge", "axe", Vector2(1170, 236)))
 
 func _build_checkpoints() -> void:
 	# the last one is only a save point after the fight, not a lantern

@@ -63,6 +63,7 @@ func _decorate() -> void:
 	_guide.flip_h = true
 	_cage = _prop("cage", 5240.0, 291.0)
 	_cage.z_index = 2
+	add_child(WeaponChest.make("prologue_ditch", "short_sword", Vector2(1466, 352)))
 
 func _begin() -> void:
 	player.guard.blocked.connect(func(): _blocked_once = true)

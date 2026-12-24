@@ -116,7 +116,7 @@ func _build() -> void:
 	vb.add_child(title)
 
 	var sub := Label.new()
-	sub.text = "Key 1 is always the Human. Choose animals for keys 2, 3 and 4."
+	sub.text = "Choose animals for keys 4, 5 and 6."
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 6)
 	sub.add_theme_color_override("font_color", Color(0.78, 0.8, 0.88))
@@ -293,18 +293,18 @@ func _refresh() -> void:
 		var s := i + 1
 		var fid := GameState.get_slot_form_id(s)
 		var b: Button = _slot_buttons[i]
-		_fill_card(b, _forms.get(fid), str(s))
+		_fill_card(b, _forms.get(fid), str(s + 2) if s > 1 else "")
 		var is_active := (s == active_slot)
 		_style_card(b, Color(1.0, 0.82, 0.3) if is_active else Color(0.35, 0.38, 0.5), 2 if is_active else 1)
 		b.modulate = Color(0.75, 0.75, 0.8) if s == 1 else Color.WHITE
 	for fid in _animal_buttons:
 		var b: Button = _animal_buttons[fid]
 		var slot := GameState.quick_slots.find(fid)
-		var tag := str(slot + 1) if slot > 0 else ""
+		var tag := str(slot + 3) if slot > 0 else ""
 		_fill_card(b, _forms[fid], tag)
 		_style_card(b, Color(0.55, 0.85, 1.0) if slot > 0 else Color(0.3, 0.32, 0.42), 2 if slot > 0 else 1)
 	if _hint:
-		_hint.text = tr("Now choosing for key %d. Click an animal (or arrows + Enter).") % active_slot
+		_hint.text = tr("Now choosing for key %d. Click an animal (or arrows + Enter).") % (active_slot + 2)
 	for id in _skin_buttons:
 		var b: Button = _skin_buttons[id]
 		var unlocked := GameState.is_skin_unlocked(id)

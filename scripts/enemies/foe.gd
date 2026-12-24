@@ -283,6 +283,13 @@ func take_damage(amount: int, source: String) -> void:
 	if state != State.ATTACK or kind != "wolf":
 		_enter(State.STUNNED, 0.3 if amount < 3 else 0.5)
 
+## Heavy weapons: longer stun, and above half a second even the big ones feel it
+func stagger(time: float) -> void:
+	if is_dead or (stats.get("armor", false) and time < 0.5):
+		return
+	_hit_done = true
+	_enter(State.STUNNED, time)
+
 func _number(amount: int) -> void:
 	var l := Label.new()
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -308,12 +315,27 @@ func _die() -> void:
 	_sfx("enemy_die")
 	ParticleBurst.spawn_at(get_parent(), global_position, 12, stats["col"], Color(1.0, 0.95, 0.75), 45.0, 140.0, 0.45, 3, 260.0)
 	defeated.emit(self)
+	_drop_weapon()
 	queue_redraw()
 	var tw := create_tween()
 	tw.tween_property(_sprite, "rotation", -facing * 1.4, 0.22)
 	tw.parallel().tween_property(self, "position", position + Vector2(-facing * 18.0, enemy_size.y * 0.25), 0.22)
 	tw.tween_property(self, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(queue_free)
+
+## Weapons fall nearly broken. The Brute always leaves his mace.
+func _drop_weapon() -> void:
+	if shade:
+		return
+	var id := ""
+	match kind:
+		"brute":
+			id = "mace"
+		"rogue":
+			var k := randf()
+			id = "short_sword" if k < 0.3 else ("axe" if k < 0.45 else "")
+	if id != "":
+		WeaponPickup.spawn.call_deferred(get_parent(), position + Vector2(0, -8), WeaponRegistry.make(id, false))
 
 func _draw() -> void:
 	if is_dead:

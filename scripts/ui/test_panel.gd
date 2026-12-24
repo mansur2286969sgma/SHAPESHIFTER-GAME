@@ -53,6 +53,22 @@ func _ready() -> void:
 		fo.add_child(button(spec[0], _spawn_foe.bind(spec[1])))
 	fo.add_child(button("Stick", _spawn_item.bind("stick")))
 	fo.add_child(button("Stone", _spawn_item.bind("stone")))
+	var wp := _row("Weapons")
+	for id in WeaponRegistry.ALL:
+		wp.add_child(button(WeaponRegistry.ALL[id]["name"], func(): player.weapons.take(WeaponRegistry.make(id, true))))
+	wp.add_child(button("Worn", func():
+		for w in GameState.weapon_slots:
+			if not w.is_empty():
+				w["left"] = 3
+		GameState.weapons_changed.emit()))
+	var eyes := button("Cat eyes", func(): pass)
+	eyes.toggle_mode = true
+	eyes.button_pressed = GameState.has_ability("cat_eyes")
+	eyes.toggled.connect(func(on: bool):
+		GameState.abilities.erase("cat_eyes")
+		if on:
+			GameState.abilities.append("cat_eyes"))
+	cheats.add_child(eyes)
 	var room := get_tree().current_scene
 	if room is TestModeLevel:
 		var bs := _row("Bosses")

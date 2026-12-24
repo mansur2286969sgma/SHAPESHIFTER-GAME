@@ -80,6 +80,7 @@ signal switch_cancelled(from_id: String, to_id: String)
 ## Partial transformations (claws, wings...) and the block; both only work for the Human
 var body: BodyParts = null
 var guard: PlayerGuard = null
+var weapons: WeaponHands = null
 ## Story scenes: a pose to hold, no strength to fight, no harm from anything
 var story_anim: String = ""
 var weak: bool = false
@@ -233,6 +234,10 @@ func _ready() -> void:
 	guard.name = "Guard"
 	add_child(guard)
 	guard.setup(self)
+	weapons = WeaponHands.new()
+	weapons.name = "Weapons"
+	add_child(weapons)
+	weapons.setup(self)
 	apply_form(current_form, false)
 	_sync_hp()
 	_apply_skin(GameState.skin)
@@ -349,6 +354,7 @@ func _physics_process(delta: float) -> void:
 			return
 	
 	guard.update(delta)
+	weapons.update()
 	
 	# Stamina regeneration (not while gliding on the wings or holding a block)
 	if GameState.cheat("stamina"):
@@ -401,7 +407,11 @@ func _physics_process(delta: float) -> void:
 				var _hud = get_tree().get_first_node_in_group("hud")
 				if _hud and "form_wheel" in _hud and _hud.form_wheel and _hud.form_wheel.has_method("cancel_wheel"):
 					_hud.form_wheel.cancel_wheel()
-			request_transformation(_slot)
+			# the same animal key again turns back into the human
+			if current_form.form_id == GameState.get_slot_form_id(_slot) and _slot > 1:
+				request_transformation_by_id("human")
+			else:
+				request_transformation(_slot)
 			break
 	# Mouse wheel: next / previous quick form (inside the open form wheel it moves the selection instead)
 	if not Input.is_action_pressed("form_wheel"):
@@ -1054,7 +1064,23 @@ func _load_form_sprites(form: Resource) -> void:
 		if eye_visual:
 			eye_visual.visible = true
 
+var weapon_anim: String = ""
+var weapon_anim_left: float = 0.0
+
+## Start an attack animation from its first frame, stretched to "time" seconds
+func restart_anim(anim: String, time: float) -> void:
+	weapon_anim = anim
+	weapon_anim_left = time
+	if anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation(anim):
+		anim_sprite.play(anim)
+		anim_sprite.frame = 0
+		var sf := anim_sprite.sprite_frames
+		anim_sprite.speed_scale = (sf.get_frame_count(anim) / sf.get_animation_speed(anim)) / maxf(0.05, time)
+
 func _update_animation(delta: float) -> void:
+	weapon_anim_left = maxf(0.0, weapon_anim_left - delta)
+	if anim_sprite.speed_scale != 1.0 and anim_sprite.animation != weapon_anim:
+		anim_sprite.speed_scale = 1.0
 	if current_form == null:
 		return
 	
@@ -1261,6 +1287,8 @@ func update_state_label() -> void:
 ## Human Form: Melee Punch
 func perform_human_punch() -> void:
 	if attack_cooldown_timer > 0.0:
+		return
+	if weapons.attack_light():
 		return
 	if body.attack_light():
 		return
@@ -1686,6 +1714,9 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 	_anim_attack_name = "smash" if current_form.form_id == "bear" else ("cut" if current_form.form_id == "tiger" else ("punch" if current_form.form_id == "human" else "attack"))
 	if opts.has("anim"):
 		_anim_attack_name = opts["anim"]
+	if opts.has("weapon"):   # the swing animation is already running
+		_anim_attack_timer = maxf(0.12, weapon_anim_left)
+		_anim_attack_name = weapon_anim
 	attacked.emit(hit_name, damage)
 
 ## The visible swing: a smooth arc + the body leaning into it
@@ -1758,6 +1789,7 @@ func _on_attack_body_entered(body: Node2D) -> void:
 			is_heavy_hit = true
 		body.take_damage(damage, hit_name)
 		_on_skill_hit(body, heavy, finisher)
+		weapons.on_hit(body)
 		Settings.rumble(0.15, 0.25, 0.08)
 		_play_sfx("attack_hit")
 		if body.has_method("apply_knockback") and not body.is_in_group("boss"):
@@ -2305,6 +2337,7 @@ func handle_interact() -> void:
 					candidate = area
 		
 		if candidate != null:
+			weapons.put_away()
 			held_item = candidate
 			held_item.on_pickup(self)
 			_play_sfx("human_pickup")
@@ -2632,6 +2665,8 @@ const HEAVY_MOVES := {
 
 func perform_heavy_attack() -> void:
 	if current_form == null or attack_cooldown_timer > 0.0 or is_transform_intro:
+		return
+	if weapons.attack_heavy():
 		return
 	var fid: String = current_form.form_id
 	if fid == "bear" and not is_on_floor() and not in_deep_water:

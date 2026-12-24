@@ -32,6 +32,9 @@ func _init() -> void:
 		"claw_l": {"frames": 5, "fps": 24.0, "loop": false},
 		"claw_heavy": {"frames": 6, "fps": 24.0, "loop": false},
 		"glide": {"frames": 4, "fps": 7.0, "loop": true},
+		"sw_1": {"frames": 4, "fps": 18.0, "loop": false}, "sw_2": {"frames": 4, "fps": 18.0, "loop": false}, "sw_3": {"frames": 4, "fps": 16.0, "loop": false},
+		"gs_1": {"frames": 6, "fps": 12.0, "loop": false}, "gs_2": {"frames": 6, "fps": 12.0, "loop": false}, "gs_heavy": {"frames": 6, "fps": 9.0, "loop": false},
+		"spin": {"frames": 7, "fps": 16.0, "loop": false},
 		"kneel": {"frames": 4, "fps": 4.0, "loop": true},
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
 	}

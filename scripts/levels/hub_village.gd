@@ -209,7 +209,7 @@ func _build_playground() -> void:
 
 ## Elder and Scout lines follow the story progress.
 const ELDER_LINES := {
-	"": "The Forest is open! Use [1-4] to shift forms and reach the goal.",
+	"": "The Forest is open! Use [4-6] to shift forms and reach the goal.",
 	"forest": "Well done! The Coast waits beyond the dunes. The Fish and the Tiger will help you there.",
 	"level_2": "The Peak is cold and windy. They say something huge lives at the summit...",
 	"level_3": "You beat the Yeti?! The Caves below are dark, but the Mole knows the way.",

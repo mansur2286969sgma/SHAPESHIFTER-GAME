@@ -1,12 +1,14 @@
 class_name Chapter2Cave
 extends StoryLevel
 
-## The hero wakes up in a cave without strength and goes toward the light.
+## The hero wakes up in a dark cave without strength and goes toward the light.
+## To the left the dark is complete: something is hidden there for those who see like a cat.
 
 var _filter: RageFilter
 var _flashes := [620.0, 1080.0]
 var _black: ColorRect
 var _leaving := false
+var _dark: Darkness
 
 func _setup() -> void:
 	level_id = "chapter2_cave"
@@ -16,8 +18,10 @@ func _setup() -> void:
 	level_end = 1840.0
 	camera_top = -60
 	solids = [
-		[Vector2(-60, -300), Vector2(0, 380), false],
-		[Vector2(0, -300), Vector2(1240, 90), false],        # ceiling
+		[Vector2(-560, -300), Vector2(-500, 380), false],
+		[Vector2(-500, 300), Vector2(0, 380), false],        # the hidden part
+		[Vector2(-260, 258), Vector2(-180, 380), false],
+		[Vector2(-500, -300), Vector2(1240, 90), false],     # ceiling
 		[Vector2(1240, -300), Vector2(1560, 40), false],
 		[Vector2(0, 300), Vector2(420, 380), false],
 		[Vector2(420, 272), Vector2(560, 380), false],
@@ -35,6 +39,7 @@ func _decorate() -> void:
 		var c := _Crystal.new()
 		c.position = Vector2(spec[0], spec[1])
 		add_child(c)
+	add_child(WeaponChest.make("cave_dark", "greatsword", Vector2(-420, 300)))
 	var s := SmokeFX.new()
 	s.position = Vector2(1780, 240)
 	s.height = 230.0
@@ -44,6 +49,22 @@ func _begin() -> void:
 	AudioManager.set_music_state("exploration", "caves")
 	_filter = RageFilter.new()
 	add_child(_filter)
+	player.camera.limit_left = -500
+	_dark = Darkness.new()
+	_dark.player = player
+	_dark.lamps = [[Vector2(1760, 150), 330.0]]
+	for c in get_children():
+		if c is _Crystal:
+			_dark.lamps.append([c.position + Vector2(0, -10), 46.0])
+	add_child(_dark)
+	var deep := DeepDark.new()
+	deep.size = Vector2(500, 260)
+	deep.position = Vector2(-240, 210)
+	deep.back = 1.0
+	deep.darkness = _dark
+	add_child(deep)
+	if GameState.has_ability("cat_eyes"):
+		return   # he came back on purpose
 	player.weak = true
 	player.hp_frac = 0.2
 	player._sync_hp()
@@ -76,6 +97,8 @@ func _wake() -> void:
 	_hint("You have no strength to fight. Just walk: [Left] / [Right].", func(): return player.global_position.x > 520.0)
 
 func _tick(_delta: float) -> void:
+	if not player.weak:
+		return
 	if not _flashes.is_empty() and player.global_position.x > _flashes[0]:
 		_flashes.pop_front()
 		_flash()

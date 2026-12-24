@@ -3,15 +3,19 @@ extends Node2D
 
 ## The bear's power takes the hero.
 ##   1. FREE: the player smashes black shades as a huge bear. It feels great.
-##   2. RESTRAIN: the shades get faces. The bear moves by itself; holding Block calms it while
-##      strength lasts. It cannot be won: every time the pause is shorter.
+##   2. RESTRAIN: the shades get faces. The rage climbs by itself; every press of Block pushes it
+##      back, but it climbs faster and faster and the presses get weaker, so it always wins.
+##      Without resisting the bear lunges at people, and after three lunges it is over too.
 ##   3. The last blow lands on the wizard who tried to help, and everything goes dark.
 
 signal finished()
 
 const KILLS := 14
 const FREE_TIME := 70.0
-const RESTRAIN_TIME := 24.0
+const RESTRAIN_TIME := 45.0   # safety net only
+## Resisting for at least this long counts as a real fight: then the rage takes over at once
+const FOUGHT_TIME := 7.0
+const FOUGHT_PRESSES := 12
 
 var level: StoryLevel
 var player: Player
@@ -24,7 +28,8 @@ var phase := 0
 var kills := 0
 var rage := 40.0
 var lunges := 0
-var held_time := 0.0
+var presses := 0
+var resisted := 0.0       # how long the player really held out
 
 var _t := 0.0
 var _spawn_t := 0.0
@@ -33,7 +38,7 @@ var _ui: Control
 var _whisper: Label
 var _lunge: AnimatedSprite2D = null
 var _busy := false
-var _shake_t := 0.0
+var _pop := 0.0
 
 func start(from_pos: Vector2) -> void:
 	player = level.player
@@ -132,37 +137,44 @@ func _faces() -> void:
 		create_tween().tween_property(people[id], "modulate", Color(1.0, 0.8, 0.8), 0.7)
 	_filter.fade_to(0.75, 0.6)
 	await get_tree().create_timer(1.0, false).timeout
-	level._hint("They are people! Hold [Block] to hold yourself back!", func(): return phase != 2)
+	level._hint("They are people! Press [Block] again and again to hold yourself back!", func(): return phase != 2)
 	player.current_stamina = player.max_stamina
 	rage = 45.0
 	_ui.visible = true
 	phase = 2
 	_t = 0.0
 
+## How much one press still helps: 1 at the start, fading to 0.4
+func will() -> float:
+	return maxf(0.4, 1.0 - _t / 32.0)
+
 func _restrain(delta: float) -> void:
 	player.velocity.x = move_toward(player.velocity.x, 0.0, 2000.0 * delta)
-	if _busy:
-		_ui.queue_redraw()
-		return
-	var hold := Input.is_action_pressed("block") and player.current_stamina > 2.0
-	if hold:
-		held_time += delta
-		player.current_stamina = maxf(0.0, player.current_stamina - (34.0 + 7.0 * lunges) * delta)
-		player.stamina_changed.emit(player.current_stamina, player.max_stamina)
-		rage = maxf(0.0, rage - 32.0 * delta)
-		player.story_anim = "idle"
-		_shake_t += delta
-		if _shake_t > 0.12:
-			_shake_t = 0.0
-			player.trigger_screen_shake(1.6, 0.1)
-	else:
-		rage += (30.0 + 9.0 * lunges + _t * 0.6) * delta
-		player.story_anim = "roar" if rage > 70.0 else ""
+	_pop = maxf(0.0, _pop - delta * 6.0)
 	_ui.queue_redraw()
-	if _t > RESTRAIN_TIME or lunges >= 3:
+	if _busy:
+		return
+	# the stamina bar shows the strength that is left
+	player.current_stamina = player.max_stamina * (will() - 0.4) / 0.6
+	player.stamina_changed.emit(player.current_stamina, player.max_stamina)
+	rage += (24.0 + 3.0 * _t + 8.0 * lunges) * delta
+	if Input.is_action_just_pressed("block"):
+		presses += 1
+		resisted = _t
+		rage = maxf(0.0, rage - 8.5 * will())
+		_pop = 1.0
+		player.trigger_screen_shake(2.0, 0.08)
+		AudioManager.play_sfx_pitch("step_heavy", randf_range(0.8, 1.0), -8.0)
+	_filter.strength = lerpf(0.5, 1.0, clampf(rage / 100.0, 0.0, 1.0))
+	player.story_anim = "roar" if rage > 72.0 else "idle"
+	if lunges >= 3 or _t > RESTRAIN_TIME:
 		_last_blow()
 	elif rage >= 100.0:
-		_lunge_at(_nearest(), false)
+		if resisted >= FOUGHT_TIME and presses >= FOUGHT_PRESSES:
+			_say("I can't...", 1.2, 14)
+			_last_blow()   # he fought, and it was still stronger
+		else:
+			_lunge_at(_nearest(), false)
 
 func _nearest() -> AnimatedSprite2D:
 	var best: AnimatedSprite2D = null
@@ -261,11 +273,17 @@ func _build_ui() -> void:
 	_whisper.modulate.a = 0.0
 	layer.add_child(_whisper)
 	_ui = Control.new()
-	_ui.position = Vector2(150, 236)
+	_ui.position = Vector2(150, 222)
 	_ui.visible = false
 	_ui.draw.connect(func():
 		_ui.draw_rect(Rect2(-2, -2, 184, 12), Color(0.05, 0.0, 0.02, 0.9))
-		_ui.draw_rect(Rect2(0, 0, 180.0 * clampf(rage / 100.0, 0.0, 1.0), 8), Color(1.0, 0.25, 0.15) if rage > 70.0 else Color(0.85, 0.35, 0.25)))
+		_ui.draw_rect(Rect2(0, 0, 180.0 * clampf(rage / 100.0, 0.0, 1.0), 8), Color(1.0, 0.25, 0.15) if rage > 70.0 else Color(0.85, 0.35, 0.25))
+		# the key to press, jumping on every hit
+		var k := 13.0 + 5.0 * _pop
+		var c := Vector2(90, 24)
+		_ui.draw_rect(Rect2(c - Vector2(k, k * 0.62), Vector2(k, k * 0.62) * 2.0), Color(0.12, 0.05, 0.07).lerp(Color(1.0, 0.85, 0.5), _pop * 0.6))
+		_ui.draw_rect(Rect2(c - Vector2(k, k * 0.62), Vector2(k, k * 0.62) * 2.0), Color(1.0, 0.8, 0.5), false, 1.0)
+		_ui.draw_string(ThemeDB.fallback_font, c + Vector2(-20, 4), Settings.binding_text("block"), HORIZONTAL_ALIGNMENT_CENTER, 40, 10, Color(1.0, 0.95, 0.85)))
 	layer.add_child(_ui)
 	var l := GamePopup.label("RAGE", 8, Color(1.0, 0.7, 0.6))
 	l.position = Vector2(0, -14)

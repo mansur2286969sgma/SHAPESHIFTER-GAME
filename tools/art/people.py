@@ -97,7 +97,47 @@ CLAW_H = [P(hip=(-2, 2), lean=-3, fh=(-6, -8), bh=(-5, -8), ff=(4, 0), bf=(-5, 0
           P(hip=(2, 2), lean=2, fh=(3, 9), bh=(0, 9), ff=(6, 0), bf=(-5, 0), wind=0.5)]
 
 
+# weapon swings: SW one hand, GS both hands on a long grip
+SW_1 = [P(hip=(-1, 1), lean=-2, fh=(-6, -8), bh=(4, 5), ff=(4, 0), bf=(-4, 0), wind=0.1),
+        P(hip=(1, 1), lean=2, fh=(7, -7), bh=(-2, 6), ff=(6, 0), bf=(-5, 0), wind=0.7),
+        P(hip=(2, 2), lean=4, fh=(10, 2), bh=(-5, 4), ff=(8, 0), bf=(-6, 0), wind=1.0),
+        P(hip=(2, 2), lean=3, fh=(4, 9), bh=(-5, 5), ff=(7, 0), bf=(-5, 0), wind=0.7)]
+SW_2 = [P(hip=(1, 2), lean=2, fh=(0, 10), bh=(-4, 5), ff=(6, 0), bf=(-5, 0), wind=0.4),
+        P(hip=(2, 1), lean=3, fh=(10, 4), bh=(-5, 5), ff=(7, 0), bf=(-6, 0), wind=0.9),
+        P(hip=(2, 0), lean=2, fh=(9, -6), bh=(-5, 6), ff=(7, 0), bf=(-6, 0), wind=1.0),
+        P(hip=(1, 0), lean=0, fh=(1, -10), bh=(-4, 7), ff=(5, 0), bf=(-4, 0), wind=0.6)]
+SW_3 = [P(hip=(-2, 2), lean=-3, fh=(-7, 1), bh=(6, 1), ff=(4, 0), bf=(-6, 0), wind=0.0),
+        P(hip=(3, 2), lean=5, fh=(10, 0), bh=(-6, 2), ff=(10, 0), bf=(-7, 0), wind=1.2),
+        P(hip=(4, 2), lean=6, fh=(10.5, 0), bh=(-7, 2), ff=(11, 0), bf=(-7, 0), wind=1.3),
+        P(hip=(2, 1), lean=3, fh=(5, 3), bh=(-3, 5), ff=(7, 0), bf=(-5, 0), wind=0.6)]
+GS_1 = [P(hip=(-2, 2), lean=-3, fh=(-3, -6), bh=(2, -4), ff=(5, 0), bf=(-5, 0)),
+        P(hip=(-3, 2), lean=-4, fh=(-5, -8), bh=(1, -7), ff=(5, 0), bf=(-6, 0)),
+        P(hip=(1, 1), lean=2, fh=(6, -7), bh=(9, -5), ff=(7, 0), bf=(-6, 0), wind=0.9),
+        P(hip=(3, 3), lean=6, fh=(10, 3), bh=(13, 4), ff=(10, 0), bf=(-7, 0), wind=1.3),
+        P(hip=(3, 3), lean=5, fh=(5, 9), bh=(9, 9), ff=(10, 0), bf=(-6, 0), wind=0.9),
+        P(hip=(1, 1), lean=2, fh=(3, 7), bh=(5, 7), ff=(6, 0), bf=(-5, 0), wind=0.4)]
+GS_2 = [P(hip=(2, 3), lean=4, fh=(2, 9), bh=(6, 9), ff=(8, 0), bf=(-6, 0), wind=0.3),
+        P(hip=(0, 3), lean=1, fh=(-4, 7), bh=(1, 8), ff=(7, 0), bf=(-6, 0)),
+        P(hip=(3, 2), lean=5, fh=(9, 4), bh=(13, 5), ff=(9, 0), bf=(-7, 0), wind=1.2),
+        P(hip=(3, 0), lean=3, fh=(8, -6), bh=(11, -4), ff=(9, 0), bf=(-6, 0), wind=1.2),
+        P(hip=(1, 0), lean=0, fh=(0, -9), bh=(4, -8), ff=(6, 0), bf=(-5, 0), wind=0.6),
+        P(hip=(0, 1), lean=0, fh=(2, 2), bh=(4, 3), ff=(5, 0), bf=(-5, 0), wind=0.3)]
+GS_H = [P(hip=(-2, 4), lean=-2, fh=(-3, -5), bh=(2, -4), ff=(5, 0), bf=(-6, 0)),
+        P(hip=(-1, -1), lean=-2, fh=(-2, -10), bh=(3, -10), ff=(4, 2), bf=(-5, 0), wind=-0.4),
+        P(hip=(1, -3), lean=0, fh=(2, -11), bh=(6, -11), ff=(6, 5), bf=(-4, 3), wind=-0.8),
+        P(hip=(4, 4), lean=7, fh=(9, 6), bh=(12, 7), ff=(11, 0), bf=(-7, 0), wind=1.5),
+        P(hip=(4, 5), lean=7, fh=(8, 8), bh=(11, 9), ff=(11, 0), bf=(-7, 0), wind=1.0),
+        P(hip=(2, 3), lean=3, fh=(5, 8), bh=(8, 8), ff=(8, 0), bf=(-6, 0), wind=0.4)]
+SPIN = [P(hip=(0, 3), lean=1, fh=(8, 3), bh=(11, 3), ff=(7, 0), bf=(-6, 0), wind=1.0),
+        P(hip=(0, 3), lean=0, fh=(1, 5), bh=(4, 6), ff=(6, 0), bf=(-6, 0), wind=-1.0),
+        P(hip=(0, 3), lean=-1, fh=(-7, 3), bh=(-4, 3), ff=(6, 0), bf=(-7, 0), wind=-1.2),
+        P(hip=(0, 3), lean=0, fh=(0, 5), bh=(3, 6), ff=(6, 0), bf=(-6, 0), wind=0.6)]
+SWINGS = {"sw_1": SW_1, "sw_2": SW_2, "sw_3": SW_3, "gs_1": GS_1, "gs_2": GS_2, "gs_heavy": GS_H, "spin": SPIN + SPIN[:3]}
+
+
 def pose(anim, i, n):
+    if anim in SWINGS:
+        return SWINGS[anim][i]
     t = i / n
     s = math.sin(t * math.tau)
     if anim in ("idle", "talk"):
@@ -451,7 +491,8 @@ PEOPLE = {
 PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
 PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
-              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4}
+              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4,
+              "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
 EXTRA = {"guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}

@@ -115,6 +115,13 @@ const PROLOGUE_SCENE := "res://scenes/levels/prologue.tscn"
 var story_stage: String = ""
 var story_checkpoint: int = 0
 var story_forms: Array = []
+## Weapon slots 1-3: {} or {id, left, max} (hits left before it breaks)
+signal weapons_changed()
+var weapon_slots: Array = [{}, {}, {}]
+var chests_opened: Dictionary = {}
+## Lasting gifts of the marks ("cat_eyes"); eyes get used to the dark in eye_adapt_time seconds
+var abilities: Array = []
+var eye_adapt_time: float = 4.0
 ## Test Mode: everything unlocked, own save file, cheats from the test panel
 const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
 const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0}
@@ -302,6 +309,10 @@ func reset_runtime_state() -> void:
 	story_stage = ""
 	story_checkpoint = 0
 	story_forms = []
+	weapon_slots = [{}, {}, {}]
+	chests_opened = {}
+	abilities = []
+	eye_adapt_time = 4.0
 	body_parts = defaults["body_parts"].duplicate()
 	body_equipped = defaults["body_equipped"].duplicate()
 	reduce_screen_shake = bool(defaults.get("reduce_screen_shake", false))
@@ -344,6 +355,10 @@ func continue_game() -> void:
 	story_stage = data["story_stage"]
 	story_checkpoint = data["story_checkpoint"]
 	story_forms = data["story_forms"].duplicate()
+	weapon_slots = data["weapon_slots"].duplicate(true)
+	chests_opened = data["chests_opened"].duplicate()
+	abilities = data["abilities"].duplicate()
+	eye_adapt_time = data["eye_adapt_time"]
 	body_parts = data["body_parts"].duplicate()
 	body_equipped = data["body_equipped"].duplicate()
 	body_changed.emit()
@@ -426,6 +441,27 @@ func equip_body_part(slot: String, id: String) -> void:
 	if SaveManager.has_save():
 		save_progress()
 
+# ------------------------------------------------------------------ weapons, chests, gifts
+
+func set_weapon(slot: int, w: Dictionary) -> void:
+	weapon_slots[slot] = w
+	weapons_changed.emit()
+	if SaveManager.has_save():
+		save_progress()
+
+func open_chest(id: String) -> void:
+	if id != "":
+		chests_opened[id] = true
+		save_progress()
+
+func has_ability(id: String) -> bool:
+	return id in abilities
+
+func give_ability(id: String) -> void:
+	if not (id in abilities):
+		abilities.append(id)
+		save_progress()
+
 # ------------------------------------------------------------------ Test Mode
 
 func cheat(key: String) -> bool:
@@ -490,6 +526,10 @@ func save_progress() -> void:
 		"story_stage": story_stage,
 		"story_checkpoint": story_checkpoint,
 		"story_forms": story_forms,
+		"weapon_slots": weapon_slots,
+		"chests_opened": chests_opened,
+		"abilities": abilities,
+		"eye_adapt_time": eye_adapt_time,
 		"body_parts": body_parts,
 		"body_equipped": body_equipped,
 		"reduce_screen_shake": reduce_screen_shake,
