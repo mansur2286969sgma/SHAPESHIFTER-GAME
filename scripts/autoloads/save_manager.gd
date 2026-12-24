@@ -31,6 +31,9 @@ func get_default_data() -> Dictionary:
 		"stats": {},
 		"ng_plus": 0,
 		"trials_done": {},
+		"story_stage": "",
+		"story_checkpoint": 0,
+		"story_forms": [],
 		"body_parts": BodyPartRegistry.STARTING.duplicate(),
 		"body_equipped": BodyPartRegistry.default_equipped(),
 	}
@@ -161,6 +164,13 @@ func load_game() -> Dictionary:
 		clean["hard_mode"] = raw["hard_mode"]
 	if raw.get("skin") is String:
 		clean["skin"] = raw["skin"]
+	# "" = a save of the old campaign: it keeps going in the old village
+	if raw.get("story_stage") is String:
+		clean["story_stage"] = raw["story_stage"]
+	if raw.get("story_checkpoint") is float or raw.get("story_checkpoint") is int:
+		clean["story_checkpoint"] = maxi(0, int(raw["story_checkpoint"]))
+	if raw.get("story_forms") is Array:
+		clean["story_forms"] = raw["story_forms"].filter(func(f): return f is String)
 	# Old saves have no body parts yet: they keep the starting ones from the defaults
 	if raw.get("body_parts") is Array:
 		var parts: Array = BodyPartRegistry.STARTING.duplicate()

@@ -4,6 +4,8 @@ extends Node
 ## Block (Q by default): the Human raises his arms and stops hits from the front.
 ## Every blocked hit costs stamina; with too little left the guard breaks and the hit lands.
 
+signal blocked()
+
 @export var stamina_per_damage: float = 18.0
 @export var move_factor: float = 0.4
 ## After a block the hero can't be hit again for a moment (touching an enemy hits every frame)
@@ -27,7 +29,7 @@ func update(delta: float) -> void:
 	active = PlayerInput.is_action_pressed("block") and _can_guard()
 
 ## True = the hit was stopped (or falls into the short pause after a block)
-func try_block(amount: int, from_pos: Vector2) -> bool:
+func try_block(amount: int, from_pos: Vector2, enemy: Node = null) -> bool:
 	if _grace > 0.0:
 		return true
 	if not active:
@@ -40,7 +42,10 @@ func try_block(amount: int, from_pos: Vector2) -> bool:
 		player._show_feedback(tr("Guard broken!"), Color(1.0, 0.4, 0.3))
 		return false
 	_grace = grace_time
+	blocked.emit()
 	player.velocity.x = -player.facing_direction * 130.0
+	if enemy != null and enemy.has_method("on_blocked"):
+		enemy.on_blocked()   # the attacker staggers: a chance to strike back
 	player._show_feedback(tr("BLOCK"), Color(0.6, 0.9, 1.0))
 	player._play_sfx("attack_hit")
 	player.trigger_hitstop(0.05)

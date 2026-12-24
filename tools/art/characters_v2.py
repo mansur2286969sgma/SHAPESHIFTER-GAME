@@ -63,124 +63,6 @@ def phase(i, n):
     return i / float(n)
 
 
-# ---------------------------------------------------------------- HUMAN (24x32)
-# Hand positions (dx, dy from the shoulder) for the poses used with animal body parts.
-# Shared by the hero and by the overlays in body_parts.py, so claws always sit on the hands.
-HUMAN_HANDS = {
-    #            front hand, back hand, lean, crouch, (front leg, back leg)
-    "claw_r": [((-3, -7), (0, 6), -1, 0, (1, -1)), ((7, -5), (-1, 5), 1, 0, (2, -2)), ((9, 3), (-3, 4), 2, 1, (2, -2)), ((5, 7), (-2, 5), 1, 0, (1, -1))],
-    "claw_l": [((-1, 5), (-3, -6), 0, 0, (1, -1)), ((-2, 4), (11, -5), 1, 0, (2, -2)), ((-3, 4), (14, 2), 2, 1, (2, -2)), ((-1, 5), (9, 7), 1, 0, (1, -1))],
-    "claw_heavy": [((-3, -8), (-4, -7), -2, 2, (0, 0)), ((3, -9), (5, -9), 0, 0, (2, -2)), ((9, -1), (13, 2), 3, 1, (3, -3)), ((8, 6), (11, 7), 2, 2, (3, -3)), ((3, 7), (4, 7), 1, 1, (1, -1))],
-    "glide": [((6, -1), (-6, -1), 1, 0, (-3, -4)), ((6, -2), (-6, -2), 1, 0, (-3, -5)), ((6, -1), (-6, -1), 1, 0, (-4, -4)), ((6, 0), (-6, 0), 1, 0, (-4, -5))],
-    "block": [((4, -5), (9, -2), -1, 1, (1, -1)), ((4, -4), (9, -1), -1, 1, (1, -1))],
-}
-
-
-def human(anim, i, n, female=False):
-    img = Image.new("RGBA", (24, 32), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    t = phase(i, n)
-    skin, skin_dk = C(255, 212, 164), C(226, 168, 120)
-    shirt, shirt_dk, shirt_hi = (C(232, 84, 150), C(180, 50, 110), C(250, 140, 190)) if female else (C(66, 132, 230), C(40, 90, 180), C(120, 170, 250))
-    pants, pants_dk = C(40, 56, 96), C(28, 38, 70)
-    hair, hair_dk = (C(246, 204, 90), C(206, 160, 56)) if female else (C(120, 72, 40), C(86, 50, 28))
-    boots = C(70, 48, 36)
-
-    bob = 0
-    leg_a = leg_b = 0  # forward swing of each leg (px)
-    arm = 0            # arm swing
-    lean = 0
-    reach = 0          # punch/throw extension
-    crouch = 0
-    if anim == "idle":
-        bob = 1 if i in (1, 2) else 0
-    elif anim == "run":
-        s = math.sin(t * math.tau)
-        leg_a, leg_b = int(round(s * 3)), int(round(-s * 3))
-        arm = int(round(-s * 2))
-        bob = 1 if i % 3 == 0 else 0
-        lean = 1
-    elif anim == "jump":
-        leg_a, leg_b, arm, bob = 2, -1, -2, -1
-    elif anim == "fall":
-        leg_a, leg_b, arm = -1, 1, -3
-    elif anim == "land":
-        crouch = [3, 2, 1, 0][i]
-    elif anim in ("attack", "punch"):
-        reach = [1, 5, 6, 2][i]
-        lean = 1 if i in (1, 2) else 0
-    elif anim == "throw":
-        reach = [-3, -2, 6, 3][i]
-        lean = [-1, 0, 1, 1][i]
-    elif anim == "pickup":
-        crouch = [1, 4, 4, 1][i]
-        reach = [0, 2, 2, 0][i]
-    elif anim == "hurt":
-        lean = -2
-        arm = -2
-    elif anim == "transform_intro":
-        bob = -1 if i % 2 else 0
-        arm = -3
-    hands = None
-    if anim in HUMAN_HANDS:
-        front, back, lean, crouch, (leg_a, leg_b) = HUMAN_HANDS[anim][i]
-        hands = (front, back)
-
-    top = 4 + bob + crouch
-    # legs
-    hip_y = 21 + crouch
-    for lx, sw, col in ((9, leg_b, pants_dk), (13, leg_a, pants)):
-        x = lx + sw
-        d.line([lx + 1, hip_y, x + 1, 28], fill=col, width=3)
-        d.rectangle([x, 29, x + 3, 31], fill=boots)
-    # torso
-    tx = 7 + lean
-    d.rectangle([tx, top + 10, tx + 9, hip_y], fill=shirt)
-    d.line([tx, top + 10, tx, hip_y], fill=shirt_dk)
-    d.line([tx + 2, top + 11, tx + 7, top + 11], fill=shirt_hi)
-    d.rectangle([tx, hip_y - 1, tx + 9, hip_y], fill=C(70, 50, 36))  # belt
-    # back arm
-    if hands is None:
-        d.line([tx + 1, top + 12, tx + 1 - arm, top + 18], fill=shirt_dk, width=2)
-    else:
-        d.line([tx + 1, top + 12, tx + 1 + hands[1][0], top + 12 + hands[1][1]], fill=shirt_dk, width=2)
-    # head
-    hx = 7 + lean
-    d.rectangle([hx, top, hx + 9, top + 9], fill=skin)
-    d.line([hx, top + 9, hx + 9, top + 9], fill=skin_dk)
-    d.rectangle([hx - 1, top - 1, hx + 10, top + 2], fill=hair)
-    d.rectangle([hx - 1, top + 2, hx + 1, top + 5], fill=hair)
-    if female:
-        d.rectangle([hx - 1, top + 2, hx + 1, top + 11], fill=hair)
-        d.point((hx - 1, top + 11), fill=hair_dk)
-    d.line([hx + 2, top - 1, hx + 8, top - 1], fill=hair_dk)
-    d.point((hx + 7, top + 5), fill=OUT)
-    d.point((hx + 7, top + 4), fill=C(255, 255, 255) if anim != "hurt" else OUT)
-    if anim == "hurt":
-        d.line([hx + 6, top + 4, hx + 8, top + 6], fill=OUT)
-    d.point((hx + 8, top + 7), fill=skin_dk)
-    # front arm (+ punch)
-    sx, sy = tx + 7, top + 12
-    if hands is not None:
-        ex, ey = sx + hands[0][0], sy + hands[0][1]
-        d.line([sx, sy, ex, ey], fill=shirt, width=3)
-        d.rectangle([ex - 1, ey - 1, ex + 1, ey + 1], fill=skin)
-    elif reach > 0:
-        ex, ey = sx + 2 + reach, sy + 1
-        d.line([sx, sy, ex, ey], fill=shirt, width=3)
-        d.rectangle([ex, ey - 1, ex + 2, ey + 1], fill=skin)
-    else:
-        ex, ey = sx + 1 + arm + reach, sy + 6
-        d.line([sx, sy, ex, ey], fill=shirt, width=3)
-        d.rectangle([ex - 1, ey, ex + 1, ey + 2], fill=skin)
-    img = outline(img)
-    if anim == "hurt":
-        img = tint(img, (255, 90, 90), 0.45 if i < 2 else 0.2)
-    if anim == "transform_intro":
-        img = sparkles(img, i, n)
-    return img
-
-
 # ---------------------------------------------------------------- BEAR (40x36)
 def bear(anim, i, n):
     img = Image.new("RGBA", (40, 36), (0, 0, 0, 0))
@@ -643,7 +525,6 @@ def squirrel(anim, i, n):
 
 
 SPECS = {
-    "human": (human, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6, "claw_r": 4, "claw_l": 4, "claw_heavy": 5, "glide": 4, "block": 2}),
     "bear": (bear, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "smash": 5, "push": 4, "transform_intro": 6}),
     "fox": (fox, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dash": 4, "transform_intro": 6}),
     "bird": (bird, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "fly": 6, "dive": 4, "transform_intro": 6}),
@@ -660,10 +541,10 @@ def main():
     for fid, (fn, anims) in SPECS.items():
         if only and fid not in only.split(","):
             continue
-        variants = [(fid, False)] + ([("human_female", True)] if fid == "human" else [])
+        variants = [(fid, False)]   # the hero and all people are drawn by people.py
         for folder, female in variants:
             for anim, n in anims.items():
-                frames = [fn(anim, i, n, female) if fid == "human" else fn(anim, i, n) for i in range(n)]
+                frames = [fn(anim, i, n) for i in range(n)]
                 w, h = frames[0].size
                 sheet = Image.new("RGBA", (w * n, h), (0, 0, 0, 0))
                 for i, f in enumerate(frames):

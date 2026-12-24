@@ -55,8 +55,8 @@ func _ease_out(x: float) -> float:
 func _crescent(center: Vector2, r: float, a0: float, a1: float, head: float, tail_len: float, thick: float, alpha: float, squash: float = 1.0) -> void:
 	var seg := 18
 	var tail := maxf(0.0, head - tail_len)
-	if head - tail < 0.01:
-		return
+	if head - tail < 0.03 or thick < 0.8 or alpha < 0.03:
+		return   # too thin to be a polygon
 	var outer := PackedVector2Array()
 	var inner := PackedVector2Array()
 	var cols_o := PackedColorArray()

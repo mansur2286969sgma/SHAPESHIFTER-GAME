@@ -110,6 +110,11 @@ var seen_forms: Array = ["human"]
 signal body_changed()
 var body_parts: Array = BodyPartRegistry.STARTING.duplicate()
 var body_equipped: Dictionary = BodyPartRegistry.default_equipped()
+## New campaign: chapter ("" = old campaign save), checkpoint inside it, animals opened so far
+const PROLOGUE_SCENE := "res://scenes/levels/prologue.tscn"
+var story_stage: String = ""
+var story_checkpoint: int = 0
+var story_forms: Array = []
 ## Test Mode: everything unlocked, own save file, cheats from the test panel
 const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
 const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0}
@@ -294,6 +299,9 @@ func reset_runtime_state() -> void:
 	tokens = defaults["tokens"]
 	unlocked_upgrades = defaults["unlocked_upgrades"].duplicate()
 	seen_forms = defaults["seen_forms"].duplicate()
+	story_stage = ""
+	story_checkpoint = 0
+	story_forms = []
 	body_parts = defaults["body_parts"].duplicate()
 	body_equipped = defaults["body_equipped"].duplicate()
 	reduce_screen_shake = bool(defaults.get("reduce_screen_shake", false))
@@ -333,6 +341,9 @@ func continue_game() -> void:
 	tokens = int(data.get("tokens", 0))
 	unlocked_upgrades = data.get("unlocked_upgrades", []).duplicate()
 	seen_forms = data.get("seen_forms", ["human"]).duplicate()
+	story_stage = data["story_stage"]
+	story_checkpoint = data["story_checkpoint"]
+	story_forms = data["story_forms"].duplicate()
 	body_parts = data["body_parts"].duplicate()
 	body_equipped = data["body_equipped"].duplicate()
 	body_changed.emit()
@@ -349,6 +360,27 @@ func continue_game() -> void:
 	quick_slots_changed.emit(quick_slots)
 	tokens_changed.emit(tokens)
 	upgrades_changed.emit()
+
+# ------------------------------------------------------------------ story
+
+func start_story(hard: bool = false) -> void:
+	reset_runtime_state()
+	hard_mode = hard
+	story_stage = "prologue"
+	save_progress()
+
+## Which scene "Continue" opens
+func continue_scene() -> String:
+	return HUB_SCENE if story_stage == "" else PROLOGUE_SCENE
+
+func set_story_checkpoint(index: int) -> void:
+	if index > story_checkpoint and story_stage == "prologue":
+		story_checkpoint = index
+		save_progress()
+
+## In the new campaign the full animals open one by one; everywhere else all are available
+func is_form_unlocked(form_id: String) -> bool:
+	return test_mode or story_stage == "" or form_id == "human" or form_id in story_forms
 
 # ------------------------------------------------------------------ body parts
 
@@ -432,6 +464,9 @@ func save_progress() -> void:
 		"tokens": tokens,
 		"unlocked_upgrades": unlocked_upgrades,
 		"seen_forms": seen_forms,
+		"story_stage": story_stage,
+		"story_checkpoint": story_checkpoint,
+		"story_forms": story_forms,
 		"body_parts": body_parts,
 		"body_equipped": body_equipped,
 		"reduce_screen_shake": reduce_screen_shake,

@@ -8,6 +8,7 @@ const ENEMIES := [
 	["Walker", "res://scenes/objects/patrol_enemy.tscn"], ["Frog", "res://scenes/objects/frog_enemy.tscn"],
 	["Bat", "res://scenes/objects/flying_enemy.tscn"], ["Spitter", ""], ["Dummy", "res://scenes/objects/dummy_target.tscn"],
 ]
+const FOES := [["Wolf", "wolf"], ["Bandit", "rogue"], ["Archer", "archer"], ["Brute", "brute"]]
 const VALUES := [["damage", "Damage"], ["speed", "Speed"], ["gravity", "Gravity"]]
 const STEPS := [0.5, 0.75, 1.0, 1.5, 2.0, 5.0]
 
@@ -47,6 +48,9 @@ func _ready() -> void:
 	for spec in ENEMIES:
 		en.add_child(button(spec[0], _spawn.bind(spec[1])))
 	en.add_child(button("Clear", _clear_enemies))
+	var fo := _row("Bandits")
+	for spec in FOES:
+		fo.add_child(button(spec[0], _spawn_foe.bind(spec[1])))
 	var it := _row("Items")
 	it.add_child(button("Stick", _spawn_item.bind("stick")))
 	it.add_child(button("Stone", _spawn_item.bind("stone")))
@@ -59,6 +63,7 @@ func _ready() -> void:
 				queue_free()))
 	var lv := _row("Go to")
 	lv.add_child(button("Test room", _go.bind(GameState.TEST_SCENE)))
+	lv.add_child(button("Prologue", _go.bind(GameState.PROLOGUE_SCENE)))
 	lv.add_child(button("Village", _go.bind(GameState.HUB_SCENE)))
 	for id in GameState.LEVEL_ORDER:
 		var b := button(str(GameState.LEVEL_ORDER.find(id) + 1), _go.bind(GameState.LEVEL_SCENES[id]))
@@ -93,6 +98,12 @@ func _spot() -> Vector2:
 
 func _spawn(path: String) -> void:
 	var e: Node2D = SpitterPlant.new() if path == "" else (load(path) as PackedScene).instantiate()
+	e.position = _spot()
+	e.set_meta("test_spawn", true)
+	player.get_parent().add_child(e)
+
+func _spawn_foe(kind: String) -> void:
+	var e := Foe.create(kind)
 	e.position = _spot()
 	e.set_meta("test_spawn", true)
 	player.get_parent().add_child(e)

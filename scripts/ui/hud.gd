@@ -132,7 +132,7 @@ func _toggle_pause() -> void:
 	if reduce_shake_check:
 		reduce_shake_check.button_pressed = GameState.reduce_screen_shake
 	if pause_return_village_button:
-		pause_return_village_button.visible = (GameState.current_level_id != "")
+		pause_return_village_button.visible = GameState.current_level_id != "" and (GameState.story_stage == "" or GameState.test_mode)
 
 func setup_player(player: CharacterBody2D) -> void:
 	if not player:
@@ -240,6 +240,7 @@ func refresh_quick_slots() -> void:
 		var lbl = panel.get_node_or_null("Label")
 		if forms_map.has(fid):
 			var f = forms_map[fid]
+			panel.visible = f.unlocked   # animals the story has not opened yet are not shown
 			if color_rect:
 				color_rect.color = f.form_color
 			if lbl:
@@ -358,6 +359,8 @@ func update_collectibles(found: int, total: int) -> void:
 		collectible_label.text = "◆ %d / %d" % [found, total]
 
 func update_tokens(amount: int) -> void:
+	if token_label:
+		token_label.visible = GameState.story_stage == "" or GameState.test_mode
 	if token_label:
 		token_label.text = tr("✿ %d tokens") % amount
 

@@ -218,6 +218,9 @@ func _ready() -> void:
 	hp_frac = 1.0
 	current_stamina = max_stamina
 	
+	# The story opens the full animals one by one
+	for fid in available_forms:
+		available_forms[fid].unlocked = GameState.is_form_unlocked(fid)
 	body = BodyParts.new()
 	body.name = "BodyParts"
 	add_child(body)
@@ -779,7 +782,7 @@ func take_enemy_hit(amount: int, from_pos: Vector2, source: String = "Enemy", en
 		return false
 	if invuln_timer > 0.0 or is_transform_intro or is_dashing or is_diving or turbo_timer > 0.0:
 		return false
-	if guard.try_block(amount, from_pos):
+	if guard.try_block(amount, from_pos, enemy):
 		return false
 	var dir: float = signf(global_position.x - from_pos.x)
 	if dir == 0.0:

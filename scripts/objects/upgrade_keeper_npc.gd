@@ -19,13 +19,14 @@ func _ready() -> void:
 		body_rect.color = npc_color
 	if name_label:
 		name_label.text = npc_name
-	var sf = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/npcs/upgrade_keeper", Vector2i(24, 32), {
+	var sf = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/npcs/upgrade_keeper", Vector2i(48, 48), {
 		"idle": {"frames": 4, "fps": 5.0, "loop": true}
 	})
 	if sf != null:
 		var aspr = AnimatedSprite2D.new()
 		aspr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		aspr.sprite_frames = sf
+		aspr.position.y = -7.0
 		add_child(aspr)
 		aspr.play("idle")
 		if body_rect:

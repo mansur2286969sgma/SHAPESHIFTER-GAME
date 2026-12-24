@@ -1,15 +1,18 @@
 class_name BodyParts
 extends Node
 
-## Partial transformations of the Human: draws the worn parts over the hero and gives
-## him their attacks and the wing glide. Lives under the Player; does nothing in animal forms.
+## Partial transformations of the Human. A part only exists while it is used: claws burst
+## out for a strike, wings open for a glide, then the hero looks like a normal man again.
+## Which animations a part has sheets for decides when it shows. Lives under the Player; does nothing in animal forms.
 
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
-const FRAME := Vector2i(72, 48)
-const FRAME_OFFSET := Vector2(0, -8)   # the 24x32 hero frame sits at (24, 16) inside 72x48
+const FRAME := Vector2i(80, 56)
+const FRAME_OFFSET := Vector2(0, -6)   # the 40x44 hero frame sits at (20, 12) inside 80x56
+const VANISH := 0.14
 
 var player: Player
 var _sprites: Dictionary = {}   # "part/layer" -> Sprite2D
+var _fade: Dictionary = {}      # part id -> 0..1, how much of the part is grown
 var _left_hand := false
 var _glide_armed := false       # jump was pressed again in the air and is still held
 
@@ -47,26 +50,61 @@ static func sheet(part_id: String, layer: String, anim: String) -> Texture2D:
 	var path := "res://assets/sprites/body_parts/%s/%s/%s.png" % [part_id, layer, anim]
 	return SpriteLoaderClass.load_texture_safe(path)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if player == null:
 		return
 	var on := active() and player.anim_sprite.visible
+	var anim: String = player.anim_sprite.animation
+	var used := {}
 	for key in _sprites:
-		var s: Sprite2D = _sprites[key]
-		s.visible = on
-		if not on:
-			continue
 		var bits: PackedStringArray = key.split("/")
-		var tex := sheet(bits[0], bits[1], player.anim_sprite.animation)
-		if tex == null:
-			s.visible = false
-			continue
-		if s.texture != tex:
-			s.frame = 0
-			s.texture = tex
-			s.hframes = maxi(1, tex.get_width() / FRAME.x)
-		s.frame = mini(player.anim_sprite.frame, s.hframes - 1)
+		var s: Sprite2D = _sprites[key]
+		var tex: Texture2D = sheet(bits[0], bits[1], anim) if on and _has_sheet(bits[0], bits[1], anim) else null
+		if tex != null:
+			used[bits[0]] = true
+			if s.texture != tex:
+				s.frame = 0
+				s.texture = tex
+				s.hframes = maxi(1, tex.get_width() / FRAME.x)
+			s.frame = mini(player.anim_sprite.frame, s.hframes - 1)
 		s.flip_h = player.anim_sprite.flip_h
+	for key in _sprites:
+		var id: String = key.get_slice("/", 0)
+		var s: Sprite2D = _sprites[key]
+		s.visible = on and s.texture != null and float(_fade.get(id, 0.0)) > 0.0 and (used.has(id) or id == "eagle_wings")
+	for slot in BodyPartRegistry.SLOTS:
+		var part := part_in(slot)
+		if part == null:
+			continue
+		var was: float = _fade.get(part.id, 0.0)
+		# the claws grow inside their own frames; the wings unfold and fold here
+		var step := delta / (VANISH if not used.has(part.id) else 0.1)
+		var now := move_toward(was, 1.0 if used.has(part.id) else 0.0, step)
+		if not part.can_glide:
+			now = 1.0 if used.has(part.id) else 0.0
+		if was <= 0.0 and now > 0.0:
+			_burst(part)
+		_fade[part.id] = now
+		if part.can_glide:
+			for layer in part.layers:
+				var s: Sprite2D = _sprites.get("%s/%s" % [part.id, layer])
+				if s:
+					s.scale = Vector2(lerpf(0.25, 1.0, now), lerpf(0.5, 1.0, now))
+					s.modulate.a = minf(1.0, now * 2.0)
+
+static var _known: Dictionary = {}
+
+static func _has_sheet(part_id: String, layer: String, anim: String) -> bool:
+	var path := "res://assets/sprites/body_parts/%s/%s/%s.png" % [part_id, layer, anim]
+	if not _known.has(path):
+		_known[path] = ResourceLoader.exists(path) or FileAccess.file_exists(path)
+	return _known[path]
+
+## A little puff of fur or feathers when the part appears
+func _burst(part: BodyPart) -> void:
+	if player.get_parent():
+		ParticleBurst.spawn_at(player.get_parent(), player.global_position + Vector2(player.facing_direction * (8.0 if part.slot == "arms" else -4.0), -4.0),
+			4 if part.slot == "arms" else 9, part.color, part.color.lightened(0.5), 20.0, 70.0, 0.3, 2, 60.0)
 
 # ------------------------------------------------------------------ attacks
 

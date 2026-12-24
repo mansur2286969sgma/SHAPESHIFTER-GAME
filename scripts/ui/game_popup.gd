@@ -30,7 +30,7 @@ func build_frame(title: String, width: float) -> void:
 	panel.add_theme_stylebox_override("panel", style(Color(0.07, 0.08, 0.13, 0.97), Color(0.95, 0.78, 0.35), 2, 8))
 	cc.add_child(panel)
 	box = VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
+	box.add_theme_constant_override("separation", 2)
 	panel.add_child(box)
 	var t := label(title, 11, Color(1.0, 0.88, 0.5))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

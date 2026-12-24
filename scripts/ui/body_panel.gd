@@ -19,7 +19,7 @@ static func open(host: Node) -> BodyPanel:
 
 func _ready() -> void:
 	close_action = "body_menu"
-	build_frame("Body", 330)
+	build_frame("Body", 350)
 	var sub := label("Parts work while you are Human. Full animals are on the form wheel.", 6, Color(0.78, 0.8, 0.88))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(sub)
@@ -27,7 +27,8 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 8)
 	box.add_child(row)
 	_figure = Control.new()
-	_figure.custom_minimum_size = Vector2(110, 120)
+	_figure.custom_minimum_size = Vector2(130, 120)
+	_figure.clip_contents = true
 	_figure.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_figure.draw.connect(_draw_figure)
 	row.add_child(_figure)
@@ -86,20 +87,39 @@ func _pick(slot: String, id: String) -> void:
 func _show_info(part: BodyPart) -> void:
 	_info.text = part.description if part else ""
 
+## The figure stands as a normal human and shows each worn part in action, one after another
 func _draw_figure() -> void:
-	var fi := int(_t * 6.0) % 4
-	var dst := Rect2(Vector2(-53, -30), Vector2(72, 48) * 3.0)
 	_figure.draw_rect(Rect2(Vector2.ZERO, _figure.size), Color(0.11, 0.13, 0.2))
-	for pass_layer in ["back", "", "front"]:
-		if pass_layer == "":
-			var tex := SpriteLoaderClass.load_texture_safe("res://assets/sprites/human/idle.png")
-			if tex:
-				_figure.draw_texture_rect_region(tex, Rect2(dst.position + Vector2(24, 16) * 3.0, Vector2(24, 32) * 3.0), Rect2(fi * 24, 0, 24, 32))
-			continue
-		for slot in BodyPartRegistry.SLOTS:
-			var part := BodyPartRegistry.get_part(str(GameState.body_equipped.get(slot, "")))
-			if part == null or not (pass_layer in part.layers):
-				continue
-			var tex := BodyParts.sheet(part.id, pass_layer, "idle")
-			if tex:
-				_figure.draw_texture_rect_region(tex, dst, Rect2(fi * 72, 0, 72, 48))
+	var form := HumanForm.new()
+	var show: Array = [["idle", 1.2]]
+	if GameState.body_equipped.has("arms"):
+		show.append_array([["claw_r", 0.45], ["claw_l", 0.45], ["claw_heavy", 0.6], ["idle", 0.8]])
+	if GameState.body_equipped.has("back"):
+		show.append(["glide", 1.4])
+	var total := 0.0
+	for s in show:
+		total += s[1]
+	var t := fmod(_t, total)
+	var anim: String = "idle"
+	for s in show:
+		if t < s[1]:
+			anim = s[0]
+			break
+		t -= s[1]
+	var spec: Dictionary = form.animations[anim]
+	var frame := int(t * minf(float(spec["fps"]), 12.0))
+	frame = frame % int(spec["frames"]) if spec["loop"] else mini(frame, int(spec["frames"]) - 1)
+	var z := 2.0
+	var at := Vector2(_figure.size.x * 0.5 - 40.0 * z, _figure.size.y * 0.5 - 34.0 * z)
+	_part_layer("back", anim, frame, at, z)
+	var tex := SpriteLoaderClass.load_texture_safe("res://assets/sprites/human/%s.png" % anim)
+	if tex:
+		_figure.draw_texture_rect_region(tex, Rect2(at + Vector2(20, 12) * z, Vector2(40, 44) * z), Rect2(frame * 40, 0, 40, 44))
+	_part_layer("front", anim, frame, at, z)
+
+func _part_layer(layer: String, anim: String, frame: int, at: Vector2, z: float) -> void:
+	for slot in BodyPartRegistry.SLOTS:
+		var part := BodyPartRegistry.get_part(str(GameState.body_equipped.get(slot, "")))
+		if part and layer in part.layers and BodyParts._has_sheet(part.id, layer, anim):
+			var size := Vector2(BodyParts.FRAME)
+			_figure.draw_texture_rect_region(BodyParts.sheet(part.id, layer, anim), Rect2(at, size * z), Rect2(Vector2(frame * size.x, 0), size))

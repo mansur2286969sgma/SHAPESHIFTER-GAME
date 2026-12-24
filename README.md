@@ -99,6 +99,15 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v21: New story, chapter one
+
+- **Prologue** (`scenes/levels/prologue.tscn`, `scripts/story/`): a dragon burns the village, bandits take the guide, the hero follows them to their camp. It doubles as the tutorial: running, claws, wings, block, dash, heavy hits. New Game starts here; saves of the old campaign still continue in the old village.
+- Full animals are locked in the new story (`GameState.is_form_unlocked`, `story_forms`) and open one by one later. Old levels and bosses are in **Test Mode**.
+- **Animal parts only show while used**: hands turn into paws for a strike, wings open for a glide. At rest the hero is a plain human.
+- **New characters** (`tools/art/people.py`): one jointed rig with costumes for the hero, guide, wizard, bear man, bandits and villagers. `prologue_art.py` draws the dragon, wolf, houses and camp.
+- **Foes** (`scripts/enemies/foe.gd`): wolf, bandit, archer, brute on one state machine (idle, patrol, chase, prepare, attack, recover, stunned, dead). At most two attack at once, every attack has a wind-up and can be blocked; a blocked attacker staggers.
+- `Encounter` = a fight that closes the road with fire; `DialogueBox.say(host, lines)` = talks with portraits.
+
 ## v20: Body parts, block, Test Mode
 
 - **Partial transformations** (`scripts/body/`): the Human wears animal parts, one per slot (head, arms, back, legs). He starts with **Tiger Claws** and **Eagle Wings**. `BodyPart` is data, `BodyPartRegistry` lists the parts, `BodyParts` draws them and runs their attacks and the glide. Full animal forms stay a separate system. The Body screen opens with **B**.

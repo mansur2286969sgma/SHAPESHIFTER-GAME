@@ -17,7 +17,7 @@ static func all() -> Dictionary:
 		claws.id = "tiger_claws"
 		claws.slot = "arms"
 		claws.display_name = "Tiger Claws"
-		claws.description = "Fast swipes, right paw then left. Heavy attack: both paws at once. No stamina cost."
+		claws.description = "Your hands turn into tiger paws for a strike: right, then left. Heavy attack: both at once. No stamina cost."
 		claws.color = Color(1.0, 0.66, 0.25)
 		claws.layers = ["back", "front"]
 		claws.light = {"name": "Claw Swipe", "dmg": 1, "reach": 28.0, "cd": 0.17, "fx": "claws",
@@ -30,7 +30,7 @@ static func all() -> Dictionary:
 		wings.id = "eagle_wings"
 		wings.slot = "back"
 		wings.display_name = "Eagle Wings"
-		wings.description = "Press and hold jump in the air to glide. Uses stamina. This is not flight: only the full Bird can climb."
+		wings.description = "Press and hold jump in the air: wings open and you glide. Uses stamina. This is not flight: only the full Bird can climb."
 		wings.color = Color(0.85, 0.68, 0.42)
 		wings.layers = ["back"]
 		wings.can_glide = true

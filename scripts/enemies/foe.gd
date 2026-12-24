@@ -1,0 +1,321 @@
+class_name Foe
+extends CharacterBody2D
+
+## Fighters of the new campaign (wolves and bandits), one state machine, all numbers in KINDS.
+##   IDLE/PATROL -> CHASE -> PREPARE (clear wind-up) -> ATTACK -> RECOVER, STUNNED when hit, DEAD.
+## Only a couple of them attack at once: the others keep their distance and wait for a turn.
+## Touching a foe does not hurt, only its attacks do, and every attack can be blocked or dodged.
+
+signal defeated(enemy: Node2D)
+
+enum State { IDLE, PATROL, CHASE, PREPARE, ATTACK, RECOVER, STUNNED, DEAD }
+
+const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
+const MAX_ATTACKERS := 2
+const GRAVITY := 1200.0
+const ANIMS := {
+	"idle": {"frames": 4, "fps": 5.0, "loop": true}, "run": {"frames": 8, "fps": 13.0, "loop": true},
+	"windup": {"frames": 3, "fps": 6.0, "loop": false}, "attack": {"frames": 4, "fps": 12.0, "loop": false},
+	"hurt": {"frames": 3, "fps": 10.0, "loop": false},
+}
+## range: starts an attack this close. keep: never comes closer than this. armor: light hits do not stagger.
+const KINDS := {
+	"wolf": {"frame": Vector2i(52, 34), "size": Vector2(34, 24), "hp": 4, "speed": 135.0, "sight": 230.0, "range": 85.0, "keep": 30.0,
+		"windup": 0.42, "attack": 0.4, "recover": 0.75, "dmg": 1, "lunge": Vector2(250, -170), "reach": 14.0, "name": "Wolf", "col": Color(0.6, 0.65, 0.75)},
+	"rogue": {"frame": Vector2i(64, 48), "size": Vector2(18, 40), "hp": 6, "speed": 105.0, "sight": 250.0, "range": 46.0, "keep": 26.0,
+		"windup": 0.42, "attack": 0.26, "recover": 0.65, "dmg": 1, "lunge": Vector2(190, 0), "reach": 24.0, "name": "Bandit", "col": Color(0.8, 0.35, 0.35)},
+	"archer": {"frame": Vector2i(64, 48), "size": Vector2(18, 40), "hp": 4, "speed": 85.0, "sight": 330.0, "range": 260.0, "keep": 130.0,
+		"windup": 0.8, "attack": 0.2, "recover": 1.2, "dmg": 1, "lunge": Vector2.ZERO, "reach": 0.0, "name": "Archer", "col": Color(0.5, 0.75, 0.4)},
+	"brute": {"frame": Vector2i(64, 48), "size": Vector2(26, 44), "hp": 16, "speed": 60.0, "sight": 260.0, "range": 54.0, "keep": 34.0,
+		"windup": 0.8, "attack": 0.3, "recover": 1.1, "dmg": 2, "lunge": Vector2(120, 0), "reach": 36.0, "name": "Brute", "col": Color(0.85, 0.45, 0.3), "armor": true},
+}
+
+var kind := "wolf"
+var stats: Dictionary
+var state: State = State.IDLE
+var is_dead := false
+var max_health := 4
+var current_health := 4
+var enemy_size := Vector2(20, 40)
+var facing := -1.0
+## Scenes can hold a foe still (cutscenes)
+var asleep := false
+
+var _t := 0.0            # time left in the current state
+var _kb := Vector2.ZERO
+var _home_x := 0.0
+var _hit_done := false
+var _speed := 100.0
+var _damage := 1
+var _bar_t := 0.0
+var _flash := 0.0
+var _sprite: AnimatedSprite2D
+
+static func create(foe_kind: String) -> Foe:
+	var f := Foe.new()
+	f.kind = foe_kind
+	return f
+
+func _ready() -> void:
+	stats = KINDS[kind]
+	add_to_group("enemies")
+	add_to_group("foes")
+	collision_layer = 8
+	collision_mask = 2
+	enemy_size = stats["size"]
+	var cs := CollisionShape2D.new()
+	cs.name = "CollisionShape2D"
+	var r := RectangleShape2D.new()
+	r.size = enemy_size
+	cs.shape = r
+	add_child(cs)
+	var d: Dictionary = GameState.difficulty_for(self)
+	max_health = ceili(float(stats["hp"]) * float(d.get("hp", 1.0)))
+	current_health = max_health
+	_speed = float(stats["speed"]) * float(d.get("speed", 1.0))
+	_damage = int(stats["dmg"]) + int(d.get("dmg", 1)) - 1
+	_home_x = global_position.x
+	_sprite = AnimatedSprite2D.new()
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % kind, stats["frame"], ANIMS)
+	_sprite.position.y = enemy_size.y * 0.5 - stats["frame"].y * 0.5 + 1.0
+	add_child(_sprite)
+	_enter(State.IDLE, randf_range(0.2, 0.8))
+
+func _player() -> Player:
+	var p := get_tree().get_first_node_in_group("player")
+	return p as Player
+
+func _enter(s: State, time: float = 0.0) -> void:
+	state = s
+	_t = time
+	match s:
+		State.IDLE, State.RECOVER:
+			_play("idle")
+		State.PATROL, State.CHASE:
+			_play("run")
+		State.PREPARE:
+			_play("windup")
+			_sfx("jump" if kind == "wolf" else "human_throw")
+		State.ATTACK:
+			_hit_done = false
+			_play("attack")
+			_strike()
+		State.STUNNED:
+			_play("hurt")
+
+func _play(anim: String) -> void:
+	if _sprite.sprite_frames and _sprite.sprite_frames.has_animation(anim):
+		_sprite.play(anim)
+		_sprite.frame = 0
+
+func _sfx(id: String) -> void:
+	AudioManager.play_sfx(id, 0.12)
+
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	_t -= delta
+	_bar_t = maxf(0.0, _bar_t - delta)
+	_flash = maxf(0.0, _flash - delta)
+	velocity.y += GRAVITY * delta
+	var want := 0.0
+	var p := _player()
+	var seen := p != null and not asleep and p.current_hp > 0
+	var to_p := (p.global_position - global_position) if p else Vector2.ZERO
+	var dist := absf(to_p.x)
+	match state:
+		State.IDLE, State.PATROL:
+			if seen and dist < float(stats["sight"]) and absf(to_p.y) < 130.0:
+				_enter(State.CHASE)
+			elif _t <= 0.0:
+				if state == State.IDLE and not asleep:
+					facing = -facing if absf(global_position.x - _home_x) < 60.0 else signf(_home_x - global_position.x)
+					_enter(State.PATROL, randf_range(0.8, 1.6))
+				else:
+					_enter(State.IDLE, randf_range(0.8, 2.0))
+			elif state == State.PATROL:
+				want = facing * _speed * 0.4
+				if _blocked_ahead():
+					_enter(State.IDLE, 0.8)
+		State.CHASE:
+			if not seen or dist > float(stats["sight"]) * 1.7:
+				_enter(State.IDLE, 1.0)
+			else:
+				AudioManager.notify_combat()
+				facing = signf(to_p.x) if to_p.x != 0.0 else facing
+				var my_turn := _attackers() < MAX_ATTACKERS
+				var keep: float = stats["keep"] if my_turn else maxf(float(stats["keep"]), 95.0)
+				if my_turn and _t <= 0.0 and dist <= float(stats["range"]) and absf(to_p.y) < (110.0 if kind == "archer" else 46.0) and is_on_floor():
+					_enter(State.PREPARE, stats["windup"])
+				elif dist > maxf(keep, float(stats["range"]) * 0.8):
+					want = facing * _speed
+				elif dist < keep - 8.0:
+					want = -facing * _speed * 0.7
+				if want != 0.0 and _blocked_ahead(signf(want)):
+					want = 0.0
+				_play_if("run" if want != 0.0 else "idle")
+		State.PREPARE:
+			if _t <= 0.0:
+				_enter(State.ATTACK, stats["attack"])
+		State.ATTACK:
+			want = velocity.x
+			if not _hit_done and kind != "archer":
+				_try_hit(p)
+			if _t <= 0.0 and (is_on_floor() or _t < -0.6):
+				_enter(State.RECOVER, stats["recover"])
+		State.RECOVER, State.STUNNED:
+			if _t <= 0.0:
+				_enter(State.CHASE)
+				_t = randf_range(0.1, 0.45)   # not everyone swings on the same beat
+	velocity.x = want if state in [State.PATROL, State.CHASE, State.ATTACK] else move_toward(velocity.x, 0.0, 900.0 * delta)
+	if _kb != Vector2.ZERO:
+		velocity.x = _kb.x
+		if _kb.y < 0.0:
+			velocity.y = _kb.y
+			_kb.y = 0.0
+		_kb.x = move_toward(_kb.x, 0.0, 850.0 * delta)
+		if absf(_kb.x) < 5.0:
+			_kb = Vector2.ZERO
+	move_and_slide()
+	_sprite.flip_h = facing < 0.0
+	# the whole wind-up glows, so an attack is never a surprise
+	var glow := 0.0
+	if state == State.PREPARE:
+		glow = 0.35 + 0.35 * sin(_t * 30.0)
+	_sprite.modulate = Color(1, 1, 1).lerp(Color(2.2, 1.5, 0.9), glow) if _flash <= 0.0 else Color(3, 3, 3)
+	queue_redraw()
+
+func _play_if(anim: String) -> void:
+	if _sprite.animation != anim:
+		_play(anim)
+
+func _attackers() -> int:
+	var n := 0
+	for f in get_tree().get_nodes_in_group("foes"):
+		if f != self and f.state in [State.PREPARE, State.ATTACK]:
+			n += 1
+	return n
+
+## A wall or a drop right ahead
+func _blocked_ahead(dir: float = 0.0) -> bool:
+	if dir == 0.0:
+		dir = facing
+	if not is_on_floor():
+		return false
+	if test_move(global_transform, Vector2(dir * 6.0, -2.0)):
+		return true
+	return not test_move(global_transform.translated(Vector2(dir * (enemy_size.x * 0.5 + 8.0), 0.0)), Vector2(0, 40))
+
+func _strike() -> void:
+	var l: Vector2 = stats["lunge"]
+	velocity.x = facing * l.x
+	if l.y != 0.0:
+		velocity.y = l.y
+	match kind:
+		"archer":
+			var p := _player()
+			var a := FoeArrow.new()
+			a.position = position + Vector2(facing * 14.0, -6.0)
+			var aim := Vector2(facing, 0.0)
+			if p:
+				aim = (p.global_position + Vector2(0, -4) - (global_position + Vector2(facing * 14.0, -6.0))).normalized()
+				aim.y = clampf(aim.y, -0.45, 0.45)
+			a.velocity = aim.normalized() * 300.0
+			a.damage = _damage
+			a.shooter = self
+			get_parent().add_child(a)
+			_sfx("human_throw")
+		"wolf":
+			_sfx("fox_dash")
+		_:
+			_sfx("tiger_cut" if kind == "rogue" else "bear_smash")
+			SlashFX.spawn(get_parent(), global_position + Vector2(facing * 6.0, -4.0), facing, float(stats["reach"]) + 8.0, stats["col"].lightened(0.4), "heavy" if kind == "brute" else "arc", 0.2)
+
+func _try_hit(p: Player) -> void:
+	if p == null or p.current_form == null:
+		return
+	var half: Vector2 = p.current_form.collider_size * 0.5
+	var c := global_position + Vector2(facing * (enemy_size.x * 0.5 + float(stats["reach"]) * 0.5), 0.0)
+	var d := (p.global_position - c).abs()
+	if d.x < half.x + float(stats["reach"]) * 0.5 + (enemy_size.x * 0.5 if kind == "wolf" else 2.0) and d.y < half.y + enemy_size.y * 0.5:
+		_hit_done = true
+		p.take_enemy_hit(_damage, global_position, stats["name"], self)
+
+## The Player blocked this attack: stagger, open for a counter
+func on_blocked() -> void:
+	if is_dead:
+		return
+	_hit_done = true
+	velocity.x = 0.0
+	_kb = Vector2(-facing * 150.0, 0.0)
+	_enter(State.STUNNED, 0.7)
+
+func apply_knockback(v: Vector2) -> void:
+	if is_dead:
+		return
+	var heavy := absf(v.x) > 200.0 or v.y < -150.0
+	if stats.get("armor", false):
+		if not heavy:
+			return
+		v *= 0.45
+	_kb = v
+
+func take_damage(amount: int, source: String) -> void:
+	if is_dead:
+		return
+	current_health = maxi(0, current_health - amount)
+	_bar_t = 3.0
+	_flash = 0.07
+	_number(amount)
+	if current_health <= 0:
+		_die()
+		return
+	# Heavy weights shrug off weak hits and keep swinging
+	if stats.get("armor", false) and amount < 3:
+		return
+	if state != State.ATTACK or kind != "wolf":
+		_enter(State.STUNNED, 0.3 if amount < 3 else 0.5)
+
+func _number(amount: int) -> void:
+	var l := Label.new()
+	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	l.text = str(amount)
+	l.add_theme_font_size_override("font_size", 9 if amount < 3 else 12)
+	l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.7) if amount < 3 else Color(1.0, 0.75, 0.3))
+	l.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.08))
+	l.add_theme_constant_override("outline_size", 3)
+	l.position = global_position + Vector2(randf_range(-8, 4), -enemy_size.y * 0.5 - 18.0)
+	l.z_index = 20
+	get_parent().add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "position:y", l.position.y - 14.0, 0.45).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.45).set_delay(0.15)
+	tw.tween_callback(l.queue_free)
+
+func _die() -> void:
+	is_dead = true
+	state = State.DEAD
+	GameState.stat_add("enemies")
+	collision_layer = 0
+	_play("hurt")
+	_sfx("enemy_die")
+	ParticleBurst.spawn_at(get_parent(), global_position, 12, stats["col"], Color(1.0, 0.95, 0.75), 45.0, 140.0, 0.45, 3, 260.0)
+	defeated.emit(self)
+	queue_redraw()
+	var tw := create_tween()
+	tw.tween_property(_sprite, "rotation", -facing * 1.4, 0.22)
+	tw.parallel().tween_property(self, "position", position + Vector2(-facing * 18.0, enemy_size.y * 0.25), 0.22)
+	tw.tween_property(self, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(queue_free)
+
+func _draw() -> void:
+	if is_dead:
+		return
+	var top := -enemy_size.y * 0.5 - 12.0
+	if _bar_t > 0.0:
+		draw_rect(Rect2(-13, top, 26, 4), Color(0.08, 0.05, 0.08, 0.9))
+		draw_rect(Rect2(-12, top + 1, 24.0 * current_health / max_health, 2), Color(0.95, 0.35, 0.3))
+	if state == State.PREPARE:
+		draw_rect(Rect2(-1, top - 12, 3, 6), Color(1.0, 0.85, 0.25))
+		draw_rect(Rect2(-1, top - 4, 3, 2), Color(1.0, 0.85, 0.25))

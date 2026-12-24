@@ -76,11 +76,16 @@ func _build_entries() -> void:
 			"hurt": {"fps": 10.0, "loop": false}
 		}
 	})
+	for id in ["guide", "wizard", "bear_man", "elder", "woman"]:
+		entries.append({"type": "animated", "name": "NPC: " + id, "folder": "res://assets/sprites/npcs/" + id, "frame_size": Vector2i(48, 48),
+			"animations": {"idle": {"fps": 5.0, "loop": true}, "talk": {"fps": 6.0, "loop": true}}})
+	for id in Foe.KINDS:
+		entries.append({"type": "animated", "name": "Enemy: " + id, "folder": "res://assets/sprites/enemies/" + id, "frame_size": Foe.KINDS[id]["frame"], "animations": Foe.ANIMS})
 	entries.append({
 		"type": "animated",
 		"name": "NPC: Villager",
 		"folder": "res://assets/sprites/npcs/villager",
-		"frame_size": Vector2i(24, 32),
+		"frame_size": Vector2i(48, 48),
 		"animations": {
 			"idle": {"fps": 5.0, "loop": true}
 		}
@@ -89,7 +94,7 @@ func _build_entries() -> void:
 		"type": "animated",
 		"name": "NPC: Upgrade Keeper",
 		"folder": "res://assets/sprites/npcs/upgrade_keeper",
-		"frame_size": Vector2i(24, 32),
+		"frame_size": Vector2i(48, 48),
 		"animations": {
 			"idle": {"fps": 5.0, "loop": true}
 		}

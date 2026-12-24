@@ -12,6 +12,7 @@ const TINTS := {
 	"level_3": Color(0.76, 0.79, 0.95),
 	"level_4": Color(0.5, 0.48, 0.62),
 	"level_5": Color(0.78, 0.72, 0.92),
+	"prologue": Color(0.82, 0.74, 0.8),
 	"boss_rush": Color(0.74, 0.68, 0.9),
 }
 

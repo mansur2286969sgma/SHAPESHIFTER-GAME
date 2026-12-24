@@ -15,22 +15,22 @@ func _init() -> void:
 	display_name = "Human"
 	form_color = Color(0.25, 0.65, 0.95) # Cyan / Blue
 	collider_size = Vector2(24, 48)
-	frame_size = Vector2i(24, 32)
+	frame_size = Vector2i(40, 44)
 	animations = {
 		"idle": {"frames": 4, "fps": 6.0, "loop": true},
-		"run": {"frames": 6, "fps": 10.0, "loop": true},
+		"run": {"frames": 8, "fps": 14.0, "loop": true},
 		"jump": {"frames": 4, "fps": 8.0, "loop": false},
 		"fall": {"frames": 4, "fps": 8.0, "loop": true},
 		"land": {"frames": 4, "fps": 12.0, "loop": false},
-		"attack": {"frames": 4, "fps": 12.0, "loop": false},
+		"attack": {"frames": 4, "fps": 18.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
-		"punch": {"frames": 4, "fps": 12.0, "loop": false},
+		"punch": {"frames": 4, "fps": 18.0, "loop": false},
 		"pickup": {"frames": 4, "fps": 10.0, "loop": false},
 		"throw": {"frames": 4, "fps": 12.0, "loop": false},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
-		"claw_r": {"frames": 4, "fps": 20.0, "loop": false},
-		"claw_l": {"frames": 4, "fps": 20.0, "loop": false},
-		"claw_heavy": {"frames": 5, "fps": 20.0, "loop": false},
+		"claw_r": {"frames": 5, "fps": 24.0, "loop": false},
+		"claw_l": {"frames": 5, "fps": 24.0, "loop": false},
+		"claw_heavy": {"frames": 6, "fps": 24.0, "loop": false},
 		"glide": {"frames": 4, "fps": 7.0, "loop": true},
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
 	}

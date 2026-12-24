@@ -212,12 +212,12 @@ func _show_ng_plus_panel() -> void:
 	go.grab_focus.call_deferred()
 
 func _start_new_game(hard: bool = false) -> void:
-	GameState.start_new_game(hard)
-	SceneLoader.change_scene("res://scenes/ui/story_intro.tscn")
+	GameState.start_story(hard)
+	SceneLoader.change_scene(GameState.PROLOGUE_SCENE)
 
 func _on_continue_pressed() -> void:
 	GameState.continue_game()
-	SceneLoader.change_scene(GameState.HUB_SCENE)
+	SceneLoader.change_scene(GameState.continue_scene())
 
 func _on_anim_viewer_pressed() -> void:
 	SceneLoader.change_scene("res://scenes/debug/anim_viewer.tscn")

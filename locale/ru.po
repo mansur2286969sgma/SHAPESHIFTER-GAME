@@ -48,6 +48,9 @@ msgstr "4. Пещеры"
 msgid "5. Sky Ruins"
 msgstr "5. Небесные руины"
 
+msgid "A \"!\" over the enemy: he is about to strike. Hold [Block] to block, then hit back!"
+msgstr "«!» над врагом: сейчас он ударит. Держи [Block], чтобы закрыться, и бей в ответ!"
+
 msgid "A / D  move     SPACE  jump     J  attack     K  special     E  pick up     ESC  pause\n1-4  quick forms     Q (hold)  form wheel     Q (tap)  last form     Mouse wheel  next form\nLand on enemies to stomp them!  Grab sparks ✦ for stamina."
 msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака     K  способность     E  поднять     ESC  пауза\n1-4  быстрые формы     Q (держать)  колесо форм     Q (нажать)  прошлая форма     Колёсико мыши  след. форма\nПрыгай врагам на голову!  Собирай искры ✦ для выносливости."
 
@@ -56,6 +59,9 @@ msgstr "Пике [L] во врага не отнимает здоровье."
 
 msgid "A dive hit bounces you up, ready to dive again."
 msgstr "Попадание пике подкидывает вверх — можно пикировать снова."
+
+msgid "A dragon... The whole village is burning!"
+msgstr "Дракон... Вся деревня горит!"
 
 msgid "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft."
 msgstr "Огромная пропасть! Перелети Птицей\nили спланируй [Space] Белкой в тёплый восходящий поток."
@@ -74,6 +80,9 @@ msgstr "Небесный пруд! Рыба: ударь ворота на дне
 
 msgid "A wall of dirt! Dig through as the Mole.\nDig UP for a hidden gem."
 msgstr "Стена земли! Прокопай её Кротом.\nКопни ВВЕРХ — там спрятан кристалл."
+
+msgid "A wizard? What does he want?"
+msgstr "Волшебник? Чего он хочет?"
 
 msgid "ACHIEVEMENTS  %d / %d"
 msgstr "ДОСТИЖЕНИЯ  %d / %d"
@@ -117,8 +126,14 @@ msgstr "Любая клавиша: дальше   Esc: пропустить"
 msgid "Apex Predator"
 msgstr "Высший хищник"
 
+msgid "Archer"
+msgstr "Лучник"
+
 msgid "Arms"
 msgstr "Руки"
+
+msgid "Arrow"
+msgstr "Стрела"
 
 msgid "At a third of your health or less the Bear hits twice as hard."
 msgstr "При трети здоровья и меньше Медведь бьёт вдвое сильнее."
@@ -155,6 +170,15 @@ msgstr "Назад"
 
 msgid "Back again, shifter? The darkness returned, stronger than before. Every beast is tougher now. Show them all your forms!"
 msgstr "Снова здесь, оборотень? Тьма вернулась, сильнее прежнего. Все звери теперь крепче. Покажи им все свои формы!"
+
+msgid "Bandit"
+msgstr "Разбойник"
+
+msgid "Bandits"
+msgstr "Новые враги"
+
+msgid "Bandits came right after the fire. They took our old guide!"
+msgstr "Следом за огнём пришли разбойники. Они увели нашего старого проводника!"
 
 msgid "Bat"
 msgstr "Летучая мышь"
@@ -221,6 +245,9 @@ msgstr "Боссы"
 
 msgid "Brawler"
 msgstr "Драчун"
+
+msgid "Brute"
+msgstr "Здоровяк"
 
 msgid "Buy 5 upgrades."
 msgstr "Купи 5 улучшений."
@@ -384,6 +411,9 @@ msgstr "Два рывка [K] в воздухе."
 msgid "Dash comes back 40% faster."
 msgstr "Рывок восстанавливается на 40% быстрее."
 
+msgid "Dash with [K] straight through the arrow."
+msgstr "Рывок на [K] проносит сквозь стрелу."
+
 msgid "Dashing through an enemy readies a boosted SWITCH STRIKE."
 msgstr "Рывок сквозь врага заряжает усиленный УДАР-ПЕРЕХВАТ."
 
@@ -462,6 +492,9 @@ msgstr "Двойной прыжок"
 msgid "Down / dive"
 msgstr "Вниз / нырок"
 
+msgid "Down the forest road. You have the gift, your body can change. Bring him back!"
+msgstr "По лесной дороге. У тебя есть дар, твоё тело умеет меняться. Верни его!"
+
 msgid "Drill Uppercut"
 msgstr "Апперкот-бур"
 
@@ -491,6 +524,9 @@ msgstr "Сотрясатель"
 
 msgid "Elder"
 msgstr "Старейшина"
+
+msgid "End of chapter one"
+msgstr "Конец первой главы"
 
 msgid "Endless stamina"
 msgstr "Бесконечные силы"
@@ -557,9 +593,6 @@ msgstr "Быстрое копание"
 
 msgid "Fast ramming burst [K] underwater."
 msgstr "Быстрый таран [K] под водой."
-
-msgid "Fast swipes, right paw then left. Heavy attack: both paws at once. No stamina cost."
-msgstr "Быстрые удары: правая лапа, потом левая. Тяжёлая атака — обеими сразу. Выносливость не тратят."
 
 msgid "Fast. Air dash [K] across wide gaps. Fits through low tunnels."
 msgstr "Быстрая. Рывок в воздухе [K] через широкие пропасти. Пролезает в низкие туннели."
@@ -720,6 +753,9 @@ msgstr "Блок пробит!"
 msgid "Guardian of the Summit"
 msgstr "Страж вершины"
 
+msgid "Guide"
+msgstr "Проводник"
+
 msgid "HP"
 msgstr "ОЗ"
 
@@ -762,6 +798,9 @@ msgstr "Тяжёлый замах [L]: +50% урона и подбрасывае
 msgid "Heavy! (Need Bear)"
 msgstr "Тяжело! (нужен Медведь)"
 
+msgid "Hero"
+msgstr "Герой"
+
 msgid "High Ledge (Bird [4] Only)"
 msgstr "Высокий уступ (только Птица [4])"
 
@@ -794,6 +833,9 @@ msgstr "Мастер крюка"
 
 msgid "Human"
 msgstr "Человек"
+
+msgid "I don't know. But something is wrong with him. Will you help me find out?"
+msgstr "Не знаю. Но с ним что-то неладно. Поможешь разобраться?"
 
 msgid "I spotted 5 shiny crystals hidden across the Forest branches!"
 msgstr "Я видел 5 блестящих кристаллов, спрятанных на ветках в Лесу!"
@@ -830,6 +872,9 @@ msgstr "Ещё один прыжок в воздухе."
 
 msgid "Jump out of the water 35% higher."
 msgstr "Выпрыгиваешь из воды на 35% выше."
+
+msgid "Jump up the rubble, step by step."
+msgstr "Поднимайся по обломкам, прыжок за прыжком."
 
 msgid "KEYS  (click, then press a key)"
 msgstr "КЛАВИШИ  (нажми кнопку, потом нужную клавишу)"
@@ -1110,8 +1155,8 @@ msgstr "Прыжок-атака"
 msgid "Pounce [L] recovers 25% faster."
 msgstr "Прыжок-атака [L] восстанавливается на 25% быстрее."
 
-msgid "Press and hold jump in the air to glide. Uses stamina. This is not flight: only the full Bird can climb."
-msgstr "Нажми и держи прыжок в воздухе, чтобы планировать. Тратят выносливость. Это не полёт: набирать высоту может только птица."
+msgid "Press and hold jump in the air: wings open and you glide. Uses stamina. This is not flight: only the full Bird can climb."
+msgstr "Нажми и держи прыжок в воздухе: раскроются крылья, и ты планируешь. Тратят выносливость. Это не полёт: набирать высоту может только птица."
 
 msgid "Previous form"
 msgstr "Предыдущая форма"
@@ -1121,6 +1166,9 @@ msgstr "Призма"
 
 msgid "Progress Board"
 msgstr "Доска прогресса"
+
+msgid "Prologue"
+msgstr "Пролог"
 
 msgid "Punch [J]. Picks up sticks and stones [E]; with THROW they fly [K]."
 msgstr "Удар [J]. Поднимает палки и камни [E]; с БРОСКОМ кидает их [K]."
@@ -1479,6 +1527,9 @@ msgstr "Тестовый режим"
 msgid "Test room"
 msgstr "Полигон"
 
+msgid "Thank you, lad! I thought I would never leave that cage."
+msgstr "Спасибо, парень! Я уж думал, что не выйду из этой клетки."
+
 msgid "Thanks for playing!"
 msgstr "Спасибо за игру!"
 
@@ -1527,6 +1578,15 @@ msgstr "Сначала Йети, потом Тень. Обморок — всё 
 msgid "The animal spirits are free again\nand they return to the forests, seas and mountains."
 msgstr "Духи зверей снова свободны\nи возвращаются в леса, моря и горы."
 
+msgid "The bandits did not come on their own. A wizard set them on us."
+msgstr "Разбойники пришли не сами. Их натравил на нас волшебник."
+
+msgid "The big one ignores light hits. Wait for his swing, then use [L]!"
+msgstr "Здоровяк не замечает лёгких ударов. Дождись его замаха и бей [L]!"
+
+msgid "The camp is empty. [E]: open the cage."
+msgstr "Лагерь пуст. [E] — открыть клетку."
+
 msgid "The game as intended. Berries heal you."
 msgstr "Игра как задумано. Ягоды лечат."
 
@@ -1538,6 +1598,9 @@ msgstr "Старая башня: Тигр лезет [W].\nВетер не пу�
 
 msgid "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter."
 msgstr "Путь в Небесные руины открыт. Тень ждёт тебя. Будь смелым, оборотень."
+
+msgid "Then let's find him."
+msgstr "Тогда идём его искать."
 
 msgid "Then the Shadow came. It stole the light of the spirits\nand hid in the ruins above the clouds."
 msgstr "Но пришла Тень. Она украла свет духов\nи спряталась в руинах над облаками."
@@ -1590,8 +1653,14 @@ msgstr "Время: %02d:%04.1f"
 msgid "Time: %s"
 msgstr "Время: %s"
 
+msgid "To be continued"
+msgstr "Продолжение следует"
+
 msgid "Tokens: 0"
 msgstr "Жетоны: 0"
+
+msgid "Too far to jump! Leap off, press [Space] again in the air and hold it: wings open."
+msgstr "Не допрыгнуть! Прыгни, в воздухе нажми [Space] ещё раз и держи: раскроются крылья."
 
 msgid "Too fast! Only a BEAR smash stops it."
 msgstr "Слишком быстрая! Остановит только удар МЕДВЕДЯ."
@@ -1607,6 +1676,9 @@ msgstr "Слишком прочный! Замани его под каменну
 
 msgid "Tougher enemies and bosses, they hit harder. No berries."
 msgstr "Враги и боссы крепче и бьют больнее. Ягод нет."
+
+msgid "Townswoman"
+msgstr "Жительница"
 
 msgid "Tremor"
 msgstr "Толчок"
@@ -1728,11 +1800,20 @@ msgstr "Добро пожаловать в деревню!"
 msgid "Well done! The Coast waits beyond the dunes. The Fish and the Tiger will help you there."
 msgstr "Молодец! За дюнами ждёт Побережье. Там помогут Рыба и Тигр."
 
+msgid "What a quiet evening... Wait. Do you hear that?"
+msgstr "Какой тихий вечер... Постой. Ты слышишь?"
+
 msgid "Wheel down"
 msgstr "Колесо вниз"
 
 msgid "Wheel up"
 msgstr "Колесо вверх"
+
+msgid "Where did they go?"
+msgstr "Куда они ушли?"
+
+msgid "Why did they take you?"
+msgstr "Зачем они тебя схватили?"
 
 msgid "Wide gap! Press [3] for Fox, then [K] to Dash!"
 msgstr "Широкая пропасть! Нажми [3] — Лиса, потом [K] — рывок!"
@@ -1745,6 +1826,12 @@ msgstr "Удар крылом"
 
 msgid "Wings are tired!"
 msgstr "Крылья устали!"
+
+msgid "Wolf"
+msgstr "Волк"
+
+msgid "Wolf! [J] strikes with claws. Press it again and again: the third hit is the strongest."
+msgstr "Волк! [J] — удар когтями. Жми подряд: третий удар самый сильный."
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
@@ -1766,6 +1853,9 @@ msgstr "Ты победил Йети?! Внизу тёмные Пещеры, н�
 
 msgid "You brought the light back. The spirits are free. Thank you, shifter!"
 msgstr "Ты вернул свет. Духи свободны. Спасибо, оборотень!"
+
+msgid "Your hands turn into tiger paws for a strike: right, then left. Heavy attack: both at once. No stamina cost."
+msgstr "На время удара руки превращаются в лапы тигра: правая, потом левая. Тяжёлая атака — обеими сразу. Выносливость не тратят."
 
 msgid "[E] Enter"
 msgstr "[E] Войти"
@@ -1799,6 +1889,12 @@ msgstr "[E] Поговорить: %s"
 
 msgid "[E] Upgrades"
 msgstr "[E] Улучшения"
+
+msgid "[L] is a heavy strike with both paws. Try [J] [J] [L]!"
+msgstr "[L] — тяжёлый удар двумя лапами. Попробуй [J] [J] [L]!"
+
+msgid "[Left] / [Right] to run, [Space] to jump. Follow the road to the right."
+msgstr "[Left] / [Right] — бежать, [Space] — прыгать. Иди по дороге направо."
 
 msgid "press a key..."
 msgstr "нажми клавишу..."
