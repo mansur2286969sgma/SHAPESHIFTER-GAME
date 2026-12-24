@@ -77,7 +77,7 @@ func _ready() -> void:
 		goal_flag.goal_reached.connect(_on_goal_reached)
 	
 	SpriteLoaderClass.apply_parallax_backgrounds(get_node_or_null("ParallaxBackground"), "sky")
-	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_sky")
+	TerrainArt.build(self, "sky", float(camera_limit_bottom) + 60.0, false)
 	Spark.populate.call_deferred(self)
 	BerryBush.populate.call_deferred(self)
 	(func(): Lighting.apply(self)).call_deferred()

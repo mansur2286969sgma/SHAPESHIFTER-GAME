@@ -58,7 +58,7 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 		player.update_facing_visuals()
 	
 	if input_dir != Vector2.ZERO:
-		player.velocity = player.velocity.move_toward(input_dir * swim_speed, swim_acceleration * delta)
+		player.velocity = player.velocity.move_toward(input_dir * swim_speed * (1.25 if player._has_upg("fish_strong_fins") else 1.0), swim_acceleration * delta)
 	else:
 		player.velocity = player.velocity.move_toward(Vector2.ZERO, swim_deceleration * delta)
 	

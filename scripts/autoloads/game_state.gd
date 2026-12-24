@@ -405,11 +405,22 @@ func mark_form_seen(form_id: String) -> void:
 func has_upgrade(upgrade_id: String) -> bool:
 	return upgrade_id in unlocked_upgrades
 
+## Skills a skill still needs (empty = ready to learn)
+func missing_requirements(upgrade_id: String) -> Array:
+	var upg = upgrade_catalog.get_upgrade_by_id(upgrade_id)
+	var out: Array = []
+	if upg == null:
+		return out
+	for r in upg.requires:
+		if not has_upgrade(r):
+			out.append(r)
+	return out
+
 func purchase_upgrade(upgrade_id: String) -> bool:
 	if has_upgrade(upgrade_id):
 		return false
 	var upg = upgrade_catalog.get_upgrade_by_id(upgrade_id)
-	if upg == null or tokens < upg.cost:
+	if upg == null or tokens < upg.cost or not missing_requirements(upgrade_id).is_empty():
 		return false
 	tokens -= upg.cost
 	unlocked_upgrades.append(upgrade_id)

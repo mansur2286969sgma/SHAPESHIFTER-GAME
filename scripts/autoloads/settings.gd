@@ -10,13 +10,14 @@ const PATH := "user://settings.cfg"
 ## Every action has two slots; each slot can be a keyboard key or a mouse button (wheel included).
 const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"], ["move_up", "Up / fly up"], ["move_down", "Down / dive"],
-	["jump", "Jump"], ["attack", "Attack"], ["dash", "Special / dash"], ["dive_attack", "Bird dive"],
+	["jump", "Jump"], ["attack", "Attack"], ["dash", "Ability / dash"], ["dive_attack", "Heavy attack / Bird dive"],
 	["interact", "Pick up / talk"], ["form_wheel", "Form wheel (hold)"],
 	["form_next", "Next form"], ["form_prev", "Previous form"],
 	["transform_1", "Quick form 1"], ["transform_2", "Quick form 2"], ["transform_3", "Quick form 3"], ["transform_4", "Quick form 4"],
 	["pause", "Pause"],
 ]
 const SLOTS := 2
+const CONTROLS_VERSION := 3
 
 ## Gamepad defaults: [action, button index] or [action, axis, direction]
 const PAD_DEFAULTS: Array = [
@@ -241,6 +242,7 @@ func save_settings() -> void:
 	cf.set_value("video", "show_timer", show_timer)
 	cf.set_value("video", "lighting", lighting)
 	cf.set_value("input", "vibration", vibration)
+	cf.set_value("input", "controls_v", CONTROLS_VERSION)
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
 	cf.set_value("general", "language", language)
 	for a in REBINDABLE:
@@ -271,8 +273,12 @@ func load_settings() -> void:
 		fullscreen = true
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	if cf.has_section("bindings"):
+		# controls v3: Shift = special, RMB = heavy attack. Older saves keep their other keys.
+		var old_layout := int(cf.get_value("input", "controls_v", 1)) < CONTROLS_VERSION
 		for action in cf.get_section_keys("bindings"):
 			if not InputMap.has_action(action):
+				continue
+			if old_layout and action in ["dash", "dive_attack"]:
 				continue
 			var evs: Array = []
 			for code in str(cf.get_value("bindings", action)).split(",", false):

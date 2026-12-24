@@ -96,7 +96,8 @@ func _build_world() -> void:
 		vis.size = b - a
 		body.add_child(vis)
 		terrain.add_child(body)
-	SpriteLoaderClass.skin_terrain_platforms(terrain, "terrain_sky")
+	TerrainArt.build(self, "sky", 2000.0, false)
+	TerrainArt.skin_ledges(self, terrain, "sky")
 	# a couple of stones for Human throws, and fireflies
 	var item_scene := load("res://scenes/objects/pickup_item.tscn") as PackedScene
 	if item_scene:

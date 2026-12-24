@@ -81,7 +81,7 @@ func _ready() -> void:
 		goal_flag.goal_reached.connect(_on_goal_reached)
 	
 	SpriteLoaderClass.apply_parallax_backgrounds(get_node_or_null("ParallaxBackground"), "forest")
-	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
+	TerrainArt.build(self, "forest", float(camera_limit_bottom) + 60.0, true)
 	var ts = SpriteLoaderClass.build_tileset("res://assets/sprites/tilesets/forest_tileset.png")
 	if ts != null:
 		var tml = TileMapLayer.new()

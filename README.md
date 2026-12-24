@@ -6,7 +6,7 @@ A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human
 
 Download the latest build from **[Releases](https://github.com/mansur2286969sgma/SHAPESHIFTER-GAME/releases)**: unzip and run `Shapeshifter.exe` (Windows) or `Shapeshifter.x86_64` (Linux). No install needed.
 
-**Controls**: A/D move · Space jump · J attack · K special (dash / throw / turbo) · L bird dive · E pick up · 1–4 quick forms · mouse wheel next/previous form · hold Q form wheel (the hero stops; pick with WASD/arrows/mouse) · tap Q last form · Esc pause. Gamepad works too (LT/RT switch form); keys can be changed in **Settings**.
+**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–4 quick forms · mouse wheel next/previous form · hold Q form wheel · tap Q last form · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
 
 **Forms**: health is shared as a percentage, but every form has its own max hearts and strength.
 
@@ -65,8 +65,8 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 | `move_down` | `S`, `Down Arrow` | Fly downward / land (**Bird** form) |
 | `jump` | `Space` | Jump (variable height; also flies up as Bird) |
 | `attack` | `J` | Attack (Human punch / Bear smash / Fox bite / Bird peck) |
-| `dash` | `K` | Fox: Dash · Human: Throw held item (upgrade) · Fish: Turbo Swim underwater (upgrade) |
-| `dive_attack` | `L` | Dive Attack (**Bird** form only, airborne: hold to aim, release to dive) |
+| `dash` | `Shift`, `K` | Fox: Dash · Human: Throw held item (upgrade) · Fish: Turbo Swim underwater (upgrade) |
+| `dive_attack` | `RMB`, `L` | Heavy attack in every form (**Bird** in the air: hold to aim, release to dive) |
 | `interact` | `E` | Pick up / Drop item (**Human** form only) |
 | `transform_1`..`4` | `1`..`4` | Transform into the form assigned to Quick Slot 1..4 |
 | `form_wheel` | `Q` (hold) | Open Radial Wheel (slow-mo); hover + release to transform, or press `1–4` to assign slot |
@@ -98,6 +98,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v19: Unified terrain, combat strings, skill tree
+
+- **Terrain** (`scripts/core/terrain_art.gd`, `terrain.gdshader`): the ground of every level and the village is painted as one landmass with strata, rounded edges, grass / sand / snow / moss caps and rocky undersides, instead of separate blocks. Floors are extended down to the bottom of the map (with collision). Platform layouts are unchanged.
+- **Light / heavy strings**: L L L finisher, L H launcher, L L H crusher, H L follow-up, H H double heavy. Each form has its own heavy move (`HEAVY_MOVES` in `player.gd`). Switching animals in the middle of a string continues it and costs half the stamina.
+- **Swing effects** (`slash_fx.gd`) replace the yellow hitbox rectangle.
+- **Bird balance**: flight is limited (`max_flight_time` 2.4 s; climbing drains fastest, gliding down slowest) and refills when you land.
+- **Skill tree** at the Upgrade Keeper: 40 skills, 5 per form, two branches and a capstone (`upgrade_catalog.gd`).
 
 ## v18: Platforming (Hollow Knight / Silksong / Celeste style)
 

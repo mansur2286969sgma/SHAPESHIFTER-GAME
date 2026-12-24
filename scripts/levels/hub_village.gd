@@ -69,7 +69,7 @@ func _ready() -> void:
 	AmbientFX.add_to(self, "fireflies", 24)
 	AmbientFX.add_to(self, "leaves", 10)
 	GrassTufts.add_to(self)
-	SpriteLoaderClass.skin_terrain_platforms(get_node_or_null("Terrain"), "terrain_forest")
+	TerrainArt.build(self, "hub", float(camera_limit_bottom) + 60.0, true)
 	var env = get_node_or_null("Environment")
 	if env:
 		var hs = SpriteLoaderClass.apply_object_sprite(env, "hub_house", [env.get_node_or_null("House1"), env.get_node_or_null("Roof1")], Vector2(140, 180))
@@ -178,7 +178,7 @@ func _build_playground() -> void:
 		cs.one_way_collision = true
 		b.add_child(cs)
 		ledges.add_child(b)
-	SpriteLoaderClass.skin_terrain_platforms(ledges, "terrain_forest")
+	TerrainArt.skin_ledges.call_deferred(self, ledges, "hub")
 	var mp := MovingPlatform.new()
 	mp.position = Vector2(600, 206)
 	mp.size = Vector2(64, 12)

@@ -5,11 +5,13 @@ extends "res://scripts/forms/base_form.gd"
 ## Small, light, fast in the air. Free flight, weak peck (J), and dive attack (L).
 
 @export_group("Bird Flight")
-@export var flight_speed: float = 300.0
+@export var flight_speed: float = 255.0
 @export var flight_acceleration: float = 1200.0
 @export var flight_deceleration: float = 900.0
-@export var flight_time_limited: bool = false
-@export var max_flight_time: float = 4.0
+## Balance: wings tire. Climbing drains the most, level flight less, descending barely.
+## Lands, springs, crystals and pogo bounces refill it.
+@export var flight_time_limited: bool = true
+@export var max_flight_time: float = 2.4
 @export var max_flight_height: float = 0.0 # <= 0 means unlimited height
 
 @export_group("Bird Combat")
@@ -89,12 +91,19 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 	else:
 		player.velocity = player.velocity.move_toward(Vector2.ZERO, flight_deceleration * delta)
 	
-	# Optional flight time limit
+	# Optional flight time limit (resting on the ground / a ledge refills it)
 	if flight_time_limited:
-		if player.is_on_floor():
+		if player.is_on_floor() or (input_dir.y >= 0.0 and player.test_move(player.global_transform, Vector2(0, 2))):
 			player.flight_time_remaining = max_flight_time
 		else:
-			player.flight_time_remaining = maxf(0.0, player.flight_time_remaining - delta)
+			var rate := 0.6
+			if input_dir.y < -0.1:
+				rate = 1.0
+			elif input_dir.y > 0.1:
+				rate = 0.25
+			if player._has_upg("bird_tailwind"):
+				rate *= 0.65
+			player.flight_time_remaining = maxf(0.0, player.flight_time_remaining - delta * rate)
 	
 	player.emit_flight_status()
 	return true

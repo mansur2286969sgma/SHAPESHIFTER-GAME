@@ -554,7 +554,7 @@ func _physics_process(delta: float) -> void:
 			dash_crossed_gap = false
 	
 	# Human "Sharp Eye" upgrade: nearby secrets shimmer
-	if current_form.form_id == "human" and _has_upg("human_sharp_eye"):
+	if (current_form.form_id == "human" and _has_upg("human_sharp_eye")) or (current_form.form_id == "mole" and _has_upg("mole_tunnel_sense")):
 		_sharp_eye_timer -= delta
 		if _sharp_eye_timer <= 0.0:
 			_sharp_eye_timer = 0.3
@@ -580,11 +580,20 @@ func _physics_process(delta: float) -> void:
 	if PlayerInput.is_action_just_pressed("dash"):
 		current_form.special_action(self)
 	
-	if current_form.form_id == "bird":
+	# Heavy attack (RMB / L). The Bird in the air aims its dive instead.
+	if current_form.form_id == "bird" and (not is_on_floor() or is_aiming_dive):
 		if PlayerInput.is_action_just_pressed("dive_attack"):
 			_begin_dive_aim()
 		elif PlayerInput.is_action_just_released("dive_attack") and is_aiming_dive:
 			_launch_dive()
+	elif PlayerInput.is_action_just_pressed("dive_attack"):
+		if attack_cooldown_timer <= 0.0:
+			perform_heavy_attack()
+		else:
+			_heavy_buffer = 0.25
+	elif _heavy_buffer > 0.0 and attack_cooldown_timer <= 0.0:
+		_heavy_buffer = 0.0
+		perform_heavy_attack()
 	
 	if PlayerInput.is_action_just_pressed("interact"):
 		handle_interact()
@@ -630,7 +639,7 @@ func set_in_deep_water(entered: bool) -> void:
 			deep_water_timer = 0.0
 			# Fish swimming up out of the water leaps out (so it can reach the bank)
 			if current_form and current_form.form_id == "fish" and velocity.y < -100.0:
-				velocity.y = minf(velocity.y, -380.0)
+				velocity.y = minf(velocity.y, -380.0 * (1.35 if _has_upg("fish_leap") else 1.0))
 			_spawn_water_splash()
 			_play_sfx("water_splash")
 	in_deep_water = deep_water_count > 0
@@ -720,7 +729,10 @@ func take_player_damage(amount: int, source: String = "") -> void:
 	_anim_hurt_timer = 0.25
 	_play_sfx("hurt")
 	Settings.rumble(0.4, 0.7, 0.25)
-	hp_frac = maxf(0.0, hp_frac - float(amount) / float(maxi(1, max_hp)))
+	var taken := float(amount)
+	if source != "Dive Recoil" and current_form and current_form.form_id == "bear" and _has_upg("bear_thick_hide"):
+		taken *= 0.6
+	hp_frac = maxf(0.0, hp_frac - taken / float(maxi(1, max_hp)))
 	if hp_frac < 0.001:
 		hp_frac = 0.0
 	_sync_hp()
@@ -818,6 +830,9 @@ func request_transformation_by_id(form_id: String) -> bool:
 	
 	# 1. Stamina Check
 	var cost = 0.0 if (free_switching or cancel_switch) else target_form.stamina_cost
+	# FORM CHAIN: switching in the middle of a string costs half
+	if cost > 0.0 and _combo_step_timer > 0.0 and not _string.is_empty():
+		cost *= 0.5
 	if current_stamina < cost:
 		_show_feedback("NOT ENOUGH STAMINA!", Color(1.0, 0.3, 0.3))
 		transformation_refused.emit(tr("NOT ENOUGH STAMINA (%d needed)") % int(cost))
@@ -867,6 +882,7 @@ func request_transformation_by_id(form_id: String) -> bool:
 	
 	if cancel_switch:
 		_on_switch_cancel(previous_form_id, target_form.form_id)
+	_on_transform_in_string()
 	
 	# Start Chain Window for Stamina Refund
 	if cost > 0.0:
@@ -1356,9 +1372,17 @@ func _on_dive_body_entered(body: Node2D) -> void:
 		return
 	if body.has_method("take_damage"):
 		var dmg = current_form.dive_damage if "dive_damage" in current_form else 3
+		if _has_upg("bird_talons"):
+			dmg += 2
 		body.take_damage(dmg, "Bird Dive!")
 		situation_changed.emit("damaged_enemy")
 		_finish_dive(true)
+		if _has_upg("bird_falcon"):
+			# Falcon: bounce off the hit and dive again right away
+			velocity = Vector2(-facing_direction * 60.0, -380.0)
+			dive_cooldown_timer = 0.0
+			dive_stun_timer = 0.0
+			flight_time_remaining = maxf(flight_time_remaining, 1.0)
 
 func _finish_dive(hit_enemy: bool) -> void:
 	if not is_diving:
@@ -1415,7 +1439,7 @@ func perform_fox_dash() -> void:
 	
 	is_dashing = true
 	dash_timer = _form_val("dash_duration", 0.34)
-	dash_cooldown_timer = _form_val("dash_cooldown", 0.55)
+	dash_cooldown_timer = _form_val("dash_cooldown", 0.55) * (0.6 if _has_upg("fox_light_paws") else 1.0)
 	_play_sfx("fox_dash")
 	dash_hit_enemies.clear()
 	dash_tracking_gap = true
@@ -1475,12 +1499,75 @@ func _on_dash_body_entered(body: Node2D) -> void:
 		dash_hit_enemies.append(body)
 		body.take_damage(_form_val("dash_damage", 1), "Fox Dash")
 		situation_changed.emit("damaged_enemy")
+		if _has_upg("fox_phantom"):
+			# Phantom: slipping through an enemy readies a boosted strike
+			attack_cooldown_timer = 0.0
+			_switch_strike = SWITCH_STRIKE_TIME
+			_show_feedback(tr("PHANTOM!"), Color(1.0, 0.7, 0.4))
 
 func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: String, col: Color) -> void:
-	# --- Combo string: hit 1, hit 2, FINISHER (bigger, longer reach, knocks enemies away)
-	var step: int = combo_step if _combo_step_timer > 0.0 else 0
-	var mult: float = COMBO_STEP_MULT[step]
-	var finisher: bool = step == 2
+	# --- Strings mix light (L) and heavy (H) hits, across animals:
+	#   L L L        light string, 3rd hit is the FINISHER
+	#   H then L     quick FOLLOW-UP
+	#   L H          LAUNCHER: knocks the enemy up, you hop after it
+	#   L L H        CRUSHER: huge finisher with a shockwave
+	#   H H          DOUBLE HEAVY
+	var kind: String = _next_kind
+	_next_kind = "L"
+	var opts: Dictionary = _heavy_opts
+	_heavy_opts = {}
+	if _combo_step_timer <= 0.0:
+		_string.clear()
+	var mult := 1.0
+	var finisher := false
+	var launch := false
+	var move := ""
+	var fx_kind: String = opts.get("fx", "arc")
+	var both_sides: bool = opts.get("both_sides", false)
+	var last := "" if _string.is_empty() else str(_string[-1])
+	if kind == "L":
+		var n := 0
+		for i in range(_string.size() - 1, -1, -1):
+			if _string[i] == "L":
+				n += 1
+			else:
+				break
+		var step := n % 3
+		mult = COMBO_STEP_MULT[step]
+		finisher = step == 2
+		if last == "H":
+			mult = 1.3
+			move = "FOLLOW-UP"
+			attack_cooldown_timer *= 0.6
+		if finisher:
+			move = "FINISHER"
+			fx_kind = "heavy"
+		combo_step = (step + 1) % 3
+	else:
+		var prev2 := _string.slice(maxi(0, _string.size() - 2))
+		if prev2.size() == 2 and prev2[0] == "L" and prev2[1] == "L":
+			mult = 1.6
+			finisher = true
+			move = "CRUSHER"
+		elif last == "L":
+			mult = 1.15
+			launch = true
+			move = "LAUNCHER"
+			if fx_kind == "arc" or fx_kind == "heavy":
+				fx_kind = "upper"
+		elif last == "H":
+			mult = 1.3
+			move = "DOUBLE HEAVY"
+		else:
+			move = ""
+		if opts.get("launch", false):
+			launch = true
+		combo_step = 0
+	_string.append(kind)
+	if _string.size() > 4:
+		_string.remove_at(0)
+	if not move.is_empty():
+		_show_feedback(tr(move), Color(1.0, 0.85, 0.45) if kind == "H" else Color(1.0, 0.95, 0.75))
 	var switch_hit: bool = _switch_strike > 0.0
 	if switch_hit:
 		mult *= 1.5
@@ -1490,45 +1577,75 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 		if get_parent():
 			ShockRing.spawn(get_parent(), global_position + Vector2(facing_direction * 14.0, 0), Color(0.5, 1.0, 1.0), 22.0, 0.2, 2.0)
 	mult *= STYLE_DAMAGE_MULT[style_rank()]
+	mult *= _skill_damage_mult(kind)
 	damage = maxi(1, roundi(float(damage) * mult))
 	if finisher:
 		reach *= 1.3
 		height *= 1.15
 		col = col.lightened(0.35)
 		attack_cooldown_timer *= 1.35
-	combo_step = (step + 1) % 3
-	_combo_step_timer = COMBO_CONTINUE_TIME
+	_combo_step_timer = COMBO_CONTINUE_TIME * (1.25 if kind == "H" else 1.0)
 	# Step into the swing (not while climbing, flying, swimming or on a wall)
 	if is_on_floor() and not is_climbing and not in_deep_water:
-		var lunge: float = (150.0 if finisher else 95.0) * (0.7 if current_form.form_id == "bear" else 1.0)
-		if signf(velocity.x) != facing_direction or absf(velocity.x) < lunge:
+		var lunge: float = opts.get("lunge", 150.0 if finisher else 95.0) * (0.7 if current_form.form_id == "bear" else 1.0)
+		if lunge > 0.0 and (signf(velocity.x) != facing_direction or absf(velocity.x) < lunge):
 			velocity.x = facing_direction * lunge
+	if launch and kind == "H" and not in_deep_water:
+		# hop up after the enemy for an air follow-up
+		velocity.y = minf(velocity.y, -300.0)
 	attack_area.set_meta("finisher", finisher)
 	attack_area.set_meta("switch_hit", switch_hit)
+	attack_area.set_meta("launch", launch)
+	attack_area.set_meta("heavy", kind == "H")
 	var shape = attack_collision.shape as RectangleShape2D
 	if shape:
-		shape.size = Vector2(reach, height)
-		attack_collision.position = Vector2((current_form.collider_size.x / 2.0 + reach / 2.0) * facing_direction, 0.0)
-	
-	attack_visual.size = shape.size
-	attack_visual.position = attack_collision.position - (shape.size / 2.0)
-	attack_visual.color = col
-	attack_visual.visible = true
+		if both_sides:
+			shape.size = Vector2(reach * 2.0 + current_form.collider_size.x, height)
+			attack_collision.position = Vector2(0.0, current_form.collider_size.y * 0.5 - height * 0.5)
+		else:
+			shape.size = Vector2(reach, height)
+			attack_collision.position = Vector2((current_form.collider_size.x / 2.0 + reach / 2.0) * facing_direction, 0.0)
+	attack_visual.visible = false   # the old flat rectangle is gone: SlashFX draws the swing
 	
 	attack_area.set_meta("damage", damage)
 	attack_area.set_meta("hit_name", hit_name)
 	attack_area.set_deferred("monitoring", true)
+	# hits only land once per swing even if the area stays on a little longer
+	_hit_this_swing.clear()
 	
+	var active: float = opts.get("active", 0.16 if kind == "H" else 0.12)
 	var tween = create_tween()
-	tween.tween_interval(0.12)
+	tween.tween_interval(active)
 	tween.tween_callback(func():
 		attack_area.set_deferred("monitoring", false)
-		attack_visual.visible = false
 	)
+	_spawn_swing_fx(fx_kind, reach, height, col, kind == "H" or finisher, both_sides)
 	
-	_anim_attack_timer = 0.2
+	_anim_attack_timer = 0.24 if kind == "H" else 0.2
 	_anim_attack_name = "smash" if current_form.form_id == "bear" else ("cut" if current_form.form_id == "tiger" else ("punch" if current_form.form_id == "human" else "attack"))
 	attacked.emit(hit_name, damage)
+
+## The visible swing: a smooth arc + the body leaning into it
+func _spawn_swing_fx(fx_kind: String, reach: float, height: float, col: Color, big: bool, both_sides: bool) -> void:
+	var c := Color(col.r, col.g, col.b, 1.0)
+	if c.v < 0.5:
+		c = c.lightened(0.4)
+	var r := clampf(maxf(reach, height * 0.6) * (0.85 if not big else 1.0) + current_form.collider_size.x * 0.25, 12.0, 60.0)
+	var center := global_position + Vector2(facing_direction * current_form.collider_size.x * 0.25, -2.0)
+	var dur := 0.2 if not big else 0.26
+	if both_sides or fx_kind == "spin":
+		center = global_position
+	if fx_kind == "ground":
+		center = global_position + Vector2(0, current_form.collider_size.y * 0.5)
+		r = reach + current_form.collider_size.x * 0.5
+	if get_parent():
+		SlashFX.spawn(get_parent(), center, facing_direction, r, c, fx_kind, dur)
+	# anticipation is done before the swing; here the body snaps forward
+	_sprite_squash = Vector2(1.22, 0.84) if big else Vector2(1.12, 0.92)
+	if anim_sprite:
+		anim_sprite.position.x = facing_direction * (3.0 if big else 2.0)
+		var tw := create_tween()
+		tw.tween_property(anim_sprite, "position:x", 0.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _on_attack_body_entered(body: Node2D) -> void:
 	if body == self:
@@ -1567,14 +1684,26 @@ func _on_attack_body_entered(body: Node2D) -> void:
 		return
 	
 	if body.has_method("take_damage"):
+		if _hit_this_swing.has(body.get_instance_id()):
+			return
+		_hit_this_swing[body.get_instance_id()] = true
 		var finisher: bool = attack_area.get_meta("finisher", false)
 		var switch_hit: bool = attack_area.get_meta("switch_hit", false)
+		var launch: bool = attack_area.get_meta("launch", false)
+		var heavy: bool = attack_area.get_meta("heavy", false)
+		if heavy:
+			is_heavy_hit = true
 		body.take_damage(damage, hit_name)
+		_on_skill_hit(body, heavy, finisher)
 		Settings.rumble(0.15, 0.25, 0.08)
 		_play_sfx("attack_hit")
 		if body.has_method("apply_knockback") and not body.is_in_group("boss"):
 			var kb := Vector2(facing_direction * (300.0 if finisher else 120.0), -200.0 if finisher else -40.0)
-			body.apply_knockback(kb)
+			if launch:
+				kb = Vector2(facing_direction * 60.0, -400.0)
+			elif heavy:
+				kb = Vector2(facing_direction * 240.0, -140.0)
+			body.apply_knockback(kb * _skill_knockback_mult())
 		if is_heavy_hit or finisher or switch_hit:
 			trigger_hitstop(hitstop_duration * (1.4 if finisher else 1.0))
 			trigger_screen_shake(screen_shake_intensity * (1.0 if is_heavy_hit else 0.7), screen_shake_duration)
@@ -1604,6 +1733,12 @@ const STYLE_TOKENS_PER_LEVEL := 3
 
 var combo_step: int = 0
 var _combo_step_timer: float = 0.0
+var _string: Array = []            # recent hits of the current string: "L" / "H"
+var _next_kind: String = "L"
+var _heavy_opts: Dictionary = {}
+var _heavy_buffer: float = 0.0
+var _heavy_token: int = 0
+var _hit_this_swing: Dictionary = {}
 var _attack_buffer: float = 0.0
 var _cancel_window: float = 0.0
 var _switch_strike: float = 0.0
@@ -1634,6 +1769,9 @@ func _process_combat_timers(delta: float) -> void:
 		_combo_step_timer -= delta
 		if _combo_step_timer <= 0.0:
 			combo_step = 0
+			_string.clear()
+	if _heavy_buffer > 0.0:
+		_heavy_buffer -= delta
 	if _attack_buffer > 0.0:
 		_attack_buffer -= delta
 	if _cancel_window > 0.0:
@@ -1750,7 +1888,7 @@ func _process_wall_slide_jump(input_axis: float, delta: float) -> void:
 		_wall_coyote = 0.1
 		if input_axis == float(wd) and velocity.y > 0.0:
 			is_wall_sliding = true
-			velocity.y = minf(velocity.y, WALL_SLIDE_SPEED)
+			velocity.y = minf(velocity.y, WALL_SLIDE_SPEED * (0.35 if current_form.form_id == "squirrel" and _has_upg("squirrel_cling") else 1.0))
 			_wall_dust_t -= delta
 			if _wall_dust_t <= 0.0:
 				_wall_dust_t = 0.12
@@ -1768,6 +1906,8 @@ func _process_wall_slide_jump(input_axis: float, delta: float) -> void:
 		facing_direction = -float(_wall_dir)
 		update_facing_visuals()
 		velocity = Vector2(-_wall_dir * current_form.move_speed * 1.15, current_form.jump_velocity * 0.92)
+		if current_form.form_id == "squirrel" and _has_upg("squirrel_cling"):
+			velocity.y *= 1.2
 		_wall_jump_lock = WALL_JUMP_LOCK
 		_air_dash_used = false
 		_sprite_squash = Vector2(0.8, 1.2)
@@ -1826,7 +1966,7 @@ var _down_strike_active: float = 0.0
 ## Extra jumps in the air: only the Tiger uses it (one per airtime, also if you turn into the
 ## Tiger mid-air). The Squirrel's double jump comes from its upgrade, see glide.
 func _max_air_jumps() -> int:
-	return 1
+	return 2 if _has_upg("tiger_triple_jump") else 1
 
 func _try_air_jump() -> void:
 	if jump_buffer_timer <= 0.0 or coyote_timer > 0.0 or is_on_floor() or _air_jumps_left <= 0:
@@ -1848,6 +1988,8 @@ func refill_air_actions() -> void:
 	air_dashes_used = 0
 	dash_cooldown_timer = 0.0
 	_air_jumps_left = _max_air_jumps()
+	if current_form and current_form.form_id == "bird" and "max_flight_time" in current_form:
+		flight_time_remaining = current_form.max_flight_time
 	if current_form and current_form.form_id == "squirrel" and _has_upg("squirrel_double_jump"):
 		_squirrel_air_jumps = 1
 
@@ -1974,7 +2116,7 @@ func try_grapple() -> bool:
 	if current_form == null or current_form.form_id != "human" or _grappling:
 		return false
 	var best: Node2D = null
-	var best_d := GRAPPLE_RANGE
+	var best_d := GRAPPLE_RANGE * (1.6 if _has_upg("human_hookmaster") else 1.0)
 	for r in get_tree().get_nodes_in_group("grapple_rings"):
 		if not is_instance_valid(r) or r == _last_ring:
 			continue
@@ -1994,6 +2136,8 @@ func try_grapple() -> bool:
 	if best == null:
 		return false
 	_grappling = true
+	if _has_upg("human_hookmaster"):
+		refill_air_actions()
 	_grapple_target = best
 	_last_ring = best
 	_grapple_t = 0.7
@@ -2215,7 +2359,9 @@ func _process_turbo_swim(delta: float) -> void:
 		var body = hit.get("collider")
 		if body and body.has_method("take_damage") and not (body in turbo_hit_bodies):
 			turbo_hit_bodies.append(body)
-			body.take_damage(2, "Turbo Ram")
+			body.take_damage(5 if _has_upg("fish_tidal_ram") else 2, "Turbo Ram")
+			if _has_upg("fish_tidal_ram") and body.has_method("apply_knockback") and not body.is_in_group("boss"):
+				body.apply_knockback(turbo_dir * 320.0)
 			situation_changed.emit("damaged_enemy")
 	if turbo_timer <= 0.0:
 		velocity *= 0.4
@@ -2413,3 +2559,186 @@ func perform_mole_dig() -> void:
 	_play_sfx("human_punch")
 	var dmg: int = current_form.claw_damage if "claw_damage" in current_form else 1
 	_trigger_attack_hitbox(20.0, current_form.collider_size.y, dmg, "Mole Claws", Color(0.75, 0.6, 0.45, 0.85))
+
+# ---------------------------------------------------------------- Combat v3: heavy attacks, mixed strings, skill tree
+
+## Heavy attack of each animal: [damage, reach, height mult, cooldown, windup, fx, both sides, lunge, launch]
+const HEAVY_MOVES := {
+	"human":    {"name": "Overhead Swing", "dmg": 2, "reach": 34.0, "h": 0.95, "cd": 0.5, "windup": 0.1, "fx": "heavy", "lunge": 120.0, "col": Color(1.0, 0.85, 0.45)},
+	"bear":     {"name": "Earth Pound", "dmg": 4, "reach": 46.0, "h": 0.8, "cd": 0.7, "windup": 0.16, "fx": "ground", "both_sides": true, "lunge": 0.0, "col": Color(0.95, 0.6, 0.3)},
+	"fox":      {"name": "Tail Spin", "dmg": 2, "reach": 24.0, "h": 1.3, "cd": 0.45, "windup": 0.04, "fx": "spin", "both_sides": true, "lunge": 60.0, "col": Color(1.0, 0.6, 0.25)},
+	"tiger":    {"name": "Pounce", "dmg": 3, "reach": 34.0, "h": 1.0, "cd": 0.6, "windup": 0.08, "fx": "thrust", "lunge": 0.0, "active": 0.24, "pounce": true, "col": Color(1.0, 0.72, 0.25)},
+	"squirrel": {"name": "Spin Kick", "dmg": 1, "reach": 18.0, "h": 1.3, "cd": 0.4, "windup": 0.04, "fx": "spin", "both_sides": true, "lunge": 40.0, "col": Color(0.85, 0.7, 0.5)},
+	"mole":     {"name": "Drill Uppercut", "dmg": 3, "reach": 24.0, "h": 1.7, "cd": 0.55, "windup": 0.1, "fx": "upper", "lunge": 50.0, "launch": true, "col": Color(0.8, 0.65, 0.5)},
+	"fish":     {"name": "Tail Slap", "dmg": 2, "reach": 26.0, "h": 1.0, "cd": 0.5, "windup": 0.06, "fx": "heavy", "lunge": 60.0, "col": Color(0.5, 0.85, 1.0)},
+	"bird":     {"name": "Wing Buffet", "dmg": 2, "reach": 24.0, "h": 1.1, "cd": 0.5, "windup": 0.06, "fx": "heavy", "lunge": 60.0, "col": Color(1.0, 0.95, 0.5)},
+}
+
+func perform_heavy_attack() -> void:
+	if current_form == null or attack_cooldown_timer > 0.0 or is_transform_intro:
+		return
+	var fid: String = current_form.form_id
+	if fid == "bear" and not is_on_floor() and not in_deep_water:
+		_start_slam()
+		return
+	var m: Dictionary = HEAVY_MOVES.get(fid, HEAVY_MOVES["human"])
+	var cd: float = m["cd"]
+	if fid == "tiger" and _has_upg("tiger_frenzy"):
+		cd *= 0.75
+	attack_cooldown_timer = cd + float(m["windup"])
+	_heavy_token += 1
+	var token := _heavy_token
+	# anticipation: crouch and pull back
+	_sprite_squash = Vector2(0.86, 1.14)
+	if anim_sprite:
+		anim_sprite.position.x = -facing_direction * 2.0
+	if fid == "tiger" and is_on_floor():
+		velocity.x *= 0.3
+	_play_sfx("bear_smash" if fid == "bear" else "tiger_cut" if fid == "tiger" else "human_punch")
+	get_tree().create_timer(float(m["windup"]), false, true).timeout.connect(func():
+		if token != _heavy_token or current_form == null or current_form.form_id != fid:
+			return
+		_release_heavy(m)
+	)
+
+func _release_heavy(m: Dictionary) -> void:
+	var fid: String = current_form.form_id
+	var dmg: int = m["dmg"]
+	var reach: float = m["reach"]
+	var name: String = m["name"]
+	match fid:
+		"human":
+			if held_item:
+				dmg += held_item.damage_bonus * 2
+				reach += held_item.reach_bonus
+				name = held_item.item_name + " Smash"
+		"bear":
+			if _has_upg("bear_heavy_smash"):
+				dmg += 2
+			if _has_upg("bear_earthquake"):
+				reach *= 1.6
+		"tiger":
+			if _has_upg("tiger_strong_claws"):
+				dmg += 1
+			# the pounce: a low leap forward with the claws out
+			velocity.x = facing_direction * 400.0
+			if is_on_floor():
+				velocity.y = -150.0
+		"mole":
+			if _has_upg("mole_tremor"):
+				_spawn_tremor()
+		"squirrel":
+			if _has_upg("squirrel_acorns"):
+				_throw_acorn()
+	_next_kind = "H"
+	_heavy_opts = m.duplicate()
+	_heavy_opts.erase("dmg")
+	if fid == "human" and _has_upg("human_haymaker"):
+		dmg = roundi(float(dmg) * 1.5)
+		_heavy_opts["launch"] = true
+	if fid == "bear":
+		_heavy_opts["active"] = 0.14
+	_trigger_attack_hitbox(reach, current_form.collider_size.y * float(m["h"]), dmg, name, m["col"])
+	if fid == "fox" and _has_upg("fox_twin_tails"):
+		# a second spin hits again a moment later
+		get_tree().create_timer(0.14, false, true).timeout.connect(func():
+			if current_form and current_form.form_id == "fox":
+				_hit_this_swing.clear()
+				attack_area.set_deferred("monitoring", false)
+				await get_tree().physics_frame
+				attack_area.set_meta("damage", maxi(1, dmg - 1))
+				attack_area.set_deferred("monitoring", true)
+				SlashFX.spawn(get_parent(), global_position, -facing_direction, 20.0, Color(1.0, 0.7, 0.35), "spin", 0.18)
+				get_tree().create_timer(0.1, false, true).timeout.connect(func(): attack_area.set_deferred("monitoring", false))
+		)
+	if fid == "bear" and is_on_floor():
+		trigger_screen_shake(screen_shake_intensity * 0.8, screen_shake_duration)
+		_spawn_dust_puff(8)
+
+## Transforming while a string is going: the string carries on in the new body,
+## and a held / buffered attack fires straight away ("FORM CHAIN").
+func _on_transform_in_string() -> void:
+	if _combo_step_timer <= 0.0 or _string.is_empty():
+		return
+	_heavy_token += 1
+	attack_cooldown_timer = 0.0
+	_combo_step_timer = maxf(_combo_step_timer, 0.7)
+	_style_timer = maxf(_style_timer, STYLE_TIME * 0.6)
+	style_points += 1
+	_show_feedback(tr("FORM CHAIN!"), Color(0.7, 1.0, 0.8))
+	if get_parent():
+		ShockRing.spawn(get_parent(), global_position, current_form.form_color.lightened(0.3), 18.0, 0.18, 2.0)
+	var want_heavy := _heavy_buffer > 0.0 or PlayerInput.is_action_pressed("dive_attack")
+	var want_light := _attack_buffer > 0.0 or PlayerInput.is_action_pressed("attack")
+	if want_heavy and current_form.form_id != "bird":
+		_heavy_buffer = 0.0
+		perform_heavy_attack.call_deferred()
+	elif want_light:
+		_attack_buffer = 0.0
+		_deferred_light_attack.call_deferred()
+
+func _deferred_light_attack() -> void:
+	if attack_cooldown_timer <= 0.0 and current_form:
+		current_form.attack(self)
+
+## Damage bonuses from the skill tree
+func _skill_damage_mult(kind: String) -> float:
+	var m := 1.0
+	if current_form == null:
+		return m
+	match current_form.form_id:
+		"human":
+			if kind == "L" and _has_upg("human_brawler"):
+				m *= 1.35
+		"bear":
+			if _has_upg("bear_rage") and current_hp * 3 <= max_hp:
+				m *= 2.0
+		"tiger":
+			if _has_upg("tiger_apex") and not is_on_floor():
+				m *= 1.5
+		"mole":
+			if _has_upg("mole_earthshaker"):
+				m *= 1.3
+	return m
+
+func _skill_knockback_mult() -> float:
+	if current_form and current_form.form_id == "mole" and _has_upg("mole_earthshaker"):
+		return 1.5
+	return 1.0
+
+## After any hit lands
+func _on_skill_hit(_body: Node, _heavy: bool, _finisher: bool) -> void:
+	if current_form == null:
+		return
+	if current_form.form_id == "squirrel" and _has_upg("squirrel_sky_dancer") and not is_on_floor():
+		refill_air_actions()
+
+## Mole "Tremor": a rock spike bursts out of the ground a little ahead
+func _spawn_tremor() -> void:
+	if get_parent() == null:
+		return
+	var at := global_position + Vector2(facing_direction * 64.0, current_form.collider_size.y * 0.5)
+	SlashFX.spawn(get_parent(), at, facing_direction, 22.0, Color(0.75, 0.6, 0.45), "ground", 0.3)
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(28, 40)
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape
+	q.transform = Transform2D(0.0, at - Vector2(0, 20))
+	q.collision_mask = 0xFFFF
+	q.collide_with_areas = false
+	q.exclude = [get_rid()]
+	for hit in get_world_2d().direct_space_state.intersect_shape(q, 8):
+		var b = hit.collider
+		if b and b.has_method("take_damage") and b != self:
+			b.take_damage(2, "Tremor")
+			if b.has_method("apply_knockback") and not b.is_in_group("boss"):
+				b.apply_knockback(Vector2(facing_direction * 60.0, -320.0))
+
+## Squirrel "Acorn Toss": throws an acorn in an arc
+func _throw_acorn() -> void:
+	if get_parent() == null:
+		return
+	var a := AcornShot.new()
+	a.global_position = global_position + Vector2(facing_direction * 8.0, -6.0)
+	a.velocity = Vector2(facing_direction * 260.0, -160.0)
+	get_parent().add_child(a)

@@ -12,6 +12,9 @@ msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  с
 msgid "%s / %s  move     %s  jump     %s  attack     %s  special / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nSwitch animals right after a hit for a free SWITCH STRIKE combo!   In the air: hold DOWN + attack to strike down (pogo)"
 msgstr "%s / %s  ходьба     %s  прыжок     %s  атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмени зверя сразу после удара — бесплатный УДАР-ПЕРЕХВАТ!   В воздухе: ВНИЗ + атака — удар вниз (пого)"
 
+msgid "%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  pick up\n%s  next form     hold %s + point or scroll  form wheel     1-4  quick forms\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!   In the air: DOWN + attack = pogo"
+msgstr "%s / %s  ходьба     %s  прыжок     %s  лёгкая атака     %s  тяжёлая атака     %s  способность / рывок     %s  поднять\n%s  след. форма     держи %s + наведи или крути  колесо форм     1-4  быстрые формы\nСмешивай лёгкие и тяжёлые удары в связки и меняй зверя посреди связки — комбо продолжится!   В воздухе: ВНИЗ + атака = пого"
+
 msgid "%s [%s] | Collectibles: %d/%d | Best: %s"
 msgstr "%s [%s] | Кристаллы: %d/%d | Рекорд: %s"
 
@@ -48,6 +51,9 @@ msgstr "A / D  ходьба     ПРОБЕЛ  прыжок     J  атака    
 msgid "A Dive [L] that hits an enemy costs no HP."
 msgstr "Пике [L] во врага не отнимает здоровье."
 
+msgid "A dive hit bounces you up, ready to dive again."
+msgstr "Попадание пике подкидывает вверх — можно пикировать снова."
+
 msgid "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft."
 msgstr "Огромная пропасть! Перелети Птицей\nили спланируй [Space] Белкой в тёплый восходящий поток."
 
@@ -72,6 +78,9 @@ msgstr "ДОСТИЖЕНИЯ  %d / %d"
 msgid "ARMOR SHATTERED!"
 msgstr "БРОНЯ РАЗБИТА!"
 
+msgid "Ability / dash"
+msgstr "Способность / рывок"
+
 msgid "Above the Clouds"
 msgstr "Выше облаков"
 
@@ -81,8 +90,14 @@ msgstr "Достижения (%d/%d)"
 msgid "Achievements: %d / %d"
 msgstr "Достижения: %d / %d"
 
+msgid "Acorn Toss"
+msgstr "Бросок жёлудя"
+
 msgid "Again!"
 msgstr "Ещё раз!"
+
+msgid "All Mole hits deal 30% more and knock enemies further."
+msgstr "Все удары Крота наносят на 30% больше и отбрасывают дальше."
 
 msgid "Alpha"
 msgstr "Вожак"
@@ -95,6 +110,12 @@ msgstr "Любая клавиша: в деревню"
 
 msgid "Any key: next   Esc: skip"
 msgstr "Любая клавиша: дальше   Esc: пропустить"
+
+msgid "Apex Predator"
+msgstr "Высший хищник"
+
+msgid "At a third of your health or less the Bear hits twice as hard."
+msgstr "При трети здоровья и меньше Медведь бьёт вдвое сильнее."
 
 msgid "Attack"
 msgstr "Атака"
@@ -174,6 +195,9 @@ msgstr "Битва с боссами"
 msgid "Boss Rush best"
 msgstr "Рекорд битвы с боссами"
 
+msgid "Brawler"
+msgstr "Драчун"
+
 msgid "Buy 5 upgrades."
 msgstr "Купи 5 улучшений."
 
@@ -213,6 +237,9 @@ msgstr "ТРЕСК! (%d/%d)"
 msgid "CRUMBLING WAY\nThe stone ledges break after a moment: keep moving!\nThe spring throws you across."
 msgstr "РУШАЩИЙСЯ ПУТЬ\nКаменные уступы рассыпаются через миг: не стой на месте!\nПружина перебросит тебя дальше."
 
+msgid "CRUSHER"
+msgstr "СОКРУШЕНИЕ"
+
 msgid "CRYSTAL DASH (Fox)\nJump and dash [K]. Each green crystal gives the\nair dash back: dash, crystal, dash again!"
 msgstr "КРИСТАЛЬНЫЙ РЫВОК (Лиса)\nПрыжок и рывок [K]. Каждый зелёный кристалл возвращает\nрывок в воздухе: рывок, кристалл, снова рывок!"
 
@@ -251,6 +278,9 @@ msgstr "Лазает на 60% быстрее, сильнее прыжки от �
 
 msgid "Climbs green walls [W]. Claws [J] cut ropes and nets."
 msgstr "Лазает по зелёным стенам [W]. Когти [J] режут верёвки и сети."
+
+msgid "Cling"
+msgstr "Цепкость"
 
 msgid "Close"
 msgstr "Закрыть"
@@ -297,6 +327,9 @@ msgstr "ГЛУБОКАЯ ВОДА"
 msgid "DEFEATED"
 msgstr "ПОБЕЖДЁН"
 
+msgid "DOUBLE HEAVY"
+msgstr "ДВОЙНОЙ ТЯЖЁЛЫЙ"
+
 msgid "Daredevil"
 msgstr "Сорвиголова"
 
@@ -308,6 +341,12 @@ msgstr "Рывок [K] ранит врагов на пути."
 
 msgid "Dash [K] twice in the air."
 msgstr "Два рывка [K] в воздухе."
+
+msgid "Dash comes back 40% faster."
+msgstr "Рывок восстанавливается на 40% быстрее."
+
+msgid "Dashing through an enemy readies a boosted SWITCH STRIKE."
+msgstr "Рывок сквозь врага заряжает усиленный УДАР-ПЕРЕХВАТ."
 
 msgid "Dead end? Dig DOWN as the Mole."
 msgstr "Тупик? Копай ВНИЗ Кротом."
@@ -366,6 +405,9 @@ msgstr "Отдача пике"
 msgid "Dive Recoil! -%d HP"
 msgstr "Отдача пике! -%d ОЗ"
 
+msgid "Dive [L] deals +2 damage."
+msgstr "Пике [L] наносит +2 урона."
+
 msgid "Dive [L] impact shatters breakable walls."
 msgstr "Пике [L] разбивает хрупкие стены."
 
@@ -381,8 +423,26 @@ msgstr "Двойной прыжок"
 msgid "Down / dive"
 msgstr "Вниз / нырок"
 
+msgid "Drill Uppercut"
+msgstr "Апперкот-бур"
+
+msgid "Drill Uppercut [L] bursts a rock spike out of the ground ahead."
+msgstr "Апперкот-бур [L] выбивает каменный шип из земли впереди."
+
 msgid "ENRAGED!"
 msgstr "В ЯРОСТИ!"
+
+msgid "Earth Pound"
+msgstr "Удар о землю"
+
+msgid "Earth Pound [L] reaches 60% further on both sides."
+msgstr "Удар о землю [L] достаёт на 60% дальше в обе стороны."
+
+msgid "Earthquake"
+msgstr "Землетрясение"
+
+msgid "Earthshaker"
+msgstr "Сотрясатель"
 
 msgid "Elder"
 msgstr "Старейшина"
@@ -393,14 +453,29 @@ msgstr "Побеждено врагов"
 msgid "Enemy"
 msgstr "Враг"
 
+msgid "Every hit in the air gives back your air moves."
+msgstr "Каждое попадание в воздухе возвращает приёмы в воздухе."
+
 msgid "Every shifter could borrow their shapes: the strength of the Bear,\nthe speed of the Fox, the wings of the Bird."
 msgstr "Каждый оборотень мог взять их облик: силу Медведя,\nскорость Лисы, крылья Птицы."
+
+msgid "FIGHTING"
+msgstr "БОЙ"
+
+msgid "FINISHER"
+msgstr "ДОБИВАНИЕ"
 
 msgid "FISH GATE"
 msgstr "ВОРОТА РЫБЫ"
 
 msgid "FLIPPED! Hit its soft belly!"
 msgstr "ПЕРЕВЁРНУТ! Бей в мягкое брюхо!"
+
+msgid "FOLLOW-UP"
+msgstr "ДОБИВКА"
+
+msgid "FORM CHAIN!"
+msgstr "ЦЕПЬ ФОРМ!"
 
 msgid "FORM UPGRADES"
 msgstr "УЛУЧШЕНИЯ ФОРМ"
@@ -413,6 +488,9 @@ msgstr "БЕСПЛАТНАЯ СМЕНА"
 
 msgid "FREE SWITCHING ZONE (0 Cost)"
 msgstr "ЗОНА БЕСПЛАТНОЙ СМЕНЫ (0)"
+
+msgid "Falcon"
+msgstr "Сокол"
 
 msgid "Falls"
 msgstr "Падения"
@@ -483,6 +561,9 @@ msgstr "Полёт: ∞"
 msgid "Flooded tunnel! Swim through as the Fish."
 msgstr "Затопленный туннель! Проплыви Рыбой."
 
+msgid "Flying tires your wings 35% less."
+msgstr "Крылья устают в полёте на 35% меньше."
+
 msgid "Form switches"
 msgstr "Смен формы"
 
@@ -506,6 +587,9 @@ msgstr "Укус Лисы"
 
 msgid "Fox Dash"
 msgstr "Рывок Лисы"
+
+msgid "Frenzy"
+msgstr "Неистовство"
 
 msgid "Frog"
 msgstr "Лягушка"
@@ -555,6 +639,9 @@ msgstr "Золотой"
 msgid "Grab 10 sparks in a row."
 msgstr "Собери 10 искр подряд."
 
+msgid "Grapple reaches 60% further and gives back your air moves."
+msgstr "Крюк достаёт на 60% дальше и возвращает приёмы в воздухе."
+
 msgid "Grate Breaker"
 msgstr "Ломатель решёток"
 
@@ -579,11 +666,20 @@ msgstr "Закалённый"
 msgid "Have you found every crystal? The totem says there are 31 of them!"
 msgstr "Ты нашёл все кристаллы? Тотем говорит, их 31!"
 
+msgid "Haymaker"
+msgstr "Сокрушительный замах"
+
 msgid "Heavy Smash"
 msgstr "Тяжёлый удар"
 
+msgid "Heavy attack / Bird dive"
+msgstr "Тяжёлая атака / пике Птицы"
+
 msgid "Heavy crate! Press [2] for Bear and push it right!"
 msgstr "Тяжёлый ящик! Нажми [2] — Медведь, и толкай вправо!"
+
+msgid "Heavy swing [L] +50% damage and launches enemies."
+msgstr "Тяжёлый замах [L]: +50% урона и подбрасывает врагов."
 
 msgid "Heavy! (Need Bear)"
 msgstr "Тяжело! (нужен Медведь)"
@@ -600,6 +696,9 @@ msgstr "Высокий утёс! Стань Тигром [Q], жми к зелё
 msgid "Hint"
 msgstr "Подсказка"
 
+msgid "Hits in the air deal 50% more damage."
+msgstr "Удары в воздухе наносят на 50% больше урона."
+
 msgid "Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive"
 msgstr "Держи Q и наведи / крути колесо на зверя, отпусти Q — превращение.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике"
 
@@ -608,6 +707,9 @@ msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлав�
 
 msgid "Hold [Space] in the air to glide, even through storm winds. Small and fragile."
 msgstr "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая."
+
+msgid "Hookmaster"
+msgstr "Мастер крюка"
 
 msgid "Human"
 msgstr "Человек"
@@ -639,6 +741,9 @@ msgstr "Прыжок"
 msgid "Jump once more in the air."
 msgstr "Ещё один прыжок в воздухе."
 
+msgid "Jump out of the water 35% higher."
+msgstr "Выпрыгиваешь из воды на 35% выше."
+
 msgid "KEYS  (click, then press a key)"
 msgstr "КЛАВИШИ  (нажми кнопку, потом нужную клавишу)"
 
@@ -650,6 +755,12 @@ msgstr "Король прилива"
 
 msgid "LANTERN HOP\nIn the air hold DOWN and press [J] to strike down:\nbounce from lantern to lantern over the spikes!"
 msgstr "ФОНАРИ\nВ воздухе держи ВНИЗ и жми [J] — удар вниз:\nотскакивай от фонаря к фонарю над шипами!"
+
+msgid "LAUNCHER"
+msgstr "ПОДБРОС"
+
+msgid "LEARNED!"
+msgstr "ИЗУЧЕНО!"
 
 msgid "LEVEL COMPLETE!"
 msgstr "УРОВЕНЬ ПРОЙДЕН!"
@@ -663,6 +774,18 @@ msgstr "МАЛО ЖЕТОНОВ"
 msgid "Language"
 msgstr "Язык"
 
+msgid "Leap"
+msgstr "Прыжок из воды"
+
+msgid "Learn (%d)"
+msgstr "Изучить (%d)"
+
+msgid "Learned"
+msgstr "Изучено"
+
+msgid "Learned."
+msgstr "Изучено."
+
 msgid "Leave the trial"
 msgstr "Покинуть испытание"
 
@@ -671,6 +794,12 @@ msgstr "Пройдено уровней"
 
 msgid "Light Bringer"
 msgstr "Несущий свет"
+
+msgid "Light Paws"
+msgstr "Лёгкие лапы"
+
+msgid "Light hits [J] deal 35% more damage."
+msgstr "Лёгкие удары [J] наносят на 35% больше урона."
 
 msgid "Locked"
 msgstr "Закрыто"
@@ -774,6 +903,9 @@ msgstr "Нужны Крепкие когти!"
 msgid "Need Tiger!"
 msgstr "Нужен Тигр!"
 
+msgid "Needs: %s"
+msgstr "Нужно: %s"
+
 msgid "New Game"
 msgstr "Новая игра"
 
@@ -816,6 +948,9 @@ msgstr "На Вершине тонкий лёд скрывает тайник. �
 msgid "Once More"
 msgstr "Ещё разок"
 
+msgid "One more jump in the air."
+msgstr "Ещё один прыжок в воздухе."
+
 msgid "Open"
 msgstr "Открыто"
 
@@ -828,6 +963,9 @@ msgstr "Ай! Обратно на безопасное место"
 msgid "Ouch, thorns! Make it crash into a wall."
 msgstr "Ай, колючки! Заставь его врезаться в стену."
 
+msgid "Overhead Swing"
+msgstr "Удар сверху"
+
 msgid "Overwrite"
 msgstr "Перезаписать"
 
@@ -837,6 +975,9 @@ msgstr "Есть"
 msgid "PAUSED"
 msgstr "ПАУЗА"
 
+msgid "PHANTOM!"
+msgstr "ФАНТОМ!"
+
 msgid "Pause"
 msgstr "Пауза"
 
@@ -845,6 +986,9 @@ msgstr "На пике формы"
 
 msgid "Perfectionist"
 msgstr "Перфекционист"
+
+msgid "Phantom"
+msgstr "Фантом"
 
 msgid "Pick a form\nTap Q: last form"
 msgstr "Выбери форму\nКороткий Q: прошлая"
@@ -857,6 +1001,12 @@ msgstr "Время в игре"
 
 msgid "Point or scroll\nrelease Q"
 msgstr "Наведи или крути\nотпусти Q"
+
+msgid "Pounce"
+msgstr "Прыжок-атака"
+
+msgid "Pounce [L] recovers 25% faster."
+msgstr "Прыжок-атака [L] восстанавливается на 25% быстрее."
 
 msgid "Previous form"
 msgstr "Предыдущая форма"
@@ -905,6 +1055,9 @@ msgstr "ПКМ"
 
 msgid "ROAAAR!"
 msgstr "РРРААА!"
+
+msgid "Rage"
+msgstr "Ярость"
 
 msgid "Reach rank S in a combo by mixing animals."
 msgstr "Набери ранг S в комбо, чередуя зверей."
@@ -962,6 +1115,9 @@ msgstr "КЛЕШНЕЧЕЛЮСТ"
 
 msgid "SHELLJAW the King Crab rules this beach!\nOn land its shell is too hard. When it hides in the TIDE POOL,\nswim into it as the FISH to flip it out, then hit its belly (Tiger claws x2)!"
 msgstr "Этим пляжем правит КЛЕШНЕЧЕЛЮСТ, король крабов!\nНа суше его панцирь не пробить. Когда он прячется в ПРИЛИВНОМ ОМУТЕ,\nврежься в него РЫБОЙ, чтобы выбросить на берег, и бей в брюхо (когти Тигра x2)!"
+
+msgid "SKILL TREE"
+msgstr "ДРЕВО НАВЫКОВ"
 
 msgid "SKREEEE!"
 msgstr "СКРИИИИ!"
@@ -1026,8 +1182,14 @@ msgstr "Отвесная скала! Тигр: жми к стене + [W].\nПт
 msgid "Shockwave"
 msgstr "Ударная волна"
 
+msgid "Sky Dancer"
+msgstr "Небесный танцор"
+
 msgid "Sky Stone"
 msgstr "Небесный камень"
+
+msgid "Slide down walls slowly and wall-jump higher."
+msgstr "Медленно скользишь по стенам и выше отталкиваешься."
 
 msgid "Smash [J] +2 damage, breaks Reinforced Walls."
 msgstr "Удар [J] +2 урона, ломает укреплённые стены."
@@ -1070,6 +1232,12 @@ msgstr "Способность / рывок"
 
 msgid "Speedrun timer"
 msgstr "Таймер спидрана"
+
+msgid "Spin Kick"
+msgstr "Удар с разворота"
+
+msgid "Spin Kick [L] also throws an acorn."
+msgstr "Удар с разворота [L] ещё и бросает жёлудь."
 
 msgid "Spitter"
 msgstr "Плевун"
@@ -1131,11 +1299,17 @@ msgstr "Штормовой ветер: летать нельзя!\nПереск�
 msgid "Strong Claws"
 msgstr "Крепкие когти"
 
+msgid "Strong Fins"
+msgstr "Сильные плавники"
+
 msgid "Strong Push"
 msgstr "Сильный толчок"
 
 msgid "Summit"
 msgstr "Покоритель вершин"
+
+msgid "Swim 25% faster."
+msgstr "Плывёшь на 25% быстрее."
 
 msgid "Swim into it as the Fish!"
 msgstr "Врежься в него Рыбой!"
@@ -1161,14 +1335,35 @@ msgstr "Выход охраняет КОЛЮЧИЙ ВЕПРЬ!\nЕго колю�
 msgid "TIGER LEAPS (Tiger)\nThe Tiger can jump again in mid-air.\nJump, then jump again at the top!"
 msgstr "ПРЫЖКИ ТИГРА (Тигр)\nТигр может прыгнуть ещё раз в воздухе.\nПрыгни и прыгни снова в верхней точке!"
 
+msgid "TRICKS"
+msgstr "ЛОВКОСТЬ"
+
+msgid "Tail Slap"
+msgstr "Шлепок хвостом"
+
+msgid "Tail Spin"
+msgstr "Вращение хвостом"
+
+msgid "Tail Spin [L] hits a second time."
+msgstr "Вращение хвостом [L] бьёт второй раз."
+
+msgid "Tailwind"
+msgstr "Попутный ветер"
+
 msgid "Tall shaft: Tiger climbs, Bird flies."
 msgstr "Высокая шахта: Тигр лезет, Птица летит."
+
+msgid "Talons"
+msgstr "Когти"
 
 msgid "Terror of the Deep"
 msgstr "Ужас глубин"
 
 msgid "Thanks for playing!"
 msgstr "Спасибо за игру!"
+
+msgid "The Bear takes 40% less damage."
+msgstr "Медведь получает на 40% меньше урона."
 
 msgid "The Forest is open! Use [1-4] to shift forms and reach the goal."
 msgstr "Лес открыт! Меняй формы на [1-4] и доберись до финиша."
@@ -1227,6 +1422,9 @@ msgstr "Путь в Небесные руины открыт. Тень ждёт 
 msgid "Then the Shadow came. It stole the light of the spirits\nand hid in the ruins above the clouds."
 msgstr "Но пришла Тень. Она украла свет духов\nи спряталась в руинах над облаками."
 
+msgid "Thick Hide"
+msgstr "Толстая шкура"
+
 msgid "Thick hide! Only TIGER claws hurt it."
 msgstr "Толстая шкура! Ранят только когти ТИГРА."
 
@@ -1247,6 +1445,9 @@ msgstr "Бросок"
 
 msgid "Throw the held Stick or Stone with [K]."
 msgstr "Бросай палку или камень на [K]."
+
+msgid "Tidal Ram"
+msgstr "Таран прилива"
 
 msgid "Tiger"
 msgstr "Тигр"
@@ -1281,6 +1482,9 @@ msgstr "Слишком прочный! Замани его под каменну
 msgid "Tougher enemies and bosses, they hit harder. No berries."
 msgstr "Враги и боссы крепче и бьют больнее. Ягод нет."
 
+msgid "Tremor"
+msgstr "Толчок"
+
 msgid "Trial cleared!"
 msgstr "Испытание пройдено!"
 
@@ -1302,11 +1506,17 @@ msgstr "Испытание: Небесный вызов"
 msgid "Trial: Tiger Leaps"
 msgstr "Испытание: Прыжки тигра"
 
+msgid "Triple Jump"
+msgstr "Тройной прыжок"
+
 msgid "True Shapeshifter"
 msgstr "Настоящий оборотень"
 
 msgid "Try again!"
 msgstr "Ещё раз!"
+
+msgid "Tunnel Sense"
+msgstr "Чутьё туннелей"
 
 msgid "Tunnel Vision"
 msgstr "Землекоп"
@@ -1317,8 +1527,14 @@ msgstr "Турбо-таран"
 msgid "Turbo Swim"
 msgstr "Турбо-заплыв"
 
+msgid "Turbo Swim hits much harder and sweeps enemies away."
+msgstr "Турбо-заплыв бьёт гораздо сильнее и сносит врагов."
+
 msgid "Turbo Swim smashes breakable walls & grates."
 msgstr "Турбо-заплыв ломает хрупкие стены и решётки."
+
+msgid "Twin Tails"
+msgstr "Двойной хвост"
 
 msgid "Unlock every form."
 msgstr "Открой все формы."
@@ -1391,6 +1607,9 @@ msgstr "Широкая пропасть! Нажми [3] — Лиса, потом
 
 msgid "Wild Style"
 msgstr "Дикий стиль"
+
+msgid "Wing Buffet"
+msgstr "Удар крылом"
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
