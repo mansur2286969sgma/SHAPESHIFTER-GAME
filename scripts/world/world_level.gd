@@ -85,6 +85,9 @@ var sky: WorldSky
 var ui: WorldHud
 var site: BuildingSite
 var friend: BearFriend
+var mill: Sawmill
+var _mill_pic: Sprite2D
+var _old_bridge: Array = []
 var tavern: TavernRoom
 var _dark: Darkness
 var _fires: Array = []
@@ -144,6 +147,10 @@ static func carve() -> Array:
 		for sp in o[2]:
 			out.append([Vector2(o[0], sp[0]), Vector2(o[1], sp[1]), false])
 	return out
+
+## The sawmill is abandoned only until it works again
+static func zone_name(z: int) -> String:
+	return "Sawmill" if z == 5 and Sawmill.step_of() >= 3 else ZONES[z][1]
 
 static func ground_at(x: float) -> float:
 	for s in SURFACE:
@@ -338,7 +345,9 @@ func _forest_and_mill() -> void:
 	CampProps.planks(self, 7560.0, 7618.0, 336.0)
 	for x in [6440.0, 6980.0, 7400.0, 8020.0]:
 		_grass(x, 1 + int(x) % 2)
-	_list([["signpost", 7820], ["sawmill", MILL_X], ["log_pile", 8265], ["log_pile", 8318, true], ["log_pile", 8690], ["broken_cart", 8760], ["barrel", 8640], ["crate", 8245], ["signpost", 9110]])
+	_list([["signpost", 7820], ["log_pile", 8265], ["log_pile", 8318, true], ["broken_cart", 8760], ["barrel", 8640], ["crate", 8245], ["signpost", 9110]])
+	_mill_pic = _prop("sawmill", MILL_X, 300.0)
+	_mill_pic.z_index = -6
 	# the roof can be stood on
 	CampProps.crates(self, [[8372.0, 2]])
 	var roof := CampProps._body(Vector2(186, 10), true)
@@ -376,8 +385,11 @@ func _camp_and_mine() -> void:
 	add_child(WeaponChest.make("world_mine", "mace", Vector2(11540, 640)))
 
 func _east() -> void:
+	var first := get_child_count()
 	for p in [[11896, 11965, 300], [12005, 12090, 284], [12130, 12205, 270], [12235, 12304, 300]]:
 		CampProps.planks(self, p[0], p[1], p[2], 530.0)
+	for i in range(first, get_child_count()):
+		_old_bridge.append(get_child(i))
 	for t in TOWERS:
 		TowerWatch.tower(self, t[0], 300.0, t[1], t[2], t[3]).queue_free()       # only the wood; the sentry comes with the others
 	_list([["palisade", 12420], ["palisade", 13040], ["bandit_banner", 12470], ["tent", 12620], ["tent", 13120, true], ["tent", 13430], ["weapon_rack", 12830], ["camp_table", 13300], ["barrel", 12690], ["barrel", 13360], ["old_tower", 13950], ["barrel", 14160], ["signpost", 14410]])
@@ -534,7 +546,7 @@ func _talks() -> void:
 			"guide": [[["guide", "Guide", "The sawmill is east, past the forest. Follow the signs."]], [["guide", "Guide", "West are the ruins and the mountain. From the top you can see everything, even the sea."]]],
 			"woman": [[["woman", "Townswoman", "Eat while it's hot, dragon or no dragon."]], [["woman", "Townswoman", "The boars come out in the daytime. At night it's wolves. Better boars."]]],
 			"wizard_free": [[["wizard_free", "Wizard", "Ash... Where do I know that smell from?"]], [["wizard_free", "Wizard", "There's a cave under the road. Dark. I went in once and came out very quickly."]]],
-			"villager": [[["villager", "Townsman", "I'd build it myself. But then it would have to be built again."]]],
+			"villager": [[["villager", "Townsman", "I saw boards. The boards are almost straight!"]]] if Sawmill.step_of() >= 3 else [[["villager", "Townsman", "I'd build it myself. But then it would have to be built again."]]],
 			"bear_man": [[["bear_man", "Bear Man", "Mine hasn't lain down yet. But it listens."]]],
 			"trainer": [[["trainer", "Old Warrior", "Rest. The next road will be longer."]], [["trainer", "Old Warrior", "An axe for trees, a mace for stone. And a bear for both, if you're in a hurry."]]],
 			"daughter": [[["daughter", "Warrior's Daughter", "Father smiled today. I'd forgotten he could."]]],
@@ -550,6 +562,8 @@ func _talks() -> void:
 	add_child(friend)
 	tavern = TavernRoom.make(self)
 	add_child(tavern)
+	mill = Sawmill.make(self)
+	add_child(mill)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
@@ -596,7 +610,12 @@ func _site_changed() -> void:
 		ui.quest2 = friend.errand()
 		if ui.quest2 == "" and not friend.guide_lines().is_empty():
 			ui.quest2 = "The guide wants to talk to you"
+	if ui and mill:
+		ui.quest3 = mill.errand()
 	if ui == null or int(GameState.world["carpenter"]) == 0:
+		return
+	if mill and mill.away():
+		ui.quest = ""
 		return
 	if site.working():
 		ui.quest = site.job_text()
@@ -612,6 +631,9 @@ func _site_changed() -> void:
 
 func _ask_carpenter() -> void:
 	if _busy or PlayerInput.locked:
+		return
+	if await mill.talk():
+		_site_changed()
 		return
 	if site.working():
 		await _say([["carpenter", "Carpenter", ["Break up those black beams. A bear would do it in no time.", "Logs are in the pile on the right. A bear carries two at once.", "Take the shingles up the scaffold. I'm not climbing any roof ever again."][int(site.state()["stage"])]]])
@@ -750,7 +772,7 @@ func _tick(delta: float) -> void:
 		if _zone >= 0:
 			_music()
 		_zone = z
-		ui.place(ZONES[z][1])
+		ui.place(zone_name(z))
 		if not z in GameState.world["seen"]:
 			GameState.world["seen"].append(z)
 	if at.x > 15020.0 and not _sea_seen:
@@ -874,6 +896,7 @@ func _sleep(i: int) -> void:
 	_busy = false
 
 func _morning() -> void:
+	mill.morning()
 	for s in _slots:
 		s["dead"] = false
 	_site_changed()

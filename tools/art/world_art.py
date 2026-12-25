@@ -52,8 +52,9 @@ def icon(k):
     return outline(im)
 
 
-def sawmill():
-    """200x150: an open shed, a flat roof one can stand on (its top at y = 40), a saw and boards"""
+def sawmill(fixed=False):
+    """fixed: the roof is whole, the blade is a picture of its own (it turns)
+    200x150: an open shed, a flat roof one can stand on (its top at y = 40), a saw and boards"""
     im, d = new(200, 150)
     d.rectangle([26, 52, 172, 149], fill=C("3a2a2e"))
     for x in range(26, 172, 12): d.line([x, 52, x, 149], fill=C("4a3634"), width=5)
@@ -61,15 +62,22 @@ def sawmill():
     beam(d, 14, 184, 96, 6); d.line([(26, 96), (60, 56)], fill=W, width=4); d.line([(168, 96), (134, 56)], fill=W, width=4)
     for y, c in ((38, H), (42, L), (46, W), (50, K)): d.rectangle([6, y, 192, y + 3], fill=c)
     for x in range(14, 190, 14): d.line([x, 38, x, 49], fill=K)
-    # hole in the roof
-    d.polygon([(136, 38), (158, 38), (152, 54), (141, 54)], fill=(0, 0, 0, 0))
+    if not fixed: d.polygon([(136, 38), (158, 38), (152, 54), (141, 54)], fill=(0, 0, 0, 0))
     # table with the big saw
     beam(d, 40, 160, 122, 6); post(d, 50, 128, 149, 6); post(d, 146, 128, 149, 6); cx, cy = 100, 121
-    for q in range(20):
+    for q in range(0 if fixed else 20):
         a = q / 20 * math.tau; d.polygon([(cx + 19 * math.cos(a), cy + 19 * math.sin(a)), (cx + 23 * math.cos(a + .1), cy + 23 * math.sin(a + .1)), (cx + 19 * math.cos(a + .3), cy + 19 * math.sin(a + .3))], fill=C("9aa0b4"))
-    d.ellipse([cx - 19, cy - 19, cx + 19, cy + 19], fill=C("b8bccb")); d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=C("9aa0b4")); d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=C("5a5c70")); d.rectangle([40, 122, 160, 127], fill=W); d.line([40, 122, 160, 122], fill=H)
+    if not fixed: d.ellipse([cx - 19, cy - 19, cx + 19, cy + 19], fill=C("b8bccb")); d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=C("9aa0b4")); d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=C("5a5c70"))
+    if fixed: d.ellipse([cx - 23, cy - 23, cx + 23, cy + 23], fill=(0, 0, 0, 0))
+    d.rectangle([40, 122, 160, 127], fill=W); d.line([40, 122, 160, 122], fill=H)
     d.rectangle([42, 114, 80, 121], fill=C("c09a6a")); d.line([42, 114, 80, 114], fill=C("e0bf8c"))
     for k in range(5): d.rectangle([112, 145 - k * 4, 144 - k * 2, 148 - k * 4], fill=C("c09a6a")); d.line([112, 145 - k * 4, 144 - k * 2, 145 - k * 4], fill=C("e0bf8c"))
+    if fixed:
+        for x in (136, 146): d.rectangle([x, 38, x + 9, 49], fill=C("c09a6a")); d.line([x, 38, x + 9, 38], fill=C("e8cc98")); d.point((x + 2, 41), fill=K); d.point((x + 7, 41), fill=K)
+        d.line([(120, 60), (150, 92)], fill=W, width=4); d.rectangle([84, 58, 112, 74], fill=L); d.rectangle([86, 60, 110, 72], fill=C("4a3224")); d.line([90, 66, 106, 66], fill=C("e6ecf4"), width=2)
+        for q in range(90, 107, 3): d.point((q, 68), fill=C("e6ecf4"))
+        for k in range(7): d.rectangle([112, 145 - k * 4, 144, 148 - k * 4], fill=C("c09a6a")); d.line([112, 145 - k * 4, 144, 145 - k * 4], fill=C("e8cc98"))
+        return outline(im)
     # moss and a broken board: nobody has worked here for long
     for _ in range(60):
         x = R.choice((R.randrange(8, 134), R.randrange(160, 190))); im.putpixel((x, 38 + R.randrange(3)), R.choice((G[1], G[2])))
@@ -118,7 +126,53 @@ def sea(top, low, glint, shine):
     return im
 
 
+def blade(k=46):
+    im, d = new(k, k); c = k / 2 - .5
+    for q in range(20):
+        a = q / 20 * math.tau; d.polygon([(c + (c - 5) * math.cos(a), c + (c - 5) * math.sin(a)), (c + (c - 1) * math.cos(a + .1), c + (c - 1) * math.sin(a + .1)), (c + (c - 5) * math.cos(a + .3), c + (c - 5) * math.sin(a + .3))], fill=C("9aa0b4"))
+    e = c - 4; d.ellipse([c - e, c - e, c + e, c + e], fill=C("c4c8d6")); e *= .68; d.ellipse([c - e, c - e, c + e, c + e], fill=C("9aa0b4")); d.pieslice([c - e, c - e, c + e, c + e], 200, 260, fill=C("e6ecf4")); d.ellipse([c - 4, c - 4, c + 4, c + 4], fill=C("5a5c70")); return outline(im)
+
+
+def plane():
+    im, d = new(30, 18); d.polygon([(2, 16), (2, 9), (22, 9), (28, 13), (28, 16)], fill=C("a8794a")); d.line([2, 9, 22, 9], fill=H); d.line([(5, 9), (8, 3), (11, 3), (10, 9)], fill=W, width=2); d.polygon([(15, 9), (18, 2), (21, 3), (19, 9)], fill=C("c4c8d6")); return outline(im)
+
+
+def grindstone():
+    im, d = new(26, 26); d.ellipse([2, 2, 23, 23], fill=C("8a8490")); d.ellipse([5, 5, 20, 20], fill=C("a29ca8")); d.ellipse([10, 10, 15, 15], fill=C("3a3440")); d.arc([4, 4, 21, 21], 190, 280, fill=C("d0ccd6")); return outline(im)
+
+
+def big_log(w=170, h=58):
+    im, d = new(w, h); d.rectangle([14, 3, w - 18, h - 6], fill=C("7a5236"))
+    for y in range(3, h - 6, 4):
+        c = mul(C("7a5236"), 1.3 - y / h * .8)
+        d.rectangle([14, y, w - 18, y + 3], fill=c)
+        for x in range(16 + R.randrange(9), w - 24, 21): d.line([x, y + 1, x + R.randrange(5, 14), y + 1], fill=mul(c, .72))
+    d.ellipse([w - 34, 2, w - 3, h - 5], fill=C("d9b27c"))
+    for e in (5, 10, 15): d.ellipse([w - 34 + e * .55, 2 + e, w - 3 - e * .55, h - 5 - e], outline=C("b08250"))
+    d.pieslice([2, 3, 28, h - 6], 90, 270, fill=C("5a3a28")); return outline(im)
+
+
+def two_man_saw(w=240, h=30):
+    im, d = new(w, h); d.rectangle([14, 8, w - 15, 17], fill=C("b8bccb")); d.line([14, 8, w - 15, 8], fill=C("f2f6ff"))
+    for x in range(14, w - 15, 6): d.polygon([(x, 17), (x + 6, 17), (x + 3, 23)], fill=C("9aa0b4"))
+    for x in (6, w - 13): d.rectangle([x, 1, x + 6, 27], fill=C("8a5a3a")); d.line([x, 1, x, 27], fill=H)
+    return outline(im)
+
+
+def bridge(w=408, h=44):
+    """a whole bridge: the deck is at y = 24"""
+    im, d = new(w, h)
+    for x in range(4, w - 4, 40): post(d, x, 2, 28, 5)
+    d.rectangle([2, 6, w - 3, 9], fill=C("a8794a")); d.line([2, 6, w - 3, 6], fill=C("e0bf8c"))
+    for x in range(0, w, 12): c = C(R.choice(("c09a6a", "b48c5c", "caa574"))); d.rectangle([x, 24, x + 10, 30], fill=c); d.line([x, 24, x + 10, 24], fill=mul(c, 1.2)); d.line([x + 11, 24, x + 11, 30], fill=K)
+    d.rectangle([0, 31, w - 1, 35], fill=W); d.line([0, 35, w - 1, 35], fill=K); return outline(im)
+
+
 if __name__ == "__main__":
+    im, d = new(14, 12)
+    for k in range(3): d.polygon([(1, 9 - k * 3), (9, 9 - k * 3), (12, 7 - k * 3), (4, 7 - k * 3)], fill=C("caa574")); d.line([1, 10 - k * 3, 9, 10 - k * 3], fill=C("8a6448"))
+    save(outline(im), "objects/icon_boards.png")
+    for n, im in dict(sawmill_1=sawmill(True), saw_blade=blade(), lost_blade=blade(30), lost_plane=plane(), lost_stone=grindstone(), big_log=big_log(), two_man_saw=two_man_saw(), bridge_whole=bridge()).items(): save(im, "objects/%s.png" % n)
     save(campfire(), "objects/campfire.png")
     for t, c in dict(day=("9adcd2", "2f8f98", "d8f4e4", "6cc4c0"), evening=("f0a08c", "6a4a86", "ffdca4", "c87894"), night=("5a98b4", "1c3868", "b4dcdc", "3c6c98")).items():
         sea(*c).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../assets/backgrounds/forest/%s/sea.png" % t))

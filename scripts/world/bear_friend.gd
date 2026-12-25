@@ -36,7 +36,7 @@ func _set_step(n: int) -> void:
 	GameState.world["friends"]["bear_man"] = {"step": n, "day": int(GameState.world["day"])}
 	GameState.save_progress()
 	if RANKS.has(n):
-		_show_rank(n)
+		show_rank(level, "Bear Man", {3: 1, 4: 2, 6: 3}[n])
 
 func _day() -> int:
 	return int((GameState.world["friends"].get("bear_man", {}) as Dictionary).get("day", 0))
@@ -352,7 +352,7 @@ func _freed() -> void:
 
 # ------------------------------------------------------------------ a board: how close we are
 
-func _show_rank(n: int) -> void:
+static func show_rank(level: Node, who: String, full: int) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 30
 	level.add_child(layer)
@@ -360,10 +360,10 @@ func _show_rank(n: int) -> void:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	c.modulate.a = 0.0
-	var full: int = {3: 1, 4: 2, 6: 3}[n]
+	var text := "%s: %s" % [level.tr(who), level.tr(["acquaintance", "pal", "friend"][full - 1])]
 	c.draw.connect(func():
 		c.draw_style_box(UIStyle.board(), Rect2(150, 200, 180, 40))
-		UIStyle.draw_text(c, Vector2(150, 216), "%s: %s" % [tr("Bear Man"), tr(RANKS[n])], 12, Color("ffd873"), HORIZONTAL_ALIGNMENT_CENTER, 180)
+		UIStyle.draw_text(c, Vector2(150, 216), text, 12, Color("ffd873"), HORIZONTAL_ALIGNMENT_CENTER, 180)
 		for i in 3:
 			var o := Vector2(213 + i * 20, 222)
 			var col := Color("ff8a6a") if i < full else Color(0.3, 0.2, 0.18)

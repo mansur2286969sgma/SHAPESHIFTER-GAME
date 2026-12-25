@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v36: the carpenter and his sawmill
+
+The second friend. After the first building talk to the carpenter: he misses three tools (the map shows them). Then the sawmill is repaired, and at the end a log is sawn with a saw for two.
+- The sawmill gives 6 wood every morning (it keeps up to three days), and boards once you are friends.
+- Six boards rebuild the bridge over the river. Later buildings will need boards too.
+- Test Mode: World → Sawmill.
+
 ## v35: the tavern
 
 Build the tavern and go in ([E] at the door). Everyone sits inside.

@@ -5,11 +5,12 @@ extends CanvasLayer
 ## and the name of a place when the hero comes to it.
 
 var quest := ""
+var quest3 := ""                  # the carpenter's errand
 var quest2 := ""                  # a friend's errand
 var quiet := false                # a hint is on the screen: the errand waits
 var _box: Control
 var _title: Label
-var _pop := {"wood": 0.0, "stone": 0.0}
+var _pop := {"wood": 0.0, "stone": 0.0, "boards": 0.0}
 
 func _ready() -> void:
 	layer = 6
@@ -45,7 +46,8 @@ func place(text: String) -> void:
 
 func _paint() -> void:
 	var w: Dictionary = GameState.world
-	var r := Rect2(396, 29, 79, 36)
+	var more: bool = int(w["boards"]) > 0 or Sawmill.step_of() >= 5
+	var r := Rect2(362, 29, 113, 36) if more else Rect2(396, 29, 79, 36)
 	_box.draw_style_box(UIStyle.board(), r)
 	# the sun or the moon moves over the board
 	var t := float(w["clock"])
@@ -55,13 +57,13 @@ func _paint() -> void:
 	if night:
 		_box.draw_rect(Rect2(406, 36, 3, 4), Color("3a2a22"))
 	UIStyle.draw_text(_box, Vector2(414, 44), tr("Day %d") % int(w["day"]), 8, UIStyle.CREAM)
-	var x := 401.0
-	for k in ["wood", "stone"]:
+	var x := 367.0 if more else 401.0
+	for k in (["wood", "stone", "boards"] if more else ["wood", "stone"]):
 		_box.draw_texture(CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/icon_%s.png" % k), Vector2(x, 48 - roundf(_pop[k] * 3.0)))
 		UIStyle.draw_text(_box, Vector2(x + 16, 58), str(int(w[k])), 8, Color("fff2b0") if _pop[k] > 0.0 else UIStyle.CREAM)
-		x += 37.0
+		x += 35.0 if more else 37.0
 	var y := 68.0
-	for q in [[quest, "ffe6a8"], [quest2, "ffb49a"]]:
+	for q in [[quest, "ffe6a8"], [quest2, "ffb49a"], [quest3, "c8e6a0"]]:
 		if q[0] == "" or quiet:
 			continue
 		var t2 := Settings.format_keys(tr(q[0]))

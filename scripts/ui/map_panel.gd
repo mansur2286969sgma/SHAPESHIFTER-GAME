@@ -92,9 +92,9 @@ func _update() -> void:
 	var z := _zone()
 	var spec: Array = WorldLevel.ZONES[z]
 	var tag := tr("new place") if spec[2] else tr("known from the story")
-	_name.text = "%s  -  %s%s" % [tr(spec[1]), tag, "" if _seen(z) else ", " + tr("not visited yet")]
+	_name.text = "%s  -  %s%s" % [tr(WorldLevel.zone_name(z)), tag, "" if _seen(z) else ", " + tr("not visited yet")]
 	_name.add_theme_color_override("font_color", GOLD if spec[2] else Color("d8dde8"))
-	_text.text = spec[3]
+	_text.text = "The saw sings. Fresh wood every morning." if z == 5 and Sawmill.step_of() >= 3 else spec[3]
 
 func _at(x: float, y: float) -> Vector2:
 	return Vector2((x - _left()) / SCALE, (y - TOP) / SCALE).round()
@@ -149,6 +149,16 @@ func _draw_map() -> void:
 		var fq := _at(BearFriend.HOME, 230) if fs < 3 else (_at(BearFriend.FOREST.x, 210) if fs == 3 else _at(BearFriend.POST_X, 150))
 		_map.draw_circle(fq, 4.0, Color("241820"))
 		_map.draw_circle(fq, 3.0, Color("ffb49a"))
+	if Sawmill.step_of() == 1:
+		for id in Sawmill.TOOLS:
+			if not id in Sawmill.data()["items"]:
+				var tp := _at(Sawmill.TOOLS[id]["at"].x, Sawmill.TOOLS[id]["at"].y - 60.0)
+				_map.draw_circle(tp, 4.0, Color("241820"))
+				_map.draw_circle(tp, 3.0, Color("c8e6a0"))
+	elif Sawmill.step_of() in [2, 4]:
+		var mp := _at(8500, 130)
+		_map.draw_circle(mp, 4.0, Color("241820"))
+		_map.draw_circle(mp, 3.0, Color("c8e6a0"))
 	# names
 	var zone := _zone()
 	for i in WorldLevel.ZONES.size():
@@ -158,7 +168,7 @@ func _draw_map() -> void:
 		if i > 0:
 			for y in range(28, int(SIZE.y), 6):
 				_map.draw_rect(Rect2(a, y, 1, 2), Color(1, 1, 1, 0.22))
-		var n := tr(WorldLevel.ZONES[i][1])
+		var n := tr(WorldLevel.zone_name(i))
 		var w := UIStyle.small.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var px := roundf((a + _at(x1, 0).x - w) * 0.5)
 		var py := 10.0 + (i % 2) * 11.0
