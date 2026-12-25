@@ -25,4 +25,5 @@ static func create_all_forms() -> Dictionary:
 		"tiger": TigerFormClass.new(),
 		"mole": MoleFormClass.new(),
 		"squirrel": SquirrelFormClass.new(),
+		"dragon": DragonForm.new(),      # the end of the story; not on the old wheel
 	}

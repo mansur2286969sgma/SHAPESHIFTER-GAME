@@ -114,7 +114,7 @@ func _ready() -> void:
 	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"]]:
 		st.add_child(button(spec[0], _go.bind(GameState.story_scene(spec[1]))))
 	st = _row("Chapter 3")
-	for spec in [["Forest", "chapter3"], ["Ambush", "chapter3_ambush"], ["Camp", "chapter3_camp"], ["Outpost", "chapter3_tower"], ["Cellar", "chapter3_cellar"], ["Village", "chapter3_home"], ["Inner world", "chapter3_inner"], ["Beast", "chapter3_beast"], ["Finale", "chapter3_end"], ["World", "demo_world"], ["Sky", "demo_sky"], ["Under the sea", "demo_cave"]]:
+	for spec in [["Forest", "chapter3"], ["Ambush", "chapter3_ambush"], ["Camp", "chapter3_camp"], ["Outpost", "chapter3_tower"], ["Cellar", "chapter3_cellar"], ["Village", "chapter3_home"], ["Inner world", "chapter3_inner"], ["Beast", "chapter3_beast"], ["Finale", "chapter3_end"], ["World", "demo_world"], ["Sky", "demo_sky"], ["Under the sea", "demo_cave"], ["Lair", "demo_lair"], ["Two dragons", "demo_dragon"]]:
 		st.add_child(button(spec[0], _go_story.bind(spec[1])))
 	st = _row("World")
 	st.add_child(button("Building", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40})))
@@ -127,6 +127,7 @@ func _ready() -> void:
 	st.add_child(button("She-wolf", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 7, "day": 1, "omen": 2}}})))
 	st.add_child(button("Blue dragon", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 7, "day": 1, "omen": 2}, "hunt": {"step": 4, "day": 1, "clue": 3, "choice": "calm"}, "blue": {"step": 0, "thorns": []}}})))
 	st.add_child(button("Night of fire", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern", "house2"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 7, "day": 1, "omen": 2}, "birdman": {"step": 7, "day": 1, "items": [], "hide": 0, "taken": false}, "hunt": {"step": 4, "day": 1, "clue": 3, "choice": "calm"}, "blue": {"step": 4, "thorns": [], "breath": true}}})))
+	st.add_child(button("The last door", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern", "house2"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 7, "day": 1, "omen": 2}, "birdman": {"step": 7, "day": 1, "items": [], "hide": 0, "taken": false}, "hunt": {"step": 4, "day": 1, "clue": 3, "choice": "calm"}, "blue": {"step": 4, "thorns": [], "breath": true}, "raid": {"step": 4, "wave": 3, "burnt": 0, "sword": true}}})))
 	st.add_child(button("Tree", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 7, "day": 1, "omen": 2}, "hunt": {"step": 4, "day": 1, "clue": 3, "choice": "calm"}, "blue": {"step": 4, "day": 1}, "raid": {"step": 4, "day": 1}}})))
 	st.add_child(button("Village rebuilt", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern", "house2"]})))
 	var bottom := HBoxContainer.new()

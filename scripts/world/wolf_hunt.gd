@@ -274,6 +274,13 @@ func wizard_talk() -> bool:
 
 func _look_at_tree() -> void:
 	level.player.velocity = Vector2.ZERO
+	if level.tale.door_open():
+		var a: int = await ChoiceBox.ask(level, "The door in the tree is open.", ["Go in", "Look at the leaves", "Not now"])
+		PlayerInput.locked = false
+		if a == 0:
+			level.tale.go_in()
+		if a != 1:
+			return
 	TreePanel.open(level)
 
 # ------------------------------------------------------------------ the trail

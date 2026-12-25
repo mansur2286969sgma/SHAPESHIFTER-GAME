@@ -82,7 +82,7 @@ func step(delta: float) -> bool:
 	return true
 
 func _bird_flies() -> bool:
-	return _p.current_form.form_id == "bird" and _p.velocity.y < 0.0
+	return _p.current_form.form_id in ["bird", "dragon"] and _p.velocity.y < 0.0
 
 func _enter() -> void:
 	active = true

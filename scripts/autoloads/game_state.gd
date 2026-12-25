@@ -395,6 +395,8 @@ func start_story(hard: bool = false) -> void:
 
 ## Story stage -> its level
 const STORY_SCENES := {
+	"demo_lair": "res://scenes/levels/dragon_lair.tscn",
+	"demo_dragon": "res://scenes/levels/dragon_sky.tscn",
 	"demo_cave": "res://scenes/levels/sea_cave.tscn",
 	"demo_sky": "res://scenes/levels/sky_islands.tscn",
 	"prologue": PROLOGUE_SCENE,
@@ -440,6 +442,8 @@ func set_story_checkpoint(index: int, for_stage: String) -> void:
 
 ## In the new campaign the full animals open one by one; everywhere else all are available
 func is_form_unlocked(form_id: String) -> bool:
+	if form_id == "dragon":
+		return form_id in story_forms
 	return test_mode or story_stage == "" or form_id == "human" or form_id in story_forms
 
 ## Open a full animal for good and put it on its key (the Bear is key 4)

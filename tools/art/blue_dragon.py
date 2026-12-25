@@ -105,3 +105,11 @@ def sit(i, n):
 
 if __name__ == "__main__":
     save(sheet([fly(i, 8) for i in range(8)]), "npcs/blue_dragon/fly.png"); save(sheet([sit(i, 6) for i in range(6)]), "npcs/blue_dragon/sit.png")
+    # the same dragon as a form of the hero: every frame 200x200 round the middle of the body, feet at y = 129
+    import os, shutil
+    from people import ROOT
+    base = os.path.join(ROOT, "assets", "sprites", "dragon"); F = sheet([fly(i, 8) for i in range(8)]); rest = []
+    for i in range(6):
+        S = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); q = sit(i, 6); S.alpha_composite(q.crop((0, 6, 150, 140)), (25, 0)); rest.append(S)
+    save(sheet(rest), "dragon/idle.png")
+    for n in ("fly", "run", "jump", "fall", "hurt", "attack", "dash"): save(F, "dragon/%s.png" % n)

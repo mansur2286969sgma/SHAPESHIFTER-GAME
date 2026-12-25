@@ -23,12 +23,33 @@ static func night() -> int:
 static func blue() -> int:
 	return int(SeaCave.data()["step"])
 
+## The way to the lair, until the story is over
+func door_open() -> bool:
+	return night() >= 4 and int(DragonLair.data()["step"]) < 4
+
+func go_in() -> void:
+	if _busy:
+		return
+	_busy = true
+	level.player.velocity = Vector2.ZERO
+	if int(DragonLair.data()["step"]) == 0:
+		await DialogueBox.say(level, [
+			["trainer", "Old Warrior", "Bring her back."],
+			["daughter", "Warrior's Daughter", "Father, it's me who's bringing him back."],
+			["wizard_free", "Wizard", "I'll hold the door. As long as I can. And then a little longer."],
+			["guide", "Guide", "Cools, warms, binds, boy. And eat something first!"],
+		])
+	GameState.save_progress()
+	level.go_to_stage("demo_dragon" if int(DragonLair.data()["step"]) == 3 else "demo_lair")
+
 func _ready() -> void:
 	raid = NightRaid.new()
 	raid.level = level
 	add_child(raid)
 	if night() == 2:      # the game was closed in the middle of the night
 		NightRaid.data()["step"] = 1
+	if door_open():
+		_show_door()
 	var s := CampProps.picture("sea_crack", CRACK + Vector2(0, -18), -2)
 	level.add_child(s)
 	if Settings.lighting:
@@ -45,6 +66,7 @@ func errand() -> String:
 		0, 1: return "The third shard is coming by itself: talk to the old warrior" if Blacksmith.step_of() >= 7 else "Before the third shard: get the sword from the stone"
 		2: return "Hold the village"
 		3: return "Bring the third shard to the wizard"
+		4: return "The door in the tree is open: when you are ready" if door_open() else ""
 	return ""
 
 func map_spot() -> Vector2:
@@ -55,6 +77,7 @@ func map_spot() -> Vector2:
 	match night():
 		0, 1: return Vector2(6120, 160)
 		3: return Vector2(5412, 160)
+		4: return Vector2(WolfHunt.TREE_X, 130) if door_open() else Vector2.ZERO
 	return Vector2.ZERO
 
 func _set_blue(n: int) -> void:
@@ -70,7 +93,24 @@ func _dive() -> void:
 	level.go_to_stage("demo_cave")
 
 ## True = the wizard spoke about the shards
+## One talk with each of them after the end of the story
+func _after(who: String, lines: Array) -> bool:
+	var d := DragonLair.data()
+	if int(d["step"]) < 4 or d.get("told_" + who, false):
+		return false
+	d["told_" + who] = true
+	await DialogueBox.say(level, lines)
+	GameState.save_progress()
+	return true
+
 func wizard_talk() -> bool:
+	if await _after("wizard", [
+		["wizard_free", "Wizard", "The door closed by itself. So everyone who went in has come out."],
+		["hero", "Hero", "Not everyone. The necromancer ran away."],
+		["wizard_free", "Wizard", "I know. The tree felt it. He's walking north. Very slowly, and all alone."],
+		["wizard_free", "Wizard", "Rest, boy. A man who has nobody left has plenty of time. Luckily, so do we."],
+	]):
+		return true
 	match blue():
 		0:
 			if WolfHunt.step_of() < 4:
@@ -119,10 +159,24 @@ func _second_shard() -> void:
 	_busy = false
 	level._site_changed()
 
+func _show_door() -> void:
+	var d := CampProps.picture("tree_door", Vector2(WolfHunt.TREE_X, 253.0), -2)
+	level.add_child(d)
+	if Settings.lighting:
+		Lighting.add_light(d, Color(0.6, 1.0, 0.8), 0.9, 1.1)
+
 # ------------------------------------------------------------------ the night of fire
 
 ## The old warrior prepares the village. True = he spoke about it
 func trainer_talk() -> bool:
+	var spared: bool = DragonLair.data().get("end", "") == "spare"
+	if await _after("trainer", [
+		["trainer", "Old Warrior", "She told me everything. Three times. In the third one the dragon was already as big as the sky."],
+		["trainer", "Old Warrior", "She let him go. I wouldn't have been able to. That means I raised her better than myself." if spared else "She hasn't put the sword down since then. She sits and looks at it. I sat like that too, once."],
+		["daughter", "Warrior's Daughter", "Father, I can hear you."],
+		["trainer", "Old Warrior", "That's why I'm saying it so loudly."],
+	]):
+		return true
 	if blue() < 4 or night() > 1 or Blacksmith.step_of() < 7:
 		return false
 	if night() == 0:
@@ -167,6 +221,7 @@ func _third_shard() -> void:
 	NightRaid.data()["step"] = 4
 	GameState.save_progress()
 	level.hunt._plant()
+	_show_door()
 	ParticleBurst.spawn_at(level, Vector2(WolfHunt.TREE_X, 230), 60, Color("6cd096"), Color("ffd873"), 30.0, 200.0, 1.5, 3, -20.0)
 	AudioManager.play_sfx("achievement")
 	level.player._show_feedback(tr("The tree has grown: three new leaves"), Color(0.7, 1.0, 0.8))

@@ -101,6 +101,18 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v43: the last door — the end of the first story
+
+- **The door in the tree** opens after the night of fire: three shards, and the way to the lair. The old warrior's daughter goes with you, with Excalibur in her hands.
+- **The lair**: rivers of lava, stones that crumble, springs of fire, the hall of glass, and the necromancer with his tea.
+- **The one who isn't empty**: the necromancer tries to move into the hero. The beasts he once made peace with push the guest out.
+- **The red dragon** in his own hall: a sweep of fire, a low flight, a fall with all his weight (then hit him), a rain of embers.
+- **The hero becomes the blue dragon.** A fight of two dragons over the evening clouds, a friend on the back of each: blue fire is yours, the sword is hers.
+- **The last choice** is yours. Then the titles, and one more small scene after them.
+- The dragon stays with you: fly him over the free world. Attack is blue fire, heavy attack is a roar.
+- The old warrior and the wizard have something to say when it's all over.
+- Test Mode: buttons "The last door", "Lair" and "Two dragons".
+
 ## v42: the blue dragon and the night of fire
 
 - **Under the sea** (`scripts/story/sea_cave.gd`, `sea_cave.tscn`): a crack by the old wreck leads to the blue dragon. Three thorns drink his power: one high up, one under water, one only a bear can break. He tells where the marks come from and gives the second shard. His gift: no need for air under water

@@ -16,7 +16,7 @@ const PAD := 60   # cells (the shader looks up to ~112 px away)
 const FILL_GROUP := "terrain_fill"
 
 const STYLES := {
-	"forest": 0, "forest_evening": 0, "forest_night": 0, "forest_dream": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4, "heaven": 4,
+	"forest": 0, "forest_evening": 0, "forest_night": 0, "forest_dream": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4, "heaven": 4, "lair": 3,
 }
 
 static func _c(h: String) -> Color:
@@ -50,6 +50,11 @@ static func palette(biome: String) -> Dictionary:
 				"fill_hi": _c("6f7a99"), "fill_mid": _c("5a6483"), "fill_lo": _c("39405a"),
 				"rock_hi": _c("97a3bf"), "rock_lo": _c("6b7591"), "edge": _c("252a3d"),
 				"deco": _c("cfe9ff"), "deco2": _c("9fe7ff")}
+		"lair":             # ash and hot stone
+			return {"cap_hi": _c("c07a52"), "cap_mid": _c("8a4a3a"), "cap_lo": _c("5a2c2c"),
+				"fill_hi": _c("4a2a30"), "fill_mid": _c("361c24"), "fill_lo": _c("1e0f16"),
+				"rock_hi": _c("6e4440"), "rock_lo": _c("4a2c2e"), "edge": _c("12080c"),
+				"deco": _c("5a2c2c"), "deco2": _c("ff9a3c")}
 		"caves":
 			return {"cap_hi": _c("7fd08a"), "cap_mid": _c("4e9a63"), "cap_lo": _c("2f5e45"),
 				"fill_hi": _c("4d3f55"), "fill_mid": _c("3c3145"), "fill_lo": _c("251e2c"),

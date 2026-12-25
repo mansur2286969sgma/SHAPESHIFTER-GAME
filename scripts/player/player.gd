@@ -451,7 +451,7 @@ func _physics_process(delta: float) -> void:
 			if current_hp > 0:
 				_return_from_water()
 				return
-		elif current_form.form_id == "bird" and not is_diving:
+		elif current_form.form_id in FLIERS and not is_diving:
 			# Bird can fly over water; if submerged while not diving, allow flying up or sinking if in no-fly
 			if in_no_fly_zone:
 				deep_water_timer += delta
@@ -502,7 +502,7 @@ func _physics_process(delta: float) -> void:
 			velocity *= 0.85
 			_update_dive_aim()
 	else:
-		if current_form.form_id == "bird" and in_no_fly_zone:
+		if current_form.form_id in FLIERS and in_no_fly_zone:
 			jump_buffer_timer = 0.0
 		
 		var input_axis := PlayerInput.get_axis("move_left", "move_right")
@@ -728,7 +728,7 @@ func _return_from_water() -> void:
 	_show_feedback("Returned to shore!", Color(0.4, 0.85, 1.0))
 
 func emit_flight_status() -> void:
-	var is_bird = (current_form != null and current_form.form_id == "bird")
+	var is_bird = (current_form != null and current_form.form_id in FLIERS)
 	var is_limited = false
 	var max_t = 0.0
 	if is_bird and "flight_time_limited" in current_form:
@@ -1096,6 +1096,8 @@ func _load_form_sprites(form: Resource) -> void:
 		anim_sprite.visible = true
 		# Align bottom of sprite with bottom of collider
 		anim_sprite.position = Vector2(0.0, (form.collider_size.y / 2.0) - (form.frame_size.y / 2.0))
+		if "centered" in form and form.centered:
+			anim_sprite.position.y = 0.0
 		if body_visual:
 			body_visual.visible = false
 		if eye_visual:
@@ -1155,7 +1157,7 @@ func _update_animation(delta: float) -> void:
 		target_anim = "hurt"
 	elif _anim_land_timer > 0.0:
 		target_anim = "land"
-	elif current_form.form_id == "bird" and not is_on_floor():
+	elif current_form.form_id in FLIERS and not is_on_floor():
 		target_anim = "fly"
 	elif is_gliding:
 		target_anim = "glide"
@@ -1225,7 +1227,7 @@ var _last_fall_speed: float = 0.0
 var _step_count: int = 0
 
 func _process_footsteps(running: bool, delta: float) -> void:
-	if current_form == null or current_form.form_id in ["fish", "bird"] or in_deep_water:
+	if current_form == null or current_form.form_id in ["fish", "bird", "dragon"] or in_deep_water:
 		return
 	var heavy: bool = current_form.form_id == "bear"
 	var stride: float = 30.0 if heavy else (16.0 if current_form.form_id in ["squirrel", "fox"] else 26.0)
@@ -2031,7 +2033,7 @@ func _touching_wall_dir() -> int:
 func _can_wall_jump_form() -> bool:
 	if current_form == null or in_deep_water or is_digging or is_climbing:
 		return false
-	return not (current_form.form_id in ["bird", "fish"])
+	return not (current_form.form_id in ["bird", "fish", "dragon"])
 
 ## Wall slide (hold toward a wall while falling) and wall jump (jump next to a wall).
 ## You can't kick off the same side twice in a row, so single walls can't be climbed;
@@ -2129,6 +2131,9 @@ const AIR_JUMP := {"human": 0.8, "tiger": 0.92, "fox": 0.82, "bear": 0.72, "mole
 func _max_air_jumps() -> int:
 	return 2 if current_form != null and current_form.form_id == "tiger" and _has_upg("tiger_triple_jump") else 1
 
+## Forms that fly by themselves
+const FLIERS := ["bird", "dragon"]
+
 func _try_air_jump() -> void:
 	if jump_buffer_timer <= 0.0 or coyote_timer > 0.0 or is_on_floor() or _air_jumps_left <= 0:
 		return
@@ -2155,7 +2160,7 @@ func refill_air_actions() -> void:
 	air_dashes_used = 0
 	dash_cooldown_timer = 0.0
 	_air_jumps_left = _max_air_jumps()
-	if current_form and current_form.form_id == "bird" and "max_flight_time" in current_form:
+	if current_form and current_form.form_id in FLIERS and "max_flight_time" in current_form:
 		flight_time_remaining = current_form.max_flight_time
 	if current_form and current_form.form_id == "squirrel" and _has_upg("squirrel_double_jump"):
 		_squirrel_air_jumps = 1
@@ -2172,7 +2177,7 @@ func launch(v: Vector2) -> void:
 func _wants_down_strike() -> bool:
 	if is_on_floor() or current_form == null or is_climbing or in_deep_water or _grappling:
 		return false
-	if current_form.form_id in ["bird", "fish", "mole"]:
+	if current_form.form_id in ["bird", "fish", "mole", "dragon"]:
 		return false
 	return PlayerInput.is_action_pressed("move_down")
 
@@ -2746,6 +2751,9 @@ const HEAVY_MOVES := {
 
 func perform_heavy_attack() -> void:
 	if current_form == null or attack_cooldown_timer > 0.0 or is_transform_intro:
+		return
+	if current_form.has_method("heavy_action"):
+		current_form.heavy_action(self)
 		return
 	if weapons.attack_heavy() or body.try_bite():
 		return
