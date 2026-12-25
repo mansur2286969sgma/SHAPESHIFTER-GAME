@@ -197,6 +197,19 @@ def pose(anim, i, n):
         return P(hip=(0, 5), lean=4, chest=i % 2, fh=(3, 5), bh=(5, 6), ff=(4, 0), bf=(-4, 0), head=(1, 3), look=1)
     if anim == "shell_slam":
         return P(hip=(-2, 0), lean=1, fh=(9, 1 - i), bh=(8, 4 + i), ff=(9, 3 + i), bf=(5, 1 + i), head=(1, 1), wind=-0.3)
+    if anim == "swim":      # breast stroke; the picture is laid on its front when it is saved
+        q = [(1, -8, 1, 3), (5, -6, 3, 6), (8, 0, 5, 7), (5, 5, 6, 5), (2, 3, 4, 2), (1, -4, 0, 1)][i]
+        return P(hip=(0, 1), lean=1, fh=(q[0], q[1]), bh=(q[0] - 2, q[1] + 1), ff=(q[2] * 0.8, q[3]), bf=(-3 - q[2] * 0.4, q[3] * 0.7), wind=0.9 + 0.2 * s, head=(1, 0))
+    if anim == "tread":     # upright in the water
+        q = [0, 1, 2, 1][i]
+        return P(hip=(0, q - 1), lean=1, fh=(8 - q, 2 + q), bh=(-8 + q, 3 + q), ff=(4 - q, 2 + q * 2), bf=(-3 + q, 5 - q * 2), wind=-0.5 + 0.2 * s)
+    if anim == "hang":
+        q = [0, 1, 1, 0][i]
+        return P(hip=(0, -2), lean=1, fh=(6, -9), bh=(5, -9), ff=(2 + q, 1), bf=(-2 + q, 2 + q), wind=-0.3 + 0.1 * s, head=(1, -1))
+    if anim == "pull_up":
+        return [P(hip=(0, -3), lean=2, fh=(6, -6), bh=(5, -6), ff=(4, 4), bf=(-2, 2), wind=0.4),
+                P(hip=(1, -2), lean=4, fh=(6, 1), bh=(4, 2), ff=(6, 9), bf=(-3, 3), wind=0.7),
+                P(hip=(1, 2), lean=4, fh=(5, 7), bh=(2, 7), ff=(6, 2), bf=(-5, 1), wind=0.5)][i]
     if anim == "kneel":
         b = [0, 0, 1, 1][i % 4]
         return P(hip=(-1, 6), lean=3, chest=b, fh=(4, 9), bh=(3, 9), ff=(5, 0), bf=(-6, 0), head=(1, 1 + b), look=1)
@@ -446,14 +459,18 @@ def person(c, anim, i, n, size):
         d.rounded_rectangle([sx - 11, sy, sx - 3, sy + 10], 2, fill=c["pack"])
         d.line([sx - 10, sy + 3, sx - 4, sy + 3], fill=mul(c["pack"], 0.65))
         d.rounded_rectangle([sx - 11, sy - 3, sx - 3, sy + 0], 1, fill=C("b9a37a"))
-    scarf(d, c, j, p, i)
+    if c.get("only") == "head":      # the upright head of a swimmer
+        scarf(d, c, j, dict(p, wind=1.6), i); head(d, c, j, p, anim, i); sx, sy = j["sh"]
+        d.rounded_rectangle([sx - 4, sy - 2, sx + 3, sy + 1], 1, fill=c["scarf"]); d.line([sx - 3, sy - 1, sx + 2, sy - 1], fill=mul(c["scarf"], 1.25))
+        return outline(img)
+    if c.get("only") != "body": scarf(d, c, j, p, i)
     arm(d, c, j, "b", True)
     leg(d, c, j, "b", True)
     leg(d, c, j, "f", False)
     torso(d, c, j, p)
-    head(d, c, j, p, anim, i)
     sx, sy = j["sh"]
-    if c.get("scarf"):
+    if c.get("only") != "body": head(d, c, j, p, anim, i)
+    if c.get("scarf") and c.get("only") != "body":
         d.rounded_rectangle([sx - 4, sy - 2, sx + 4, sy + 1], 1, fill=c["scarf"])
         d.line([sx - 3, sy - 1, sx + 3, sy - 1], fill=mul(c["scarf"], 1.25))
     if c.get("fur"):
@@ -520,7 +537,7 @@ PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("
 PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
 PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
-              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4, "bite": 5, "bite_hold": 2, "shell": 2, "shell_slam": 2,
+              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4, "bite": 5, "bite_hold": 2, "shell": 2, "shell_slam": 2, "swim": 6, "tread": 4, "hang": 4, "pull_up": 3,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
@@ -549,6 +566,11 @@ def main():
             f = lambda i: sparkles(person(c, a, i, n, HERO_SIZE), i, n) if a == "transform_intro" else person(c, a, i, n, HERO_SIZE)
             if a == "shell":     # he turns his back to the enemy
                 f = lambda i: person(c, a, i, n, HERO_SIZE).transpose(Image.FLIP_LEFT_RIGHT)
+            if a == "swim":
+                def f(i):
+                    im = Image.new("RGBA", HERO_SIZE, (0, 0, 0, 0)); q = person(dict(c, only="body"), a, i, n, HERO_SIZE).transpose(Image.ROTATE_270)
+                    im.alpha_composite(q.crop((0, 0, 40, 40)), (0, 7)); h = person(dict(c, only="head"), "idle", i % 4, 4, HERO_SIZE)
+                    hb = h.crop((8, 0, 34, 26)); up = Image.new("RGBA", HERO_SIZE, (0, 0, 0, 0)); up.alpha_composite(hb.crop((0, 0, 22, 26)), (18, 7)); im.alpha_composite(up); return im
             if a == "shell_slam":     # falls flat on his back: the standing figure turned on its side
                 def f(i):
                     im = Image.new("RGBA", HERO_SIZE, (0, 0, 0, 0)); q = person(c, a, i, n, HERO_SIZE).transpose(Image.ROTATE_90); b = q.getbbox()

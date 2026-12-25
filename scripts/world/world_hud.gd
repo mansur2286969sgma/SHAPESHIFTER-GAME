@@ -5,6 +5,7 @@ extends CanvasLayer
 ## and the name of a place when the hero comes to it.
 
 var quest := ""
+var quiet := false                # a hint is on the screen: the errand waits
 var _box: Control
 var _title: Label
 var _pop := {"wood": 0.0, "stone": 0.0}
@@ -58,7 +59,7 @@ func _paint() -> void:
 		_box.draw_texture(CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/icon_%s.png" % k), Vector2(x, 48 - roundf(_pop[k] * 3.0)))
 		UIStyle.draw_text(_box, Vector2(x + 16, 58), str(int(w[k])), 8, Color("fff2b0") if _pop[k] > 0.0 else UIStyle.CREAM)
 		x += 37.0
-	if quest != "":
+	if quest != "" and not quiet:
 		var s := Settings.format_keys(tr(quest))
 		var width := UIStyle.small.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 		var q := Rect2(475.0 - width - 12.0, 68, width + 12.0, 14)

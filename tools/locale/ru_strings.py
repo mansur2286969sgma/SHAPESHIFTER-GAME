@@ -743,3 +743,22 @@ RU.update({
 "Our village burned down. We need houses.": "Наша деревня сгорела. Нужны дома.",
 "Houses I can do. The sawmill's a wreck, but the hands are fine. Bring wood and stone, I'll wait for you there.": "Дома я могу. Лесопилка развалилась, но руки целы. Неси дерево и камень, буду ждать тебя там.",
 })
+
+# ---- map, swimming, new routes
+RU.update({
+"World map": "Карта мира", "new place": "новое место", "known from the story": "знакомо по сюжету", "not visited yet": "ещё не был", "Go there (test)": "Перейти сюда (тест)", "Close": "Закрыть",
+"No air! Swim up!": "Нет воздуха! Всплывай!", "[M]: map of the world. Gold names are new places.": "[M]: карта мира. Золотые названия - новые места.",
+"The bridge is broken. Jump from plank to plank, or swim: up and down steer, jump leaps out.": "Мост сломан. Прыгай по доскам или плыви: вверх и вниз управляют, прыжок выбрасывает из воды.",
+"Stairs outside, or the hard way inside: the entrance is at the foot. A chest on the top and one in the heart.": "Снаружи уступы, внутри трудный путь: вход у подножия. Один сундук на вершине, другой в сердце горы.",
+"Bandits among the standing stones. Boulders.": "Разбойники среди стоячих камней. Валуны.",
+"Two ravines lead down into the caves. Wolves, a brute, a chest in the dark.": "Два оврага ведут вниз, в пещеры. Волки, громила, сундук в темноте.",
+"Home. Everyone is by the fire.": "Дом. Все у костра.",
+"Boars below, a road in the treetops above: climb it at the first tree. A chest at its end.": "Внизу кабаны, наверху дорога в кронах: подъём у первого дерева. В конце сундук.",
+"The carpenter lived here.": "Здесь жил плотник.", "Guards. The grass hides you.": "Стража. Трава тебя скрывает.",
+"The tunnel you know. New: a shaft in the middle down to a deep hall with a chest.": "Знакомый туннель. Новое: шахта посередине ведёт в глубокий зал с сундуком.",
+"Now you can swim. A cave under the right bank, a chest in it.": "Теперь можно плавать. Под правым берегом пещера, в ней сундук.",
+"Two towers with sentries.": "Две вышки с дозорными.", "The cellar stairs are behind the tower. A chest.": "Лестница в подвал за башней. Сундук.",
+"A wreck lies on the bottom.": "На дне лежит разбитая лодка.",
+"Hold toward an edge in the air: you catch it and climb up. Jump at a vine to swing.": "В воздухе держи в сторону края: зацепишься и заберёшься. На лиану просто прыгни и раскачивайся.",
+"In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air.": "В воде: вверх и вниз управляют, прыжок у поверхности выбрасывает на берег. Следи за пузырями, это воздух.",
+})

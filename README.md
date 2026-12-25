@@ -6,7 +6,7 @@ A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human
 
 Download the latest build from **[Releases](https://github.com/mansur2286969sgma/SHAPESHIFTER-GAME/releases)**: unzip and run `Shapeshifter.exe` (Windows) or `Shapeshifter.x86_64` (Linux). No install needed.
 
-**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–3 weapons · 4–6 animals (same key again: Human) · mouse wheel next/previous form · hold F form wheel · tap F last form · hold Q block (Human) · B body parts · jump again in the air and hold: glide · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
+**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–3 weapons · 4–6 animals (same key again: Human) · mouse wheel next/previous form · hold F form wheel · tap F last form · hold Q block (Human) · B body parts · M world map · jump again in the air and hold: glide · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
 
 **Forms**: health is shared as a percentage, but every form has its own max hearts and strength.
 
@@ -100,6 +100,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v32: swimming, the world map, real platforming
+
+- **Swimming**: left/right swim, down dives, up rises, Shift is a burst, jump at the surface leaps out. Bubbles over the head show the air. The river, the sea and the outpost river can be swum now.
+- **Map on M**: scroll with A/D, the mouse wheel or dragging. Gold names are new places, white ones are known from the story, a tick marks visited ones. Chests, fires and the next errand are shown. In Test Mode a button takes you to any place.
+- **Ledges**: hold toward an edge in the air to catch it and climb up (works in every chapter). **Vines**: jump at one, swing, let go with jump.
+- **New routes**: a hard way through the inside of the mountain (spikes, vines, moving stones, wall kicks, crystals, a spring), a road in the treetops over the boar forest, a cave under the river, a wreck in the sea. Four new chests.
 
 ## v31: the open world
 

@@ -38,6 +38,8 @@ func _init() -> void:
 		"kneel": {"frames": 4, "fps": 4.0, "loop": true},
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
 		"bite": {"frames": 5, "fps": 15.0, "loop": false}, "bite_hold": {"frames": 2, "fps": 6.0, "loop": true},
+		"swim": {"frames": 6, "fps": 8.0, "loop": true}, "tread": {"frames": 4, "fps": 5.0, "loop": true},
+		"hang": {"frames": 4, "fps": 3.0, "loop": true}, "pull_up": {"frames": 3, "fps": 13.0, "loop": false},
 		"shell": {"frames": 2, "fps": 3.0, "loop": true}, "shell_slam": {"frames": 2, "fps": 12.0, "loop": true},
 	}
 	move_speed = 240.0

@@ -81,6 +81,9 @@ signal switch_cancelled(from_id: String, to_id: String)
 var body: BodyParts = null
 var guard: PlayerGuard = null
 var bite: CrocBite = null
+var swim: Swimming = null
+var holds: Holds = null
+var _swim_anim: String = ""
 var _shell_slam := false          # the slam that is on is the turtle's, not the Bear's
 var weapons: WeaponHands = null
 var beast: BeastRage = null
@@ -237,6 +240,8 @@ func _ready() -> void:
 	guard.name = "Guard"
 	add_child(guard)
 	guard.setup(self)
+	swim = Swimming.new(self)
+	holds = Holds.new(self)
 	bite = CrocBite.new()
 	bite.name = "CrocBite"
 	add_child(bite)
@@ -434,6 +439,10 @@ func _physics_process(delta: float) -> void:
 			cycle_quick_slot(1)
 		elif Input.is_action_just_pressed("form_prev"):
 			cycle_quick_slot(-1)
+	
+	# Story water and ledges / vines
+	if swim.step(delta) or holds.step(delta):
+		return
 	
 	# Deep water rules for non-Fish forms
 	if in_deep_water and current_form.form_id != "fish":
@@ -723,6 +732,9 @@ func emit_flight_status() -> void:
 	flight_status_changed.emit(is_bird, is_limited, flight_time_remaining, max_t, in_no_fly_zone)
 
 func respawn_at(pos: Vector2) -> void:
+	if holds.busy():
+		holds._let_go(0.3)
+	swim.air = Swimming.BREATH
 	if beast:
 		beast.reset()
 	_slamming = false
@@ -1110,6 +1122,10 @@ func _update_animation(delta: float) -> void:
 	var target_anim: String = "idle"
 	if story_anim != "":
 		target_anim = story_anim
+	elif holds.busy():
+		target_anim = holds.anim()
+	elif _swim_anim != "":
+		target_anim = "hurt" if _anim_hurt_timer > 0.0 else _swim_anim
 	elif is_transform_intro:
 		target_anim = "transform_intro"
 	elif is_dashing:
@@ -1147,6 +1163,8 @@ func _update_animation(delta: float) -> void:
 	if _using_sprites and anim_sprite and anim_sprite.sprite_frames:
 		anim_sprite.flip_h = (facing_direction < 0.0)
 		var sf = anim_sprite.sprite_frames
+		if target_anim in ["swim", "tread"] and not sf.has_animation(target_anim):
+			target_anim = "run"
 		var play_anim = target_anim if sf.has_animation(target_anim) else ("attack" if (target_anim in ["punch", "smash", "cut", "throw"] and sf.has_animation("attack")) else "idle")
 		if sf.has_animation(play_anim) and anim_sprite.animation != play_anim:
 			anim_sprite.play(play_anim)
@@ -2319,6 +2337,8 @@ func hazard_hit(amount: int = 1) -> void:
 	_break_style()
 	trigger_screen_shake(screen_shake_intensity * 0.6, screen_shake_duration)
 	take_player_damage(amount, "Spikes")
+	if holds.busy():
+		holds._let_go(0.3)
 	if current_hp > 0:
 		velocity = Vector2.ZERO
 		# go back to where you stood a moment ago, well away from the spikes

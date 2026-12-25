@@ -33,7 +33,7 @@ static func planks(level: Node, x0: float, x1: float, y: float, legs := 0.0) -> 
 	s.region_enabled = true
 	s.region_rect = Rect2(0, 0, x1 - x0, 12)
 	b.add_child(s)
-	if legs > y:
+	if legs != 0.0 and legs > y:
 		for x in [-(x1 - x0) * 0.5 + 6.0, (x1 - x0) * 0.5 - 11.0]:
 			var p := ColorRect.new()
 			p.color = Color("6b4a36")

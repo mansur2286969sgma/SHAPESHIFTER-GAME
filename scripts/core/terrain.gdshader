@@ -25,7 +25,7 @@ uniform vec4 deco : source_color;   // roots / icicles / stalactites / vines
 uniform vec4 deco2 : source_color;  // accents (flowers, shells, crystals)
 
 // the open world: places without grass (caves, cellars) and the sandy shore
-uniform vec4 bare[14];        // x, y, right, bottom in world px
+uniform vec4 bare[24];        // x, y, right, bottom in world px
 uniform int bare_count = 0;
 uniform float sand_from = 1000000.0;
 

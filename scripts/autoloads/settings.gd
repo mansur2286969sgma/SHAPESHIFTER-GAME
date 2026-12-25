@@ -11,7 +11,7 @@ const PATH := "user://settings.cfg"
 const REBINDABLE: Array = [
 	["move_left", "Move left"], ["move_right", "Move right"], ["move_up", "Up / fly up"], ["move_down", "Down / dive"],
 	["jump", "Jump"], ["attack", "Attack"], ["dash", "Ability / dash"], ["dive_attack", "Heavy attack / Bird dive"],
-	["block", "Block (hold)"], ["body_menu", "Body parts"],
+	["block", "Block (hold)"], ["body_menu", "Body parts"], ["map", "World map"],
 	["interact", "Pick up / talk"], ["form_wheel", "Form wheel (hold)"],
 	["form_next", "Next form"], ["form_prev", "Previous form"],
 	["weapon_1", "Weapon 1"], ["weapon_2", "Weapon 2"], ["weapon_3", "Weapon 3"],
@@ -129,7 +129,7 @@ func key_text(action: String) -> String:
 
 ## Replace [J], [K], [E]... in hint texts with what the player actually has bound.
 func format_keys(text: String) -> String:
-	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Weapon1]", "weapon_1"], ["[Animal1]", "transform_2"], ["[Space]", "jump"]]:
+	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[M]", "map"], ["[Weapon1]", "weapon_1"], ["[Animal1]", "transform_2"], ["[Space]", "jump"]]:
 		if text.contains(spec[0]):
 			text = text.replace(spec[0], "[%s]" % binding_text(spec[1], 0))
 	return text

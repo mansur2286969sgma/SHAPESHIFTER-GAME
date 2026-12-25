@@ -111,6 +111,9 @@ msgstr "Стена земли! Прокопай её Кротом.\nКопни �
 msgid "A wizard? What does he want?"
 msgstr "Волшебник? Чего он хочет?"
 
+msgid "A wreck lies on the bottom."
+msgstr "На дне лежит разбитая лодка."
+
 msgid "ACHIEVEMENTS  %d / %d"
 msgstr "ДОСТИЖЕНИЯ  %d / %d"
 
@@ -261,6 +264,9 @@ msgstr "Лагерь разбойников"
 msgid "Bandits"
 msgstr "Новые враги"
 
+msgid "Bandits among the standing stones. Boulders."
+msgstr "Разбойники среди стоячих камней. Валуны."
+
 msgid "Bandits came right after the fire. They took our old guide!"
 msgstr "Следом за огнём пришли разбойники. Они увели нашего старого проводника!"
 
@@ -326,6 +332,9 @@ msgstr "Мясо кабана"
 
 msgid "Boar meat heals. Tap [E] to take it into a slot, hold [E] to eat it right here. From the hand: [J] eats, holding [E] throws away."
 msgstr "Мясо кабана лечит. Нажми [E], чтобы взять в слот, держи [E], чтобы съесть сразу. Из руки: [J] съесть, держать [E] выбросить."
+
+msgid "Boars below, a road in the treetops above: climb it at the first tree. A chest at its end."
+msgstr "Внизу кабаны, наверху дорога в кронах: подъём у первого дерева. В конце сундук."
 
 msgid "Body"
 msgstr "Тело"
@@ -1014,6 +1023,9 @@ msgstr "Планирует медленнее и дальше."
 msgid "Go right, into the forest."
 msgstr "Иди направо, в лес."
 
+msgid "Go there (test)"
+msgstr "Перейти сюда (тест)"
+
 msgid "Go to"
 msgstr "Перейти"
 
@@ -1055,6 +1067,9 @@ msgstr "Блок пробит!"
 
 msgid "Guardian of the Summit"
 msgstr "Страж вершины"
+
+msgid "Guards. The grass hides you."
+msgstr "Стража. Трава тебя скрывает."
 
 msgid "Guide"
 msgstr "Проводник"
@@ -1155,8 +1170,14 @@ msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлав�
 msgid "Hold [Space] in the air to glide, even through storm winds. Small and fragile."
 msgstr "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая."
 
+msgid "Hold toward an edge in the air: you catch it and climb up. Jump at a vine to swing."
+msgstr "В воздухе держи в сторону края: зацепишься и заберёшься. На лиану просто прыгни и раскачивайся."
+
 msgid "Home Village"
 msgstr "Родная деревня"
+
+msgid "Home. Everyone is by the fire."
+msgstr "Дом. Все у костра."
 
 msgid "Hookmaster"
 msgstr "Мастер крюка"
@@ -1262,6 +1283,9 @@ msgstr "В Пещерах копай ВВЕРХ в земляном лабири
 
 msgid "In the Caves, dig UP in the dirt maze. Trust me."
 msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. Поверь мне."
+
+msgid "In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air."
+msgstr "В воде: вверх и вниз управляют, прыжок у поверхности выбрасывает на берег. Следи за пузырями, это воздух."
 
 msgid "Inner world"
 msgstr "Внутренний мир"
@@ -1584,6 +1608,9 @@ msgstr "Следующая форма"
 msgid "Night lighting"
 msgstr "Ночное освещение"
 
+msgid "No air! Swim up!"
+msgstr "Нет воздуха! Всплывай!"
+
 msgid "No damage"
 msgstr "Без урона"
 
@@ -1628,6 +1655,9 @@ msgstr "Пока ничего не найдено"
 
 msgid "Now choosing for key %d. Click an animal (or arrows + Enter)."
 msgstr "Выбираем для клавиши %d. Нажми на зверя (или стрелки + Enter)."
+
+msgid "Now you can swim. A cave under the right bank, a chest in it."
+msgstr "Теперь можно плавать. Под правым берегом пещера, в ней сундук."
 
 msgid "OK"
 msgstr "МОЖНО"
@@ -2070,6 +2100,9 @@ msgstr "Белка"
 msgid "Squirrel Bite"
 msgstr "Укус Белки"
 
+msgid "Stairs outside, or the hard way inside: the entrance is at the foot. A chest on the top and one in the heart."
+msgstr "Снаружи уступы, внутри трудный путь: вход у подножия. Один сундук на вершине, другой в сердце горы."
+
 msgid "Stand. Press [Block] again and again!"
 msgstr "Стой. Жми [Block] снова и снова!"
 
@@ -2301,14 +2334,23 @@ msgstr "Здоровяк не замечает лёгких ударов. Дож
 msgid "The boars come out in the daytime. At night it's wolves. Better boars."
 msgstr "Днём выходят кабаны. Ночью волки. Лучше кабаны."
 
+msgid "The bridge is broken. Jump from plank to plank, or swim: up and down steer, jump leaps out."
+msgstr "Мост сломан. Прыгай по доскам или плыви: вверх и вниз управляют, прыжок выбрасывает из воды."
+
 msgid "The bridge is broken. Jump from plank to plank."
 msgstr "Мост разрушен. Прыгай с настила на настил."
 
 msgid "The camp is empty. [E]: open the cage."
 msgstr "Лагерь пуст. [E] — открыть клетку."
 
+msgid "The carpenter lived here."
+msgstr "Здесь жил плотник."
+
 msgid "The cat ran into the mine."
 msgstr "Кот убежал в штольню."
+
+msgid "The cellar stairs are behind the tower. A chest."
+msgstr "Лестница в подвал за башней. Сундук."
 
 msgid "The daughter. Where?"
 msgstr "Дочь. Где?"
@@ -2372,6 +2414,9 @@ msgstr "Дым идёт из-за холма."
 
 msgid "The story goes on in the full game. Thank you for playing!"
 msgstr "История продолжится в полной игре. Спасибо, что поиграл!"
+
+msgid "The tunnel you know. New: a shaft in the middle down to a deep hall with a chest."
+msgstr "Знакомый туннель. Новое: шахта посередине ведёт в глубокий зал с сундуком."
 
 msgid "The village burned. And you just stood there."
 msgstr "Деревня горела. А ты просто стоял."
@@ -2610,6 +2655,12 @@ msgstr "Двойной хвост"
 msgid "Two days! Two days on that roof! I ate moss, boy."
 msgstr "Два дня! Два дня на этой крыше! Я мох ел, парень."
 
+msgid "Two ravines lead down into the caves. Wolves, a brute, a chest in the dark."
+msgstr "Два оврага ведут вниз, в пещеры. Волки, громила, сундук в темноте."
+
+msgid "Two towers with sentries."
+msgstr "Две вышки с дозорными."
+
 msgid "Unlock every form."
 msgstr "Открой все формы."
 
@@ -2811,6 +2862,9 @@ msgstr "Волк! [J] — удар когтями. Жми подряд: трет
 msgid "World"
 msgstr "Мир"
 
+msgid "World map"
+msgstr "Карта мира"
+
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
 
@@ -2960,6 +3014,18 @@ msgstr "[L] — тяжёлый удар двумя лапами. Попробу�
 
 msgid "[Left] / [Right] to run, [Space] to jump. Follow the road to the right."
 msgstr "[Left] / [Right] — бежать, [Space] — прыгать. Иди по дороге направо."
+
+msgid "[M]: map of the world. Gold names are new places."
+msgstr "[M]: карта мира. Золотые названия - новые места."
+
+msgid "known from the story"
+msgstr "знакомо по сюжету"
+
+msgid "new place"
+msgstr "новое место"
+
+msgid "not visited yet"
+msgstr "ещё не был"
 
 msgid "press a key..."
 msgstr "нажми клавишу..."

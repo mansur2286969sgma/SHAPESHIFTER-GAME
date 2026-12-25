@@ -47,7 +47,7 @@ func get_default_data() -> Dictionary:
 ## The open world after the demo: calendar, clock (0..1), what the hero has gathered,
 ## what he has cut down {id: day}, how far the carpenter is
 func default_world() -> Dictionary:
-	return {"day": 1, "clock": 0.06, "wood": 0, "stone": 0, "gone": {}, "carpenter": 0, "fire": -1}
+	return {"day": 1, "clock": 0.06, "wood": 0, "stone": 0, "gone": {}, "carpenter": 0, "fire": -1, "seen": []}
 
 func has_save() -> bool:
 	return FileAccess.file_exists(current_path)
@@ -205,6 +205,9 @@ func load_game() -> Dictionary:
 			if k == "gone":
 				if v is Dictionary:
 					wd[k] = v
+			elif k == "seen":
+				if v is Array:
+					wd[k] = v.filter(func(e): return e is float or e is int).map(func(e): return int(e))
 			elif v is float or v is int:
 				wd[k] = clampf(float(v), 0.0, 0.999) if k == "clock" else int(v)
 		clean["world"] = wd

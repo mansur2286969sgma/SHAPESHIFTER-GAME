@@ -97,7 +97,7 @@ def main():
         fn(ImageDraw.Draw(im), off[0], off[1], R(-45))
         save(outline(im), wid + "/icon.png")
         for anim, n in HERO_ANIMS.items():
-            if anim.startswith("claw") or anim in ("kneel", "transform_intro", "throw"):
+            if anim.startswith("claw") or anim in ("kneel", "transform_intro", "throw", "swim", "tread", "hang", "pull_up"):
                 continue
             s = Image.new("RGBA", (W * n, H), (0, 0, 0, 0))
             for i in range(n):

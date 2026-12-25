@@ -53,6 +53,7 @@ func _ready() -> void:
 	player = PlayerScene.instantiate()
 	player.position = spawns[spawn_index]
 	add_child(player)
+	player.holds.enabled = true
 	hud = HudScene.instantiate()
 	add_child(hud)
 	player.set_camera_limits(0, camera_top, int(level_end), camera_bottom)

@@ -12,12 +12,12 @@ const DEEP := 860.0
 ## [from, to, height]
 const SURFACE := [
 	[0, 160, -480], [160, 520, -640], [520, 640, -520], [640, 780, -400], [780, 960, -290], [960, 1090, -160],
-	[1090, 1240, -40], [1240, 1400, 70], [1400, 1560, 170], [1560, 1720, 240],
+	[1090, 1240, -40], [1240, 1400, 70], [1400, 1560, 170], [1560, 1720, 210],
 	[1720, 2200, 300], [2200, 2700, 250], [2700, 3340, 300], [3340, 3560, 470], [3560, 4480, 300], [4480, 4600, 470],
 	[4600, 6500, 300], [6500, 6800, 260], [6800, 7100, 300], [7100, 7300, 330], [7300, 7450, 300], [7450, 7620, 430],
 	[7620, 9150, 300], [9150, 9420, 240], [9420, 10700, 300],
 	[10700, 10850, 130], [10850, 11050, 40], [11050, 11350, -20], [11350, 11550, 40], [11550, 11700, 130],
-	[11700, 11900, 300], [11900, 12300, 400], [12300, 14400, 300], [14400, 14800, 330], [14800, 15100, 350], [15100, 15600, 440],
+	[11700, 11900, 300], [11900, 12300, 530], [12300, 14400, 300], [14400, 14800, 330], [14800, 15100, 350], [15100, 15220, 430], [15220, 15600, 580],
 ]
 ## Caves, the mine and the cellar, cut out of the ground
 const HOLES := [
@@ -25,24 +25,44 @@ const HOLES := [
 	Rect2(3555, 385, 350, 85), Rect2(3900, 390, 450, 250), Rect2(4345, 385, 140, 85),
 	Rect2(10690, 210, 1020, 90), Rect2(11150, 295, 80, 350), Rect2(10850, 550, 750, 90),
 	Rect2(14070, 290, 70, 275), Rect2(13560, 450, 585, 110),
+	# the heart of the mountain: tunnel, spike hall, chimney, crystal hall, the way out to the top
+	Rect2(1236, 240, 490, 60), Rect2(700, 60, 540, 360), Rect2(620, 60, 82, 240), Rect2(620, -232, 80, 294),
+	Rect2(230, -370, 392, 140), Rect2(330, -232, 190, 60), Rect2(230, -642, 80, 274),
+	# under the water of the river
+	Rect2(12296, 440, 210, 90),
 ]
+const HEART := Rect2(225, -640, 1500, 1065)
 ## [area behind which the wall is drawn, tile]
 const WALLS := [
 	[Rect2(2400, 366, 1160, 158), "mine_wall"], [Rect2(3340, 304, 220, 170), "mine_wall"], [Rect2(3556, 366, 930, 278), "mine_wall"], [Rect2(4480, 304, 120, 170), "mine_wall"],
 	[Rect2(7450, 304, 170, 130), "mine_wall"], [Rect2(10704, 200, 992, 104), "mine_wall"], [Rect2(10850, 300, 750, 344), "mine_wall"], [Rect2(13560, 304, 585, 260), "cellar_wall"],
+	[Rect2(1236, 236, 486, 68), "mine_wall"], [Rect2(616, 56, 628, 368), "mine_wall"], [Rect2(616, -236, 88, 296), "mine_wall"], [Rect2(226, -374, 398, 206), "mine_wall"], [Rect2(226, -636, 88, 266), "mine_wall"], [Rect2(12300, 436, 210, 98), "mine_wall"],
 ]
 ## Where it is dark
-const DARK := [Rect2(2390, 365, 950, 170), Rect2(3560, 365, 920, 290), Rect2(10700, 200, 1000, 500), Rect2(13550, 420, 610, 160)]
+const DARK := [Rect2(2390, 365, 950, 170), Rect2(3560, 365, 920, 290), Rect2(10700, 200, 1000, 500), Rect2(13550, 420, 610, 160), Rect2(12310, 430, 200, 100)]
 ## [from, to, water, bed]
-const WATERS := [[11900.0, 12300.0, 322.0, 400.0], [15100.0, 15600.0, 372.0, 440.0]]
-const ZONES := [[0, "Lonely Mountain"], [1720, "Old Ruins"], [3300, "The Guide's Road"], [4750, "Home Village"], [6350, "Boar Forest"],
-	[7800, "Abandoned Sawmill"], [9150, "Bandit Camp"], [10680, "Old Mine"], [11720, "River"], [12320, "Outpost"], [13780, "Old Tower"], [14420, "Sea Shore"]]
+const WATERS := [[11900.0, 12300.0, 322.0, 530.0], [15100.0, 15600.0, 372.0, 580.0]]
+## [from, name, new since the story, what is there]
+const ZONES := [
+	[0, "Lonely Mountain", true, "Stairs outside, or the hard way inside: the entrance is at the foot. A chest on the top and one in the heart."],
+	[1720, "Old Ruins", false, "Bandits among the standing stones. Boulders."],
+	[3300, "The Guide's Road", true, "Two ravines lead down into the caves. Wolves, a brute, a chest in the dark."],
+	[4750, "Home Village", false, "Home. Everyone is by the fire."],
+	[6350, "Boar Forest", true, "Boars below, a road in the treetops above: climb it at the first tree. A chest at its end."],
+	[7800, "Abandoned Sawmill", true, "The carpenter lived here."],
+	[9150, "Bandit Camp", false, "Guards. The grass hides you."],
+	[10680, "Old Mine", false, "The tunnel you know. New: a shaft in the middle down to a deep hall with a chest."],
+	[11720, "River", false, "Now you can swim. A cave under the right bank, a chest in it."],
+	[12320, "Outpost", false, "Two towers with sentries."],
+	[13780, "Old Tower", false, "The cellar stairs are behind the tower. A chest."],
+	[14420, "Sea Shore", true, "A wreck lies on the bottom."],
+]
 const FIRES := [Vector2(330, -640), Vector2(2950, 300), Vector2(5325, 300), Vector2(7730, 300), Vector2(9080, 300), Vector2(11790, 300), Vector2(13650, 300), Vector2(14600, 330)]
 const HOME_FIRE := 2
 const MILL_X := 8500.0
 ## [kind, x, ground, when: any / day / night, route from, route to (0 = no guard, he simply attacks)]
 const FOES := [
-	["wolf", 1650, 240, "any"], ["wolf", 1900, 300, "night"], ["rogue", 2330, 250, "any"], ["archer", 2620, 250, "any"], ["wolf", 2450, 250, "night"],
+	["wolf", 1650, 210, "any"], ["wolf", 1900, 300, "night"], ["rogue", 2330, 250, "any"], ["archer", 2620, 250, "any"], ["wolf", 2450, 250, "night"],
 	["wolf", 2560, 520, "any"], ["wolf", 3000, 470, "any"], ["brute", 4120, 640, "any"], ["wolf", 4000, 640, "any"],
 	["wolf", 3800, 300, "day"], ["wolf", 4250, 300, "night"], ["rogue", 4050, 300, "night"],
 	["boar", 6620, 260, "day"], ["boar", 6950, 300, "any"], ["boar", 7200, 330, "day"], ["wolf", 6700, 260, "night"], ["wolf", 7000, 300, "night"], ["wolf", 7380, 300, "night"],
@@ -59,7 +79,7 @@ const TOWERS := [[12750.0, 12500.0, 12900.0, -1.0], [13200.0, 13000.0, 13480.0, 
 const MILL_WOLVES := [8310.0, 8400.0, 8620.0, 8700.0]
 const PINES := [1800, 1980, 2120, 2790, 3130, 3640, 3760, 3980, 4180, 4390, 4700, 6400, 6560, 6730, 6860, 7040, 7360, 7690, 7990, 8080, 8170, 8230, 8800, 8860, 8980, 9210, 9340, 9470, 13760, 14220, 14340, 14480]
 const STONES := [[1300, 70], [1470, 170], [880, -290], [590, -520], [2300, 250], [2680, 250], [2470, 520], [2640, 520], [4060, 640], [4200, 640], [7540, 430], [10770, 130], [11200, -20], [10920, 640], [11080, 640], [11330, 640], [11560, 640], [11760, 300], [14700, 330], [14900, 350]]
-const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6620, 6790, 6900, 7060, 7330, 7660, 7860, 8130, 8930, 9060, 9380, 9540, 10050, 10640, 11740, 12380, 12860, 13540, 14180, 14380]
+const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6590, 6702, 6830, 6900, 7060, 7330, 7660, 7860, 8130, 8930, 9060, 9380, 9540, 10050, 10640, 11740, 12380, 12860, 13540, 14180, 14380]
 
 var sky: WorldSky
 var ui: WorldHud
@@ -143,7 +163,7 @@ func _setup() -> void:
 	solids.append([Vector2(-60, -1400), Vector2(0, DEEP), false])
 	solids.append([Vector2(WIDTH, -1400), Vector2(WIDTH + 60, DEEP), false])
 	# grassy ledges on the way up the mountain
-	for l in [[1565, 205, 60], [1405, 120, 55], [1250, 15, 60], [1100, -98, 55], [975, -225, 60], [790, -345, 55], [650, -460, 55], [530, -580, 55]]:
+	for l in [[1724, 255, 46], [1408, 120, 40], [1100, -98, 46], [975, -225, 46], [530, -580, 46]]:
 		solids.append([Vector2(l[0], l[1]), Vector2(l[0] + l[2], l[1] + 12), true])
 	var at := int(w["fire"])
 	if at < 0 or at >= FIRES.size():
@@ -152,15 +172,19 @@ func _setup() -> void:
 
 func _build_checkpoints() -> void: pass
 
+## Where a pool is, for swimming; the cave under the river bank is full of water too
+static func pools() -> Array:
+	return WATERS.map(func(w): return Rect2(w[0], w[2], w[1] - w[0], w[3] - w[2])) + [Rect2(12290, 400, 216, 130)]
+
 ## No grass underground, sand by the sea
 func _bare_floors() -> void:
-	var rects: Array = [Rect2(3336, 380, 228, 110), Rect2(4476, 380, 128, 110), Rect2(7446, 330, 178, 120)]
+	var rects: Array = [Rect2(3336, 380, 228, 110), Rect2(4476, 380, 128, 110), Rect2(7446, 330, 178, 120), Rect2(11890, 510, 420, 40)]
 	for h in HOLES:
 		rects.append(h.grow_individual(4, 0, 4, 16))
 	var list := PackedVector4Array()
 	for r in rects:
 		list.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
-	list.resize(14)
+	list.resize(24)
 	for c in get_node("TerrainArt").get_children():
 		if c is ColorRect:
 			c.material.set_shader_parameter("bare", list)
@@ -178,9 +202,20 @@ func _decorate() -> void:
 	for w in WALLS:
 		CampProps.wall(self, w[1], w[0])
 	for w in WATERS:
-		_water(w[0], w[1], w[2], w[3])
+		if w[0] < 15000.0:
+			_water(w[0], w[1], w[2], w[3])
+	_water(15100.0, 15220.0, 372.0, 430.0)
+	_water(15220.0, 15600.0, 372.0, 580.0)
+	_water(12300.0, 12506.0, 440.0, 530.0, false)
 	for x in BIG_TREES:
-		_timed("big_tree_%s", x, ground_at(x) + 4.0, -7)
+		var tree := _timed("big_tree_%s", x, ground_at(x) + 4.0, -7)
+		if x > 6350 and x < 7950:
+			# the road in the crowns is high: the trunk goes on above the picture
+			for k in 2:
+				var up := _timed("big_tree_%s", x, 0.0, -8)
+				up.region_enabled = true
+				up.region_rect = Rect2(0, 8, up.texture.get_width(), 150)
+				up.position = Vector2(tree.position.x, tree.position.y - tree.texture.get_height() * 0.5 - 71.0 - k * 150.0)
 	for x in PINES:
 		_grow("wood", Vector2(x, ground_at(x) + 1.0), int(x))
 	for s in STONES:
@@ -197,6 +232,9 @@ func _decorate() -> void:
 	_forest_and_mill()
 	_camp_and_mine()
 	_east()
+	_heart_of_the_mountain()
+	_treetops()
+	_under_water()
 
 func _grow(kind: String, pos: Vector2, look := 0) -> void:
 	var g := GatherNode.make(kind, pos, look)
@@ -214,13 +252,15 @@ func _timed(pattern: String, x: float, ground: float, z: int) -> Sprite2D:
 	_timed_props.append([s, pattern])
 	return s
 
-func _water(x0: float, x1: float, top: float, bed: float) -> void:
+func _water(x0: float, x1: float, top: float, bed: float, waves := true) -> void:
 	var w := CampProps.picture("water_deep", Vector2((x0 + x1) * 0.5, (top + bed) * 0.5), 2)
 	w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	w.region_enabled = true
 	w.region_rect = Rect2(0, 0, x1 - x0, bed - top)
 	w.modulate = Color(0.5, 0.85, 0.75, 0.62)
 	add_child(w)
+	if not waves:
+		return
 	var fx := WaterSurfaceFX.new()
 	fx.size = w.region_rect.size
 	fx.position = w.position
@@ -240,6 +280,7 @@ func _list(props: Array) -> void:
 
 func _mountain_and_ruins() -> void:
 	# hooks: the quick way up for a man
+	_prop("mine_gate", 1716.0, 300.0, true)
 	for r in [[1470, 60], [1300, -70], [1160, -160], [1020, -290], [860, -420], [700, -540], [560, -680]]:
 		_ring(r[0], r[1])
 	_list([["standing_stone_0", 210], ["standing_stone_2", 470], ["signpost", 1740], ["standing_stone_1", 1300]])
@@ -323,7 +364,7 @@ func _camp_and_mine() -> void:
 
 func _east() -> void:
 	for p in [[11896, 11965, 300], [12005, 12090, 284], [12130, 12205, 270], [12235, 12304, 300]]:
-		CampProps.planks(self, p[0], p[1], p[2], 400.0)
+		CampProps.planks(self, p[0], p[1], p[2], 530.0)
 	for t in TOWERS:
 		TowerWatch.tower(self, t[0], 300.0, t[1], t[2], t[3]).queue_free()       # only the wood; the sentry comes with the others
 	_list([["palisade", 12420], ["palisade", 13040], ["bandit_banner", 12470], ["tent", 12620], ["tent", 13120, true], ["tent", 13430], ["weapon_rack", 12830], ["camp_table", 13300], ["barrel", 12690], ["barrel", 13360], ["old_tower", 13950], ["barrel", 14160], ["signpost", 14410]])
@@ -342,10 +383,96 @@ func _east() -> void:
 	_prop("old_boat", 15010.0, 352.0)
 	_prop("signpost", 14850.0, 350.0)
 
+func _spikes(x: float, y: float, w: float, angle := 0.0) -> void:
+	var s := Spikes.new()
+	s.width = w
+	s.angle_deg = angle
+	s.position = Vector2(x, y)
+	add_child(s)
+
+func _crumble(x: float, y: float, w := 48.0) -> void:
+	var c := CrumblePlatform.new()
+	c.platform_size = Vector2(w, 12)
+	c.position = Vector2(x, y + 6.0)
+	add_child(c)
+
+func _mover(x: float, y: float, travel: Vector2, period := 4.0) -> void:
+	var m := MovingPlatform.new()
+	m.size = Vector2(56, 12)
+	m.travel = travel
+	m.period = period
+	m.position = Vector2(x, y + 6.0)
+	add_child(m)
+
+func _spring(x: float, y: float, force: float) -> void:
+	var s := SpringPad.new()
+	s.launch_velocity = force
+	s.position = Vector2(x, y)
+	add_child(s)
+
+func _crystal(x: float, y: float) -> void:
+	var c := DashCrystal.new()
+	c.position = Vector2(x, y)
+	add_child(c)
+
+## The hard way up: through the mountain. The stairs outside stay for everyone else.
+func _heart_of_the_mountain() -> void:
+	for x in [1680.0, 1500.0, 1320.0]:
+		_prop("mine_support", x, 301.0)
+	CampProps.lantern(self, 1590.0, 300.0)
+	CampProps.lantern(self, 1275.0, 300.0)
+	# 1. the spike hall, from right to left
+	for x in range(728, 1236, 56):
+		_spikes(x, 420.0, 56.0)
+	_crumble(1180, 292)
+	add_child(SwingVine.make(1068, 62, 196))
+	_mover(970, 280, Vector2(-90, 0), 3.6)
+	add_child(SwingVine.make(778, 62, 180))
+	CampProps.lantern(self, 640.0, 300.0)
+	# 2. the chimney: from wall to wall, with places to breathe
+	for q in [[620, 648, 228], [672, 700, 156], [620, 650, 84], [670, 700, -62], [620, 648, -132], [672, 700, -196]]:
+		CampProps.planks(self, q[0], q[1], q[2])
+	# 3. the crystal hall: jump, dash, and again
+	_spikes(425, -172, 184)
+	_crystal(456, -282)
+	_crystal(392, -276)
+	CampProps.lantern(self, 556.0, -230.0)
+	_grow("stone", Vector2(590, -229))
+	add_child(WeaponChest.make("world_heart", "axe", Vector2(318, -230)))
+	# 4. up and out
+	_spring(262, -230, 660)
+	CampProps.planks(self, 280.0, 310.0, -392.0)
+	CampProps.planks(self, 230.0, 262.0, -462.0)
+	CampProps.planks(self, 280.0, 310.0, -532.0)
+	CampProps.planks(self, 230.0, 258.0, -590.0)
+	CampProps.planks(self, 230.0, 310.0, -640.0)
+
+## A road in the crowns over the boar forest
+func _treetops() -> void:
+	for p in [[6392, 6440, 236], [6440, 6486, 172], [6520, 6600, 118], [6800, 6862, 104], [7210, 7262, 84], [7410, 7480, 70], [7650, 7740, 84], [7752, 7796, 150], [7800, 7846, 222]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	add_child(SwingVine.make(6700, -70, 176))
+	_crumble(6918, 92, 56.0)
+	CampProps.planks(self, 6972.0, 7036.0, 78.0)       # a place to wait for the moving one
+	_mover(7072, 72, Vector2(84, 0), 3.4)
+	add_child(SwingVine.make(7336, -100, 172))
+	_crystal(7566, 26)
+	add_child(WeaponChest.make("world_treetop", "greatsword", Vector2(7694, 84)))
+	for x in [6560.0, 6832.0, 7446.0]:
+		var l := _prop("lantern_post", x, 0.0)
+		l.position.y = {6560.0: 118.0, 6832.0: 104.0, 7446.0: 70.0}[x] - l.texture.get_height() * 0.5 + 1.0
+
+func _under_water() -> void:
+	add_child(WeaponChest.make("world_river", "short_sword", Vector2(12470, 530)))
+	var wreck := _prop("old_boat", 15420.0, 582.0, true)
+	wreck.rotation = 0.12
+	add_child(WeaponChest.make("world_sea", "greatsword", Vector2(15530, 580)))
+
 # ------------------------------------------------------------------ start
 
 func _begin() -> void:
 	player.beast.always = false
+	player.swim.pools = pools()
 	sky = WorldSky.new()
 	sky.setup(self, get_node("Backdrop"))
 	for t in _timed_props:
@@ -504,9 +631,8 @@ func _tick(delta: float) -> void:
 		if r.has_point(at):
 			dark = maxf(dark, clampf(minf(at.x - r.position.x, r.end.x - at.x) / 60.0, 0.0, 1.0) * clampf((at.y - r.position.y) / 40.0, 0.0, 1.0))
 	_dark.strength = move_toward(_dark.strength, dark, delta * 2.5)
-	for w in WATERS:
-		if at.x > w[0] and at.x < w[1] and at.y > w[2] + 26.0:
-			player.hazard_hit(1)
+	if Input.is_action_just_pressed("map") and not PlayerInput.locked and not _busy:
+		MapPanel.open(self)
 	var z := 0
 	for i in ZONES.size():
 		if at.x >= ZONES[i][0]:
@@ -516,15 +642,33 @@ func _tick(delta: float) -> void:
 			_music()
 		_zone = z
 		ui.place(ZONES[z][1])
+		if not z in GameState.world["seen"]:
+			GameState.world["seen"].append(z)
 	if at.x > 15020.0 and not _sea_seen:
 		_sea_seen = true
 		player._show_feedback(tr("Only the sea from here on. For now."), Color(0.85, 0.95, 1.0))
+	ui.quiet = _hint_panel.visible
 	sky.shore(clampf((at.x - 14480.0) / 420.0, 0.0, 1.0))
+	_teach(at)
 	_mill_tick()
 	_spawn_check -= delta
 	if _spawn_check <= 0.0:
 		_spawn_check = 0.25
 		_stream()
+
+var _taught := {}
+
+func _teach(at: Vector2) -> void:
+	if not _taught.has("map") and absf(at.x - 5325.0) > 440.0:
+		_taught["map"] = true
+		_hint("[M]: map of the world. Gold names are new places.", func(): return _taught.has("map_seen"))
+		get_tree().create_timer(9.0).timeout.connect(func(): _taught["map_seen"] = true)
+	if not _taught.has("swim") and player.swim.active:
+		_taught["swim"] = true
+		_hint("In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air.", func(): return not player.swim.active)
+	if not _taught.has("edge") and ((at.x < 1770.0 and at.y < 290.0) or (at.x > 6380.0 and at.x < 7850.0 and at.y < 190.0)):
+		_taught["edge"] = true
+		_hint("Hold toward an edge in the air: you catch it and climb up. Jump at a vine to swing.", func(): return player.holds.busy())
 
 ## Enemies live only near the hero
 func _stream() -> void:
@@ -563,6 +707,13 @@ func _make(s: Dictionary) -> Foe:
 		f.position = Vector2(sp[1], sp[2] - Foe.KINDS[sp[0]]["size"].y * 0.5 - 1.0)
 	add_child(f)
 	return f
+
+## Test Mode: jump to a place from the map
+func travel_to(zone: int) -> void:
+	_clear_foes()
+	var x := clampf(ZONES[zone][0] + 130.0, 60.0, WIDTH - 60.0)
+	player.respawn_at(Vector2(x, ground_at(x) - 30.0))
+	player.velocity = Vector2.ZERO
 
 func _clear_foes() -> void:
 	for s in _slots:

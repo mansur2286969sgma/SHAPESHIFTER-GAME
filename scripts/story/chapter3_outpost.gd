@@ -76,6 +76,7 @@ func _decorate() -> void:
 		add_child(HidingGrass.make(g[0], 301.0, g[1], time))
 
 func _begin() -> void:
+	player.swim.pools = [Rect2(RIVER_L, WATER, RIVER_R - RIVER_L, 400.0 - WATER)]
 	AudioManager.set_music_state("exploration", "forest")
 	_place_guards()
 	if spawn_index == 0:
@@ -113,7 +114,7 @@ func _opening() -> void:
 		["hero", "Hero", "The river. And the tower is on the other side."],
 		["hero", "Hero", "Watchtowers, lanterns... Someone really doesn't like guests."],
 	])
-	_hint("The bridge is broken. Jump from plank to plank.", func(): return player.global_position.x > 800.0)
+	_hint("The bridge is broken. Jump from plank to plank, or swim: up and down steer, jump leaps out.", func(): return player.global_position.x > 800.0)
 	_hint("The light of the towers sweeps the ground. Grass and tall crates hide you from it.", func(): return player.global_position.x > 1080.0 or _alarm())
 	_hint("You can climb up to the sentry. Without him the light goes out.", func(): return player.global_position.x > 1500.0 or _dark_tower())
 
@@ -124,8 +125,6 @@ func _dark_tower() -> bool:
 	return _guards.any(func(f): return is_instance_valid(f) and f.is_dead and f.post)
 
 func _tick(_delta: float) -> void:
-	if player.global_position.y > WATER + 26.0 and player.global_position.x > RIVER_L and player.global_position.x < RIVER_R:
-		player.hazard_hit(1)
 	if _leaving or _busy or absf(player.global_position.x - DOOR) > 26.0 or not player.is_on_floor():
 		return
 	if not _warned:
