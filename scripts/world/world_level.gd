@@ -32,13 +32,15 @@ const HOLES := [
 	Rect2(12296, 440, 210, 90),
 	# the hidden hall with the sword, behind a cracked wall of the chimney
 	Rect2(240, 180, 380, 120),
+	# the den under the boar forest (that makes 24 bare places for the shader: no more fit)
+	Rect2(7618, 345, 562, 215),
 ]
 const HEART := Rect2(225, -640, 1500, 1065)
 ## [area behind which the wall is drawn, tile]
 const WALLS := [
 	[Rect2(2400, 366, 1160, 158), "mine_wall"], [Rect2(3340, 304, 220, 170), "mine_wall"], [Rect2(3556, 366, 930, 278), "mine_wall"], [Rect2(4480, 304, 120, 170), "mine_wall"],
 	[Rect2(7450, 304, 170, 130), "mine_wall"], [Rect2(10704, 200, 992, 104), "mine_wall"], [Rect2(10850, 300, 750, 344), "mine_wall"], [Rect2(13560, 304, 585, 260), "cellar_wall"],
-	[Rect2(1236, 236, 486, 68), "mine_wall"], [Rect2(616, 56, 628, 368), "mine_wall"], [Rect2(616, -236, 88, 296), "mine_wall"], [Rect2(226, -374, 398, 206), "mine_wall"], [Rect2(226, -636, 88, 266), "mine_wall"], [Rect2(12300, 436, 210, 98), "mine_wall"], [Rect2(236, 176, 382, 128), "mine_wall"],
+	[Rect2(1236, 236, 486, 68), "mine_wall"], [Rect2(616, 56, 628, 368), "mine_wall"], [Rect2(616, -236, 88, 296), "mine_wall"], [Rect2(226, -374, 398, 206), "mine_wall"], [Rect2(226, -636, 88, 266), "mine_wall"], [Rect2(12300, 436, 210, 98), "mine_wall"], [Rect2(236, 176, 382, 128), "mine_wall"], [Rect2(7614, 341, 570, 223), "mine_wall"],
 ]
 ## Where it is dark
 const DARK := [Rect2(2390, 365, 950, 170), Rect2(3560, 365, 920, 290), Rect2(10700, 200, 1000, 500), Rect2(13550, 420, 610, 160), Rect2(12310, 430, 200, 100)]
@@ -90,6 +92,7 @@ var friend: BearFriend
 var mill: Sawmill
 var guest: SkyGuest
 var smith: Blacksmith
+var hunt: WolfHunt
 var _mill_pic: Sprite2D
 var _old_bridge: Array = []
 var tavern: TavernRoom
@@ -563,6 +566,10 @@ func _talks() -> void:
 			talk.special = _worried.bind(id)
 		if id == "trainer":
 			talk.special = func(): return await smith.trainer_talk()
+		elif id == "woman":
+			talk.special = func(): return await hunt.woman_talk()
+		elif id == "wizard_free":
+			talk.special = func(): return await hunt.wizard_talk()
 		add_child(talk)
 	friend = BearFriend.make(self)
 	add_child(friend)
@@ -574,6 +581,8 @@ func _talks() -> void:
 	add_child(guest)
 	smith = Blacksmith.make(self)
 	add_child(smith)
+	hunt = WolfHunt.make(self)
+	add_child(hunt)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
@@ -629,6 +638,8 @@ func _site_changed() -> void:
 		ui.quest4 = guest.errand()
 	if ui and smith:
 		ui.quest5 = smith.errand()
+	if ui and hunt:
+		ui.quest6 = hunt.errand()
 	if ui == null or int(GameState.world["carpenter"]) == 0:
 		return
 	if mill and mill.away():
@@ -785,6 +796,8 @@ func _tick(delta: float) -> void:
 	for i in ZONES.size():
 		if at.x >= ZONES[i][0]:
 			z = i
+	if WolfHunt.DEN.has_point(at):
+		z = 4               # the den belongs to the boar forest
 	if z != _zone:
 		if _zone >= 0:
 			_music()
@@ -853,6 +866,9 @@ func _make(s: Dictionary) -> Foe:
 	else:
 		f = Foe.create(sp[0])
 		f.position = Vector2(sp[1], sp[2] - Foe.KINDS[sp[0]]["size"].y * 0.5 - 1.0)
+		if sp[0] == "wolf":      # her pack remembers how the hunt ended
+			f.tame = WolfHunt.choice() == "calm"
+			f.extra_hp = 3 if WolfHunt.choice() == "kill" else 0
 	add_child(f)
 	return f
 
@@ -925,6 +941,7 @@ func _morning() -> void:
 func _after_fall() -> void:
 	_clear_foes()
 	smith.reset()
+	hunt.reset()
 	for s in _slots:
 		s["dead"] = false
 	if _mill == 1:

@@ -80,6 +80,7 @@ func _physics_process(delta: float) -> void:
 		_fall_back()
 	if _hint_done.is_valid() and _hint_done.call():
 		_next_hint()
+	_flown_over()
 	_tick(delta)
 
 # ------------------------------------------------------------------ world
@@ -124,12 +125,25 @@ func _old_background() -> void:
 		pb.add_child(pl)
 	SpriteLoaderClass.apply_parallax_backgrounds(pb, background)
 
+var _posts: Array = []
+
+## Wings and a second jump carry the hero over a checkpoint: landing behind it counts too
+func _flown_over() -> void:
+	if _posts.is_empty() or not player.is_on_floor() or player.current_hp <= 0:
+		return
+	for i in range(_posts.size() - 1, -1, -1):
+		var c: Node2D = _posts[i]
+		if is_instance_valid(c) and i + 1 > spawn_index and player.global_position.x > c.global_position.x + 20.0:
+			c.activate()
+			return
+
 func _build_checkpoints() -> void:
 	for i in range(1, spawns.size()):
 		var c = (load("res://scenes/objects/checkpoint.tscn") as PackedScene).instantiate()
 		c.position = spawns[i] + Vector2(-14, 6)
 		c.is_active = i <= spawn_index
 		add_child(c)
+		_posts.append(c)
 		var idx := i
 		c.checkpoint_activated.connect(func(_p): _reach(idx))
 

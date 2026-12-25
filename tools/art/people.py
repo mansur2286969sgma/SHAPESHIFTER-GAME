@@ -542,6 +542,10 @@ PEOPLE["carpenter"] = dict(skin=C("d99a72"), hair=C("8a4a26"), beard=C("a45c30")
 # the blacksmith: bald, black beard, shoulders of a bull, an apron burnt through in places
 PEOPLE["smith"] = dict(skin=C("b87850"), hair=C("b87850"), bald=True, beard=C("5c3428"), beard_len=2, wide=3, top=C("5a4a52"), trim=C("3a2f38"), sleeve=C("b87850"), wrap=C("3a2a26"), pants=C("4a3a34"),
                       boots=C("2c2220"), belt=C("c08a3a"), apron=C("6b4430"), weapon="hammer")
+# the wolf's child: a big head, wild grey hair, somebody else's shirt, the mark on his arm
+PEOPLE["wolfchild"] = dict(skin=C("e6b48c"), hair=C("8c93a6"), long=True, top=C("d8cdb4"), trim=C("a89a7c"), sleeve=C("e6b48c"), wrap=C("e6b48c"), pants=C("6a5a4a"), boots=C("e6b48c"), tall=0.66, arm_mark=MARK)
+PEOPLE["pedlar"] = dict(skin=C("dda27a"), hair=C("6b3a24"), long=True, top=C("3f7f7a"), trim=C("e0b45a"), sleeve=C("e8dcc0"), wrap=C("8a5a3a"), pants=C("5a4038"), boots=C("4a3026"), belt=C("e0b45a"), pack=C("9a6a3c"), scarf=C("e0a43c"))
+PEOPLE["pilgrim"] = dict(skin=C("d9a47c"), hair=C("d8d6d2"), beard=C("d8d6d2"), beard_len=5, top=C("8a7a5a"), sleeve=C("8a7a5a"), wrap=C("6a5a42"), pants=C("5a4a3a"), boots=C("4a3a2a"), robe=True, trim=C("6a5a42"), weapon="staff", orb=C("8a5f3a"))
 # the old warrior's daughter: a grown woman, a fighter like her father
 PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("efe3cc"), wrap=C("4f3a30"), pants=C("3f3a44"),
                           boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), scarf=C("4a4a58"))
@@ -552,7 +556,7 @@ HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+EXTRA = {"wolfchild": {"sit": 4, "walk": 8}, "pedlar": {"sit": 4, "walk": 8}, "pilgrim": {"sit": 4}, "smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 

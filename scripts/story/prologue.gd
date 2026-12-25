@@ -142,7 +142,7 @@ func _opening() -> void:
 		["woman", "Townswoman", "Down the forest road. You have the gift, your body can change. Bring him back!"],
 	])
 	_hint("[Left] / [Right] to run, [Space] to jump. Follow the road to the right.", func(): return player.global_position.x > 1130.0)
-	_hint("Jump up the rubble, step by step.", func(): return player.global_position.x > 1330.0)
+	_hint("Jump up the rubble. In the air you can jump once more.", func(): return player.global_position.x > 1330.0)
 
 func _dragon_pass() -> void:
 	var d := AnimatedSprite2D.new()

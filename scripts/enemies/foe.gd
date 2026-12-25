@@ -47,6 +47,8 @@ var shade := false
 var max_attackers := MAX_ATTACKERS
 ## Scenes can hold a foe still (cutscenes)
 var asleep := false
+## Lets the hero pass until he strikes first
+var tame := false
 ## The boar after a crash: dazed, every hit hurts it more
 var dazed := false
 ## A guard on his route: he has to notice the hero first
@@ -148,7 +150,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta
 	var want := 0.0
 	var p := _player()
-	var seen := p != null and not asleep and p.current_hp > 0 and (watch == null or watch.alarmed)
+	var seen := p != null and not asleep and not tame and p.current_hp > 0 and (watch == null or watch.alarmed)
 	var to_p := (p.global_position - global_position) if p else Vector2.ZERO
 	var dist := absf(to_p.x)
 	match state:
@@ -310,6 +312,7 @@ func apply_knockback(v: Vector2) -> void:
 func take_damage(amount: int, source: String) -> void:
 	if is_dead:
 		return
+	tame = false
 	if watch and not watch.alarmed:
 		var p := _player()
 		if watch.off_guard(p):

@@ -170,6 +170,10 @@ func _draw_map() -> void:
 		var bp := _at(level.smith.map_spot().x, level.smith.map_spot().y)
 		_map.draw_circle(bp, 4.0, Color("241820"))
 		_map.draw_circle(bp, 3.0, Color("e2d4ff"))
+	if level.hunt and level.hunt.map_spot() != Vector2.ZERO:
+		var wp := _at(level.hunt.map_spot().x, level.hunt.map_spot().y)
+		_map.draw_circle(wp, 4.0, Color("241820"))
+		_map.draw_circle(wp, 3.0, Color("ffc4d0"))
 	if Sawmill.step_of() in [2, 4]:
 		var mp := _at(8500, 130)
 		_map.draw_circle(mp, 4.0, Color("241820"))

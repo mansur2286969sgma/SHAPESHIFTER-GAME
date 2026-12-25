@@ -153,6 +153,12 @@ func shell() -> BodyPart:
 
 # ------------------------------------------------------------------ glide
 
+## The second jump: whoever keeps holding the key opens the wings on the way down
+func ready_to_glide() -> void:
+	var part := part_in("back")
+	if active() and part != null and part.can_glide and player.current_stamina >= part.glide_min_stamina:
+		_glide_armed = true
+
 ## Called by the Player every physics frame of normal movement (after gravity).
 func process_glide(input_axis: float, delta: float) -> void:
 	var part := part_in("back")

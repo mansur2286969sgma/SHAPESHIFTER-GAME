@@ -101,6 +101,16 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v40: a second jump for everyone, the hunt for the she-wolf
+
+- Everybody who walks can jump once more in the air (`AIR_JUMP` in player.gd). The Tiger's second jump is the strongest, the Bear's the weakest. Keep holding the key and the wings open on the way down
+- The hunt (`scripts/world/wolf_hunt.gd`): people vanish from the road. Four places to read, a trail of smell only a beast can see, a den under the boar forest
+- The she-wolf (`scripts/enemies/wolf_boss.gd`): leaps, pushes off the walls, rushes, calls her pack
+- Why she did it, and a choice at the end. The pack remembers it: wolves in the whole world either let you pass or get tougher
+- The first of three shards for the wizard, his first memory, and a tree he plants in the village
+- A checkpoint the hero flew over counts as soon as he lands behind it
+- Test Mode, World row: She-wolf
+
 ## v39: the sword in the stone and the blacksmith
 
 - A hidden hall inside the Lonely Mountain, behind a cracked wall only a bear can break. A sword stands there in a beam of light

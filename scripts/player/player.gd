@@ -2105,23 +2105,31 @@ var _down_strike_cd: float = 0.0
 ## the down strike stays active for a few frames (so fast falls don't skip past targets)
 var _down_strike_active: float = 0.0
 
-## Extra jumps in the air: only the Tiger uses it (one per airtime, also if you turn into the
-## Tiger mid-air). The Squirrel's double jump comes from its upgrade, see glide.
+## Everybody who walks can jump once more in the air; the number is its strength (of the usual
+## jump). The Tiger's is the strongest. The Squirrel has its own, see glide.
+const AIR_JUMP := {"human": 0.8, "tiger": 0.92, "fox": 0.82, "bear": 0.72, "mole": 0.72}
+
 func _max_air_jumps() -> int:
-	return 2 if _has_upg("tiger_triple_jump") else 1
+	return 2 if current_form != null and current_form.form_id == "tiger" and _has_upg("tiger_triple_jump") else 1
 
 func _try_air_jump() -> void:
 	if jump_buffer_timer <= 0.0 or coyote_timer > 0.0 or is_on_floor() or _air_jumps_left <= 0:
 		return
-	if current_form == null or current_form.form_id != "tiger":
+	if current_form == null or weak or not AIR_JUMP.has(current_form.form_id):
+		return
+	var tiger: bool = current_form.form_id == "tiger"
+	# right above the ground the press waits for the landing: that is an ordinary jump
+	if not tiger and velocity.y > 0.0 and test_move(global_transform, Vector2(0.0, 14.0)):
 		return
 	_air_jumps_left -= 1
 	jump_buffer_timer = 0.0
-	velocity.y = current_form.jump_velocity * 0.92
+	velocity.y = current_form.jump_velocity * float(AIR_JUMP[current_form.form_id])
+	if body:
+		body.ready_to_glide()
 	_sprite_squash = Vector2(0.75, 1.3)
 	_play_sfx("jump")
 	if get_parent():
-		ShockRing.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), Color(1.0, 0.75, 0.3), 16.0, 0.22, 2.0)
+		ShockRing.spawn(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), Color(1.0, 0.75, 0.3) if tiger else Color(0.85, 0.93, 1.0), 16.0 if tiger else 11.0, 0.22, 2.0)
 		ParticleBurstClass.spawn_at(get_parent(), global_position + Vector2(0, current_form.collider_size.y * 0.5), 6, Color(1.0, 0.8, 0.4), Color(1, 1, 0.8), 30.0, 90.0, 0.3, 2, 120.0, Vector2.DOWN, 60.0)
 
 ## Dash crystals, springs, pogo bounces and grapple launches all give back the air moves
