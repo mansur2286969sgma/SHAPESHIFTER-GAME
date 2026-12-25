@@ -119,6 +119,7 @@ func _ready() -> void:
 	st = _row("World")
 	st.add_child(button("Building", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40})))
 	st.add_child(button("Bear man", _go_world.bind({"carpenter": 1, "friends": {"bear_man": {"step": 1, "day": 1}}})))
+	st.add_child(button("Tavern games", _go_world.bind({"carpenter": 1, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}}})))
 	st.add_child(button("Village rebuilt", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern", "house2"]})))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER

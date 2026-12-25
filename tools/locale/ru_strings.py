@@ -831,3 +831,32 @@ RU.update({
 "Thanks, brother. If something heavy has to be carried, I'm in.": "Спасибо, брат. Надо будет нести тяжёлое, я с тобой.",
 "Your bear is calmer now. And the bear man will help with the building.": "Твой медведь стал спокойнее. А человек-медведь поможет на стройке.",
 })
+
+
+# ---- the tavern
+RU.update({
+"Bear man": "Человек-медведь", "Tavern games": "Игры в таверне",
+"[E] go into the tavern": "[E] войти в таверну", "[E] go out": "[E] выйти", "[E] arm wrestling": "[E] армрестлинг", "[E] axe throwing": "[E] метание топора",
+"Arm wrestling at the table, axe throwing at the target. Just for fun.": "За столом армрестлинг, у мишени метание топора. Просто на интерес.",
+"What will you have? Soup, or soup?": "Что будешь? Суп или суп?", "Break a table, and the carpenter makes a new one. He's already used to it.": "Сломаете стол, плотник сделает новый. Он уже привык.",
+"I held out four seconds against the bear man. Personal record.": "Я продержался против человека-медведя четыре секунды. Личный рекорд.",
+"Oak. Tested on people.": "Дуб. Проверено на людях.", "Watch the shoulder, not the hand. The hand lies.": "Смотри на плечо, а не на руку. Рука врёт.",
+"It's warm here. It likes it too.": "Тепло тут. Ему тоже нравится.", "I'll sit by the wall. Just in case.": "Я у стены посижу. На всякий случай.",
+"In the cellar I threw a spoon at a knot in the wall. Eleven hundred times. Your turn.": "В подвале я кидала ложку в сучок на стене. Тысячу сто раз. Твоя очередь.",
+"Arm wrestling": "Армрестлинг", "Axe throwing": "Метание топора", "Play": "Играть",
+"Weak, but tries hard": "Слабый, зато старается", "Slow and heavy, never gets tired": "Медленный и тяжёлый, не устаёт", "Cunning: his jerk may be a trick": "Хитрый: рывок может быть обманом", "Two of them against you": "Против тебя двое сразу",
+"Hits the target. Sometimes": "В мишень попадает. Иногда", "Knows axes better than people": "Топоры понимает лучше людей", "Doesn't miss": "Не промахивается",
+"Ready...": "Готов...", "Go!": "Давай!", "Held!": "Удержал!", "Pulled!": "Продавил!", "Good!": "Хорошо!", "Off beat": "Не в ритм", "His eyes lit up!": "Его глаза загорелись!", "The table!": "Стол!", "Victory!": "Победа!", "Down!": "Уложил!",
+"Hold [Block]!": "Держи [Block]!", "[J] on green: push     [Block] hold: stand a jerk": "[J] на зелёном: жми     [Block] держать: терпи рывок",
+"I let you win. Almost.": "Я поддался. Почти.", "Ha! Nobody has ever lost to me before! Again?": "Ха! Мне ещё никто не проигрывал! Ещё разок?",
+"Hm. Good hand. Shame to waste it on swords.": "Хм. Хорошая рука. Жалко на мечи тратить.", "I've been arguing with oak for thirty years. Oak is stronger than you.": "Я тридцать лет с дубом спорю. Дуб посильнее тебя.",
+"You watched the shoulder. Good.": "Ты смотрел на плечо. Молодец.", "You believed my eyes. Never believe eyes.": "Ты поверил глазам. Глазам не верь.",
+"The table! Did you see it? It got up, looked, and lay down again. By itself!": "Стол! Ты видел? Он встал, посмотрел и лёг обратно. Сам!", "My table...": "Мой стол...",
+"Sorry. It was happy. It doesn't get to play often.": "Прости. Он обрадовался. Он редко играет.", "It slept through it. You only fought me.": "Он всё проспал. Ты боролся только со мной.",
+"1. Power: stop at the mark": "1. Сила: останови на отметке", "2. Arc: stop when it is level": "2. Дуга: останови, когда она ровная", "3. Aim: catch the middle": "3. Прицел: поймай середину", "Now his throw": "Теперь бросает соперник",
+"Hm...": "Хм...", "Missed!": "Мимо!", "A draw!": "Ничья!", "Lost": "Проигрыш",
+"[J] stop / throw     move the cross with the keys or the mouse": "[J] стоп / бросок     прицел двигай клавишами или мышью",
+"Even! So nobody pays for the soup.": "Поровну! Значит, за суп никто не платит.", "I hit the wall twice! The wall counts, doesn't it?": "Я дважды попал в стену! Стена же считается?",
+"I closed my eyes and threw! That's the secret!": "Я закрыл глаза и кинул! Вот и весь секрет!", "Good throw. Now go and get my axes out of the wood.": "Хороший бросок. А теперь иди вытаскивай мои топоры.",
+"An axe is not a sword. Don't push it, let it go.": "Топор не меч. Не толкай его, отпускай.", "Finally! I was getting bored of winning.": "Наконец-то! Мне уже надоело выигрывать.", "Eleven hundred spoons. You'll catch up.": "Тысяча сто ложек. Догонишь.",
+})

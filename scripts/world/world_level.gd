@@ -85,6 +85,7 @@ var sky: WorldSky
 var ui: WorldHud
 var site: BuildingSite
 var friend: BearFriend
+var tavern: TavernRoom
 var _dark: Darkness
 var _fires: Array = []
 var _gather: Array = []
@@ -159,7 +160,7 @@ func _setup() -> void:
 	time = WorldSky.phase_at(w["clock"])
 	level_end = WIDTH
 	world_bottom = DEEP
-	death_y = 1100.0
+	death_y = 1100.0          # below it only the room of the tavern, see _physics_process
 	camera_top = -1100
 	solids = carve()
 	solids.append([Vector2(-60, -1400), Vector2(0, DEEP), false])
@@ -173,6 +174,7 @@ func _setup() -> void:
 	spawns = [FIRES[at] + Vector2(26, -26)]
 
 func _build_checkpoints() -> void: pass
+func _deep_room() -> bool: return tavern != null and tavern.inside
 
 ## Where a pool is, for swimming; the cave under the river bank is full of water too
 static func pools() -> Array:
@@ -546,6 +548,8 @@ func _talks() -> void:
 		add_child(talk)
 	friend = BearFriend.make(self)
 	add_child(friend)
+	tavern = TavernRoom.make(self)
+	add_child(tavern)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
@@ -727,6 +731,9 @@ func _tick(delta: float) -> void:
 		return
 	var at := player.global_position
 	# the camera shows the ground a little below the middle, underground too
+	if tavern.inside:
+		ui.quiet = true
+		return
 	player.camera.limit_bottom = int(maxf(392.0, at.y + 128.0))
 	var dark := 0.0
 	for r in DARK:

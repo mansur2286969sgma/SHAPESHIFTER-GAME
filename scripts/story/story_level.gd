@@ -41,6 +41,7 @@ func _begin() -> void: pass
 func _tick(_delta: float) -> void: pass
 func _checkpoint_reached(_index: int) -> void: pass
 func _after_fall() -> void: pass
+func _deep_room() -> bool: return false      # a room below the world is no fall
 
 func _ready() -> void:
 	_setup()
@@ -71,7 +72,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
-	if player.global_position.y > death_y:
+	if player.global_position.y > death_y and not _deep_room():
 		_fall_back()
 	if _hint_done.is_valid() and _hint_done.call():
 		_next_hint()

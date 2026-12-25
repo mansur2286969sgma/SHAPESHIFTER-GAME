@@ -48,8 +48,17 @@ msgstr "..."
 msgid "1. Forest"
 msgstr "1. Лес"
 
+msgid "1. Power: stop at the mark"
+msgstr "1. Сила: останови на отметке"
+
+msgid "2. Arc: stop when it is level"
+msgstr "2. Дуга: останови, когда она ровная"
+
 msgid "2. Coast"
 msgstr "2. Побережье"
+
+msgid "3. Aim: catch the middle"
+msgstr "3. Прицел: поймай середину"
 
 msgid "3. Peak"
 msgstr "3. Вершина"
@@ -86,6 +95,9 @@ msgstr "Попадание пике подкидывает вверх — мож
 
 msgid "A dragon... The whole village is burning!"
 msgstr "Дракон... Вся деревня горит!"
+
+msgid "A draw!"
+msgstr "Ничья!"
 
 msgid "A huge gap! Fly across as the Bird,\nor glide [Space] as the Squirrel into the warm updraft."
 msgstr "Огромная пропасть! Перелети Птицей\nили спланируй [Space] Белкой в тёплый восходящий поток."
@@ -177,6 +189,9 @@ msgstr "Засада! Я спрячусь!"
 msgid "An axe for trees, a mace for stone. And a bear for both, if you're in a hurry."
 msgstr "Для дерева топор, для камня булава. А медведь для всего, если спешишь."
 
+msgid "An axe is not a sword. Don't push it, let it go."
+msgstr "Топор не меч. Не толкай его, отпускай."
+
 msgid "And I'll put a proper table in. For arms, not for plates."
 msgstr "И стол поставлю как надо. Для рук, а не для тарелок."
 
@@ -216,6 +231,12 @@ msgstr "Лучник"
 msgid "Are you the carpenter?"
 msgstr "Ты плотник?"
 
+msgid "Arm wrestling"
+msgstr "Армрестлинг"
+
+msgid "Arm wrestling at the table, axe throwing at the target. Just for fun."
+msgstr "За столом армрестлинг, у мишени метание топора. Просто на интерес."
+
 msgid "Arms"
 msgstr "Руки"
 
@@ -239,6 +260,9 @@ msgstr "Авто"
 
 msgid "Axe"
 msgstr "Топор"
+
+msgid "Axe throwing"
+msgstr "Метание топора"
 
 msgid "BLOCK"
 msgstr "БЛОК"
@@ -296,6 +320,9 @@ msgstr "Человек-медведь"
 
 msgid "Bear Smash"
 msgstr "Удар Медведя"
+
+msgid "Bear man"
+msgstr "Человек-медведь"
 
 msgid "Beast"
 msgstr "Зверь"
@@ -377,6 +404,9 @@ msgstr "Парень. Их командир сам меня отпустил, б
 
 msgid "Brawler"
 msgstr "Драчун"
+
+msgid "Break a table, and the carpenter makes a new one. He's already used to it."
+msgstr "Сломаете стол, плотник сделает новый. Он уже привык."
 
 msgid "Break up the burnt beams: %d of %d"
 msgstr "Разбей обгоревшие балки: %d из %d"
@@ -603,6 +633,9 @@ msgstr "Кристаллы"
 msgid "Crystals: %d / %d"
 msgstr "Кристаллы: %d / %d"
 
+msgid "Cunning: his jerk may be a trick"
+msgstr "Хитрый: рывок может быть обманом"
+
 msgid "DEEP WATER"
 msgstr "ГЛУБОКАЯ ВОДА"
 
@@ -717,6 +750,9 @@ msgstr "Пике [L] разбивает хрупкие стены."
 msgid "Do you hear yours too? At night?"
 msgstr "Ты своего тоже слышишь? По ночам?"
 
+msgid "Doesn't miss"
+msgstr "Не промахивается"
+
 msgid "Don't stand under the scaffold! That is, on it. That is... just be careful."
 msgstr "Не стой под лесами! То есть на лесах. То есть... просто осторожнее."
 
@@ -743,6 +779,9 @@ msgstr "Вниз / нырок"
 
 msgid "Down the forest road. You have the gift, your body can change. Bring him back!"
 msgstr "По лесной дороге. У тебя есть дар, твоё тело умеет меняться. Верни его!"
+
+msgid "Down!"
+msgstr "Уложил!"
 
 msgid "Drill Uppercut"
 msgstr "Апперкот-бур"
@@ -780,6 +819,9 @@ msgstr "Ешьте, пока горячее, дракон там или не д�
 msgid "Elder"
 msgstr "Старейшина"
 
+msgid "Eleven hundred spoons. You'll catch up."
+msgstr "Тысяча сто ложек. Догонишь."
+
 msgid "Empty hands: two light attacks, then a heavy one. The bite holds an enemy for a second. You hang on to a boss: when it grabs you, press the shown key!"
 msgstr "Пустые руки: два лёгких удара, потом сильный. Держит врага секунду. Босс схватит в ответ: жми показанную клавишу!"
 
@@ -815,6 +857,9 @@ msgstr "Хватит, парень. Опусти руки. Самого себя
 
 msgid "Enough... You fight like a beast."
 msgstr "Хватит... Ты дерёшься, как зверь."
+
+msgid "Even! So nobody pays for the soup."
+msgstr "Поровну! Значит, за суп никто не платит."
 
 msgid "Every hit in the air gives back your air moves."
 msgstr "Каждое попадание в воздухе возвращает приёмы в воздухе."
@@ -914,6 +959,9 @@ msgstr "Почти сорвался"
 
 msgid "Finale"
 msgstr "Финал"
+
+msgid "Finally! I was getting bored of winning."
+msgstr "Наконец-то! Мне уже надоело выигрывать."
 
 msgid "Finally. You've stopped hiding."
 msgstr "Наконец-то. Ты перестал прятаться."
@@ -1107,11 +1155,20 @@ msgstr "Иди к старому воину. Он не любит ждать."
 msgid "Go to the smoke."
 msgstr "Иди на дым."
 
+msgid "Go!"
+msgstr "Давай!"
+
 msgid "Golden"
 msgstr "Золотой"
 
 msgid "Good"
 msgstr "Хорошо"
+
+msgid "Good throw. Now go and get my axes out of the wood."
+msgstr "Хороший бросок. А теперь иди вытаскивай мои топоры."
+
+msgid "Good!"
+msgstr "Хорошо!"
 
 msgid "Grab 10 sparks in a row."
 msgstr "Собери 10 искр подряд."
@@ -1154,6 +1211,9 @@ msgstr "ОЗ %d · Сила %d"
 
 msgid "HP FULL!"
 msgstr "ЗДОРОВЬЕ ПОЛНОЕ!"
+
+msgid "Ha! Nobody has ever lost to me before! Again?"
+msgstr "Ха! Мне ещё никто не проигрывал! Ещё разок?"
 
 msgid "Ha. That's the first time I've... wait. Quiet."
 msgstr "Ха. Я впервые за... стой. Тихо."
@@ -1218,6 +1278,9 @@ msgstr "Тяжёлый замах [L]: +50% урона и подбрасывае
 msgid "Heavy! (Need Bear)"
 msgstr "Тяжело! (нужен Медведь)"
 
+msgid "Held!"
+msgstr "Удержал!"
+
 msgid "Hello, Father. You've got thinner."
 msgstr "Здравствуй, отец. Ты похудел."
 
@@ -1242,6 +1305,9 @@ msgstr "Высокий утёс! Стань Тигром [Q], жми к зелё
 msgid "Hint"
 msgstr "Подсказка"
 
+msgid "His eyes lit up!"
+msgstr "Его глаза загорелись!"
+
 msgid "Hit a torch and it goes out. In the dark the guards see only what is right in front of them. You see everything."
 msgstr "Ударь по факелу, и он погаснет. В темноте стражи видят только у себя под носом. А ты видишь всё."
 
@@ -1254,11 +1320,23 @@ msgstr "Бей! Ты всегда меня бил. Добивай!"
 msgid "Hits in the air deal 50% more damage."
 msgstr "Удары в воздухе наносят на 50% больше урона."
 
+msgid "Hits the target. Sometimes"
+msgstr "В мишень попадает. Иногда"
+
+msgid "Hm. Good hand. Shame to waste it on swords."
+msgstr "Хм. Хорошая рука. Жалко на мечи тратить."
+
 msgid "Hm. Then maybe we aren't that hopeless. The two of us. The four of us."
 msgstr "Хм. Может, мы не такие уж пропащие. Мы двое. Точнее, четверо."
 
+msgid "Hm..."
+msgstr "Хм..."
+
 msgid "Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive"
 msgstr "Держи Q и наведи / крути колесо на зверя, отпусти Q — превращение.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике"
+
+msgid "Hold [Block]!"
+msgstr "Держи [Block]!"
 
 msgid "Hold [Q] and point / scroll at an animal, release to transform. [Block] blocks, [Body] opens the body parts.  Gamepad: A jump, X attack, B ability, Y pick up, LB form wheel, LT/RT switch form, RB heavy attack, left stick press: block"
 msgstr "Держи [Q] и наведи / крути колесо на зверя, отпусти — превращение. [Block] — блок, [Body] — части тела.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB тяжёлая атака, нажатие левого стика — блок"
@@ -1311,6 +1389,9 @@ msgstr "Ничего не вижу..."
 msgid "I can't..."
 msgstr "Не могу..."
 
+msgid "I closed my eyes and threw! That's the secret!"
+msgstr "Я закрыл глаза и кинул! Вот и весь секрет!"
+
 msgid "I did wound him. That won't change."
 msgstr "Я правда его ранил. Этого не изменить."
 
@@ -1326,6 +1407,12 @@ msgstr "Не знаю. Я даже не помню, кто я такой."
 msgid "I don't want trouble. I'm looking for an old warrior."
 msgstr "Мне не нужны неприятности. Я ищу старого воина."
 
+msgid "I held out four seconds against the bear man. Personal record."
+msgstr "Я продержался против человека-медведя четыре секунды. Личный рекорд."
+
+msgid "I hit the wall twice! The wall counts, doesn't it?"
+msgstr "Я дважды попал в стену! Стена же считается?"
+
 msgid "I keep dreaming of that post. In the ruins. The chain is short, and it's cold."
 msgstr "Мне всё снится тот столб. В руинах. Цепь короткая, и холодно."
 
@@ -1334,6 +1421,9 @@ msgstr "Всё пытаюсь вспомнить, кто дал мне куло�
 
 msgid "I know. That's why I've been filing these bars for a week. One more night and I'd have saved him myself."
 msgstr "Знаю. Поэтому я неделю пилила эту решётку. Ещё ночь, и я бы сама его спасла."
+
+msgid "I let you win. Almost."
+msgstr "Я поддался. Почти."
 
 msgid "I noticed. It asked. It never asked before."
 msgstr "Заметил. Он спросил. Раньше он никогда не спрашивал."
@@ -1377,11 +1467,17 @@ msgstr "Я найду его."
 msgid "I'll find him. Wait for me here."
 msgstr "Я найду его. Ждите меня здесь."
 
+msgid "I'll sit by the wall. Just in case."
+msgstr "Я у стены посижу. На всякий случай."
+
 msgid "I'm here. That is, my voice is. They'll come one after another. Look at them."
 msgstr "Я здесь. То есть мой голос. Они придут один за другим. Смотри на них."
 
 msgid "I'm scared. But if you can do it, I'll try too."
 msgstr "Мне страшно. Но если ты сможешь, я тоже попробую."
+
+msgid "I've been arguing with oak for thirty years. Oak is stronger than you."
+msgstr "Я тридцать лет с дубом спорю. Дуб посильнее тебя."
 
 msgid "I've had a look. Hm. Well. A nightmare."
 msgstr "Осмотрелся я тут. Хм. Так. Кошмар."
@@ -1419,6 +1515,9 @@ msgstr "В Пещерах копай ВВЕРХ в земляном лабири
 msgid "In the Caves, dig UP in the dirt maze. Trust me."
 msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. Поверь мне."
 
+msgid "In the cellar I threw a spoon at a knot in the wall. Eleven hundred times. Your turn."
+msgstr "В подвале я кидала ложку в сучок на стене. Тысячу сто раз. Твоя очередь."
+
 msgid "In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air."
 msgstr "В воде: вверх и вниз управляют, прыжок у поверхности выбрасывает на берег. Следи за пузырями, это воздух."
 
@@ -1442,6 +1541,9 @@ msgstr "Прыгает со стен! Успеет только ЛИСА."
 
 msgid "It nearly got out. But I heard you all. Before, I never heard anyone."
 msgstr "Он почти вырвался. Но я слышал вас всех. Раньше я не слышал никого."
+
+msgid "It slept through it. You only fought me."
+msgstr "Он всё проспал. Ты боролся только со мной."
 
 msgid "It snores. My bear. Does yours snore?"
 msgstr "Он храпит. Мой медведь. А твой храпит?"
@@ -1479,6 +1581,9 @@ msgstr "Это не снег... Это пепел."
 msgid "It's quiet... Is that all of them?"
 msgstr "Тихо... Это все?"
 
+msgid "It's warm here. It likes it too."
+msgstr "Тепло тут. Ему тоже нравится."
+
 msgid "It's... a man?!"
 msgstr "Это... человек?!"
 
@@ -1511,6 +1616,9 @@ msgstr "КЛАВИШИ  (нажми кнопку, потом нужную кла
 
 msgid "King of the Tide"
 msgstr "Король прилива"
+
+msgid "Knows axes better than people"
+msgstr "Топоры понимает лучше людей"
 
 msgid "LANTERN HOP\nIn the air hold DOWN and press [J] to strike down:\nbounce from lantern to lantern over the spikes!"
 msgstr "ФОНАРИ\nВ воздухе держи ВНИЗ и жми [J] — удар вниз:\nотскакивай от фонаря к фонарю над шипами!"
@@ -1623,6 +1731,9 @@ msgstr "Осмотрись в деревне: [E] рядом с людьми. С
 msgid "Look:"
 msgstr "Облик:"
 
+msgid "Lost"
+msgstr "Проигрыш"
+
 msgid "Lost, traveller? What a pity. For you."
 msgstr "Заблудился, путник? Какая жалость. Для тебя."
 
@@ -1658,6 +1769,9 @@ msgstr "Мой тоже рвётся. Давай вместе. Вдох."
 
 msgid "Missed"
 msgstr "Мимо"
+
+msgid "Missed!"
+msgstr "Мимо!"
 
 msgid "Mole"
 msgstr "Крот"
@@ -1706,6 +1820,9 @@ msgstr "Моя метка горит..."
 
 msgid "My shoulder is healing. Don't look at me like that, I'm not angry."
 msgstr "Плечо заживает. Не смотри так, я не сержусь."
+
+msgid "My table..."
+msgstr "Мой стол..."
 
 msgid "NEW FORM: %s!"
 msgstr "НОВАЯ ФОРМА: %s!"
@@ -1821,6 +1938,9 @@ msgstr "Пока ничего не найдено"
 msgid "Now choosing for key %d. Click an animal (or arrows + Enter)."
 msgstr "Выбираем для клавиши %d. Нажми на зверя (или стрелки + Enter)."
 
+msgid "Now his throw"
+msgstr "Теперь бросает соперник"
+
 msgid "Now the hammer: come to the building"
 msgstr "Теперь молоток: подойди к стройке"
 
@@ -1835,6 +1955,12 @@ msgstr "Теперь можно плавать. Под правым берего
 
 msgid "OK"
 msgstr "МОЖНО"
+
+msgid "Oak. Tested on people."
+msgstr "Дуб. Проверено на людях."
+
+msgid "Off beat"
+msgstr "Не в ритм"
 
 msgid "Old Boar of the Woods"
 msgstr "Старый вепрь леса"
@@ -1947,6 +2073,9 @@ msgstr "Выбери форму\nКороткий F: прошлая"
 msgid "Pick up / talk"
 msgstr "Поднять / говорить"
 
+msgid "Play"
+msgstr "Играть"
+
 msgid "Play time"
 msgstr "Время в игре"
 
@@ -1973,6 +2102,9 @@ msgstr "Доска прогресса"
 
 msgid "Prologue"
 msgstr "Пролог"
+
+msgid "Pulled!"
+msgstr "Продавил!"
 
 msgid "Punch [J]. Picks up sticks and stones [E]; with THROW they fly [K]."
 msgstr "Удар [J]. Поднимает палки и камни [E]; с БРОСКОМ кидает их [K]."
@@ -2027,6 +2159,9 @@ msgstr "Пока ты медведь, ярость растёт. Нажми [Ani
 
 msgid "Reach rank S in a combo by mixing animals."
 msgstr "Набери ранг S в комбо, чередуя зверей."
+
+msgid "Ready..."
+msgstr "Готов..."
 
 msgid "Reduce screen shake"
 msgstr "Меньше тряски экрана"
@@ -2202,6 +2337,9 @@ msgstr "Медленно скользишь по стенам и выше отт
 msgid "Slipped away!"
 msgstr "Вырвался!"
 
+msgid "Slow and heavy, never gets tired"
+msgstr "Медленный и тяжёлый, не устаёт"
+
 msgid "Smash [J] +2 damage, breaks Reinforced Walls."
 msgstr "Удар [J] +2 урона, ломает укреплённые стены."
 
@@ -2252,6 +2390,9 @@ msgstr "Под землёй что-то блестит...\nКрот: держи 
 
 msgid "Somewhere behind the ash, someone is waiting for the marked ones."
 msgstr "Где-то там, за пеплом, кто-то ждёт людей с метками."
+
+msgid "Sorry. It was happy. It doesn't get to play often."
+msgstr "Прости. Он обрадовался. Он редко играет."
 
 msgid "Sound effects"
 msgstr "Звуки"
@@ -2435,6 +2576,9 @@ msgstr "Вкусно!"
 
 msgid "Tavern"
 msgstr "Таверна"
+
+msgid "Tavern games"
+msgstr "Игры в таверне"
 
 msgid "Tell your men to let the old man go. Or I'll be back. And not alone: with the bear."
 msgstr "Скажи своим, чтобы отпустили старика. Иначе я вернусь. И не один, а с медведем."
@@ -2642,6 +2786,12 @@ msgstr "Дым идёт из-за холма."
 
 msgid "The story goes on in the full game. Thank you for playing!"
 msgstr "История продолжится в полной игре. Спасибо, что поиграл!"
+
+msgid "The table!"
+msgstr "Стол!"
+
+msgid "The table! Did you see it? It got up, looked, and lay down again. By itself!"
+msgstr "Стол! Ты видел? Он встал, посмотрел и лёг обратно. Сам!"
 
 msgid "The tunnel you know. New: a shaft in the middle down to a deep hall with a chest."
 msgstr "Знакомый туннель. Новое: шахта посередине ведёт в глубокий зал с сундуком."
@@ -2904,6 +3054,9 @@ msgstr "Два этажа! Упал всего раз, и то невысоко.
 msgid "Two houses and nobody fell off a roof. A good season."
 msgstr "Два дома, и никто не упал с крыши. Хороший сезон."
 
+msgid "Two of them against you"
+msgstr "Против тебя двое сразу"
+
 msgid "Two places are worth the work. One now, the other later. Which one first, you decide."
 msgstr "Работы стоят два места. Одно сейчас, другое потом. С какого начать, решать тебе."
 
@@ -2939,6 +3092,9 @@ msgstr "Бесполезный зверь. Я сам всё закончу."
 
 msgid "VILLAGE HUB"
 msgstr "ДЕРЕВНЯ"
+
+msgid "Victory!"
+msgstr "Победа!"
 
 msgid "Village"
 msgstr "Деревня"
@@ -2988,6 +3144,9 @@ msgstr "Разминка"
 msgid "Warrior's Daughter"
 msgstr "Дочь воина"
 
+msgid "Watch the shoulder, not the hand. The hand lies."
+msgstr "Смотри на плечо, а не на руку. Рука врёт."
+
 msgid "Watchtowers, lanterns... Someone really doesn't like guests."
 msgstr "Вышки, фонари... Кто-то очень не любит гостей."
 
@@ -3002,6 +3161,9 @@ msgstr "Нам нужен плотник. Лучший жил на лесопи�
 
 msgid "We'll find out. First we have a village to rebuild."
 msgstr "Разберёмся. А сначала надо отстроить деревню."
+
+msgid "Weak, but tries hard"
+msgstr "Слабый, зато старается"
 
 msgid "Weapon 1"
 msgstr "Оружие 1"
@@ -3047,6 +3209,9 @@ msgstr "Что случилось? Я помню только медведя."
 
 msgid "What have I done?.."
 msgstr "Что я наделал?.."
+
+msgid "What will you have? Soup, or soup?"
+msgstr "Что будешь? Суп или суп?"
 
 msgid "What's in my head?"
 msgstr "А что у меня в голове?"
@@ -3168,6 +3333,9 @@ msgstr "Ты... медведь?"
 msgid "You beat the Yeti?! The Caves below are dark, but the Mole knows the way."
 msgstr "Ты победил Йети?! Внизу тёмные Пещеры, но Крот знает дорогу."
 
+msgid "You believed my eyes. Never believe eyes."
+msgstr "Ты поверил глазам. Глазам не верь."
+
 msgid "You brought the light back. The spirits are free. Thank you, shifter!"
 msgstr "Ты вернул свет. Духи свободны. Спасибо, оборотень!"
 
@@ -3200,6 +3368,9 @@ msgstr "Ты превратился и вернулся. Заметил?"
 
 msgid "You two are in the same boat. Make friends with him. It will be easier to row."
 msgstr "Вы с ним в одной лодке. Подружись с ним. Вдвоём грести легче."
+
+msgid "You watched the shoulder. Good."
+msgstr "Ты смотрел на плечо. Молодец."
 
 msgid "You wounded the one who tried to help you."
 msgstr "Ты ранил того, кто пытался тебе помочь."
@@ -3273,6 +3444,18 @@ msgstr "[E] Поговорить: %s"
 msgid "[E] Upgrades"
 msgstr "[E] Улучшения"
 
+msgid "[E] arm wrestling"
+msgstr "[E] армрестлинг"
+
+msgid "[E] axe throwing"
+msgstr "[E] метание топора"
+
+msgid "[E] go into the tavern"
+msgstr "[E] войти в таверну"
+
+msgid "[E] go out"
+msgstr "[E] выйти"
+
 msgid "[E] sleep till morning"
 msgstr "[E] спать до утра"
 
@@ -3299,6 +3482,12 @@ msgstr "[E]: спуститься в башню."
 
 msgid "[J] eat · hold [E]: throw away"
 msgstr "[J] съесть · держи [E]: выбросить"
+
+msgid "[J] on green: push     [Block] hold: stand a jerk"
+msgstr "[J] на зелёном: жми     [Block] держать: терпи рывок"
+
+msgid "[J] stop / throw     move the cross with the keys or the mouse"
+msgstr "[J] стоп / бросок     прицел двигай клавишами или мышью"
 
 msgid "[J] when the ring touches the nail"
 msgstr "[J], когда кольцо коснётся гвоздя"

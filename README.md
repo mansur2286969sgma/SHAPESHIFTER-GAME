@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v35: the tavern
+
+Build the tavern and go in ([E] at the door). Everyone sits inside.
+- **Arm wrestling**: attack on green to push, hold Block through a jerk ("!"). Four opponents: the Townsman, the Carpenter, the Old Warrior who feints, and the Bear Man, whose eyes light up. Tables get broken.
+- **Axe throwing**: power, arc, shaky aim, three axes each. Against the Townsman, the Carpenter and the warrior's daughter.
+- Only for fun, no money. Test Mode: World → Tavern games.
+
 ## v34: the first friend
 
 Talk to the guide once the carpenter is home: he worries about the bear man, and the warrior's daughter agrees. Three steps (acquaintance, pal, friend): a night by the fence, a search in the boar forest with a breathing game, and the post in the old ruins that only two bears can break. A friend's bear lesson makes the hero's Bear calmer, and the bear man helps with the building.
