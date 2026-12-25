@@ -49,6 +49,7 @@ func _ready() -> void:
 	_c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_c.draw.connect(_paint)
 	add_child(_c)
+	GameIntro.before(self, "brew" if guided else "serum")
 	for i in 14:
 		_bubbles.append([randf(), randf(), randf_range(1.0, 3.0)])
 

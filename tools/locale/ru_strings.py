@@ -990,3 +990,23 @@ RU.update({
 "Cools, warms, binds. You remembered! I'm proud, boy. I'd cry, but the wind dries it.": "Холодит, греет, скрепляет. Запомнил! Горжусь, парень. Всплакнул бы, да ветер сушит.",
 "Let's go home. The soup up here smells of nothing.": "Пошли домой. Суп тут пахнет ничем.", "If you get bored, come down. We have soup.": "Заскучаешь, спускайся. У нас суп.",
 })
+
+
+# ---- the rules window before the mini-games
+RU.update({
+"Don't show again": "Больше не показывать", "Start": "Начать", "[E] how to play": "[E] как играть",
+"The hammer": "Молоток", "Drive the nail in. Six blows, the last one is the biggest.": "Забей гвоздь. Шесть ударов, последний самый сильный.",
+"Strike when the big ring touches the small one": "Бей, когда большое кольцо сожмётся до маленького", "Too early or too late is a miss. Four good blows are enough": "Рано или поздно значит мимо. Хватит четырёх хороших ударов",
+"Calm the beast: breathe at the same time.": "Успокой зверя: дышите в одном ритме.", "Press when the big ring meets the small one": "Жми, когда большое кольцо сожмётся до маленького", "Four good breaths out of six are enough": "Хватит четырёх хороших вдохов из шести",
+"Pull the saw in turns: you, then the carpenter.": "Тяните пилу по очереди: ты, потом плотник.", "When the light is on the left, press as the ring closes": "Подсвечено слева: жми, когда кольцо сомкнётся", "When the light is on the right, press as the ring closes": "Подсвечено справа: жми, когда кольцо сомкнётся",
+"You can't lose. A mistake only makes it slower": "Проиграть нельзя. Ошибка только замедляет",
+"Push his hand down to the table before he pushes yours.": "Прижми его руку к столу раньше, чем он твою.", "Press when the white line is on green: you push": "Жми, когда белая полоска на зелёном: ты давишь",
+"Hold when \"!\" appears: he is about to jerk": "Держи, когда появится «!»: сейчас он рванёт", "While you hold, you can't push, and the arm gets tired (blue line)": "Пока держишь, давить нельзя, и рука устаёт (голубая полоска)",
+"Three axes each. Closer to the middle means more points.": "По три топора. Чем ближе к середине, тем больше очков.", "1. Power: stop the bar on green": "1. Сила: останови полоску на зелёном", "2. Arc: stop the line when it points at green": "2. Дуга: останови линию, когда она смотрит на зелёное",
+"3. Aim: the cross shakes, throw when it is in the middle": "3. Прицел дрожит: бросай, когда он в середине", "Move the cross with the keys or the mouse": "Двигай прицел клавишами или мышью",
+"Cooking the medicine": "Варим лекарство", "Put three herbs in the pot in the right order and boil each of them.": "Брось в котёл три травы по порядку и увари каждую.", "Choose a herb": "Выбрать траву", "Throw it into the pot": "Бросить в котёл",
+"Then tap again and again: keep the line on green until the side bar is full": "Потом жми снова и снова: держи полоску на зелёном, пока не заполнится шкала сбоку", "Order: first what cools, then what warms, then what binds": "Порядок: сначала холодит, потом греет, потом скрепляет",
+"Early": "Рано", "Now!": "Сейчас!", "Late": "Поздно", "Press now!": "Жми!", "Wait...": "Жди...", "Hold the block!": "Держи блок!", "Let go": "Отпусти", "Power": "Сила", "Arc": "Дуга", "Aim": "Прицел", "Good fire": "Хорошо", "Too hot": "Жарко", "Tap!": "Жми!",
+})
+
+RU.update({"The serum": "Сыворотка", "Nobody will tell you the order. Remember the lesson": "Порядок никто не подскажет. Вспомни урок"})

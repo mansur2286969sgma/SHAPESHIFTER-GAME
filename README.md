@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v38: how to play, before every mini-game
+
+- Every mini-game (hammer, breathing, saw, arm wrestling, axe throwing, cooking) now opens a window first: the goal, the keys you really have bound, and a small moving picture of the right moment
+- Nothing runs behind the window; then 3, 2, 1 and the game starts
+- "Don't show again" for each game; [E] during the count opens the rules anyway
+- The serum is still cooked from memory: its window does not give the order away
+
 ## v37: the winged people and the eagle
 
 A new story in the open world (after the first building, once the bear man's story has begun):

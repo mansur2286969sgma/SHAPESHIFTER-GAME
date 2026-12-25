@@ -51,6 +51,12 @@ msgstr "1. Лес"
 msgid "1. Power: stop at the mark"
 msgstr "1. Сила: останови на отметке"
 
+msgid "1. Power: stop the bar on green"
+msgstr "1. Сила: останови полоску на зелёном"
+
+msgid "2. Arc: stop the line when it points at green"
+msgstr "2. Дуга: останови линию, когда она смотрит на зелёное"
+
 msgid "2. Arc: stop when it is level"
 msgstr "2. Дуга: останови, когда она ровная"
 
@@ -59,6 +65,9 @@ msgstr "2. Побережье"
 
 msgid "3. Aim: catch the middle"
 msgstr "3. Прицел: поймай середину"
+
+msgid "3. Aim: the cross shakes, throw when it is in the middle"
+msgstr "3. Прицел дрожит: бросай, когда он в середине"
 
 msgid "3. Peak"
 msgstr "3. Вершина"
@@ -186,6 +195,9 @@ msgstr "Ещё раз!"
 msgid "Again. How many times do I have to win?"
 msgstr "Опять. Сколько раз мне ещё побеждать?"
 
+msgid "Aim"
+msgstr "Прицел"
+
 msgid "Alive. And I don't blame you. I know what it is not to own yourself."
 msgstr "Жив. И я тебя не виню. Я знаю, каково это — не владеть собой."
 
@@ -272,6 +284,9 @@ msgstr "Любая клавиша: дальше   Esc: пропустить"
 
 msgid "Apex Predator"
 msgstr "Высший хищник"
+
+msgid "Arc"
+msgstr "Дуга"
 
 msgid "Archer"
 msgstr "Лучник"
@@ -558,6 +573,9 @@ msgstr "КРИСТАЛЬНЫЙ РЫВОК (Лиса)\nПрыжок и рывок
 msgid "Called by the pendant"
 msgstr "Призван кулоном"
 
+msgid "Calm the beast: breathe at the same time."
+msgstr "Успокой зверя: дышите в одном ритме."
+
 msgid "Camp"
 msgstr "Лагерь"
 
@@ -617,6 +635,9 @@ msgstr "Читы"
 
 msgid "Checkpoint!"
 msgstr "Чекпоинт!"
+
+msgid "Choose a herb"
+msgstr "Выбрать траву"
 
 msgid "Choose animals for keys 4, 5 and 6."
 msgstr "Выбери зверей на клавиши 4, 5 и 6."
@@ -689,6 +710,9 @@ msgstr "Продолжить"
 
 msgid "Control:"
 msgstr "Контроль:"
+
+msgid "Cooking the medicine"
+msgstr "Варим лекарство"
 
 msgid "Cools, warms, binds."
 msgstr "Холодит, греет, скрепляет."
@@ -873,6 +897,9 @@ msgstr "Не промахивается"
 msgid "Don't press anything"
 msgstr "Ничего не нажимай"
 
+msgid "Don't show again"
+msgstr "Больше не показывать"
+
 msgid "Don't stand under the scaffold! That is, on it. That is... just be careful."
 msgstr "Не стой под лесами! То есть на лесах. То есть... просто осторожнее."
 
@@ -912,6 +939,9 @@ msgstr "Апперкот-бур"
 msgid "Drill Uppercut [L] bursts a rock spike out of the ground ahead."
 msgstr "Апперкот-бур [L] выбивает каменный шип из земли впереди."
 
+msgid "Drive the nail in. Six blows, the last one is the biggest."
+msgstr "Забей гвоздь. Шесть ударов, последний самый сильный."
+
 msgid "Dummy"
 msgstr "Манекен"
 
@@ -926,6 +956,9 @@ msgstr "Орёл"
 
 msgid "Eagle Wings"
 msgstr "Крылья орла"
+
+msgid "Early"
+msgstr "Рано"
 
 msgid "Earth Pound"
 msgstr "Удар о землю"
@@ -1215,6 +1248,9 @@ msgstr "Формы"
 msgid "Four bosses in a row. Fainting starts over."
 msgstr "Четыре босса подряд. Обморок — всё сначала."
 
+msgid "Four good breaths out of six are enough"
+msgstr "Хватит четырёх хороших вдохов из шести"
+
 msgid "Four nights he hasn't slept. He thinks nobody notices."
 msgstr "Он четыре ночи не спит. Думает, никто не замечает."
 
@@ -1318,6 +1354,9 @@ msgid "Golden"
 msgstr "Золотой"
 
 msgid "Good"
+msgstr "Хорошо"
+
+msgid "Good fire"
 msgstr "Хорошо"
 
 msgid "Good house. Only I built it with somebody else's tools. My hands feel it."
@@ -1539,8 +1578,14 @@ msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлав�
 msgid "Hold [Space] in the air to glide, even through storm winds. Small and fragile."
 msgstr "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая."
 
+msgid "Hold the block!"
+msgstr "Держи блок!"
+
 msgid "Hold toward an edge in the air: you catch it and climb up. Jump at a vine to swing."
 msgstr "В воздухе держи в сторону края: зацепишься и заберёшься. На лиану просто прыгни и раскачивайся."
+
+msgid "Hold when \"!\" appears: he is about to jerk"
+msgstr "Держи, когда появится «!»: сейчас он рванёт"
 
 msgid "Home Village"
 msgstr "Родная деревня"
@@ -1956,6 +2001,9 @@ msgstr "Язык"
 msgid "Last question. Why is your heart beating so fast?"
 msgstr "Последний вопрос. Почему у тебя так колотится сердце?"
 
+msgid "Late"
+msgstr "Поздно"
+
 msgid "Leap"
 msgstr "Прыжок из воды"
 
@@ -1982,6 +2030,9 @@ msgstr "Ноги"
 
 msgid "Lesson one. Let it out, let it break the straw men. And call it back before it forgets who's in charge."
 msgstr "Урок первый. Выпусти его, пусть ломает чучела. И позови назад, пока он не забыл, кто тут главный."
+
+msgid "Let go"
+msgstr "Отпусти"
 
 msgid "Let go."
 msgstr "Отпусти."
@@ -2142,6 +2193,9 @@ msgstr "Влево"
 msgid "Move right"
 msgstr "Вправо"
 
+msgid "Move the cross with the keys or the mouse"
+msgstr "Двигай прицел клавишами или мышью"
+
 msgid "Move: A/D or Arrows | Jump: Space\nPunch: J | Pick up Stick: E"
 msgstr "Ходьба: A/D или стрелки | Прыжок: Пробел\nУдар: J | Взять палку: E"
 
@@ -2256,6 +2310,9 @@ msgstr "Ещё никто не носил человека на острова. 
 msgid "Nobody will finish anybody. You can stay. You can answer for it. Together with everyone."
 msgstr "Никто никого не добьёт. Можешь остаться. И ответить за всё. Вместе со всеми."
 
+msgid "Nobody will tell you the order. Remember the lesson"
+msgstr "Порядок никто не подскажет. Вспомни урок"
+
 msgid "None"
 msgstr "Нет"
 
@@ -2318,6 +2375,9 @@ msgstr "Теперь то, что греет"
 
 msgid "Now you can swim. A cave under the right bank, a chest in it."
 msgstr "Теперь можно плавать. Под правым берегом пещера, в ней сундук."
+
+msgid "Now!"
+msgstr "Сейчас!"
 
 msgid "OK"
 msgstr "МОЖНО"
@@ -2384,6 +2444,9 @@ msgstr "Дальше только море. Пока."
 
 msgid "Open"
 msgstr "Открыто"
+
+msgid "Order: first what cools, then what warms, then what binds"
+msgstr "Порядок: сначала холодит, потом греет, потом скрепляет"
 
 msgid "Ouch!"
 msgstr "Ай!"
@@ -2463,8 +2526,20 @@ msgstr "Прыжок-атака"
 msgid "Pounce [L] recovers 25% faster."
 msgstr "Прыжок-атака [L] восстанавливается на 25% быстрее."
 
+msgid "Power"
+msgstr "Сила"
+
 msgid "Press and hold jump in the air: wings open and you glide. Uses stamina. This is not flight: only the full Bird can climb."
 msgstr "Нажми и держи прыжок в воздухе: раскроются крылья, и ты планируешь. Тратят выносливость. Это не полёт: набирать высоту может только птица."
+
+msgid "Press now!"
+msgstr "Жми!"
+
+msgid "Press when the big ring meets the small one"
+msgstr "Жми, когда большое кольцо сожмётся до маленького"
+
+msgid "Press when the white line is on green: you push"
+msgstr "Жми, когда белая полоска на зелёном: ты давишь"
 
 msgid "Previous form"
 msgstr "Предыдущая форма"
@@ -2481,6 +2556,9 @@ msgstr "Пролог"
 msgid "Pull left, then he pulls right: press when the ring closes"
 msgstr "Тяни влево, потом он вправо: жми, когда кольцо сомкнётся"
 
+msgid "Pull the saw in turns: you, then the carpenter."
+msgstr "Тяните пилу по очереди: ты, потом плотник."
+
 msgid "Pulled!"
 msgstr "Продавил!"
 
@@ -2489,6 +2567,12 @@ msgstr "Удар [J]. Поднимает палки и камни [E]; с БРО
 
 msgid "Push faster; moves Extra-Heavy crates."
 msgstr "Толкает быстрее и двигает сверхтяжёлые ящики."
+
+msgid "Push his hand down to the table before he pushes yours."
+msgstr "Прижми его руку к столу раньше, чем он твою."
+
+msgid "Put three herbs in the pot in the right order and boil each of them."
+msgstr "Брось в котёл три травы по порядку и увари каждую."
 
 msgid "Puzzle Reset!"
 msgstr "Загадка сброшена!"
@@ -2841,6 +2925,9 @@ msgstr "Звёзды"
 msgid "Stars: %d / %d"
 msgstr "Звёзды: %d / %d"
 
+msgid "Start"
+msgstr "Начать"
+
 msgid "Start New Game+"
 msgstr "Начать Новую игру+"
 
@@ -2891,6 +2978,9 @@ msgstr "Штормовой ветер: летать нельзя!\nПереск�
 
 msgid "Story"
 msgstr "Сюжет"
+
+msgid "Strike when the big ring touches the small one"
+msgstr "Бей, когда большое кольцо сожмётся до маленького"
 
 msgid "Strong Claws"
 msgstr "Крепкие когти"
@@ -2978,6 +3068,9 @@ msgstr "Когти"
 
 msgid "Tap [J]: keep the fire in the green"
 msgstr "Жми [J]: держи огонь в зелёном"
+
+msgid "Tap!"
+msgstr "Жми!"
 
 msgid "Tasty!"
 msgstr "Вкусно!"
@@ -3171,6 +3264,9 @@ msgstr "Гид хочет тебя кое-чему научить"
 msgid "The guide's salve"
 msgstr "Мазь гида"
 
+msgid "The hammer"
+msgstr "Молоток"
+
 msgid "The ice is too thick right now!"
 msgstr "Лёд пока слишком толстый!"
 
@@ -3297,6 +3393,9 @@ msgstr "Тогда идём его искать."
 msgid "Then let's go."
 msgstr "Тогда пошли."
 
+msgid "Then tap again and again: keep the line on green until the side bar is full"
+msgstr "Потом жми снова и снова: держи полоску на зелёном, пока не заполнится шкала сбоку"
+
 msgid "Then the Shadow came. It stole the light of the spirits\nand hid in the ruins above the clouds."
 msgstr "Но пришла Тень. Она украла свет духов\nи спряталась в руинах над облаками."
 
@@ -3390,6 +3489,9 @@ msgstr "Колючий вепрь"
 msgid "Those were the pups, boy. Behind you."
 msgstr "Это были щенки, парень. Обернись."
 
+msgid "Three axes each. Closer to the middle means more points."
+msgstr "По три топора. Чем ближе к середине, тем больше очков."
+
 msgid "Three bosses in a row. Fainting starts over."
 msgstr "Три босса подряд. Обморок — всё сначала."
 
@@ -3401,6 +3503,9 @@ msgstr "Бросок"
 
 msgid "Throw Item"
 msgstr "Бросок"
+
+msgid "Throw it into the pot"
+msgstr "Бросить в котёл"
 
 msgid "Throw the held Stick or Stone with [K]."
 msgstr "Бросай палку или камень на [K]."
@@ -3450,6 +3555,9 @@ msgstr "Жетоны: 0"
 msgid "Told by whom?"
 msgstr "Кем велено?"
 
+msgid "Too early or too late is a miss. Four good blows are enough"
+msgstr "Рано или поздно значит мимо. Хватит четырёх хороших ударов"
+
 msgid "Too far to jump! Leap off, press [Space] again in the air and hold it: wings open."
 msgstr "Не допрыгнуть! Прыгни, в воздухе нажми [Space] ещё раз и держи: раскроются крылья."
 
@@ -3461,6 +3569,9 @@ msgstr "Слишком тяжело...\nесли только у Медведя 
 
 msgid "Too heavy! (Need Strong Push)"
 msgstr "Слишком тяжело! (нужен Сильный толчок)"
+
+msgid "Too hot"
+msgstr "Жарко"
 
 msgid "Too many eyes. I'll have to go in quietly."
 msgstr "Слишком много глаз. Придётся идти тихо."
@@ -3630,6 +3741,9 @@ msgstr "Постой, парень. Глянь вон туда, на оград�
 msgid "Wait. Is that smoke, over there behind the trees?"
 msgstr "Стоп. Это дым, вон там, за деревьями?"
 
+msgid "Wait..."
+msgstr "Жди..."
+
 msgid "Wait... I can see. In complete darkness!"
 msgstr "Стоп... Я вижу. В полной темноте!"
 
@@ -3747,6 +3861,12 @@ msgstr "В молодости я такое бревно один носил. Д
 msgid "When it scrapes the ground, get up on a ledge. When it leaps, jump over the waves."
 msgstr "Роет землю: заберись на уступ. Прыгает: перепрыгни волны."
 
+msgid "When the light is on the left, press as the ring closes"
+msgstr "Подсвечено слева: жми, когда кольцо сомкнётся"
+
+msgid "When the light is on the right, press as the ring closes"
+msgstr "Подсвечено справа: жми, когда кольцо сомкнётся"
+
 msgid "Where I live it isn't."
 msgstr "А у нас нет."
 
@@ -3770,6 +3890,9 @@ msgstr "Где дочь старика?"
 
 msgid "Where to hide him?"
 msgstr "Куда его спрятать?"
+
+msgid "While you hold, you can't push, and the arm gets tired (blue line)"
+msgstr "Пока держишь, давить нельзя, и рука устаёт (голубая полоска)"
 
 msgid "Whirl"
 msgstr "Вихрь"
@@ -3890,6 +4013,9 @@ msgstr "Вернулся. И привёл с собой земное дитя."
 
 msgid "You can climb up to the sentry. Without him the light goes out."
 msgstr "К дозорному можно залезть. Без него свет погаснет."
+
+msgid "You can't lose. A mistake only makes it slower"
+msgstr "Проиграть нельзя. Ошибка только замедляет"
 
 msgid "You can't stand up. What are you?"
 msgstr "Ты встать не можешь. Кто ты?"
@@ -4031,6 +4157,9 @@ msgstr "[E] войти в таверну"
 
 msgid "[E] go out"
 msgstr "[E] выйти"
+
+msgid "[E] how to play"
+msgstr "[E] как играть"
 
 msgid "[E] pick the herb"
 msgstr "[E] сорвать траву"

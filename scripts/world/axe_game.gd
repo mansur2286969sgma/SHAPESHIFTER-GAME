@@ -50,6 +50,7 @@ func _ready() -> void:
 	_c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_c.draw.connect(_paint)
 	add_child(_c)
+	GameIntro.before(self, "axe")
 	_t = -0.35
 
 static func score_at(p: Vector2) -> int:

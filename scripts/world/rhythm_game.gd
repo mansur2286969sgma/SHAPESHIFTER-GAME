@@ -43,6 +43,7 @@ func _ready() -> void:
 	add_child(_paint)
 	_paint.position.y = -94        # over the heads, the work stays in sight
 	_start()
+	GameIntro.before(self, style)
 
 func _start() -> void:
 	_t = -0.8

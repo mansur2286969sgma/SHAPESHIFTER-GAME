@@ -38,6 +38,7 @@ func _ready() -> void:
 	_c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_c.draw.connect(_paint)
 	add_child(_c)
+	GameIntro.before(self, "saw")
 
 func beat() -> float:
 	return BEAT * (1.0 - 0.22 * cut / NEED)

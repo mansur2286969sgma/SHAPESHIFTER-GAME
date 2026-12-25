@@ -41,6 +41,8 @@ var show_timer: bool = false
 var lighting: bool = true
 ## Gamepad vibration
 var vibration: bool = true
+## Mini-games whose rules window the player has switched off (see GameIntro)
+var skip_intros: Array = []
 ## "" = follow the system language (Russian if the OS is Russian, otherwise English)
 var language: String = ""
 var _default_keys: Dictionary = {}
@@ -248,6 +250,7 @@ func save_settings() -> void:
 	cf.set_value("input", "controls_v", CONTROLS_VERSION)
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
 	cf.set_value("general", "language", language)
+	cf.set_value("general", "skip_intros", ",".join(skip_intros))
 	for a in REBINDABLE:
 		var codes: Array = []
 		for ev in _kbm_events(a[0]):
@@ -263,6 +266,7 @@ func load_settings() -> void:
 	GameState.sfx_volume = clampf(float(cf.get_value("audio", "sfx", GameState.sfx_volume)), 0.0, 1.0)
 	GameState.reduce_screen_shake = bool(cf.get_value("video", "reduce_shake", false))
 	language = str(cf.get_value("general", "language", ""))
+	skip_intros = Array(str(cf.get_value("general", "skip_intros", "")).split(",", false))
 	var am = get_node_or_null("/root/AudioManager")
 	if am:
 		if am.has_method("set_music_volume"):
