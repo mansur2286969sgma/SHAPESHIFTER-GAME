@@ -393,6 +393,9 @@ def head(d, c, j, p, anim, i):
         d.rounded_rectangle([hx - 4, hy - 10, hx + 5, hy - 5], 2, fill=mul(hat, 1.12))
         d.line([hx - 4, hy - 6, hx + 5, hy - 6], fill=c.get("band", mul(hat, 0.6)))
         d.line([hx - 7, hy - 3, hx + 8, hy - 3], fill=mul(hat, 0.65))
+    if c.get("horns"):
+        d.pieslice([hx - 6, hy - 9, hx + 6, hy + 3], 180, 360, fill=C("6a6476")); d.line([hx - 5, hy - 3, hx + 6, hy - 3], fill=C("c08a3a")); d.line([hx + 1, hy - 8, hx + 1, hy - 4], fill=C("9a94a8"))
+        for s in (-1, 1): d.line([(hx + s * 5, hy - 5), (hx + s * 9, hy - 7), (hx + s * 9.5, hy - 11)], fill=C("e6dcc4"), width=2)
     if c.get("headscarf"):
         q = c["headscarf"]
         d.polygon([(hx - 5, hy + 2), (hx - 6, hy - 4), (hx - 2, hy - 8), (hx + 4, hy - 7), (hx + 5, hy - 4), (hx - 1, hy - 4), (hx - 3, hy + 2)], fill=q)
@@ -418,6 +421,16 @@ def held(d, c, j, anim, i):
         cx, cy = math.cos(a2), math.sin(a2)
         d.line([x, y, x + cx * 17, y + cy * 17], fill=C("8d99ac"), width=3); d.line([x, y, x + cx * 17, y + cy * 17], fill=C("e6edf6"), width=1)
         d.line([x + cx * 3 - cy * 3, y + cy * 3 + cx * 3, x + cx * 3 + cy * 3, y + cy * 3 - cx * 3], fill=C("d8b05a"), width=2)
+    elif w in ("excalibur", "fire"):
+        a2 = -1.25 if anim in ("idle", "run", "hurt", "talk") else (-2.5 if anim == "windup" else (-1.7 if anim == "block" else a - 0.15))
+        if anim == "kneel": return
+        cx, cy, L = math.cos(a2), math.sin(a2), 20
+        if w == "fire":
+            for q in range(4, L + 3, 2):
+                r = 3.2 - abs(q - 11) * .12 + (i + q) % 3 * .5; fx, fy = x + cx * q, y + cy * q - ((i * 2 + q) % 4) * .6; d.ellipse([fx - r, fy - r, fx + r, fy + r], fill=C("e8542c") if q % 4 else C("ff9a3c"))
+            d.line([x, y, x + cx * L, y + cy * L], fill=C("ffe08a"), width=2)
+        else: d.line([x, y, x + cx * L, y + cy * L], fill=C("9fc8e8"), width=3); d.line([x, y, x + cx * L, y + cy * L], fill=C("ffffff"), width=1)
+        d.line([x + cx * 3 - cy * 4, y + cy * 3 + cx * 4, x + cx * 3 + cy * 4, y + cy * 3 - cx * 4], fill=C("ffcf4a"), width=2)
     elif w == "hammer":
         a2 = 1.75 if anim in ("idle", "walk", "talk") else 0.5 if anim == "sit" else a - 0.2
         tx, ty = x + math.cos(a2) * 9, y + math.sin(a2) * 9; ux, uy = math.cos(a2), math.sin(a2)
@@ -556,7 +569,17 @@ HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"wolfchild": {"sit": 4, "walk": 8}, "pedlar": {"sit": 4, "walk": 8}, "pilgrim": {"sit": 4}, "smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+# fighters of the night of fire (64x48, the same moves as the bandits)
+PEOPLE["daughter_sword"] = dict(PEOPLE["daughter"], weapon="sword")
+PEOPLE["daughter_excalibur"] = dict(PEOPLE["daughter"], weapon="excalibur")
+PEOPLE["trainer_sword"] = dict(PEOPLE["trainer"], weapon="sword")
+# the chief of all bandits: a horned helmet, a fur cloak, a burning sword, the shard on his neck
+PEOPLE["chief"] = dict(skin=C("c98a62"), hair=C("7a2f22"), beard=C("9a3a26"), beard_len=4, top=C("2c2630"), trim=C("c08a3a"), sleeve=C("4a4050"), wrap=C("8a6a3a"), pants=C("2a2430"), boots=C("1f1a22"), belt=C("e0ac3c"), strap=C("5a2a24"),
+                       cloak=C("6a2a26"), fur=C("8a6242"), wide=8, tall=1.16, brow=C("4a1c18"), blink=False, weapon="fire", horns=True, pendant=C("ff5a4a"))
+# the necromancer: a tired thin man, grey before his time, glass on his belt
+PEOPLE["necromancer"] = dict(skin=C("dcc6b4"), hair=C("9a96a6"), long=True, beard=C("8a8698"), beard_len=1, top=C("23202e"), trim=C("8a2f3a"), sleeve=C("2e2a3c"), wrap=C("4a4458"), pants=C("1f1c28"), boots=C("16141c"), belt=C("6ac8ff"),
+                             robe=True, cloak=C("191722"), tall=1.1, weapon="staff", orb=C("6ac8ff"), eye=C("3a5a8a"))
+EXTRA = {"necromancer": {"cast": 4, "hurt": 3, "walk": 8, "kneel": 4}, "chief": {"block": 2, "kneel": 4}, "wolfchild": {"sit": 4, "walk": 8}, "pedlar": {"sit": 4, "walk": 8}, "pilgrim": {"sit": 4}, "smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 
@@ -593,7 +616,7 @@ def main():
             save(sheet(f, n, HERO_SIZE), "%s/%s.png" % (folder, a))
             count += 1
     for name, c in PEOPLE.items():
-        foe = name in ("rogue", "archer", "brute", "captain")
+        foe = name in ("rogue", "archer", "brute", "captain", "chief", "daughter_sword", "daughter_excalibur", "trainer_sword")
         anims = dict(FOE_ANIMS if foe else NPC_ANIMS)
         anims.update(EXTRA.get(name, {}))
         for a, n in anims.items():

@@ -67,3 +67,4 @@ if __name__ == "__main__":
     for k in range(3): save(coral(k), "objects/coral_%d.png" % k)
     for k in range(2): save(crystal(k), "objects/sea_crystal_%d.png" % k)
     portrait("npcs/blue_dragon/sit.png", (78, 12, 124, 58), "blue_dragon")
+    portrait("objects/dragon.png", (134, 48, 184, 98), "red_dragon")

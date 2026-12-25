@@ -16,11 +16,19 @@ var _last := -1
 var _heads := 0
 var _head_t := 0.0
 
+## The same school of fighting serves others too (see ChiefBoss)
+var folder := "captain"
+var title := "Commander"
+var strength := 64
+
+func _landed() -> void: pass
+func _lunged() -> void: pass
+
 func _ready() -> void:
-	boss_name = "Commander"
-	max_health = 64
-	current_health = 64
-	setup_body("res://assets/sprites/enemies/captain", Vector2i(64, 48), {
+	boss_name = title
+	max_health = strength
+	current_health = strength
+	setup_body("res://assets/sprites/enemies/" + folder, Vector2i(64, 48), {
 		"idle": {"frames": 4, "fps": 5.0, "loop": true}, "run": {"frames": 8, "fps": 12.0, "loop": true},
 		"windup": {"frames": 3, "fps": 9.0, "loop": false}, "attack": {"frames": 4, "fps": 15.0, "loop": false},
 		"block": {"frames": 2, "fps": 4.0, "loop": true}, "kneel": {"frames": 4, "fps": 4.0, "loop": true},
@@ -88,6 +96,7 @@ func _physics_process(delta: float) -> void:
 			if _t <= 0.0:
 				_enter(S.LUNGE, 0.62, "attack")
 				AudioManager.play_sfx("fox_dash")
+				_lunged()
 		S.LUNGE:
 			want = facing * 470.0
 			if not _hit:
@@ -105,6 +114,7 @@ func _physics_process(delta: float) -> void:
 			if _t < 2.8 and is_on_floor():
 				_enter(S.REST, 0.95, "attack")
 				AudioManager.play_sfx("bear_smash")
+				_landed()
 				var feet := global_position + Vector2(facing * 14.0, enemy_size.y * 0.5)
 				ShockRing.spawn(get_parent(), feet, Color(1.0, 0.8, 0.6), 44.0, 0.3, 3.0)
 				hit_box(Vector2(facing * 14.0, 0), Vector2(64, 46), 1)

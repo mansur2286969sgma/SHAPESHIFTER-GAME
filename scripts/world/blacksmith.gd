@@ -117,7 +117,7 @@ func _build_forge() -> void:
 
 ## The sword is his, but it is nowhere: thrown away or lost. Then it is back in its stone
 func _sword_waits() -> bool:
-	if step_of() < 7:
+	if step_of() < 7 or bool(NightRaid.data().get("sword", false)):      # or the warrior's daughter has it
 		return false
 	for w in GameState.weapon_slots + rack():
 		if str(w.get("id", "")) == "excalibur":

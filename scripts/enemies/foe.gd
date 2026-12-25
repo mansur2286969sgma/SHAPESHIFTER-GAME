@@ -49,6 +49,8 @@ var max_attackers := MAX_ATTACKERS
 var asleep := false
 ## Lets the hero pass until he strikes first
 var tame := false
+## Knows where the hero is and goes for him (raids)
+var hunter := false
 ## The boar after a crash: dazed, every hit hurts it more
 var dazed := false
 ## A guard on his route: he has to notice the hero first
@@ -153,13 +155,14 @@ func _physics_process(delta: float) -> void:
 	var seen := p != null and not asleep and not tame and p.current_hp > 0 and (watch == null or watch.alarmed)
 	var to_p := (p.global_position - global_position) if p else Vector2.ZERO
 	var dist := absf(to_p.x)
+	var sight: float = 5000.0 if hunter else float(stats["sight"])
 	match state:
 		State.IDLE, State.PATROL:
 			if watch and not watch.alarmed:
 				want = watch.step(delta)
 				state = State.PATROL
 				_play_if("run" if want != 0.0 else "idle")
-			elif seen and dist < float(stats["sight"]) and absf(to_p.y) < (260.0 if post else 130.0):
+			elif seen and dist < sight and absf(to_p.y) < (260.0 if post else 130.0):
 				_enter(State.CHASE)
 			elif _t <= 0.0:
 				if state == State.IDLE and not asleep:
@@ -172,7 +175,7 @@ func _physics_process(delta: float) -> void:
 				if _blocked_ahead():
 					_enter(State.IDLE, 0.8)
 		State.CHASE:
-			if not seen or dist > float(stats["sight"]) * 1.7:
+			if not seen or dist > sight * 1.7:
 				_enter(State.IDLE, 1.0)
 			else:
 				AudioManager.notify_combat()

@@ -1172,3 +1172,34 @@ RU.update({
 "He cried and still did it.": "Плакал и всё равно сделал.", "Yes. That's the worst thing about him. He isn't a monster. He's a man who won't stop.": "Да. Это в нём самое страшное. Он не чудовище. Он человек, который не остановится.",
 "And the pendant isn't only a collar, boy. It's a key. Whoever serves him must be able to come home.": "А кулон не только ошейник, парень. Это ключ. Кто ему служит, должен уметь вернуться домой.", "And the third one?": "А третий?", "The third one is hot. It's coming here by itself.": "Третий горячий. Он идёт сюда сам.",
 })
+
+
+# ---- v43: the night of fire
+RU.update({
+"Chief": "Атаман", "Red Dragon": "Красный дракон", "Necromancer": "Некромант", "Night of fire": "Ночь огня", "Friend": "Друг",
+"The third shard is coming by itself: talk to the old warrior": "Третий осколок идёт сам: поговори со старым воином", "Before the third shard: get the sword from the stone": "Перед третьим осколком: достань меч из камня", "Hold the village": "Удержи деревню", "Bring the third shard to the wizard": "Отнеси третий осколок волшебнику",
+"Wave %d of %d": "Волна %d из %d", "Men with torches!": "Люди с факелами!", "The house is on fire!": "Дом горит!", "A shard of the pendant: 3 of 3": "Осколок кулона: 3 из 3",
+"The red dragon is looking for his gold. And he knows where it is.": "Красный дракон ищет своё золото. И знает, где оно.", "I know. This morning I counted the birds over the road. There are none.": "Знаю. Утром считал птиц над дорогой. Ни одной.",
+"Dragons don't go first. First come those who are cheaper. With torches.": "Драконы первыми не ходят. Первыми идут те, кто подешевле. С факелами.", "We could leave.": "Можем уйти.", "We could. But who'd build it for the third time?": "Можем. А кто будет строить в третий раз?",
+"They'll come tonight. Are you ready?": "Они придут сегодня ночью. Готов?", "Ready. Let them come": "Готов. Пусть идут", "Not yet, I'll prepare": "Ещё нет, подготовлюсь",
+"Torches on the road. From both sides. A lot of them.": "Факелы на дороге. С двух сторон. Много.", "Good. I was afraid they'd come when I'm asleep.": "Хорошо. Я боялась, что придут, когда усну.",
+"Those with torches run to the houses. Catch them first. The rest will come to you by themselves.": "Те, кто с факелами, бегут к домам. Лови их первыми. Остальные сами к тебе придут.",
+"The sky! Get down! Don't stand where the ground glows!": "Небо! Ложись! Не стой там, где светится земля!",
+"Thirty men. Thirty! I send thirty men to a village of ten old folks, and I have to come myself.": "Тридцать человек. Тридцать! Посылаю тридцать человек в деревню на десять стариков, и всё равно приходится идти самому.", "There are eleven of us.": "Нас одиннадцать.",
+"Give back the gold with the scales, and I'll burn only half. The master is generous today.": "Верни золото с чешуёй, и сожгу только половину. Хозяин сегодня щедрый.", "I sat in your cellar for a year. Come closer, I'll tell you what I was thinking about.": "Я год просидела у вас в подвале. Подойди ближе, расскажу, о чём думала.",
+"My sword! Father's sword...": "Меч! Отцовский меч...", "Take mine!": "Держи мой!", "And you?": "А ты?", "I've got claws. And a bear. And I've never really known how to hold it properly.": "У меня когти. И медведь. И я всё равно толком не умею его держать.",
+"It's warm... It fits my hand, as if it had been waiting.": "Он тёплый... Лёг в руку, будто ждал.", "Are you done with your presents?": "Закончили с подарками?",
+"Heh... Fool. I'm only the one who knocks at the door.": "Хе... Дурак. Я только стучу в дверь.", "The master is coming in by himself.": "Хозяин войдёт сам.",
+"So this is what my gold smells of now. Bear. And soup.": "Так вот чем теперь пахнет моё золото. Медведем. И супом.", "I didn't steal it. I pulled it out of a stone.": "Я его не крал. Я вытащил его из камня.", "I don't care whose hands. I care whose gold.": "Мне всё равно, чьи руки. Мне важно, чьё золото.",
+"Wait, friend. Look at his arm.": "Подожди, друг. Посмотри на его руку.", "It didn't burn him out. It took root! Thirty years... Boy, do you even know how long I've been looking for you?": "Она его не сожгла. Прижилась! Тридцать лет... Мальчик, ты хоть знаешь, как долго я тебя искал?",
+"Don't answer him.": "Не отвечай ему.", "Come to me. By yourself. I don't want to take you by force, I've had enough of force. Come, and I'll ask him not to touch anyone here.": "Приди ко мне. Сам. Я не хочу силой, силы с меня хватит. Приди, и я попрошу его никого здесь не трогать.",
+"Three days. Only because it's you who asks.": "Три дня. Только потому, что просишь ты.", "Thank you, old friend. You've already done so much for me today.": "Спасибо, старый друг. Ты сегодня и так много для меня сделал.",
+"He was talking to him the way I talk to you.": "Он говорил с ним так, как я с тобой.", "I noticed. That's what scares me.": "Я заметила. Это и страшно.", "The chief ran off. But he dropped this. It burns my hand.": "Атаман сбежал. Но уронил вот это. Руку жжёт.",
+"Everyone's alive. I counted three times.": "Все живы. Я три раза пересчитал.", "The roof is burnt. But everyone's alive. I counted three times.": "Крыша обгорела. Но все живы. Я три раза пересчитал.",
+"I saw him. The one with the shaking hands.": "Я его видел. Того, у кого дрожат руки.", "And I hid behind a barrel of cabbage and listened to his voice. I thought I'd forgotten it. Give me the third one.": "А я сидел за бочкой с капустой и слушал его голос. Думал, забыл. Давай третий.",
+"That's all. All of me is here. It's... crowded.": "Всё. Теперь я весь тут. Как-то... тесно.",
+"The red one was alone for two hundred years. Then a boy wandered into his cave. And wasn't afraid.": "Красный двести лет был один. А потом к нему в пещеру забрёл мальчишка. И не испугался.",
+"And they became friends.": "И они подружились.", "Truly friends. That's why it will be hard to stop them. He isn't doing it for power. He's afraid that his friend will be alone again.": "По-настоящему. Поэтому их и трудно остановить. Он делает это не ради власти. Он боится, что друг снова останется один.",
+"And for that he drains others. My father is old too. I don't drain anyone for him.": "И ради этого он выпивает других. У меня отец тоже старый. Я ради него никого не выпиваю.",
+"Three shards. The door will open. I'll keep it open from this side. When you're ready, come to the tree.": "Три осколка. Дверь откроется. Я подержу её с этой стороны. Когда будете готовы, приходите к дереву.",
+})

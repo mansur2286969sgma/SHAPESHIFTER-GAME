@@ -101,6 +101,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v42: the blue dragon and the night of fire
+
+- **Under the sea** (`scripts/story/sea_cave.gd`, `sea_cave.tscn`): a crack by the old wreck leads to the blue dragon. Three thorns drink his power: one high up, one under water, one only a bear can break. He tells where the marks come from and gives the second shard. His gift: no need for air under water
+- **The night of fire** (`scripts/world/night_raid.gd`): three waves of bandits, men with torches who run to the houses, the red dragon over the village, the chief with a burning sword (`chief_boss.gd`). Everyone the hero has helped fights next to him (`ally.gd`): the more friends, the more enemies too
+- In the middle of the last fight the hero gives Excalibur to the warrior's daughter
+- The red dragon and the necromancer meet the hero for the first time. The third shard, nine leaves on the tree
+- Test Mode, World row: Blue dragon, Night of fire. Chapter 3 row: Under the sea
+
 ## v41: the wizard's tree
 
 - Every shard of the pendant gives three leaves; twelve places on four branches (`scripts/world/wizard_tree.gd`, `scripts/ui/tree_panel.gd`). Leaves can be moved at any time

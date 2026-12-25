@@ -566,7 +566,7 @@ func _talks() -> void:
 		if id in ["guide", "daughter"]:
 			talk.special = _worried.bind(id)
 		if id == "trainer":
-			talk.special = func(): return await smith.trainer_talk()
+			talk.special = func(): return await smith.trainer_talk() or await tale.trainer_talk()
 		elif id == "woman":
 			talk.special = func(): return await hunt.woman_talk()
 		elif id == "wizard_free":
@@ -838,6 +838,8 @@ func _teach(at: Vector2) -> void:
 
 ## Enemies live only near the hero
 func _stream() -> void:
+	if tale and tale.raid.on:
+		return
 	var at := player.global_position
 	var night := sky.phase == "night"
 	for s in _slots:
@@ -947,6 +949,7 @@ func _after_fall() -> void:
 	_clear_foes()
 	smith.reset()
 	hunt.reset()
+	tale.raid.reset()
 	for s in _slots:
 		s["dead"] = false
 	if _mill == 1:
