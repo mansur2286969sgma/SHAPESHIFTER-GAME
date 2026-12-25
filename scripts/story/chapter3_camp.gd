@@ -43,24 +43,15 @@ func _setup() -> void:
 	solids = [
 		[Vector2(-60, -500), Vector2(0, 380), false],
 		[Vector2(0, 300), Vector2(2400, 380), false],
-		[Vector2(720, 236), Vector2(810, 248), true],         # scaffolds over the camp
-		[Vector2(860, 176), Vector2(980, 188), true],
-		[Vector2(1560, 226), Vector2(1680, 238), true],
 		[Vector2(MINE_L, -420), Vector2(2470, 210), false],   # the hill with the mine
 		[Vector2(2470, -420), Vector2(2640, 104), false],
 		[Vector2(2640, -420), Vector2(MINE_R, 210), false],
 		[Vector2(2400, 352), Vector2(2520, 420), false],      # a pit
 		[Vector2(2520, 300), Vector2(3600, 380), false],
-		[Vector2(2480, 236), Vector2(2540, 248), true],
-		[Vector2(2560, 172), Vector2(2640, 184), true],       # a niche only a cat would see
 		[Vector2(3600, -500), Vector2(3660, 380), false],
 	]
 	# start, after the trainer, after the cat, the duel
 	spawns = [Vector2(80, 270), Vector2(1310, 270), Vector2(2085, 270), Vector2(2990, 270)]
-	if GameState.story_stage == "chapter3_tower":
-		stage = "chapter3_tower"
-		GameState.story_checkpoint = 3
-		_won = true
 
 func _build_checkpoints() -> void: pass
 
@@ -75,7 +66,18 @@ func _decorate() -> void:
 		_prop("big_tree_night", x, 304.0).z_index = -7
 	_prop("mine_gate", MINE_L + 6.0, 300.0).z_index = -5
 	_mine_wall()
-	_crates([[728.0, 1], [1010.0, 2], [1690.0, 2], [2590.0, 2]])
+	CampProps.crates(self, [[728.0, 1], [1010.0, 2], [1690.0, 2], [2590.0, 2]])
+	CampProps.planks(self, 720.0, 810.0, 236.0, 300.0)
+	CampProps.planks(self, 860.0, 980.0, 176.0, 300.0)
+	CampProps.planks(self, 1560.0, 1680.0, 226.0, 300.0)
+	CampProps.planks(self, 2480.0, 2540.0, 236.0)
+	CampProps.planks(self, 2560.0, 2640.0, 172.0)
+	for sp in [[570.0, false], [1095.0, true], [1395.0, false], [1850.0, true], [3390.0, false]]:
+		CampProps.sleeper(self, sp[0], 300.0, sp[1])
+	for x in [370.0, 850.0, 1290.0, 1960.0, 3150.0, 3500.0]:
+		CampProps.lantern(self, x, 300.0)
+	for q in [["barrel", 772.0], ["barrel", 796.0], ["log_pile", 1165.0], ["camp_table", 1445.0], ["weapon_rack", 1530.0], ["barrel", 1925.0], ["weapon_rack", 3245.0], ["barrel", 3340.0], ["barrel", 3010.0], ["log_pile", 3560.0]]:
+		_prop(q[0], q[1], 300.0)
 	_fire(1200.0, 300.0, 20.0, 22.0)
 	for g in GRASS:
 		add_child(HidingGrass.make(g[0], 301.0, g[1], time))
@@ -101,37 +103,9 @@ func _decorate() -> void:
 
 ## Rock behind the tunnel instead of the forest
 func _mine_wall() -> void:
-	var w := Sprite2D.new()
-	w.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/mine_wall.png")
-	w.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	w.region_enabled = true
-	w.region_rect = Rect2(0, 0, MINE_R - MINE_L - 4.0, 300)
-	w.centered = false
-	w.position = Vector2(MINE_L + 2.0, 80)
-	w.z_index = -6
-	add_child(w)
+	CampProps.wall(self, "mine_wall", Rect2(MINE_L + 2.0, 80, MINE_R - MINE_L - 4.0, 300))
 	for x in [2270.0, 2370.0, 2700.0, 2800.0, 2900.0]:
 		_prop("mine_support", x, 302.0).z_index = -5
-
-## Stacks of crates: cover from the eyes of the guards
-func _crates(list: Array) -> void:
-	for spec in list:
-		for i in spec[1]:
-			var b := StaticBody2D.new()
-			b.collision_layer = 2
-			b.position = Vector2(spec[0], 300.0 - 14.0 - i * 28.0)
-			var cs := CollisionShape2D.new()
-			var r := RectangleShape2D.new()
-			r.size = Vector2(32, 28)
-			cs.shape = r
-			b.add_child(cs)
-			var sp := Sprite2D.new()
-			sp.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/crate.png")
-			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			b.add_child(sp)
-			b.z_index = -1
-			add_child(b)
 
 func _begin() -> void:
 	AudioManager.set_music_state("exploration", "forest")
@@ -147,9 +121,7 @@ func _begin() -> void:
 	deep.darkness = _dark
 	add_child(deep)
 	_place_guards()
-	if _won:
-		_hint("The way to the tower opens in the next part.", func(): return player.global_position.x < 2500.0)
-	elif spawn_index == 0:
+	if spawn_index == 0:
 		_opening.call_deferred()
 
 func _place_guards() -> void:
@@ -343,7 +315,7 @@ func _captain_down() -> void:
 		["captain", "Commander", "Why are you looking at me like that? What's wrong with your eyes?.."],
 		["hero", "Hero", "Tell your men to let the old man go. Or I'll be back. And not alone: with the bear."],
 	])
-	end_chapter("chapter3_tower", "Chapter three, part two")
+	end_chapter("chapter3_tower", "Chapter three, part two", GameState.STORY_SCENES["chapter3_tower"])
 
 func _after_fall() -> void:
 	_ring._drop_walls()

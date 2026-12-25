@@ -3,15 +3,18 @@ extends StoryBoss
 
 ## The commander of the bandits, a duel one on one.
 ##   sword up in front: light blows bounce off, a heavy one or a strike from behind breaks it
+##   jumping on his head works twice, then he answers with a cut upward
 ##   two quick cuts (block them), a long lunge across the arena (jump over it), a leap with a blow down
 
-enum S { WALK, GUARD, WINDUP, CUT, READY, LUNGE, CROUCH, LEAP, REST, STUN }
+enum S { WALK, GUARD, WINDUP, CUT, READY, LUNGE, CROUCH, LEAP, REST, STUN, RISE }
 
 var _s: S = S.WALK
 var _hit := false
 var _cuts := 0
 var _patience := 0.0
 var _last := -1
+var _heads := 0
+var _head_t := 0.0
 
 func _ready() -> void:
 	boss_name = "Commander"
@@ -40,6 +43,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	_t -= delta
+	_head_t -= delta
+	if _head_t <= 0.0:
+		_heads = 0
 	velocity.y += GRAVITY * delta
 	var p := hero()
 	var dx := p.global_position.x - global_position.x if p else 0.0
@@ -104,6 +110,16 @@ func _physics_process(delta: float) -> void:
 				hit_box(Vector2(facing * 14.0, 0), Vector2(64, 46), 1)
 				if p:
 					p.trigger_screen_shake(5.0, 0.2)
+		S.RISE:
+			_glow()
+			if _t < 0.42 and not _hit:
+				if sprite.animation != &"attack":
+					play("attack")
+					AudioManager.play_sfx("tiger_cut", 0.1)
+					SlashFX.spawn(get_parent(), global_position + Vector2(0, -30.0), facing, 46.0, Color(1.0, 0.85, 0.7), "upper", 0.3)
+				_hit = hit_box(Vector2(0, -56.0), Vector2(84, 76), 1)
+			if _t <= 0.0:
+				_enter(S.CROUCH, 0.3, "block")     # and jumps away from under him
 		S.REST, S.STUN:
 			if _t <= 0.0:
 				_enter(S.WALK, randf_range(0.4, 1.0), "run")
@@ -137,11 +153,22 @@ func take_damage(amount: int, source: String) -> void:
 			ParticleBurst.spawn_at(get_parent(), global_position + Vector2(facing * 16.0, -8), 6, Color(1.0, 0.9, 0.6), Color.WHITE, 40.0, 120.0, 0.2, 2, 200.0)
 			_t = minf(_t, 0.12)       # and he answers
 			return
+	if not is_dead and source in ["Down Strike", "Slam", "Bear Slam"] and p and p.global_position.y < global_position.y - 26.0:
+		if _s == S.RISE:
+			AudioManager.play_sfx("worm_clang", 0.1)
+			return
+		_heads += 1
+		_head_t = 4.0
+		super.take_damage(amount, source)
+		if _heads >= 2 and not is_dead:
+			_heads = 0
+			_enter(S.RISE, 0.6, "windup")
+		return
 	super.take_damage(amount, source)
 
 func on_blocked() -> void:
 	_enter(S.STUN, 0.7, "hurt")
 
 func stagger(time: float) -> void:
-	if time >= 0.5 and _s != S.STUN and not is_dead:
+	if time >= 0.5 and not _s in [S.STUN, S.RISE] and not is_dead:
 		_enter(S.STUN, 0.8, "hurt")

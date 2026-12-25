@@ -5,7 +5,6 @@ extends Node2D
 ## he sees the hero, faster up close. Full = alarm: he fights and calls the ones nearby.
 ## A strike from behind or out of the grass takes an unaware guard out at once.
 
-const HEAR := 270.0          # an alarm wakes guards this close
 const FORGET := 6.0          # seconds without seeing the hero
 
 var foe: Foe
@@ -13,7 +12,12 @@ var from_x := 0.0
 var to_x := 0.0
 var view := 165.0
 var pause := 1.5
+var hear := 270.0            # an alarm wakes guards this close
+## Dark places: the lamps by which he sees. Outside their light he notices only what is close.
+var lamps: Array = []
+const DIM := 46.0
 var alarmed := false
+var tough := false           # a silent blow hurts him badly but does not finish him
 var suspicion := 0.0
 var _wait := 0.0
 var _dir := 1.0
@@ -55,6 +59,8 @@ func sees(p: Player) -> bool:
 	var d := p.global_position - from
 	if absf(d.x) > _range(p) or signf(d.x) != foe.facing and absf(d.x) > 6.0 or absf(d.y) > 20.0 + absf(d.x) * 0.34:
 		return false
+	if not lamps.is_empty() and absf(d.x) > DIM and not WallTorch.is_lit(lamps, p.global_position):
+		return false
 	return get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(from, p.global_position + Vector2(0, -6), 2)).is_empty()
 
 func _physics_process(delta: float) -> void:
@@ -93,7 +99,7 @@ func alarm(spread := true) -> void:
 	if not spread:
 		return
 	for f in get_tree().get_nodes_in_group("foes"):
-		if f != foe and f.watch and not f.watch.alarmed and f.global_position.distance_to(foe.global_position) < HEAR:
+		if f != foe and f.watch and not f.watch.alarmed and f.global_position.distance_to(foe.global_position) < hear:
 			var w: Watch = f.watch
 			get_tree().create_timer(randf_range(0.3, 0.7), false).timeout.connect(func():
 				if is_instance_valid(w):
@@ -133,7 +139,9 @@ func _draw() -> void:
 	var feet := foe.enemy_size.y * 0.5
 	while x < _reach:
 		var h := roundf(4.0 + x * 0.34)
-		draw_rect(Rect2(e.x + (x if foe.facing > 0.0 else -x - 6.0), e.y - h, 6.0, minf(h * 2.0, feet - e.y + h)), Color(col, (0.3 + suspicion * 0.15) * (1.0 - x / view * 0.7)))
+		var here := foe.global_position + e + Vector2(x * foe.facing, 0)
+		var a := 1.0 if lamps.is_empty() or x < DIM or WallTorch.is_lit(lamps, here) else 0.25
+		draw_rect(Rect2(e.x + (x if foe.facing > 0.0 else -x - 6.0), e.y - h, 6.0, minf(h * 2.0, feet - e.y + h)), Color(col, a * (0.3 + suspicion * 0.15) * (1.0 - x / view * 0.7)))
 		x += 6.0
 	if suspicion > 0.02:
 		UIStyle.draw_text(self, Vector2(-3, top), "?", 12, Color(1.0, 0.85, 0.4))

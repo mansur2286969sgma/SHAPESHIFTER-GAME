@@ -581,3 +581,31 @@ RU.update({
 "The way to the tower opens in the next part.": "Путь к башне откроется в следующей части.",
 })
 RU.update({"[Animal1]: call the Bear.": "[Animal1]: призвать медведя."})
+
+# ---- chapter three, the outpost and the cellar
+RU.update({
+"Outpost": "Аванпост", "Cellar": "Подвал", "Warrior's Daughter": "Дочь воина", "The keys!": "Ключи!",
+"The river. And the tower is on the other side.": "Река. А башня на той стороне.",
+"Watchtowers, lanterns... Someone really doesn't like guests.": "Вышки, фонари... Кто-то очень не любит гостей.",
+"The bridge is broken. Jump from plank to plank.": "Мост разрушен. Прыгай с настила на настил.",
+"The light of the towers sweeps the ground. Grass and tall crates hide you from it.": "Свет с вышек ходит по земле. От него прячут трава и высокие ящики.",
+"You can climb up to the sentry. Without him the light goes out.": "К дозорному можно залезть. Без него свет погаснет.",
+"[E]: go down into the tower.": "[E]: спуститься в башню.",
+"Not while they're after me": "Не сейчас, за мной гонятся",
+"Darkness, torches and wine. They made themselves at home.": "Темнота, факелы и вино. Неплохо устроились.",
+"Hit a torch and it goes out. In the dark the guards see only what is right in front of them. You see everything.": "Ударь по факелу, и он погаснет. В темноте стражи видят только у себя под носом. А ты видишь всё.",
+"The jailer had the keys. Open the cell: [E].": "Ключи были у тюремщика. Открой камеру: [E].",
+"Locked. The jailer has the keys": "Заперто. Ключи у тюремщика",
+"The way home opens in the next part.": "Дорога домой откроется в следующей части.",
+"Your eyes are glowing. Are you here to rescue me or to eat me?": "У тебя глаза светятся. Ты меня спасать пришёл или съесть?",
+"To rescue you. Your father sent me. Well, almost.": "Спасать. Меня твой отец послал. Ну, почти.",
+"Father's alive? Then he agreed to teach them. Stubborn old man...": "Отец жив? Значит, согласился их учить. Упрямый старик...",
+"He did it for you.": "Он сделал это ради тебя.",
+"I know. That's why I've been filing these bars for a week. One more night and I'd have saved him myself.": "Знаю. Поэтому я неделю пилила эту решётку. Ещё ночь, и я бы сама его спасла.",
+"What's that on your neck? A mark?": "Что это у тебя на шее? Метка?",
+"You've seen one like it?": "Ты видела такую?",
+"The bandits talked about them. They were told to look for people with marks. And to bring them alive.": "Разбойники о них говорили. Им велено искать людей с метками. И приводить живыми.",
+"Told by whom?": "Кем велено?",
+"They were afraid to say it even when drunk. Let's go. I want to see my father.": "Они боялись назвать его даже пьяными. Идём. Я хочу увидеть отца.",
+"Chapter three, part three": "Глава третья, часть третья",
+})

@@ -499,6 +499,9 @@ PEOPLE = {
     "upgrade_keeper": dict(skin=C("c98d62"), hair=C("3a2a26"), beard=C("3a2a26"), beard_len=2, top=C("a8893c"), sleeve=C("c98d62"), wrap=C("6b4a34"), pants=C("4a4258"),
                            boots=C("3a2a22"), belt=C("3a2a22"), apron=C("7a5438"), wide=3),
 }
+# the old warrior's daughter: a grown woman, a fighter like her father
+PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("efe3cc"), wrap=C("4f3a30"), pants=C("3f3a44"),
+                          boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), scarf=C("4a4a58"))
 PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
 PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
@@ -506,7 +509,7 @@ HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+EXTRA = {"daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 

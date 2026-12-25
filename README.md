@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v27: Chapter three, part three: the outpost and the tower
+
+- **Watchtowers** (`scripts/stealth/tower_watch.gd`): a sentry sweeps the ground with a lantern. Grass, crates and planks give a shadow; climb up and take the sentry out, and the light goes out. `chapter3_outpost`: a broken bridge, three towers, patrols and the old tower.
+- **The cellar** (`chapter3_cellar`): torches can be put out with a blow (`wall_torch.gd`). In the dark the guards see only what is right in front of them, the hero sees everything. The jailer has the keys, the old warrior's daughter waits in the cell.
+- **The Commander** no longer lets you bounce on his head: after the second time he cuts upward and jumps away.
+- The camp is denser: plank scaffolds instead of floating islands, sleeping bandits, lanterns, tables, racks, barrels.
+
 ## v26: Chapter three, part two: the camp
 
 - **Stealth** (`scripts/stealth/`): guards walk their routes with a visible field of view. "?" fills, then "!" and the nearest ones come running. After 6 seconds without seeing the hero they calm down. Tall grass hides a human (not a bear), crates block the view, one blow from behind or out of the grass is a silent takedown. Being noticed only means a normal fight.

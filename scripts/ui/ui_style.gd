@@ -102,13 +102,18 @@ static func tex(id: String) -> Texture2D:
 
 static func _on_node(n: Node) -> void:
 	if n is Label or n is Button:
-		snap.call_deferred(n)
+		_snap_later.call_deferred(n.get_instance_id())
 
 ## Size asked for -> [font, size on the pixel grid]
 static func fit(size: int) -> Array:
 	if size <= 8:
 		return [small, 8]
 	return [big, 12 if size < 16 else (24 if size < 30 else 36)]
+
+static func _snap_later(id: int) -> void:
+	var n := instance_from_id(id) as Control      # it may be gone by now
+	if n:
+		snap(n)
 
 static func snap(n: Control) -> void:
 	if not is_instance_valid(n) or not n.has_theme_font_size_override("font_size"):

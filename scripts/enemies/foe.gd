@@ -51,6 +51,10 @@ var asleep := false
 var dazed := false
 ## A guard on his route: he has to notice the hero first
 var watch: Watch = null
+## A sentry on a tower: never leaves his place, shoots down
+var post := false
+var title := ""
+var extra_hp := 0
 
 var _t := 0.0            # time left in the current state
 var _kb := Vector2.ZERO
@@ -81,7 +85,7 @@ func _ready() -> void:
 	cs.shape = r
 	add_child(cs)
 	var d: Dictionary = GameState.difficulty_for(self)
-	max_health = ceili(float(stats["hp"]) * float(d.get("hp", 1.0)))
+	max_health = ceili((float(stats["hp"]) + extra_hp) * float(d.get("hp", 1.0)))
 	if shade:
 		max_health = 3
 	current_health = max_health
@@ -143,7 +147,7 @@ func _physics_process(delta: float) -> void:
 				want = watch.step(delta)
 				state = State.PATROL
 				_play_if("run" if want != 0.0 else "idle")
-			elif seen and dist < float(stats["sight"]) and absf(to_p.y) < 130.0:
+			elif seen and dist < float(stats["sight"]) and absf(to_p.y) < (260.0 if post else 130.0):
 				_enter(State.CHASE)
 			elif _t <= 0.0:
 				if state == State.IDLE and not asleep:
@@ -163,13 +167,13 @@ func _physics_process(delta: float) -> void:
 				facing = signf(to_p.x) if to_p.x != 0.0 else facing
 				var my_turn := _attackers() < max_attackers
 				var keep: float = stats["keep"] if my_turn else maxf(float(stats["keep"]), 95.0)
-				if my_turn and _t <= 0.0 and dist <= float(stats["range"]) and absf(to_p.y) < (110.0 if kind == "archer" else 46.0) and is_on_floor():
+				if my_turn and _t <= 0.0 and dist <= float(stats["range"]) and absf(to_p.y) < (260.0 if post else 110.0 if kind == "archer" else 46.0) and is_on_floor():
 					_enter(State.PREPARE, stats["windup"])
 				elif dist > maxf(keep, float(stats["range"]) * 0.8):
 					want = facing * _speed
 				elif dist < keep - 8.0:
 					want = -facing * _speed * 0.7
-				if want != 0.0 and _blocked_ahead(signf(want)):
+				if post or want != 0.0 and _blocked_ahead(signf(want)):
 					want = 0.0
 				_play_if("run" if want != 0.0 else "idle")
 		State.PREPARE:
@@ -249,7 +253,8 @@ func _strike() -> void:
 			var aim := Vector2(facing, 0.0)
 			if p:
 				aim = (p.global_position + Vector2(0, -4) - (global_position + Vector2(facing * 14.0, -6.0))).normalized()
-				aim.y = clampf(aim.y, -0.45, 0.45)
+				if not post:
+					aim.y = clampf(aim.y, -0.45, 0.45)
 			a.velocity = aim.normalized() * 300.0
 			a.damage = _damage
 			a.shooter = self
@@ -298,7 +303,9 @@ func take_damage(amount: int, source: String) -> void:
 	if watch and not watch.alarmed:
 		var p := _player()
 		if watch.off_guard(p):
-			amount = current_health     # never knew what hit him
+			amount = current_health if not watch.tough else ceili(max_health * 0.5)     # never knew what hit him
+			if watch.tough:
+				watch.alarm()
 			p._show_feedback(tr("Silent!"), Color(0.7, 1.0, 0.8))
 		else:
 			watch.alarm()

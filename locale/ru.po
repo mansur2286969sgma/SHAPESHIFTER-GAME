@@ -372,6 +372,9 @@ msgstr "Пещера"
 msgid "Cave draft: no flying!\nFox dash [K] or Squirrel glide across."
 msgstr "Пещерный сквозняк: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
 
+msgid "Cellar"
+msgstr "Подвал"
+
 msgid "Chain: INACTIVE"
 msgstr "Цепочка: нет"
 
@@ -386,6 +389,9 @@ msgstr "Глава 3"
 
 msgid "Chapter three, part one"
 msgstr "Глава третья, часть первая"
+
+msgid "Chapter three, part three"
+msgstr "Глава третья, часть третья"
 
 msgid "Chapter three, part two"
 msgstr "Глава третья, часть вторая"
@@ -497,6 +503,9 @@ msgstr "Урон"
 
 msgid "Daredevil"
 msgstr "Сорвиголова"
+
+msgid "Darkness, torches and wine. They made themselves at home."
+msgstr "Темнота, факелы и вино. Неплохо устроились."
 
 msgid "Dash Strike"
 msgstr "Рывок-удар"
@@ -714,6 +723,9 @@ msgstr "Быстрый таран [K] под водой."
 msgid "Fast. Air dash [K] across wide gaps. Fits through low tunnels."
 msgstr "Быстрая. Рывок в воздухе [K] через широкие пропасти. Пролезает в низкие туннели."
 
+msgid "Father's alive? Then he agreed to teach them. Stubborn old man..."
+msgstr "Отец жив? Значит, согласился их учить. Упрямый старик..."
+
 msgid "Favorite form"
 msgstr "Любимая форма"
 
@@ -927,6 +939,9 @@ msgstr "Ты нашёл все кристаллы? Тотем говорит, и
 msgid "Haymaker"
 msgstr "Сокрушительный замах"
 
+msgid "He did it for you."
+msgstr "Он сделал это ради тебя."
+
 msgid "He's alive! He came back!"
 msgstr "Он живой! Он вернулся!"
 
@@ -968,6 +983,9 @@ msgstr "Высокий утёс! Стань Тигром [Q], жми к зелё
 
 msgid "Hint"
 msgstr "Подсказка"
+
+msgid "Hit a torch and it goes out. In the dark the guards see only what is right in front of them. You see everything."
+msgstr "Ударь по факелу, и он погаснет. В темноте стражи видят только у себя под носом. А ты видишь всё."
 
 msgid "Hits in the air deal 50% more damage."
 msgstr "Удары в воздухе наносят на 50% больше урона."
@@ -1013,6 +1031,9 @@ msgstr "Не знаю. Я даже не помню, кто я такой."
 
 msgid "I don't want trouble. I'm looking for an old warrior."
 msgstr "Мне не нужны неприятности. Я ищу старого воина."
+
+msgid "I know. That's why I've been filing these bars for a week. One more night and I'd have saved him myself."
+msgstr "Знаю. Поэтому я неделю пилила эту решётку. Ещё ночь, и я бы сама его спасла."
 
 msgid "I remember nothing. Only the pendant, and then darkness."
 msgstr "Я ничего не помню. Только кулон, а потом темнота."
@@ -1166,6 +1187,9 @@ msgstr "Лёгкие удары [J] наносят на 35% больше уро�
 
 msgid "Locked"
 msgstr "Закрыто"
+
+msgid "Locked. The jailer has the keys"
+msgstr "Заперто. Ключи у тюремщика"
 
 msgid "Locked: %s"
 msgstr "Закрыто: %s"
@@ -1332,6 +1356,9 @@ msgstr "Обычная (не залезть)"
 msgid "Not me. My daughter. While they have her, I teach these fools to hold a sword."
 msgstr "Не меня. Мою дочь. Пока она у них, я учу этих дурней держать меч."
 
+msgid "Not while they're after me"
+msgstr "Не сейчас, за мной гонятся"
+
 msgid "Nothing found yet"
 msgstr "Пока ничего не найдено"
 
@@ -1376,6 +1403,9 @@ msgstr "Ай, колючки! Заставь его врезаться в сте
 
 msgid "Our marks... they are glowing!"
 msgstr "Наши метки... они светятся!"
+
+msgid "Outpost"
+msgstr "Аванпост"
 
 msgid "Overhead Swing"
 msgstr "Удар сверху"
@@ -1923,11 +1953,17 @@ msgstr "Духи зверей снова свободны\nи возвращаю
 msgid "The bandits did not come on their own. A wizard set them on us."
 msgstr "Разбойники пришли не сами. Их натравил на нас волшебник."
 
+msgid "The bandits talked about them. They were told to look for people with marks. And to bring them alive."
+msgstr "Разбойники о них говорили. Им велено искать людей с метками. И приводить живыми."
+
 msgid "The bear was you. You wounded the wizard and ran off into the forest."
 msgstr "Медведем был ты. Ты ранил волшебника и убежал в лес."
 
 msgid "The big one ignores light hits. Wait for his swing, then use [L]!"
 msgstr "Здоровяк не замечает лёгких ударов. Дождись его замаха и бей [L]!"
+
+msgid "The bridge is broken. Jump from plank to plank."
+msgstr "Мост разрушен. Прыгай с настила на настил."
 
 msgid "The camp is empty. [E]: open the cage."
 msgstr "Лагерь пуст. [E] — открыть клетку."
@@ -1947,6 +1983,15 @@ msgstr "Игра как задумано. Ягоды лечат."
 msgid "The ice is too thick right now!"
 msgstr "Лёд пока слишком толстый!"
 
+msgid "The jailer had the keys. Open the cell: [E]."
+msgstr "Ключи были у тюремщика. Открой камеру: [E]."
+
+msgid "The keys!"
+msgstr "Ключи!"
+
+msgid "The light of the towers sweeps the ground. Grass and tall crates hide you from it."
+msgstr "Свет с вышек ходит по земле. От него прячут трава и высокие ящики."
+
 msgid "The mark is burning. I'm afraid the bear will come back."
 msgstr "Метка горит. Боюсь, медведь вернётся."
 
@@ -1962,11 +2007,17 @@ msgstr "Старая башня: Тигр лезет [W].\nВетер не пу�
 msgid "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter."
 msgstr "Путь в Небесные руины открыт. Тень ждёт тебя. Будь смелым, оборотень."
 
+msgid "The river. And the tower is on the other side."
+msgstr "Река. А башня на той стороне."
+
 msgid "The same mark... On a cat?"
 msgstr "Такая же метка... У кота?"
 
 msgid "The smoke rises behind the hill."
 msgstr "Дым идёт из-за холма."
+
+msgid "The way home opens in the next part."
+msgstr "Дорога домой откроется в следующей части."
 
 msgid "The way to the tower opens in the next part."
 msgstr "Путь к башне откроется в следующей части."
@@ -2006,6 +2057,9 @@ msgstr "Это люди! Жми [Block] снова и снова, чтобы с�
 
 msgid "They keep you here? I can get you out!"
 msgstr "Тебя держат? Я выведу тебя!"
+
+msgid "They were afraid to say it even when drunk. Let's go. I want to see my father."
+msgstr "Они боялись назвать его даже пьяными. Идём. Я хочу увидеть отца."
 
 msgid "They're asleep. Only the guards walk around."
 msgstr "Они спят. Только стража ходит."
@@ -2064,8 +2118,14 @@ msgstr "Время: %s"
 msgid "To be continued"
 msgstr "Продолжение следует"
 
+msgid "To rescue you. Your father sent me. Well, almost."
+msgstr "Спасать. Меня твой отец послал. Ну, почти."
+
 msgid "Tokens: 0"
 msgstr "Жетоны: 0"
+
+msgid "Told by whom?"
+msgstr "Кем велено?"
 
 msgid "Too far to jump! Leap off, press [Space] again in the air and hold it: wings open."
 msgstr "Не допрыгнуть! Прыгни, в воздухе нажми [Space] ещё раз и держи: раскроются крылья."
@@ -2208,6 +2268,12 @@ msgstr "Бег по стене"
 msgid "Warm-up"
 msgstr "Разминка"
 
+msgid "Warrior's Daughter"
+msgstr "Дочь воина"
+
+msgid "Watchtowers, lanterns... Someone really doesn't like guests."
+msgstr "Вышки, фонари... Кто-то очень не любит гостей."
+
 msgid "Water & Climb (Test)"
 msgstr "Вода и лазанье (тест)"
 
@@ -2255,6 +2321,9 @@ msgstr "Что случилось? Я помню только медведя."
 
 msgid "What have I done?.."
 msgstr "Что я наделал?.."
+
+msgid "What's that on your neck? A mark?"
+msgstr "Что это у тебя на шее? Метка?"
 
 msgid "Wheel down"
 msgstr "Колесо вниз"
@@ -2340,6 +2409,9 @@ msgstr "Ты победил Йети?! Внизу тёмные Пещеры, н�
 msgid "You brought the light back. The spirits are free. Thank you, shifter!"
 msgstr "Ты вернул свет. Духи свободны. Спасибо, оборотень!"
 
+msgid "You can climb up to the sentry. Without him the light goes out."
+msgstr "К дозорному можно залезть. Без него свет погаснет."
+
 msgid "You feel the Bear better"
 msgstr "Ты лучше чувствуешь медведя"
 
@@ -2354,6 +2426,12 @@ msgstr "Ты натравил на нас разбойников. Ты посл�
 
 msgid "You slept two days, lad. How is the arm?"
 msgstr "Два дня спал, парень. Как рука?"
+
+msgid "You've seen one like it?"
+msgstr "Ты видела такую?"
+
+msgid "Your eyes are glowing. Are you here to rescue me or to eat me?"
+msgstr "У тебя глаза светятся. Ты меня спасать пришёл или съесть?"
 
 msgid "Your hands turn into tiger paws for a strike: right, then left. Heavy attack: both at once. No stamina cost."
 msgstr "На время удара руки превращаются в лапы тигра: правая, потом левая. Тяжёлая атака — обеими сразу. Выносливость не тратят."
@@ -2399,6 +2477,9 @@ msgstr "[E] Улучшения"
 
 msgid "[E] take · hold [E]: eat"
 msgstr "[E] взять · держи [E]: съесть"
+
+msgid "[E]: go down into the tower."
+msgstr "[E]: спуститься в башню."
 
 msgid "[J] eat · hold [E]: throw away"
 msgstr "[J] съесть · держи [E]: выбросить"
