@@ -22,6 +22,7 @@ var wild := false
 var tired := 0.0             # seconds until the Bear can be called again
 var tired_max := 1.0
 var presses := 0
+var always := false          # lessons: the Bear has a will even in Test Mode
 var _t := 0.0
 var _smash_t := 0.0
 var _filter: RageFilter
@@ -33,7 +34,7 @@ func setup(p: Player) -> void:
 
 ## Does the current body have a will of its own?
 func ruling() -> bool:
-	return player.current_form != null and player.current_form.form_id == "bear" and not (player.current_form is RageBearForm) and GameState.bear_has_rage()
+	return player.current_form != null and player.current_form.form_id == "bear" and not (player.current_form is RageBearForm) and (always or GameState.bear_has_rage())
 
 ## Presses of Block needed to win the Bear over
 func needed() -> int:
@@ -46,7 +47,7 @@ func _ease() -> float:
 func refuses(form_id: String) -> bool:
 	if wild:
 		return true
-	if form_id == "bear" and tired > 0.0 and GameState.bear_has_rage():
+	if form_id == "bear" and tired > 0.0 and (always or GameState.bear_has_rage()):
 		player._show_feedback(tr("The Bear is resting: %d s") % ceili(tired), Color(1.0, 0.75, 0.5))
 		return true
 	return false

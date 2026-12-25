@@ -55,12 +55,15 @@ var watch: Watch = null
 var post := false
 var title := ""
 var extra_hp := 0
+## Shades feed on the hero's rage: 0 calm .. 1 (faster, bigger, tougher)
+var anger := 0.0
 
 var _t := 0.0            # time left in the current state
 var _kb := Vector2.ZERO
 var _home_x := 0.0
 var _hit_done := false
 var _speed := 100.0
+var _calm_speed := 100.0
 var _damage := 1
 var _bar_t := 0.0
 var _flash := 0.0
@@ -87,15 +90,18 @@ func _ready() -> void:
 	var d: Dictionary = GameState.difficulty_for(self)
 	max_health = ceili((float(stats["hp"]) + extra_hp) * float(d.get("hp", 1.0)))
 	if shade:
-		max_health = 3
+		max_health = 3 + extra_hp
 	current_health = max_health
 	_speed = float(stats["speed"]) * float(d.get("speed", 1.0))
+	_calm_speed = _speed
 	_damage = int(stats["dmg"]) + int(d.get("dmg", 1)) - 1
 	_home_x = global_position.x
 	_sprite = AnimatedSprite2D.new()
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % stats.get("folder", kind), stats["frame"], ANIMS)
 	_sprite.position.y = enemy_size.y * 0.5 - stats["frame"].y * 0.5 + 1.0
+	if shade:
+		_sprite.modulate = Color(0.09, 0.02, 0.06)
 	add_child(_sprite)
 	_enter(State.IDLE, randf_range(0.2, 0.8))
 
@@ -133,6 +139,10 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 	_t -= delta
+	if shade:
+		_speed = _calm_speed * (1.0 + 0.4 * anger)
+		_sprite.scale = Vector2.ONE * (1.0 + 0.25 * anger)
+		_sprite.offset.y = -stats["frame"].y * 0.1 * anger
 	_bar_t = maxf(0.0, _bar_t - delta)
 	_flash = maxf(0.0, _flash - delta)
 	velocity.y += GRAVITY * delta
@@ -311,6 +321,8 @@ func take_damage(amount: int, source: String) -> void:
 			watch.alarm()
 	if dazed:
 		amount = ceili(amount * 1.5)
+	if anger > 0.0:
+		amount = maxi(1, floori(amount * (1.0 - 0.55 * anger)))
 	current_health = maxi(0, current_health - amount)
 	_bar_t = 3.0
 	_flash = 0.07
@@ -400,7 +412,8 @@ func _draw() -> void:
 	if is_dead:
 		return
 	if shade:
-		var eye := Vector2(facing * (3.0 if kind != "wolf" else 12.0), -enemy_size.y * 0.5 + (4.0 if kind != "wolf" else 3.0))
+		var k := _sprite.scale.x
+		var eye := Vector2(facing * (3.0 if kind != "wolf" else 12.0) * k, enemy_size.y * 0.5 - (enemy_size.y - (8.0 if kind != "wolf" else 3.0)) * k).round()
 		draw_rect(Rect2(eye, Vector2(2, 2)), Color(1.0, 0.25, 0.15))
 		draw_rect(Rect2(eye + Vector2(facing * 4.0, 0), Vector2(2, 2)), Color(1.0, 0.25, 0.15))
 		return

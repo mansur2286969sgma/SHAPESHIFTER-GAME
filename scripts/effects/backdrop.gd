@@ -21,7 +21,7 @@ const STRIPS := [
 ]
 
 ## Light over the world (hero, ground, props) at each time of day
-const TINTS := {"day": Color(1.0, 1.0, 0.98), "evening": Color(1.0, 0.92, 0.9), "night": Color(0.8, 0.88, 1.0)}
+const TINTS := {"day": Color(1.0, 1.0, 0.98), "evening": Color(1.0, 0.92, 0.9), "night": Color(0.8, 0.88, 1.0), "dream": Color(1.0, 0.92, 0.97)}
 ## Ground colours at each time of day (see TerrainArt.palette)
 const TIMES := ["day", "evening", "night"]
 

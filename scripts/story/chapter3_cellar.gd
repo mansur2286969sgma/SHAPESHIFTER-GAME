@@ -44,10 +44,6 @@ func _setup() -> void:
 		[Vector2(2120, -100), Vector2(2180, 520), false],
 	]
 	spawns = [Vector2(70, 270), Vector2(1340, 270)]
-	if GameState.story_stage == "chapter3_home":
-		stage = "chapter3_home"
-		GameState.story_checkpoint = 1
-		_freed = true
 
 func _build_checkpoints() -> void: pass
 
@@ -84,11 +80,6 @@ func _begin() -> void:
 	_dark.player = player
 	_dark.lamps = _lamps
 	add_child(_dark)
-	if _freed:
-		_open_cell()
-		_girl.visible = false
-		_hint("The way home opens in the next part.", func(): return false)
-		return
 	# the bars are closed
 	var wall := StaticBody2D.new()
 	wall.name = "Cell"
@@ -195,7 +186,7 @@ func _free_her() -> void:
 	PlayerInput.locked = true
 	_girl.flip_h = false
 	_freed = true
-	end_chapter("chapter3_home", "Chapter three, part three")
+	end_chapter("chapter3_home", "Chapter three, part three", GameState.STORY_SCENES["chapter3_home"])
 
 func _after_fall() -> void:
 	_met = false

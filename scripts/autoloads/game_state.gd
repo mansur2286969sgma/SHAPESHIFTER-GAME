@@ -402,7 +402,9 @@ const STORY_SCENES := {
 	"chapter3_camp": "res://scenes/levels/chapter3_camp.tscn",
 	"chapter3_tower": "res://scenes/levels/chapter3_outpost.tscn",
 	"chapter3_cellar": "res://scenes/levels/chapter3_cellar.tscn",
-	"chapter3_home": "res://scenes/levels/chapter3_cellar.tscn",
+	"chapter3_home": "res://scenes/levels/chapter3_home.tscn",
+	"chapter3_inner": "res://scenes/levels/chapter3_inner.tscn",
+	"chapter3_beast": "res://scenes/levels/chapter3_inner.tscn",
 }
 
 func story_scene(for_stage: String) -> String:

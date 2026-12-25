@@ -16,7 +16,7 @@ const PAD := 60   # cells (the shader looks up to ~112 px away)
 const FILL_GROUP := "terrain_fill"
 
 const STYLES := {
-	"forest": 0, "forest_evening": 0, "forest_night": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4,
+	"forest": 0, "forest_evening": 0, "forest_night": 0, "forest_dream": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4,
 }
 
 static func _c(h: String) -> Color:
@@ -30,6 +30,11 @@ static func palette(biome: String) -> Dictionary:
 				"fill_hi": _c("a87460"), "fill_mid": _c("684454"), "fill_lo": _c("28203c"),
 				"rock_hi": _c("a08c94"), "rock_lo": _c("5c5468"), "edge": _c("201830"),
 				"deco": _c("4c344c"), "deco2": _c("ffe6a0")}
+		"forest_dream":
+			return {"cap_hi": _c("ffd6b0"), "cap_mid": _c("d07c94"), "cap_lo": _c("7a3c78"),
+				"fill_hi": _c("7c4a86"), "fill_mid": _c("4c2a66"), "fill_lo": _c("221338"),
+				"rock_hi": _c("b48ab0"), "rock_lo": _c("6a4478"), "edge": _c("180c2a"),
+				"deco": _c("3c2054"), "deco2": _c("ffeec4")}
 		"forest_night":
 			return {"cap_hi": _c("b4e098"), "cap_mid": _c("4a8c60"), "cap_lo": _c("245850"),
 				"fill_hi": _c("6c6c88"), "fill_mid": _c("3e4268"), "fill_lo": _c("181c38"),
@@ -251,7 +256,7 @@ static func _paint(level: Node, solids: Array, deco: Array, biome: String) -> No
 			root.add_child(cr)
 	level.add_child(root)
 	if biome.begins_with("forest"):
-		GroundDeco.grow(level, solids, {"forest": "day", "forest_evening": "evening", "forest_night": "night"}[biome])
+		GroundDeco.grow(level, solids, {"forest": "day", "forest_evening": "evening", "forest_night": "night", "forest_dream": "dream"}[biome])
 	# draw right under the terrain bodies so props and actors stay in front
 	var terrain := level.get_node_or_null("Terrain")
 	if terrain:

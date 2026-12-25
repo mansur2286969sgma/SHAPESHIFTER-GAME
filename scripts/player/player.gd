@@ -1703,8 +1703,10 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 			shape.size = Vector2(reach * 2.0 + current_form.collider_size.x, height)
 			attack_collision.position = Vector2(0.0, current_form.collider_size.y * 0.5 - height * 0.5)
 		else:
-			shape.size = Vector2(reach, height)
-			attack_collision.position = Vector2((current_form.collider_size.x / 2.0 + reach / 2.0) * facing_direction, 0.0)
+			# from the middle of the body: whoever stands right at (or in) him is hit too
+			var half: float = current_form.collider_size.x * 0.5
+			shape.size = Vector2(reach + half, height)
+			attack_collision.position = Vector2((half + reach) * 0.5 * facing_direction, 0.0)
 	attack_visual.visible = false   # the old flat rectangle is gone: SlashFX draws the swing
 	
 	attack_area.set_meta("damage", damage)

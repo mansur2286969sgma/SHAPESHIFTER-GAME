@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v28: Chapter three, part four: home, the trainer, the inner demons
+
+- **The village is alive again** (`chapter3_home`): tents, scaffolding, a repaired house, people to talk to (`story_talk.gd`). The old warrior meets his daughter.
+- **Two lessons** in the yard: let the Bear out and be a man again in time, then hold it when it breaks loose. The bear man learns beside the hero. Lessons raise `GameState.bear_control`.
+- **The inner world** (`chapter3_inner`): fear, guilt and anger. The demons feed on rage: the fuller the red bar, the bigger, faster and tougher they are. Calm down and they shrink.
+- **Strikes start from the middle of the body**, so an enemy standing right inside the Bear is hit too.
+
 ## v27: Chapter three, part three: the outpost and the tower
 
 - **Watchtowers** (`scripts/stealth/tower_watch.gd`): a sentry sweeps the ground with a lantern. Grass, crates and planks give a shadow; climb up and take the sentry out, and the light goes out. `chapter3_outpost`: a broken bridge, three towers, patrols and the old tower.
