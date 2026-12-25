@@ -129,7 +129,7 @@ func key_text(action: String) -> String:
 
 ## Replace [J], [K], [E]... in hint texts with what the player actually has bound.
 func format_keys(text: String) -> String:
-	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Weapon1]", "weapon_1"], ["[Space]", "jump"]]:
+	for spec in [["[J]", "attack"], ["[K]", "dash"], ["[L]", "dive_attack"], ["[E]", "interact"], ["[Q]", "form_wheel"], ["[Block]", "block"], ["[Body]", "body_menu"], ["[Weapon1]", "weapon_1"], ["[Animal1]", "transform_2"], ["[Space]", "jump"]]:
 		if text.contains(spec[0]):
 			text = text.replace(spec[0], "[%s]" % binding_text(spec[1], 0))
 	return text

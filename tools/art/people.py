@@ -481,6 +481,8 @@ PEOPLE = {
                    boots=C("3a2c22"), belt=C("3a2c22"), pack=C("7a4a2c"), weapon="bow", blink=False),
     "brute": dict(skin=C("d09468"), bald=True, beard=C("7a3f26"), beard_len=3, top=C("7d3a34"), sleeve=C("d09468"), wrap=C("4f3a30"), pants=C("4a3d38"),
                   boots=C("2f2622"), belt=C("2a1f1c"), strap=C("2a1f1c"), wide=7, tall=1.12, weapon="club", brow=C("5a2f20"), blink=False),
+    "trainer": dict(skin=C("c98f66"), hair=C("9c9a98"), beard=C("aeaca8"), beard_len=2, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("c98f66"), wrap=C("4f3a30"), pants=C("3f3a44"),
+                    boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), wide=5, tall=1.1, brow=C("6f6c6a"), scarf=C("4a4a58")),
     "elder": dict(skin=C("e4b38c"), bald=True, beard=C("f0eee8"), beard_len=9, top=C("8a6fa8"), trim=C("e9c46a"), sleeve=C("9a80b8"), wrap=C("9a80b8"), pants=C("4a3c5c"),
                   boots=C("4f3726"), belt=C("d8bd84"), robe=True, weapon="staff"),
     "villager": dict(skin=SKIN, hair=C("7a4a2c"), top=C("4f9a8f"), sleeve=C("e8e0cf"), wrap=C("e8e0cf"), pants=C("5c4a3a"), boots=C("4f3726"), belt=C("5b3a28")),

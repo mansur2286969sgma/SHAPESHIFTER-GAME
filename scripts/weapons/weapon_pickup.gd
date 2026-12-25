@@ -12,7 +12,7 @@ var _landed := false
 var _icon: Sprite2D
 
 static func spawn(parent: Node, pos: Vector2, w: Dictionary) -> WeaponPickup:
-	var p := WeaponPickup.new()
+	var p: WeaponPickup = FoodPickup.new() if Food.is_food(w) else WeaponPickup.new()
 	p.weapon = w
 	p.position = pos
 	parent.add_child(p)
@@ -40,7 +40,7 @@ func _ready() -> void:
 	add_child(prompt_label)
 	super._ready()
 	if Settings.lighting:
-		Lighting.add_light(self, WeaponRegistry.get_data(weapon["id"])["color"], 0.5, 0.3)
+		Lighting.add_light(self, (Food.ALL[weapon["id"]] if Food.is_food(weapon) else WeaponRegistry.get_data(weapon["id"]))["color"], 0.5, 0.3)
 
 func get_prompt_text() -> String:
 	var worn := int(weapon["left"]) <= WeaponRegistry.WORN.y

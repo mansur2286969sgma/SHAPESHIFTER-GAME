@@ -230,7 +230,7 @@ func _next_hint() -> void:
 	_hint_panel.reset_size()
 	_hint_panel.visible = true
 	_hint_panel.modulate.a = 0.0
-	create_tween().tween_property(_hint_panel, "modulate:a", 1.0, 0.25)
+	create_tween().set_ignore_time_scale(true).tween_property(_hint_panel, "modulate:a", 1.0, 0.25)
 
 func _clear_hints() -> void:
 	_hint_queue.clear()

@@ -122,9 +122,12 @@ var chests_opened: Dictionary = {}
 ## Lasting gifts of the marks ("cat_eyes"); eyes get used to the dark in eye_adapt_time seconds
 var abilities: Array = []
 var eye_adapt_time: float = 4.0
+## How well the hero holds the Bear back, 0..1. Grows from useful blows, see BeastRage.
+var bear_control: float = 0.0
+const BEAR_CONTROL_ALONE := 0.35      # the rest only a trainer can teach
 ## Test Mode: everything unlocked, own save file, cheats from the test panel
 const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
-const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0}
+const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0, "bear_rage": true}
 var test_mode: bool = false
 var cheats: Dictionary = CHEAT_DEFAULTS.duplicate()
 var reduce_screen_shake: bool = false
@@ -312,6 +315,7 @@ func reset_runtime_state() -> void:
 	weapon_slots = [{}, {}, {}]
 	chests_opened = {}
 	abilities = []
+	bear_control = 0.0
 	eye_adapt_time = 4.0
 	body_parts = defaults["body_parts"].duplicate()
 	body_equipped = defaults["body_equipped"].duplicate()
@@ -358,6 +362,7 @@ func continue_game() -> void:
 	weapon_slots = data["weapon_slots"].duplicate(true)
 	chests_opened = data["chests_opened"].duplicate()
 	abilities = data["abilities"].duplicate()
+	bear_control = data.get("bear_control", 0.0)
 	eye_adapt_time = data["eye_adapt_time"]
 	body_parts = data["body_parts"].duplicate()
 	body_equipped = data["body_equipped"].duplicate()
@@ -391,7 +396,10 @@ const STORY_SCENES := {
 	"chapter2": "res://scenes/levels/chapter2.tscn",
 	"chapter2_cave": "res://scenes/levels/chapter2_cave.tscn",
 	"chapter2_ruins": "res://scenes/levels/chapter2_ruins.tscn",
-	"chapter2_done": "res://scenes/levels/chapter2_ruins.tscn",
+	"chapter2_done": "res://scenes/levels/chapter3.tscn",
+	"chapter3": "res://scenes/levels/chapter3.tscn",
+	"chapter3_ambush": "res://scenes/levels/chapter3_ambush.tscn",
+	"chapter3_camp": "res://scenes/levels/chapter3_ambush.tscn",
 }
 
 func story_scene(for_stage: String) -> String:
@@ -419,6 +427,21 @@ func set_story_checkpoint(index: int, for_stage: String) -> void:
 ## In the new campaign the full animals open one by one; everywhere else all are available
 func is_form_unlocked(form_id: String) -> bool:
 	return test_mode or story_stage == "" or form_id == "human" or form_id in story_forms
+
+## Open a full animal for good and put it on its key (the Bear is key 4)
+func unlock_story_form(form_id: String, slot: int) -> void:
+	if not (form_id in story_forms):
+		story_forms.append(form_id)
+	set_quick_slot(slot, form_id)
+	save_progress()
+
+## Does the Bear have a will of its own? In the new campaign and, if switched on, in Test Mode.
+func bear_has_rage() -> bool:
+	return cheat("bear_rage") if test_mode else story_stage != ""
+
+func train_bear(amount: float, limit: float = BEAR_CONTROL_ALONE) -> void:
+	if bear_control < limit:
+		bear_control = minf(limit, bear_control + amount)
 
 # ------------------------------------------------------------------ body parts
 
@@ -529,6 +552,7 @@ func save_progress() -> void:
 		"weapon_slots": weapon_slots,
 		"chests_opened": chests_opened,
 		"abilities": abilities,
+		"bear_control": bear_control,
 		"eye_adapt_time": eye_adapt_time,
 		"body_parts": body_parts,
 		"body_equipped": body_equipped,

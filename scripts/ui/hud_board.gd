@@ -17,6 +17,7 @@ var _pop := PackedFloat32Array()   # a heart that was just lost shrinks away
 var _halves := 10
 var _flash := 0.0                  # stamina blinks when there is not enough
 var _icons: Dictionary = {}
+var _was_beast := false
 
 func bind_player(p: Player) -> void:
 	player = p
@@ -58,6 +59,9 @@ func _process(delta: float) -> void:
 		if _pop[i] > 0.0:
 			_pop[i] = maxf(0.0, _pop[i] - delta * 4.0)
 			busy = true
+	if player and player.beast and (player.beast.ruling() or player.beast.rage > 0.0 or player.beast.tired > 0.0 or _was_beast):
+		_was_beast = player.beast.rage > 0.0 or player.beast.tired > 0.0
+		busy = true
 	if busy:
 		queue_redraw()
 
@@ -68,6 +72,7 @@ func _draw() -> void:
 	draw_texture_rect_region(plank, Rect2(0, 0, w - 1.0, 24), Rect2(0, 0, w - 1.0, 24))
 	draw_rect(Rect2(0, 0, 1, 24), UIStyle.DARK)
 	draw_rect(Rect2(w - 1.0, 0, 1, 24), UIStyle.DARK)
+	_rage_plank(w)
 	for x: float in [3.0, w - 7.0]:
 		draw_rect(Rect2(x, 3, 3, 3), UIStyle.DARK)
 		draw_rect(Rect2(x, 3, 2, 2), UIStyle.CREAM)
@@ -97,9 +102,13 @@ func _draw() -> void:
 		var c := Vector2(12.0 + i * PITCH, ROW_Y + 12.0)
 		_slot(c, on, not wp.is_empty())
 		if not wp.is_empty():
+			var food := Food.is_food(wp)
 			var icon: Texture2D = WeaponRegistry.icon(wp["id"])
 			if icon:
 				draw_texture_rect(icon, Rect2(c - Vector2(10, 10), Vector2(20, 20)), false, Color.WHITE if on else Color(0.82, 0.8, 0.78))
+			if food:
+				_key(c, "weapon_%d" % (i + 1), true)
+				continue
 			var k := clampf(float(wp["left"]) / float(wp["max"]), 0.0, 1.0)
 			draw_rect(Rect2(c + Vector2(-6, 13), Vector2(13, 3)), UIStyle.DARK)
 			draw_rect(Rect2(c + Vector2(-5, 14), Vector2(maxf(1.0, roundf(11.0 * k)), 1)), Color("ff6a50") if k <= 0.26 else UIStyle.SAND)
@@ -114,11 +123,34 @@ func _draw() -> void:
 			var s: Vector2 = icon.get_size()
 			s *= minf(1.0, 18.0 / maxf(s.x, s.y))
 			draw_texture_rect(icon, Rect2((c - s * 0.5).round(), s), false, Color.WHITE if on else Color(0.88, 0.86, 0.84))
+		if f.form_id == "bear" and player.beast.tired > 0.0:
+			# the Bear rests: the slot fills up again from below
+			var part := player.beast.tired / player.beast.tired_max
+			draw_rect(Rect2(c.x - 9.0, c.y - 9.0, 19, roundf(19.0 * part)), Color(0.05, 0.03, 0.03, 0.72))
+			UIStyle.draw_text(self, c + Vector2(-13, 4), str(ceili(player.beast.tired)), 12, UIStyle.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 26.0)
 		_key(c, "transform_%d" % animals[i][0], true)
 
+func _rage_shown() -> bool:
+	return player != null and player.beast != null and (player.beast.ruling() or player.beast.rage > 0.5)
+
+## The Bear's temper: a narrow plank under the first one, only while there is something to show
+func _rage_plank(w: float) -> void:
+	if not _rage_shown():
+		return
+	var hot := player.beast.rage > 72.0
+	var shake := Vector2(randi_range(-1, 1), 0) if hot and not player.beast.wild else Vector2.ZERO
+	draw_rect(Rect2(Vector2(5, 24) + shake, Vector2(w - 10.0, 9)), UIStyle.DARK)
+	draw_rect(Rect2(Vector2(6, 24) + shake, Vector2(w - 12.0, 8)), Color("5d3d27"))
+	draw_rect(Rect2(Vector2(11, 26) + shake, Vector2(w - 22.0, 5)), UIStyle.DARK)
+	var bw := w - 24.0
+	var k := roundf(bw * clampf(player.beast.rage / 100.0, 0.0, 1.0))
+	draw_rect(Rect2(Vector2(12, 27) + shake, Vector2(k, 3)), Color("ff5a3c") if hot and fmod(Time.get_ticks_msec() * 0.001, 0.3) < 0.15 else Color("c8432f"))
+	draw_rect(Rect2(Vector2(12, 27) + shake, Vector2(k, 1)), Color("ff9a6a"))
+
 func _rope(x: float) -> void:
-	draw_rect(Rect2(x, 24, 1, ROW_Y - 23.0), Color("835a36"))
-	draw_rect(Rect2(x + 1.0, 24, 1, ROW_Y - 23.0), Color("3a251b"))
+	var top := 33.0 if _rage_shown() else 24.0
+	draw_rect(Rect2(x, top, 1, ROW_Y + 1.0 - top), Color("835a36"))
+	draw_rect(Rect2(x + 1.0, top, 1, ROW_Y + 1.0 - top), Color("3a251b"))
 
 func _slot(c: Vector2, on: bool, filled: bool) -> void:
 	draw_texture(UIStyle.tex("slot_on" if on else "slot"), c - Vector2(13, 13), Color(1, 1, 1, 1.0 if filled else 0.55))

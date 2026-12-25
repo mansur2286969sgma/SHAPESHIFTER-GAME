@@ -81,6 +81,7 @@ signal switch_cancelled(from_id: String, to_id: String)
 var body: BodyParts = null
 var guard: PlayerGuard = null
 var weapons: WeaponHands = null
+var beast: BeastRage = null
 ## Story scenes: a pose to hold, no strength to fight, no harm from anything
 var story_anim: String = ""
 var weak: bool = false
@@ -238,6 +239,10 @@ func _ready() -> void:
 	weapons.name = "Weapons"
 	add_child(weapons)
 	weapons.setup(self)
+	beast = BeastRage.new()
+	beast.name = "BeastRage"
+	add_child(beast)
+	beast.setup(self)
 	apply_form(current_form, false)
 	_sync_hp()
 	_apply_skin(GameState.skin)
@@ -313,7 +318,7 @@ func _physics_process(delta: float) -> void:
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
 		if visuals_node:
-			visuals_node.modulate.a = 0.35 if fmod(invuln_timer, 0.16) < 0.08 else 1.0
+			visuals_node.modulate.a = (0.85 if beast.wild else 0.5) if fmod(invuln_timer, 0.16) < 0.08 else 1.0
 			if invuln_timer <= 0.0:
 				visuals_node.modulate.a = 1.0
 	
@@ -708,6 +713,8 @@ func emit_flight_status() -> void:
 	flight_status_changed.emit(is_bird, is_limited, flight_time_remaining, max_t, in_no_fly_zone)
 
 func respawn_at(pos: Vector2) -> void:
+	if beast:
+		beast.reset()
 	_slamming = false
 	_end_grapple(false)
 	if is_dashing:
@@ -785,6 +792,8 @@ func take_player_damage(amount: int, source: String = "") -> void:
 			return
 		invuln_timer = hurt_invuln_duration
 	_anim_hurt_timer = 0.25
+	if beast:
+		beast.on_hurt()
 	_play_sfx("hurt")
 	Settings.rumble(0.4, 0.7, 0.25)
 	var taken := float(amount)
@@ -882,6 +891,8 @@ func request_transformation_by_id(form_id: String) -> bool:
 		return false
 	if target_form == current_form:
 		return false # Already in this form
+	if beast and beast.refuses(form_id):
+		return false
 	
 	# Switch-cancel: right after landing a hit the next animal switch is instant and free
 	var cancel_switch: bool = _cancel_window > 0.0 and current_form != null
@@ -1763,6 +1774,7 @@ func _on_attack_body_entered(body: Node2D) -> void:
 			if is_heavy_hit:
 				trigger_hitstop(hitstop_duration)
 				trigger_screen_shake(screen_shake_intensity, screen_shake_duration)
+			beast.on_broke()
 			situation_changed.emit("broke_wall")
 		return
 	
@@ -1790,6 +1802,7 @@ func _on_attack_body_entered(body: Node2D) -> void:
 		body.take_damage(damage, hit_name)
 		_on_skill_hit(body, heavy, finisher)
 		weapons.on_hit(body)
+		beast.on_hit(body)
 		Settings.rumble(0.15, 0.25, 0.08)
 		_play_sfx("attack_hit")
 		if body.has_method("apply_knockback") and not body.is_in_group("boss"):

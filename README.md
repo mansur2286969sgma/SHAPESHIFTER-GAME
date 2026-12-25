@@ -101,6 +101,17 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v25: Chapter three, part one
+
+- **Morning forest** (`scripts/story/chapter3.gd`): the guide tells about an old trainer; ledges over a ravine, a hidden mace, wild boars.
+- **Boar** (`Foe.KINDS["boar"]`): charges in a straight line. If it hits a wall or a rock it is dazed and takes half as much damage again. Always drops meat.
+- **Meat** (`scripts/items/`): no inventory yet. Tap [E] to take it into a free slot 1-3 (the slot's key eats it), hold [E] to eat it on the spot.
+- **Ambush** (`scripts/story/chapter3_ambush.gd`): too many bandits; at low health time slows down and the player calls the Bear with its key. From here on the Bear belongs to the hero.
+- **The Bear's rage** (`scripts/player/beast_rage.gd`): a red bar grows while the hero is the Bear, faster from hits given and taken, and falls while he is a man. At 100 the Bear runs wild for three seconds; tapping **Block** holds it back, otherwise it needs a rest.
+- **Control** (`GameState.bear_control`) grows only from blows that hit something, up to 35 % without a teacher.
+- The hero's Bear now has the model of the Great Bear from chapter two (`tools/art/chapter2_art.py`), with burning eyes when it is out of control.
+- Test Mode: a "Bear" row (Bear, Great Bear, rage on/off, control), the boar, the Wizard and the Great Bear among the bosses, both new levels.
+
 ## v24: A brighter world and a wooden interface
 
 - **Forest in layers** (`scripts/effects/backdrop.gd`, art `tools/art/backdrop_forest.py`): sky, clouds, three rows of pines, big trunks, leaves and sun rays, in three times of day. Story levels choose one with `time`: the prologue plays at sunset, the road of chapter two on a clear night. The forest level, Test Mode, the village and the menu use it too.

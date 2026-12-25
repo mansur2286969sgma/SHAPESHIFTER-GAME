@@ -151,7 +151,8 @@ static func form_icon(f: Resource) -> Texture2D:
 		return null
 	var at := AtlasTexture.new()
 	at.atlas = tex
-	at.region = Rect2(0, 0, f.frame_size.x, f.frame_size.y)
+	# only the animal itself, without the empty space around it
+	at.region = Rect2(tex.get_image().get_region(Rect2i(Vector2i.ZERO, Vector2i(f.frame_size))).get_used_rect())
 	return at
 
 func _refresh_slot_badges() -> void:

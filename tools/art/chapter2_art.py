@@ -118,6 +118,9 @@ def main():
     rage = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 5, "smash": 5, "push": 8, "hurt": 2, "roar": 4, "transform_intro": 6}
     for a, n in rage.items():
         save(sheet([bear(a, i, n, C("4b2f33"), C("ff3b3b"), C("ff5a4a")) for i in range(n)]), "rage_bear/%s.png" % a)
+    # the hero's own bear: the same great bear, only calm
+    for a, n in rage.items():
+        save(sheet([bear(a, i, n, mark=C("7df0ff")) for i in range(n)]), "bear/%s.png" % a)
     for k in range(3):
         save(stone(k), "objects/standing_stone_%d.png" % k)
     print("chapter 2 art done")

@@ -41,7 +41,7 @@ func _ready() -> void:
 			y -= 14.0
 		s.position = Vector2(x, y)
 		_walkers.append({"node": s, "base_y": y, "speed": 34.0 + randf() * 4.0, "fid": fid})
-		x -= 46.0
+		x -= maxf(46.0, f.collider_size.x + 22.0)
 
 func _process(delta: float) -> void:
 	var t := Time.get_ticks_msec() / 1000.0

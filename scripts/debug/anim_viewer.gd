@@ -80,7 +80,7 @@ func _build_entries() -> void:
 		entries.append({"type": "animated", "name": "NPC: " + id, "folder": "res://assets/sprites/npcs/" + id, "frame_size": Vector2i(48, 48),
 			"animations": {"idle": {"fps": 5.0, "loop": true}, "talk": {"fps": 6.0, "loop": true}}})
 	for id in Foe.KINDS:
-		entries.append({"type": "animated", "name": "Enemy: " + id, "folder": "res://assets/sprites/enemies/" + id, "frame_size": Foe.KINDS[id]["frame"], "animations": Foe.ANIMS})
+		entries.append({"type": "animated", "name": "Enemy: " + id, "folder": "res://assets/sprites/enemies/" + str(Foe.KINDS[id].get("folder", id)), "frame_size": Foe.KINDS[id]["frame"], "animations": Foe.ANIMS})
 	entries.append({
 		"type": "animated",
 		"name": "NPC: Villager",

@@ -525,7 +525,7 @@ def squirrel(anim, i, n):
 
 
 SPECS = {
-    "bear": (bear, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "smash": 5, "push": 4, "transform_intro": 6}),
+    # the Bear is drawn by chapter2_art.py now
     "fox": (fox, {"idle": 4, "run": 6, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "dash": 4, "transform_intro": 6}),
     "bird": (bird, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "fly": 6, "dive": 4, "transform_intro": 6}),
     "fish": (fish, {"idle": 4, "run": 4, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "swim": 6, "flop": 4, "transform_intro": 6}),

@@ -88,4 +88,4 @@ func _meet() -> void:
 		["guide", "Guide", "We'll find out. First we have a village to rebuild."],
 	])
 	_guide.play("idle")
-	end_chapter("chapter2_done", "End of chapter two")
+	end_chapter("chapter3", "End of chapter two", GameState.STORY_SCENES["chapter3"])

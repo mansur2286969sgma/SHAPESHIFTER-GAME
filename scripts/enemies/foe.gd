@@ -28,6 +28,10 @@ const KINDS := {
 		"windup": 0.8, "attack": 0.2, "recover": 1.2, "dmg": 1, "lunge": Vector2.ZERO, "reach": 0.0, "name": "Archer", "col": Color(0.5, 0.75, 0.4)},
 	"brute": {"frame": Vector2i(64, 48), "size": Vector2(26, 44), "hp": 16, "speed": 60.0, "sight": 260.0, "range": 54.0, "keep": 34.0,
 		"windup": 0.8, "attack": 0.3, "recover": 1.1, "dmg": 2, "lunge": Vector2(120, 0), "reach": 36.0, "name": "Brute", "col": Color(0.85, 0.45, 0.3), "armor": true},
+	# charges in a straight line; a wall, a rock or a fallen hero stops it. After a crash it is wide open.
+	"boar": {"frame": Vector2i(64, 40), "size": Vector2(42, 28), "hp": 12, "speed": 85.0, "sight": 260.0, "range": 210.0, "keep": 120.0,
+		"windup": 0.75, "attack": 1.15, "recover": 1.0, "dmg": 2, "lunge": Vector2(330, 0), "reach": 10.0, "name": "Boar", "col": Color(0.6, 0.42, 0.32), "armor": true,
+		"folder": "wild_boar"},
 }
 
 var kind := "wolf"
@@ -43,6 +47,8 @@ var shade := false
 var max_attackers := MAX_ATTACKERS
 ## Scenes can hold a foe still (cutscenes)
 var asleep := false
+## The boar after a crash: dazed, every hit hurts it more
+var dazed := false
 
 var _t := 0.0            # time left in the current state
 var _kb := Vector2.ZERO
@@ -82,7 +88,7 @@ func _ready() -> void:
 	_home_x = global_position.x
 	_sprite = AnimatedSprite2D.new()
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % kind, stats["frame"], ANIMS)
+	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % stats.get("folder", kind), stats["frame"], ANIMS)
 	_sprite.position.y = enemy_size.y * 0.5 - stats["frame"].y * 0.5 + 1.0
 	add_child(_sprite)
 	_enter(State.IDLE, randf_range(0.2, 0.8))
@@ -167,10 +173,21 @@ func _physics_process(delta: float) -> void:
 			want = velocity.x
 			if not _hit_done and kind != "archer":
 				_try_hit(p)
-			if _t <= 0.0 and (is_on_floor() or _t < -0.6):
+			if kind == "boar":
+				if is_on_wall() or test_move(global_transform, Vector2(facing * 4.0, -2.0)):
+					_crash()
+					want = 0.0
+				elif _blocked_ahead():
+					_t = 0.0        # stops at the edge
+					velocity.x = 0.0
+					want = 0.0
+				elif _hit_done:
+					_t = minf(_t, 0.2)
+			if state == State.ATTACK and _t <= 0.0 and (is_on_floor() or _t < -0.6):
 				_enter(State.RECOVER, stats["recover"])
 		State.RECOVER, State.STUNNED:
 			if _t <= 0.0:
+				dazed = false
 				_enter(State.CHASE)
 				_t = randf_range(0.1, 0.45)   # not everyone swings on the same beat
 	velocity.x = want if state in [State.PATROL, State.CHASE, State.ATTACK] else move_toward(velocity.x, 0.0, 900.0 * delta)
@@ -234,6 +251,8 @@ func _strike() -> void:
 			_sfx("human_throw")
 		"wolf":
 			_sfx("fox_dash")
+		"boar":
+			_sfx("bear_push")
 		_:
 			_sfx("tiger_cut" if kind == "rogue" else "bear_smash")
 			SlashFX.spawn(get_parent(), global_position + Vector2(facing * 6.0, -4.0), facing, float(stats["reach"]) + 8.0, stats["col"].lightened(0.4), "heavy" if kind == "brute" else "arc", 0.2)
@@ -244,7 +263,7 @@ func _try_hit(p: Player) -> void:
 	var half: Vector2 = p.current_form.collider_size * 0.5
 	var c := global_position + Vector2(facing * (enemy_size.x * 0.5 + float(stats["reach"]) * 0.5), 0.0)
 	var d := (p.global_position - c).abs()
-	if d.x < half.x + float(stats["reach"]) * 0.5 + (enemy_size.x * 0.5 if kind == "wolf" else 2.0) and d.y < half.y + enemy_size.y * 0.5:
+	if d.x < half.x + float(stats["reach"]) * 0.5 + (enemy_size.x * 0.5 if kind in ["wolf", "boar"] else 2.0) and d.y < half.y + enemy_size.y * 0.5:
 		_hit_done = true
 		p.take_enemy_hit(_damage, global_position, stats["name"], self)
 
@@ -270,6 +289,8 @@ func apply_knockback(v: Vector2) -> void:
 func take_damage(amount: int, source: String) -> void:
 	if is_dead:
 		return
+	if dazed:
+		amount = ceili(amount * 1.5)
 	current_health = maxi(0, current_health - amount)
 	_bar_t = 3.0
 	_flash = 0.07
@@ -277,15 +298,30 @@ func take_damage(amount: int, source: String) -> void:
 	if current_health <= 0:
 		_die()
 		return
+	if dazed:
+		_play("hurt")
+		return
 	# Heavy weights shrug off weak hits and keep swinging
 	if stats.get("armor", false) and amount < 3:
 		return
 	if state != State.ATTACK or kind != "wolf":
 		_enter(State.STUNNED, 0.3 if amount < 3 else 0.5)
 
+## The boar ran into something hard
+func _crash() -> void:
+	dazed = true
+	_kb = Vector2(-facing * 90.0, -120.0)
+	velocity.x = 0.0
+	_enter(State.STUNNED, 1.9)
+	_sfx("stomp")
+	ParticleBurst.spawn_at(get_parent(), global_position + Vector2(facing * 22.0, 0), 12, Color(0.65, 0.6, 0.55), Color.WHITE, 40.0, 140.0, 0.4, 3, 300.0)
+	var p := _player()
+	if p and p.global_position.distance_to(global_position) < 420.0:
+		p.trigger_screen_shake(4.0, 0.2)
+
 ## Heavy weapons: longer stun, and above half a second even the big ones feel it
 func stagger(time: float) -> void:
-	if is_dead or (stats.get("armor", false) and time < 0.5):
+	if is_dead or dazed or (stats.get("armor", false) and time < 0.5):
 		return
 	_hit_done = true
 	_enter(State.STUNNED, time)
@@ -331,6 +367,9 @@ func _drop_weapon() -> void:
 	match kind:
 		"brute":
 			id = "mace"
+		"boar":
+			WeaponPickup.spawn.call_deferred(get_parent(), position + Vector2(0, -8), Food.make("meat"))
+			return
 		"rogue":
 			var k := randf()
 			id = "short_sword" if k < 0.3 else ("axe" if k < 0.45 else "")
@@ -349,6 +388,10 @@ func _draw() -> void:
 	if _bar_t > 0.0:
 		draw_rect(Rect2(-13, top, 26, 4), Color(0.08, 0.05, 0.08, 0.9))
 		draw_rect(Rect2(-12, top + 1, 24.0 * current_health / max_health, 2), Color(0.95, 0.35, 0.3))
+	if dazed:
+		for i in 3:   # stars
+			var a := Time.get_ticks_msec() * 0.006 + i * TAU / 3.0
+			draw_rect(Rect2((Vector2(facing * 14.0 + cos(a) * 11.0, -enemy_size.y * 0.5 - 8.0 + sin(a) * 3.0)).round(), Vector2(2, 2)), Color(1.0, 0.9, 0.4))
 	if state == State.PREPARE:
 		draw_rect(Rect2(-1, top - 12, 3, 6), Color(1.0, 0.85, 0.25))
 		draw_rect(Rect2(-1, top - 4, 3, 2), Color(1.0, 0.85, 0.25))

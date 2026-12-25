@@ -56,6 +56,10 @@ func toggle(slot: int) -> void:
 	if GameState.weapon_slots[slot].is_empty():
 		player._show_feedback(tr("Empty slot"), Color(0.7, 0.72, 0.8))
 		return
+	if Food.is_food(GameState.weapon_slots[slot]):
+		if Food.eat(player, GameState.weapon_slots[slot]["id"]):
+			GameState.set_weapon(slot, {})
+		return
 	var human: bool = player.current_form.form_id == "human"
 	if human and active == slot:
 		active = -1
@@ -91,6 +95,10 @@ func take(w: Dictionary) -> Dictionary:
 	var dropped := {}
 	if at < 0:
 		at = active if active >= 0 else 0
+		if active < 0:   # rather put down the meat than a weapon
+			for i in 3:
+				if Food.is_food(slots[i]):
+					at = i
 		dropped = slots[at]
 	GameState.set_weapon(at, w)
 	if player.current_form.form_id == "human" and not player.weak:

@@ -37,6 +37,7 @@ func get_default_data() -> Dictionary:
 		"weapon_slots": [{}, {}, {}],
 		"chests_opened": {},
 		"abilities": [],
+		"bear_control": 0.0,
 		"eye_adapt_time": 4.0,
 		"body_parts": BodyPartRegistry.STARTING.duplicate(),
 		"body_equipped": BodyPartRegistry.default_equipped(),
@@ -178,7 +179,9 @@ func load_game() -> Dictionary:
 	if raw.get("weapon_slots") is Array and raw["weapon_slots"].size() == 3:
 		var ws: Array = []
 		for w in raw["weapon_slots"]:
-			if w is Dictionary and WeaponRegistry.ALL.has(str(w.get("id", ""))) and int(w.get("left", 0)) > 0:
+			if w is Dictionary and Food.is_food(w):
+				ws.append(Food.make(str(w["id"])))
+			elif w is Dictionary and WeaponRegistry.ALL.has(str(w.get("id", ""))) and int(w.get("left", 0)) > 0:
 				ws.append({"id": str(w["id"]), "left": int(w["left"]), "max": maxi(1, int(w.get("max", WeaponRegistry.WHOLE)))})
 			else:
 				ws.append({})
@@ -187,6 +190,8 @@ func load_game() -> Dictionary:
 		clean["chests_opened"] = raw["chests_opened"]
 	if raw.get("abilities") is Array:
 		clean["abilities"] = raw["abilities"].filter(func(a): return a is String)
+	if raw.get("bear_control") is float or raw.get("bear_control") is int:
+		clean["bear_control"] = clampf(float(raw["bear_control"]), 0.0, 1.0)
 	if raw.get("eye_adapt_time") is float or raw.get("eye_adapt_time") is int:
 		clean["eye_adapt_time"] = clampf(float(raw["eye_adapt_time"]), 0.3, 10.0)
 	# Old saves have no body parts yet: they keep the starting ones from the defaults

@@ -8,7 +8,7 @@ const ENEMIES := [
 	["Walker", "res://scenes/objects/patrol_enemy.tscn"], ["Frog", "res://scenes/objects/frog_enemy.tscn"],
 	["Bat", "res://scenes/objects/flying_enemy.tscn"], ["Spitter", ""], ["Dummy", "res://scenes/objects/dummy_target.tscn"],
 ]
-const FOES := [["Wolf", "wolf"], ["Bandit", "rogue"], ["Archer", "archer"], ["Brute", "brute"]]
+const FOES := [["Wolf", "wolf"], ["Bandit", "rogue"], ["Archer", "archer"], ["Brute", "brute"], ["Boar", "boar"]]
 const VALUES := [["damage", "Damage"], ["speed", "Speed"], ["gravity", "Gravity"]]
 const STEPS := [0.5, 0.75, 1.0, 1.5, 2.0, 5.0]
 
@@ -69,6 +69,31 @@ func _ready() -> void:
 		if on:
 			GameState.abilities.append("cat_eyes"))
 	cheats.add_child(eyes)
+	var br := _row("Bear")
+	br.add_child(button("Turn into the Bear", func():
+		player.beast.reset()
+		player.free_switching = true
+		player.request_transformation_by_id("bear")
+		player.free_switching = false
+		queue_free()))
+	br.add_child(button("Great Bear", func():
+		player.beast.reset()
+		player.global_position.y -= 4.0
+		player.apply_form(RageBearForm.new(), false)
+		queue_free()))
+	var will := button("Rage", func(): pass)
+	will.toggle_mode = true
+	will.button_pressed = GameState.cheats["bear_rage"]
+	will.toggled.connect(func(on: bool):
+		GameState.cheats["bear_rage"] = on
+		player.beast.reset())
+	br.add_child(will)
+	br.add_child(button("Fill rage", func(): player.beast.rage = 95.0))
+	br.add_child(label("Control:", 7, UIStyle.SAND))
+	for v: float in [0.0, 0.35, 1.0]:
+		var cb := button("%d%%" % int(v * 100.0), func(): GameState.bear_control = v)
+		cb.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		br.add_child(cb)
 	var room := get_tree().current_scene
 	if room is TestModeLevel:
 		var bs := _row("Bosses")
@@ -86,7 +111,7 @@ func _ready() -> void:
 		lv.add_child(b)
 	lv.add_child(button("Boss Rush", _go.bind(GameState.LEVEL_SCENES["boss_rush"])))
 	var st := _row("Story")
-	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"]]:
+	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"], ["Chapter 3", "chapter3"], ["Ambush", "chapter3_ambush"]]:
 		st.add_child(button(spec[0], _go.bind(GameState.story_scene(spec[1]))))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
