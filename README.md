@@ -101,6 +101,16 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v39: the sword in the stone and the blacksmith
+
+- A hidden hall inside the Lonely Mountain, behind a cracked wall only a bear can break. A sword stands there in a beam of light
+- A man can't move it. The bear can, but not the way you'd like
+- The blacksmith of the bandit camp (`scripts/world/blacksmith.gd`): listen to the guards from the grass or as an eagle, talk to him by day (three questions; what you overheard is an argument), free him at night. Quietly with the overseer's key, or loudly with a bear's paws. A failed talk doubles the guard
+- His forge in the village: mends weapons, forges new ones, and a rack keeps four spare weapons
+- Excalibur never breaks. If it is lost, it is back in its stone. And its gold belongs to somebody
+- First signs of the dragons: a red one over the village, something blue over the sea
+- Test Mode, World row: Blacksmith, Excalibur
+
 ## v38: how to play, before every mini-game
 
 - Every mini-game (hammer, breathing, saw, arm wrestling, axe throwing, cooking) now opens a window first: the goal, the keys you really have bound, and a small moving picture of the right moment

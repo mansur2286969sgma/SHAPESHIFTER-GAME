@@ -161,6 +161,9 @@ def pose(anim, i, n):
                 P(hip=(2, 1), lean=4, fh=(10, -1), bh=(-3, 4), ff=(7, 0), bf=(-5, 0), wind=0.9),
                 P(hip=(2, 1), lean=4, fh=(10, 0), bh=(-4, 4), ff=(7, 0), bf=(-5, 0), wind=1.0),
                 P(hip=(1, 1), lean=2, fh=(5, 5), bh=(-3, 6), ff=(5, 0), bf=(-4, 0), wind=0.5)][i % 4]
+    if anim == "work":      # a blow on the anvil
+        return [P(hip=(-1, 0), lean=-1, fh=(1, -9), bh=(6, 5), ff=(4, 0), bf=(-4, 0)), P(hip=(-1, 0), lean=-2, fh=(-1, -11), bh=(6, 5), ff=(4, 0), bf=(-4, 0)),
+                P(hip=(1, 1), lean=3, fh=(6, 6), bh=(5, 5), ff=(4, 0), bf=(-4, 0)), P(hip=(1, 1), lean=3, fh=(6, 4), bh=(5, 5), ff=(4, 0), bf=(-4, 0))][i % 4]
     if anim == "windup":
         k = [0.5, 1.0, 1.0][i % 3]
         return P(hip=(-2 * k, 2 * k), lean=-3 * k, fh=(-6 * k, -8 * k), bh=(3, 5), ff=(4, 0), bf=(-5, 0), head=(-1, (i % 2) * 0.5))
@@ -415,6 +418,11 @@ def held(d, c, j, anim, i):
         cx, cy = math.cos(a2), math.sin(a2)
         d.line([x, y, x + cx * 17, y + cy * 17], fill=C("8d99ac"), width=3); d.line([x, y, x + cx * 17, y + cy * 17], fill=C("e6edf6"), width=1)
         d.line([x + cx * 3 - cy * 3, y + cy * 3 + cx * 3, x + cx * 3 + cy * 3, y + cy * 3 - cx * 3], fill=C("d8b05a"), width=2)
+    elif w == "hammer":
+        a2 = 1.75 if anim in ("idle", "walk", "talk") else 0.5 if anim == "sit" else a - 0.2
+        tx, ty = x + math.cos(a2) * 9, y + math.sin(a2) * 9; ux, uy = math.cos(a2), math.sin(a2)
+        d.line([x, y, tx, ty], fill=C("8a5a34"), width=2)
+        d.polygon([(tx - uy * 5 - ux * 2, ty + ux * 5 - uy * 2), (tx + uy * 5 - ux * 2, ty - ux * 5 - uy * 2), (tx + uy * 5 + ux * 2, ty - ux * 5 + uy * 2), (tx - uy * 5 + ux * 2, ty + ux * 5 + uy * 2)], fill=C("8d99ac"))
     elif w == "club":
         a2 = -1.05 if anim in ("idle", "run", "hurt") else (-2.3 if anim == "windup" else a - 0.35)
         tx, ty = x + math.cos(a2) * 13, y + math.sin(a2) * 13
@@ -531,6 +539,9 @@ PEOPLE = {
 # the carpenter: a big man in a leather apron
 PEOPLE["carpenter"] = dict(skin=C("d99a72"), hair=C("8a4a26"), beard=C("a45c30"), beard_len=2, wide=2, top=C("c9a15a"), trim=C("7a5230"), sleeve=C("d99a72"), wrap=C("6b4a36"), pants=C("4a5a6a"),
                            boots=C("4f3726"), belt=C("3a2a22"), strap=C("7a5230"))
+# the blacksmith: bald, black beard, shoulders of a bull, an apron burnt through in places
+PEOPLE["smith"] = dict(skin=C("b87850"), hair=C("b87850"), bald=True, beard=C("5c3428"), beard_len=2, wide=3, top=C("5a4a52"), trim=C("3a2f38"), sleeve=C("b87850"), wrap=C("3a2a26"), pants=C("4a3a34"),
+                      boots=C("2c2220"), belt=C("c08a3a"), apron=C("6b4430"), weapon="hammer")
 # the old warrior's daughter: a grown woman, a fighter like her father
 PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("efe3cc"), wrap=C("4f3a30"), pants=C("3f3a44"),
                           boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), scarf=C("4a4a58"))
@@ -541,7 +552,7 @@ HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+EXTRA = {"smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 

@@ -151,7 +151,7 @@ func _prop(id: String, x: float, ground: float, flip := false) -> Sprite2D:
 	add_child(s)
 	return s
 
-const PEOPLE_ANIMS := {"idle": 5.0, "talk": 6.0, "walk": 10.0, "sit": 4.0, "kneel": 4.0, "cast": 8.0, "hurt": 8.0}
+const PEOPLE_ANIMS := {"idle": 5.0, "talk": 6.0, "walk": 10.0, "sit": 4.0, "kneel": 4.0, "cast": 8.0, "hurt": 8.0, "work": 5.0}
 
 func _person(id: String, x: float, ground: float, anim := "idle") -> AnimatedSprite2D:
 	var a := AnimatedSprite2D.new()

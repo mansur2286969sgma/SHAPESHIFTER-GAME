@@ -80,7 +80,17 @@ def axe(d, x, y, a):
     d.polygon([P2(-2, 0), P2(-3, -5), P2(3, -5), P2(2, 0)], fill=STEEL_DK)
 
 
-WEAPONS = {"short_sword": (short_sword, False), "greatsword": (greatsword, True), "mace": (mace, False), "axe": (axe, True)}
+def excalibur(d, x, y, a):
+    """Long and narrow, a golden guard with turned-up ends, a red stone. The gold has scales on it."""
+    gold, hi, ux, uy = C("e0ac3c"), C("ffe9a0"), math.cos(a), math.sin(a)
+    grip(d, x, y, a, 6, 3, C("7a2f38")); blade(d, x, y, a, 4, 21, 4, C("cfe2f4"))
+    d.line([x + ux * 6, y + uy * 6, x + ux * 24, y + uy * 24], fill=C("7fb4d8"))
+    guard(d, x, y, a, 4, 5, gold)
+    for s in (-1, 1): d.point((round(x + ux * 6 + uy * 5 * s), round(y + uy * 6 - ux * 5 * s)), fill=hi)
+    d.rectangle([x - ux * 7 - 1, y - uy * 7 - 1, x - ux * 7 + 1, y - uy * 7 + 1], fill=gold); d.point((round(x - ux * 7), round(y - uy * 7)), fill=C("e8483c"))
+
+
+WEAPONS = {"excalibur": (excalibur, False), "short_sword": (short_sword, False), "greatsword": (greatsword, True), "mace": (mace, False), "axe": (axe, True)}
 
 
 def save(img, rel):
@@ -93,11 +103,11 @@ def main():
     count = 0
     for wid, (fn, long_) in WEAPONS.items():
         im = Image.new("RGBA", (40, 40), (0, 0, 0, 0))
-        off = {"short_sword": (14, 26), "greatsword": (9, 31), "mace": (11, 29), "axe": (11, 30)}[wid]
+        off = {"excalibur": (10, 29), "short_sword": (14, 26), "greatsword": (9, 31), "mace": (11, 29), "axe": (11, 30)}[wid]
         fn(ImageDraw.Draw(im), off[0], off[1], R(-45))
         save(outline(im), wid + "/icon.png")
         for anim, n in HERO_ANIMS.items():
-            if anim.startswith("claw") or anim in ("kneel", "transform_intro", "throw", "swim", "tread", "hang", "pull_up"):
+            if anim.startswith("claw") or anim in ("kneel", "transform_intro", "throw", "swim", "tread", "hang", "pull_up", "bite", "bite_hold", "shell", "shell_slam"):
                 continue
             s = Image.new("RGBA", (W * n, H), (0, 0, 0, 0))
             for i in range(n):

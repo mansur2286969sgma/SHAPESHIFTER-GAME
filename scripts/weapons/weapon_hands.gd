@@ -228,6 +228,8 @@ func on_hit(body: Node) -> void:
 	if _counted:
 		return
 	_counted = true
+	if data().get("eternal", false):
+		return
 	var w := current()
 	w["left"] = int(w["left"]) - 1
 	if int(w["left"]) <= 0:

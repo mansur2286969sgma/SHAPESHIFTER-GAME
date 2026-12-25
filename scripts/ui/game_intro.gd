@@ -12,6 +12,8 @@ const GAMES := {
 		"rows": [["attack", "Strike when the big ring touches the small one"], ["", "Too early or too late is a miss. Four good blows are enough"]]},
 	"breath": {"title": "Breathe together", "goal": "Calm the beast: breathe at the same time.",
 		"rows": [["block", "Press when the big ring meets the small one"], ["", "Four good breaths out of six are enough"]]},
+	"pull": {"title": "The sword in the stone", "goal": "Not by strength. Pull each time the stone breathes out.",
+		"rows": [["attack", "Press when the big ring meets the small one"], ["", "Four good pulls out of six are enough"]]},
 	"saw": {"title": "A saw for two", "goal": "Pull the saw in turns: you, then the carpenter.",
 		"rows": [["move_left", "When the light is on the left, press as the ring closes"], ["move_right", "When the light is on the right, press as the ring closes"], ["", "You can't lose. A mistake only makes it slower"]]},
 	"arm": {"title": "Arm wrestling", "goal": "Push his hand down to the table before he pushes yours.",
@@ -199,7 +201,7 @@ func _draw_picture() -> void:
 	var good := Color("9be07a")
 	var bad := Color("ff8a7a")
 	match id:
-		"hammer", "breath", "saw":
+		"hammer", "breath", "saw", "pull":
 			for i in 3:
 				var c := Vector2(70 + i * 100, 24)
 				var r: float = [22.0, 11.0, 5.0][i]

@@ -9,6 +9,8 @@ var who: AnimatedSprite2D
 var talks: Array = []
 var action := Callable()
 var enabled := true
+## Another prompt than "talk"
+var word := ""
 var _n := 0
 ## Asked first: true = something special was said, no usual lines now
 var special := Callable()
@@ -39,7 +41,9 @@ func _ready() -> void:
 	super._ready()
 
 func get_prompt_text() -> String:
-	return Settings.format_keys(tr("[E] train" if action.is_valid() else "[E] talk")) if enabled else ""
+	if word != "" and enabled:
+		return Settings.format_keys(tr(word))
+	return Settings.format_keys(tr("[E] train" if action.is_valid() and not level is WorldLevel else "[E] talk")) if enabled else ""
 
 func _process(_delta: float) -> void:
 	position = who.position + Vector2(0, 2)

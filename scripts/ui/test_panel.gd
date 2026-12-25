@@ -122,6 +122,8 @@ func _ready() -> void:
 	st.add_child(button("Sawmill", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern"]})))
 	st.add_child(button("Tavern games", _go_world.bind({"carpenter": 1, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}}})))
 	st.add_child(button("White wings", _go_world.bind({"carpenter": 1, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "birdman": {"step": 2, "day": 1, "items": [], "hide": 0, "taken": false}}})))
+	st.add_child(button("Blacksmith", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 2, "day": 1}}})))
+	st.add_child(button("Excalibur", _go_world.bind({"carpenter": 1, "wood": 40, "stone": 40, "built": ["tavern"], "friends": {"bear_man": {"step": 6, "day": 1}, "carpenter": {"step": 5, "day": 1, "items": []}, "smith": {"step": 6, "day": 1}}})))
 	st.add_child(button("Village rebuilt", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern", "house2"]})))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -12,7 +12,7 @@ extends Node
 ##   7 it is over: he stayed in the sky, the hero can be an eagle
 ## GameState.world.friends.birdman = {step, day, items, hide, taken}
 
-const LESSON := {"mint": Vector2(6300, 300), "redleaf": Vector2(4640, 300), "plantain": Vector2(5740, 300)}
+const LESSON := {"mint": Vector2(6015, 300), "redleaf": Vector2(4640, 300), "plantain": Vector2(5740, 300)}
 const RARE := {"sunflower": Vector2(200, -640), "moonshroom": Vector2(2620, 520), "searoot": Vector2(15360, 580)}
 const HINTS := {"sunflower": "on the top of the mountain", "moonshroom": "in the dark cave under the ruins", "searoot": "at the bottom of the sea"}
 const FELL := Vector2(7200, 330)

@@ -12,6 +12,16 @@ const WHOLE := 40
 const WORN := Vector2i(8, 10)
 
 const ALL := {
+	# only one in the world (see Blacksmith); it never wears out
+	"excalibur": {
+		"name": "Excalibur", "about": "Never breaks. Somebody misses it.", "color": Color(1.0, 0.9, 0.6), "eternal": true,
+		"light": [
+			{"anim": "sw_1", "dmg": 4, "reach": 46.0, "h": 0.95, "cd": 0.27, "windup": 0.06, "time": 0.25, "fx": "arc", "lunge": 105.0},
+			{"anim": "sw_2", "dmg": 4, "reach": 46.0, "h": 1.0, "cd": 0.27, "windup": 0.06, "time": 0.25, "fx": "upper", "lunge": 105.0},
+			{"anim": "sw_3", "dmg": 5, "reach": 56.0, "h": 0.55, "cd": 0.36, "windup": 0.07, "time": 0.28, "fx": "thrust", "lunge": 210.0},
+		],
+		"heavy": {"name": "Verdict", "anim": "gs_heavy", "dmg": 8, "reach": 56.0, "h": 1.15, "cd": 0.75, "windup": 0.24, "time": 0.6, "fx": "heavy", "lunge": 190.0, "stun": 0.5, "shake": 6.0},
+	},
 	"short_sword": {
 		"name": "Light Sword", "about": "Fast. The third strike is a thrust.", "color": Color(0.85, 0.92, 1.0),
 		"light": [

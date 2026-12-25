@@ -30,13 +30,15 @@ const HOLES := [
 	Rect2(230, -370, 392, 140), Rect2(330, -232, 190, 60), Rect2(230, -642, 80, 274),
 	# under the water of the river
 	Rect2(12296, 440, 210, 90),
+	# the hidden hall with the sword, behind a cracked wall of the chimney
+	Rect2(240, 180, 380, 120),
 ]
 const HEART := Rect2(225, -640, 1500, 1065)
 ## [area behind which the wall is drawn, tile]
 const WALLS := [
 	[Rect2(2400, 366, 1160, 158), "mine_wall"], [Rect2(3340, 304, 220, 170), "mine_wall"], [Rect2(3556, 366, 930, 278), "mine_wall"], [Rect2(4480, 304, 120, 170), "mine_wall"],
 	[Rect2(7450, 304, 170, 130), "mine_wall"], [Rect2(10704, 200, 992, 104), "mine_wall"], [Rect2(10850, 300, 750, 344), "mine_wall"], [Rect2(13560, 304, 585, 260), "cellar_wall"],
-	[Rect2(1236, 236, 486, 68), "mine_wall"], [Rect2(616, 56, 628, 368), "mine_wall"], [Rect2(616, -236, 88, 296), "mine_wall"], [Rect2(226, -374, 398, 206), "mine_wall"], [Rect2(226, -636, 88, 266), "mine_wall"], [Rect2(12300, 436, 210, 98), "mine_wall"],
+	[Rect2(1236, 236, 486, 68), "mine_wall"], [Rect2(616, 56, 628, 368), "mine_wall"], [Rect2(616, -236, 88, 296), "mine_wall"], [Rect2(226, -374, 398, 206), "mine_wall"], [Rect2(226, -636, 88, 266), "mine_wall"], [Rect2(12300, 436, 210, 98), "mine_wall"], [Rect2(236, 176, 382, 128), "mine_wall"],
 ]
 ## Where it is dark
 const DARK := [Rect2(2390, 365, 950, 170), Rect2(3560, 365, 920, 290), Rect2(10700, 200, 1000, 500), Rect2(13550, 420, 610, 160), Rect2(12310, 430, 200, 100)]
@@ -87,6 +89,7 @@ var site: BuildingSite
 var friend: BearFriend
 var mill: Sawmill
 var guest: SkyGuest
+var smith: Blacksmith
 var _mill_pic: Sprite2D
 var _old_bridge: Array = []
 var tavern: TavernRoom
@@ -314,7 +317,7 @@ func _cave_ways() -> void:
 
 func _village() -> void:
 	_list([["village_house", 5130], ["barrel", 5075], ["barrel", 5420], ["camp_table", 5428], ["camp_pot", 5450], ["weapon_rack", 6230],
-		["ring_fence", 6100], ["ring_fence", 6196], ["signpost", 6290], ["broken_cart", 4760]])
+		["ring_fence", 6100], ["ring_fence", 6196], ["signpost", 6372], ["broken_cart", 4760]])
 	# the tents go when there is a real roof
 	if not "house2" in GameState.world["built"]:
 		_list([["tent_home_0", 5035], ["tent_home_1", 5500, true], ["tent_home_0", 5600], ["washing", 5670]])
@@ -365,11 +368,11 @@ func _grass(x: float, n: int) -> void:
 		i += 1
 
 func _camp_and_mine() -> void:
-	_list([["palisade", 9490], ["palisade", 9586], ["bandit_banner", 9540], ["tent", 9700], ["tent", 9960, true], ["tent", 10300], ["bandit_banner", 10390], ["palisade", 10560], ["weapon_rack", 9820], ["camp_table", 10080], ["barrel", 10180], ["barrel", 10204], ["log_pile", 10440]])
+	_list([["palisade", 9490], ["palisade", 9586], ["bandit_banner", 9540], ["tent", 9700], ["tent", 10300], ["bandit_banner", 10390], ["palisade", 10560], ["weapon_rack", 9820], ["camp_table", 10080], ["barrel", 10180], ["barrel", 10204], ["log_pile", 10440]])
 	for x in [9800.0, 10260.0]:
 		CampProps.lantern(self, x, 300.0)
 		CampProps.sleeper(self, x + 70.0, 300.0, x > 10000.0)
-	for x in [9640.0, 10040.0, 10380.0]:
+	for x in [9640.0, 10068.0, 10380.0]:
 		_grass(x, 1)
 	CampProps.crates(self, [[10110.0, 2]])
 	_prop("mine_gate", 10706.0, 300.0)
@@ -558,6 +561,8 @@ func _talks() -> void:
 		var talk := StoryTalk.make(self, _people[id], t)
 		if id in ["guide", "daughter"]:
 			talk.special = _worried.bind(id)
+		if id == "trainer":
+			talk.special = func(): return await smith.trainer_talk()
 		add_child(talk)
 	friend = BearFriend.make(self)
 	add_child(friend)
@@ -567,6 +572,8 @@ func _talks() -> void:
 	add_child(mill)
 	guest = SkyGuest.make(self)
 	add_child(guest)
+	smith = Blacksmith.make(self)
+	add_child(smith)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
@@ -620,6 +627,8 @@ func _site_changed() -> void:
 		ui.quest3 = mill.errand()
 	if ui and guest:
 		ui.quest4 = guest.errand()
+	if ui and smith:
+		ui.quest5 = smith.errand()
 	if ui == null or int(GameState.world["carpenter"]) == 0:
 		return
 	if mill and mill.away():
@@ -915,6 +924,7 @@ func _morning() -> void:
 
 func _after_fall() -> void:
 	_clear_foes()
+	smith.reset()
 	for s in _slots:
 		s["dead"] = false
 	if _mill == 1:

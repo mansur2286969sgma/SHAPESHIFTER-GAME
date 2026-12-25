@@ -166,6 +166,10 @@ func _draw_map() -> void:
 		var fp := _at(SkyGuest.FELL.x, 180)
 		_map.draw_circle(fp, 4.0, Color("241820"))
 		_map.draw_circle(fp, 3.0, Color("bfe4ff"))
+	if level.smith and level.smith.map_spot() != Vector2.ZERO:
+		var bp := _at(level.smith.map_spot().x, level.smith.map_spot().y)
+		_map.draw_circle(bp, 4.0, Color("241820"))
+		_map.draw_circle(bp, 3.0, Color("e2d4ff"))
 	if Sawmill.step_of() in [2, 4]:
 		var mp := _at(8500, 130)
 		_map.draw_circle(mp, 4.0, Color("241820"))

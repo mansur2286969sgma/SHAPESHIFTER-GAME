@@ -14,7 +14,7 @@ const PERFECT := 0.07
 const GOOD := 0.15
 
 var title := "Hammer in time!"
-var style := "hammer"                  # hammer / breath
+var style := "hammer"                  # hammer / breath / pull
 var _t := -0.8
 var _times: Array = []
 var _marks: Array = []                 # -1 not yet, 0 miss, 1 good, 2 perfect
@@ -113,6 +113,9 @@ func _draw_game() -> void:
 	if style == "breath":
 		_draw_breath(c)
 		return
+	if style == "pull":
+		_draw_pull(c)
+		return
 	for m in _marks:
 		deep += [0.0, 4.0, 5.0][m] if m > 0 else 0.0
 	_paint.draw_texture_rect_region(_tex("ui_nail"), Rect2(c + Vector2(-8, -16 + deep), Vector2(16, 40 - deep)), Rect2(0, 0, 16, 40 - deep))
@@ -150,6 +153,21 @@ func _draw_breath(c: Vector2) -> void:
 		if left < LEAD:
 			_paint.draw_arc(c, 24.0 + clampf(left / LEAD, -0.2, 1.0) * 40.0, 0.0, TAU, 48, Color("bfeaff"), 2.0)
 	_draw_rest("[Block] when the rings meet")
+
+## The stone breathes: the ring closes on the hilt, the sword comes up a little each time
+func _draw_pull(c: Vector2) -> void:
+	c.y += 15.0
+	var up := 1.5 * _marks.filter(func(m): return m > 0).size()
+	var sword := _tex("sword_stone_0")
+	_paint.draw_texture_rect_region(sword, Rect2(c + Vector2(-36, -40 - up), Vector2(72, 50)), Rect2(0, 0, 72, 50))
+	_paint.draw_texture_rect_region(_tex("sword_stone_2"), Rect2(c + Vector2(-36, 4), Vector2(72, 7)), Rect2(0, 48, 72, 7))
+	var top := c + Vector2(-1, -28 - up)
+	_paint.draw_arc(top, 12.0, 0.0, TAU, 28, Color("fff2d8") if _flash < 0.6 else Color("9be07a") if _marks[maxi(0, _i - 1)] > 0 else Color("ff7a6a"), 2.0)
+	if _i < BEATS:
+		var left: float = _times[_i] - _t
+		if left < LEAD:
+			_paint.draw_arc(top, 12.0 + clampf(left / LEAD, -0.2, 1.0) * 30.0, 0.0, TAU, 40, Color("9fe0ff"), 2.0)
+	_draw_rest("[J] when the rings meet")
 
 func _draw_rest(text: String) -> void:
 	if _flash > 0.0 and _word != "":

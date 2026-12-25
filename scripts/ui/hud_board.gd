@@ -115,7 +115,7 @@ func _draw() -> void:
 				continue
 			var k := clampf(float(wp["left"]) / float(wp["max"]), 0.0, 1.0)
 			draw_rect(Rect2(c + Vector2(-6, 13), Vector2(13, 3)), UIStyle.DARK)
-			draw_rect(Rect2(c + Vector2(-5, 14), Vector2(maxf(1.0, roundf(11.0 * k)), 1)), Color("ff6a50") if k <= 0.26 else UIStyle.SAND)
+			draw_rect(Rect2(c + Vector2(-5, 14), Vector2(maxf(1.0, roundf(11.0 * k)), 1)), Color("ffd873") if WeaponRegistry.get_data(wp["id"]).get("eternal", false) else Color("ff6a50") if k <= 0.26 else UIStyle.SAND)
 		_key(c, "weapon_%d" % (i + 1), not wp.is_empty())
 	for i in animals.size():
 		var f: Resource = animals[i][1]

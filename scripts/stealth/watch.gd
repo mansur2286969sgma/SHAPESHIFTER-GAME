@@ -68,6 +68,8 @@ func _physics_process(delta: float) -> void:
 		visible = false
 		return
 	_mark = maxf(0.0, _mark - delta)
+	if foe.asleep:
+		return            # a scene is on: nobody looks round
 	var p := foe._player()
 	var s := sees(p)
 	if alarmed:
