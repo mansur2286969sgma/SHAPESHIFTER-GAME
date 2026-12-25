@@ -100,7 +100,7 @@ func _ready() -> void:
 	for x in [7760.0, 7930.0]:
 		level.add_child(CampProps.picture("bones", Vector2(x, FLOOR - 5.0), -3))
 	level.add_child(WorldSpot.make(Vector2(NEST_X - 40.0, FLOOR), "[E] sit down with them", _visit, func(): return choice() == "calm" and not _busy, 130.0))
-	level.add_child(WorldSpot.make(Vector2(TREE_X, 300), "[E] look at the tree", _look_at_tree, func(): return step_of() >= 4 and not _busy, 34.0))
+	level.add_child(WorldSpot.make(Vector2(TREE_X, 300), "[E] the wizard's tree", _look_at_tree, func(): return step_of() >= 4 and not _busy, 34.0))
 	if step_of() >= 1:
 		_lay_traces()
 	place()
@@ -200,8 +200,13 @@ var _tree: Sprite2D
 
 func _plant() -> void:
 	people.erase("tree")
+	if _tree != null and int(_tree.get_meta("n", 0)) != WizardTree.shards():
+		_tree.queue_free()
+		_tree = null
 	if _tree == null:
-		_tree = level._prop("wizard_tree_0", TREE_X, 301.0)
+		var n := clampi(WizardTree.shards() - 1, 0, 2)
+		_tree = level._prop("wizard_tree_%d" % n, TREE_X, 301.0)
+		_tree.set_meta("n", WizardTree.shards())
 		_tree.z_index = -3
 		if Settings.lighting:
 			Lighting.add_light(_tree, Color(0.5, 1.0, 0.8), 0.5, 0.6)
@@ -257,9 +262,11 @@ func wizard_talk() -> bool:
 	AudioManager.play_sfx("achievement")
 	await level._wait(2.4)
 	await DialogueBox.say(level, [
-		["wizard_free", "Wizard", "A tree. It grows as much as I remember. When it's bigger, it will be able to teach your beasts something."],
+		["wizard_free", "Wizard", "A tree. It grows as much as I remember. Three leaves for one shard. Put them where you like, and your beasts will learn."],
 		["wizard_free", "Wizard", "For now it's only a stick with leaves. Like me."],
 	])
+	level.player.focus_camera_on(level.player.global_position, 0.1)
+	TreePanel.open(level)
 	PlayerInput.locked = false
 	_busy = false
 	level._site_changed()
@@ -267,7 +274,7 @@ func wizard_talk() -> bool:
 
 func _look_at_tree() -> void:
 	level.player.velocity = Vector2.ZERO
-	await DialogueBox.say(level, [["hero", "Hero", "Three crowns of leaves, warm to the touch. It's waiting for the other two shards."]])
+	TreePanel.open(level)
 
 # ------------------------------------------------------------------ the trail
 

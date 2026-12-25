@@ -107,7 +107,8 @@ func step(delta: float) -> void:
 					var want := player.global_position.x + _side * (22.0 + _half(_target))
 					(_target as CharacterBody2D).move_and_collide(Vector2(clampf(want - _target.global_position.x, -3.0, 3.0), 0))
 				_chewing(delta)
-				if _alive(_target) and _t >= HOLD_TIME:
+				var throws: bool = WizardTree.has("croc_3") and _alive(_target) and ((_t > 0.15 and (PlayerInput.is_action_just_pressed("attack") or PlayerInput.is_action_just_pressed("dive_attack"))) or int(_target.get("current_health")) <= 1)
+				if throws or _alive(_target) and _t >= HOLD_TIME * (2.0 if WizardTree.has("croc_2") else 1.0):
 					_let_go()
 		S.LATCH:
 			_hang()
@@ -115,7 +116,7 @@ func step(delta: float) -> void:
 				_finish(0.1)
 			else:
 				_chewing(delta)
-				if _alive(_target) and _t >= LATCH_TIME:
+				if _alive(_target) and _t >= LATCH_TIME * (1.5 if WizardTree.has("croc_2") else 1.0):
 					_grabbed()
 		S.GRABBED:
 			_hang()
@@ -158,7 +159,7 @@ func _snap() -> void:
 	elif _target.has_method("_play"):
 		_target._play("hurt")
 	if latch:
-		player.invuln_timer = maxf(player.invuln_timer, LATCH_TIME + QTE_TIME + 0.2)
+		player.invuln_timer = maxf(player.invuln_timer, LATCH_TIME * 1.5 + QTE_TIME + 0.2)
 
 func _hang() -> void:
 	player.velocity = Vector2.ZERO
@@ -179,11 +180,37 @@ func _let_go() -> void:
 	var f := _target
 	_freeze(false)
 	_target = null
-	if f.has_method("apply_knockback"):
+	if WizardTree.has("croc_3"):
+		_throw(f)
+	elif f.has_method("apply_knockback"):
 		f.apply_knockback(Vector2(_side * 150.0, -120.0))
 	if f.has_method("stagger"):
 		f.stagger(0.6)
 	_finish(0.12)
+
+## He flies and takes the others with him
+func _throw(f: Node2D) -> void:
+	var room := player.get_parent()
+	player._play_sfx("bear_smash")
+	player.trigger_screen_shake(player.screen_shake_intensity * 0.8, 0.15)
+	if f.has_method("apply_knockback"):
+		f.apply_knockback(Vector2(_side * 520.0, -230.0))
+	for i in 5:
+		get_tree().create_timer(0.06 + i * 0.08, false, true).timeout.connect(func():
+			if not is_instance_valid(f) or not is_instance_valid(room):
+				return
+			for e in room.get_tree().get_nodes_in_group("enemies"):
+				if e != f and _alive(e) and not e.has_meta("bowled") and e.global_position.distance_to(f.global_position) < 40.0:
+					e.set_meta("bowled", true)
+					room.get_tree().create_timer(0.8, false).timeout.connect(func():
+						if is_instance_valid(e):
+							e.remove_meta("bowled"))
+					e.take_damage(3, "Throw")
+					if is_instance_valid(e) and e.has_method("apply_knockback") and not e.is_in_group("boss"):
+						e.apply_knockback(Vector2(_side * 260.0, -180.0)))
+	get_tree().create_timer(0.45, false, true).timeout.connect(func():
+		if _alive(f):
+			f.take_damage(3, "Throw"))
 
 # ------------------------------------------------------------------ the boss answers
 

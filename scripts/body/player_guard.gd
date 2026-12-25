@@ -50,6 +50,8 @@ func try_block(amount: int, from_pos: Vector2, enemy: Node = null) -> bool:
 	player.velocity.x = -player.facing_direction * (130.0 if player.body.shell() == null else 30.0)
 	if enemy != null and enemy.has_method("on_blocked"):
 		enemy.on_blocked()   # the attacker staggers: a chance to strike back
+	if enemy != null and player.body.shell() != null and WizardTree.has("turtle_2") and enemy.has_method("take_damage"):
+		enemy.take_damage(2, "Spikes")
 	player._show_feedback(tr("BLOCK"), Color(0.6, 0.9, 1.0))
 	player._play_sfx("attack_hit")
 	player.trigger_hitstop(0.05)

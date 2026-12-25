@@ -114,6 +114,9 @@ msgstr "Долг есть долг. Королевскую стражу учил
 msgid "A dive hit bounces you up, ready to dive again."
 msgstr "Попадание пике подкидывает вверх — можно пикировать снова."
 
+msgid "A dive that finishes an enemy costs no heart."
+msgstr "Пике, которое добило врага, не стоит сердца."
+
 msgid "A dragon... The whole village is burning!"
 msgstr "Дракон... Вся деревня горит!"
 
@@ -179,6 +182,9 @@ msgstr "Осколок кулона: 1 из 3"
 
 msgid "A sky pool! Fish: hit the gate at the bottom\nto open the door."
 msgstr "Небесный пруд! Рыба: ударь ворота на дне,\nчтобы открыть дверь."
+
+msgid "A tree. It grows as much as I remember. Three leaves for one shard. Put them where you like, and your beasts will learn."
+msgstr "Дерево. Растёт настолько, насколько я вспоминаю. За осколок три листа. Вешай их куда хочешь, и твои звери научатся."
 
 msgid "A tree. It grows as much as I remember. When it's bigger, it will be able to teach your beasts something."
 msgstr "Дерево. Растёт настолько, насколько я вспоминаю. Подрастёт и сможет кое-чему научить твоих зверей."
@@ -699,6 +705,9 @@ msgstr "Поднимай черепицу по лесам: %d из %d"
 msgid "Cat eyes"
 msgstr "Глаза кота"
 
+msgid "Catapult"
+msgstr "Катапульта"
+
 msgid "Cave"
 msgstr "Пещера"
 
@@ -855,6 +864,9 @@ msgstr "Треснувшая стена: удар Медведя [J]\n(или К
 msgid "Cracked wall: Bear smash [J]."
 msgstr "Треснувшая стена: удар Медведя [J]."
 
+msgid "Crocodile"
+msgstr "Крокодил"
+
 msgid "Crocodile Bite"
 msgstr "Укус крокодила"
 
@@ -920,6 +932,9 @@ msgstr "День %d"
 
 msgid "Dead end? Dig DOWN as the Mole."
 msgstr "Тупик? Копай ВНИЗ Кротом."
+
+msgid "Dead grip"
+msgstr "Мёртвая хватка"
 
 msgid "Deal with the guards first"
 msgstr "Сначала разберись со стражей"
@@ -1073,6 +1088,9 @@ msgstr "КОНЕЦ ДЕМО"
 
 msgid "ENRAGED!"
 msgstr "В ЯРОСТИ!"
+
+msgid "Each hit in the air gives the eagle some of its strength back."
+msgstr "Каждый удар в воздухе возвращает орлу немного сил."
 
 msgid "Eagle"
 msgstr "Орёл"
@@ -1317,6 +1335,9 @@ msgstr "Пройди Небесные руины в Новой игре+."
 msgid "Finish the Sky Ruins."
 msgstr "Пройди Небесные руины."
 
+msgid "First the leaf below"
+msgstr "Сначала лист пониже"
+
 msgid "First we clear the place. Everything black goes."
 msgstr "Сначала расчистим место. Всё чёрное долой."
 
@@ -1415,6 +1436,9 @@ msgstr "Укус Лисы"
 
 msgid "Fox Dash"
 msgstr "Рывок Лисы"
+
+msgid "Free leaves: %d"
+msgstr "Свободных листьев: %d"
 
 msgid "Free world"
 msgstr "Свободный мир"
@@ -2232,6 +2256,9 @@ msgstr "Горячо. И холодно. И держит! Крыло держи�
 msgid "Items"
 msgstr "Предметы"
 
+msgid "Jaws"
+msgstr "Челюсти"
+
 msgid "Jump"
 msgstr "Прыжок"
 
@@ -2252,6 +2279,9 @@ msgstr "Поднимайся по обломкам, прыжок за прыжк
 
 msgid "Jump up the rubble. In the air you can jump once more."
 msgstr "Запрыгивай по обломкам. В воздухе можно прыгнуть ещё раз."
+
+msgid "Jump while you hold the block: the shell throws you up high."
+msgstr "Прыгни, держа блок: панцирь подбросит высоко вверх."
 
 msgid "Just came to say hello"
 msgstr "Просто зашёл поздороваться"
@@ -2619,6 +2649,9 @@ msgstr "Нет воздуха! Всплывай!"
 msgid "No damage"
 msgstr "Без урона"
 
+msgid "No free leaves"
+msgstr "Свободных листьев нет"
+
 msgid "No free slot. Hold to eat."
 msgstr "Слоты заняты. Держи, чтобы съесть."
 
@@ -2768,6 +2801,9 @@ msgstr "Старая башня"
 
 msgid "Old Warrior"
 msgstr "Старый воин"
+
+msgid "Old friends"
+msgstr "Старые друзья"
 
 msgid "Old warrior: \"Harder! Again!\""
 msgstr "Старый воин: «Сильнее! Ещё раз!»"
@@ -2919,8 +2955,17 @@ msgstr "Сила"
 msgid "Press and hold jump in the air: wings open and you glide. Uses stamina. This is not flight: only the full Bird can climb."
 msgstr "Нажми и держи прыжок в воздухе: раскроются крылья, и ты планируешь. Тратят выносливость. Это не полёт: набирать высоту может только птица."
 
+msgid "Press attack while you hold: the enemy flies away and knocks down everyone he meets."
+msgstr "Пока держишь, нажми удар: враг полетит и собьёт всех на пути."
+
 msgid "Press now!"
 msgstr "Жми!"
+
+msgid "Press to grow"
+msgstr "Нажми, чтобы вырастить"
+
+msgid "Press to take the leaf back"
+msgstr "Нажми, чтобы забрать лист"
 
 msgid "Press when the big ring meets the small one"
 msgstr "Жми, когда большое кольцо сожмётся до маленького"
@@ -3053,6 +3098,9 @@ msgstr "Выплыл на берег!"
 
 msgid "River"
 msgstr "Река"
+
+msgid "Roar"
+msgstr "Рёв"
 
 msgid "Rock Claws"
 msgstr "Каменные когти"
@@ -3194,6 +3242,9 @@ msgstr "Она?"
 
 msgid "Sheer cliff! Tiger: hold toward the wall + [W].\nBird can fly up too."
 msgstr "Отвесная скала! Тигр: жми к стене + [W].\nПтица тоже может взлететь."
+
+msgid "Shell"
+msgstr "Панцирь"
 
 msgid "Shell Slam"
 msgstr "Удар панцирем"
@@ -3344,6 +3395,9 @@ msgstr "Скорость"
 
 msgid "Speedrun timer"
 msgstr "Таймер спидрана"
+
+msgid "Spikes"
+msgstr "Шипы"
 
 msgid "Spin Kick"
 msgstr "Удар с разворота"
@@ -3585,6 +3639,9 @@ msgstr "И всё? Просто камень. Я боялся камня."
 msgid "That's... yes. That's father's plane. Here's where I chewed it when I was three."
 msgstr "Это... да. Отцовский рубанок. Вот тут я его грыз, когда мне было три."
 
+msgid "The Bear gets angry half as fast."
+msgstr "Медведь злится вдвое медленнее."
+
 msgid "The Bear is not listening! Press [Block] again and again to hold it back!"
 msgstr "Медведь не слушается! Жми [Block] снова и снова, чтобы сдержать его!"
 
@@ -3666,6 +3723,9 @@ msgstr "Ключ у здорового. Если подождёшь, он про
 msgid "The big one ignores light hits. Wait for his swing, then use [L]!"
 msgstr "Здоровяк не замечает лёгких ударов. Дождись его замаха и бей [L]!"
 
+msgid "The bite holds twice as long. A boss needs longer to shake you off."
+msgstr "Укус держит вдвое дольше. Боссу труднее тебя стряхнуть."
+
 msgid "The blacksmith pretends he doesn't know you. Wait here till dark?"
 msgstr "Кузнец делает вид, что тебя не знает. Подождать тут до темноты?"
 
@@ -3720,6 +3780,9 @@ msgstr "Лестница в подвал за башней. Сундук."
 msgid "The clouds hold too. For a moment. Don't stand and think on them."
 msgstr "Облака тоже держат. Недолго. Не стой на них и не думай."
 
+msgid "The crocodile's bite: claw, claw, then the heavy attack with empty hands. It catches and holds an enemy."
+msgstr "Укус крокодила: коготь, коготь, потом тяжёлый удар с пустыми руками. Хватает и держит врага."
+
 msgid "The daughter. Where?"
 msgstr "Дочь. Где?"
 
@@ -3731,6 +3794,9 @@ msgstr "Мою кузницу дракон сжёг. Эти дали новую.
 
 msgid "The dragon."
 msgstr "Дракон."
+
+msgid "The eagle flies longer, and wings tire you less."
+msgstr "Орёл летает дольше, а крылья меньше утомляют."
 
 msgid "The fight with the beast is in the next part."
 msgstr "Бой со зверем будет в следующей части."
@@ -3909,6 +3975,9 @@ msgstr "Жительница чем-то встревожена"
 msgid "The tunnel you know. New: a shaft in the middle down to a deep hall with a chest."
 msgstr "Знакомый туннель. Новое: шахта посередине ведёт в глубокий зал с сундуком."
 
+msgid "The turtle's shell instead of arms: a block that costs little. In the air, down and attack: fall on the shell."
+msgstr "Панцирь вместо рук: блок почти не тратит сил. В воздухе вниз и удар: падаешь на панцирь."
+
 msgid "The village burned. And you just stood there."
 msgstr "Деревня горела. А ты просто стоял."
 
@@ -3929,6 +3998,9 @@ msgstr "Весь мир открыт. С деревьев дрова, с вал�
 
 msgid "The wizard lives beyond the forest, in the circle of old stones."
 msgstr "Волшебник живёт за лесом, в круге старых камней."
+
+msgid "The wizard's tree"
+msgstr "Древо волшебника"
 
 msgid "The yellow light is what a guard sees. In tall grass you are hidden."
 msgstr "Жёлтым показано, что видит страж. В высокой траве тебя не видно."
@@ -4037,6 +4109,9 @@ msgstr "Они спят. Только стража ходит."
 
 msgid "Thick Hide"
 msgstr "Толстая шкура"
+
+msgid "Thick fur"
+msgstr "Густой мех"
 
 msgid "Thick hide! Only TIGER claws hurt it."
 msgstr "Толстая шкура! Ранят только когти ТИГРА."
@@ -4170,6 +4245,9 @@ msgstr "Житель"
 msgid "Townswoman"
 msgstr "Жительница"
 
+msgid "Tree"
+msgstr "Древо"
+
 msgid "Tremor"
 msgstr "Толчок"
 
@@ -4200,6 +4278,9 @@ msgstr "Тройной прыжок"
 msgid "True Shapeshifter"
 msgstr "Настоящий оборотень"
 
+msgid "True dive"
+msgstr "Верное пике"
+
 msgid "Try again!"
 msgstr "Ещё раз!"
 
@@ -4223,6 +4304,9 @@ msgstr "Турбо-заплыв ломает хрупкие стены и реш
 
 msgid "Turn into the Bear"
 msgstr "Стать медведем"
+
+msgid "Turtle"
+msgstr "Черепаха"
 
 msgid "Turtle Shell"
 msgstr "Панцирь черепахи"
@@ -4494,6 +4578,9 @@ msgstr "Подсвечено слева: жми, когда кольцо сом�
 msgid "When the light is on the right, press as the ring closes"
 msgstr "Подсвечено справа: жми, когда кольцо сомкнётся"
 
+msgid "When you turn into the Bear, everyone near is stunned."
+msgstr "Когда становишься медведем, всех рядом оглушает."
+
 msgid "Where I live it isn't."
 msgstr "А у нас нет."
 
@@ -4536,6 +4623,9 @@ msgstr "Белокрылый"
 msgid "Who is he?"
 msgstr "Кто он?"
 
+msgid "Whoever strikes the shell gets hurt."
+msgstr "Кто бьёт по панцирю, ранится сам."
+
 msgid "Why are you looking at me like that? What's wrong with your eyes?.."
 msgstr "Почему ты так смотришь? Что у тебя с глазами?.."
 
@@ -4554,8 +4644,14 @@ msgstr "Почему... ты ещё здесь?"
 msgid "Wide gap! Press [3] for Fox, then [K] to Dash!"
 msgstr "Широкая пропасть! Нажми [3] — Лиса, потом [K] — рывок!"
 
+msgid "Wide wings"
+msgstr "Широкие крылья"
+
 msgid "Wild Style"
 msgstr "Дикий стиль"
+
+msgid "Wind under the wing"
+msgstr "Ветер под крылом"
 
 msgid "Wing Buffet"
 msgstr "Удар крылом"
@@ -4862,6 +4958,9 @@ msgstr "[E] взять · держи [E]: съесть"
 
 msgid "[E] talk"
 msgstr "[E] поговорить"
+
+msgid "[E] the wizard's tree"
+msgstr "[E] древо волшебника"
 
 msgid "[E] train"
 msgstr "[E] начать тренировку"

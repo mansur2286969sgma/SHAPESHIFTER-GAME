@@ -1126,3 +1126,19 @@ RU.update({
 "A tree. It grows as much as I remember. When it's bigger, it will be able to teach your beasts something.": "Дерево. Растёт настолько, насколько я вспоминаю. Подрастёт и сможет кое-чему научить твоих зверей.", "For now it's only a stick with leaves. Like me.": "Пока это просто палка с листьями. Как я.",
 "Three crowns of leaves, warm to the touch. It's waiting for the other two shards.": "Три пучка листьев, тёплые на ощупь. Ждёт остальные два осколка.",
 })
+
+
+# ---- v41: the wizard's tree
+RU.update({
+"The wizard's tree": "Древо волшебника", "[E] the wizard's tree": "[E] древо волшебника", "Free leaves: %d": "Свободных листьев: %d", "Crocodile": "Крокодил", "Turtle": "Черепаха", "Tree": "Древо",
+"Press to take the leaf back": "Нажми, чтобы забрать лист", "Press to grow": "Нажми, чтобы вырастить", "No free leaves": "Свободных листьев нет", "First the leaf below": "Сначала лист пониже",
+"Jaws": "Челюсти", "The crocodile's bite: claw, claw, then the heavy attack with empty hands. It catches and holds an enemy.": "Укус крокодила: коготь, коготь, потом тяжёлый удар с пустыми руками. Хватает и держит врага.",
+"Dead grip": "Мёртвая хватка", "The bite holds twice as long. A boss needs longer to shake you off.": "Укус держит вдвое дольше. Боссу труднее тебя стряхнуть.",
+"Throw": "Бросок", "Press attack while you hold: the enemy flies away and knocks down everyone he meets.": "Пока держишь, нажми удар: враг полетит и собьёт всех на пути.",
+"Shell": "Панцирь", "The turtle's shell instead of arms: a block that costs little. In the air, down and attack: fall on the shell.": "Панцирь вместо рук: блок почти не тратит сил. В воздухе вниз и удар: падаешь на панцирь.",
+"Spikes": "Шипы", "Whoever strikes the shell gets hurt.": "Кто бьёт по панцирю, ранится сам.", "Catapult": "Катапульта", "Jump while you hold the block: the shell throws you up high.": "Прыгни, держа блок: панцирь подбросит высоко вверх.",
+"Old friends": "Старые друзья", "The Bear gets angry half as fast.": "Медведь злится вдвое медленнее.", "Roar": "Рёв", "When you turn into the Bear, everyone near is stunned.": "Когда становишься медведем, всех рядом оглушает.",
+"Thick fur": "Густой мех", "The Bear takes 40% less damage.": "Медведь получает на 40% меньше урона.", "Wide wings": "Широкие крылья", "The eagle flies longer, and wings tire you less.": "Орёл летает дольше, а крылья меньше утомляют.",
+"Wind under the wing": "Ветер под крылом", "Each hit in the air gives the eagle some of its strength back.": "Каждый удар в воздухе возвращает орлу немного сил.", "True dive": "Верное пике", "A dive that finishes an enemy costs no heart.": "Пике, которое добило врага, не стоит сердца.",
+"A tree. It grows as much as I remember. Three leaves for one shard. Put them where you like, and your beasts will learn.": "Дерево. Растёт настолько, насколько я вспоминаю. За осколок три листа. Вешай их куда хочешь, и твои звери научатся.",
+})

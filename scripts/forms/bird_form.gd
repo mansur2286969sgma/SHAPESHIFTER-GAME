@@ -101,7 +101,7 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 				rate = 1.0
 			elif input_dir.y > 0.1:
 				rate = 0.25
-			if player._has_upg("bird_tailwind"):
+			if player._has_upg("bird_tailwind") or WizardTree.has("eagle_1"):
 				rate *= 0.65
 			player.flight_time_remaining = maxf(0.0, player.flight_time_remaining - delta * rate)
 	

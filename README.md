@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v41: the wizard's tree
+
+- Every shard of the pendant gives three leaves; twelve places on four branches (`scripts/world/wizard_tree.gd`, `scripts/ui/tree_panel.gd`). Leaves can be moved at any time
+- The first leaves bring the crocodile's jaws and the turtle's shell into the story: until now they were only in Test Mode
+- Crocodile: dead grip, throw. Turtle: spikes, catapult. Bear: calmer, roar, thick fur. Eagle: longer flight, strength from hits, a dive without a price when it finishes an enemy
+- Test Mode, World row: Tree
+
 ## v40: a second jump for everyone, the hunt for the she-wolf
 
 - Everybody who walks can jump once more in the air (`AIR_JUMP` in player.gd). The Tiger's second jump is the strongest, the Bear's the weakest. Keep holding the key and the wings open on the way down

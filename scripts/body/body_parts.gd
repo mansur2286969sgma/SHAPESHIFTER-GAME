@@ -176,7 +176,7 @@ func process_glide(input_axis: float, delta: float) -> void:
 		_glide_armed = false
 	if not _glide_armed or (player.velocity.y <= 0.0 and not player.in_updraft):
 		return
-	if not player.spend_stamina(part.glide_drain * delta):
+	if not player.spend_stamina(part.glide_drain * (0.6 if WizardTree.has("eagle_1") else 1.0) * delta):
 		_glide_armed = false
 		player._show_feedback(tr("Wings are tired!"), Color(1.0, 0.7, 0.4))
 		return

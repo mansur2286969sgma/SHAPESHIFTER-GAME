@@ -536,6 +536,11 @@ func _physics_process(delta: float) -> void:
 		# Jump execution
 		if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 			velocity.y = current_form.jump_velocity
+			if guard.active and body.shell() != null and WizardTree.has("turtle_3") and spend_stamina(22.0):
+				velocity.y *= 1.62       # the shell is a spring
+				trigger_screen_shake(3.0, 0.12)
+				ShockRing.spawn(get_parent(), global_position + Vector2(0, 22), Color(0.4, 1.0, 0.8), 34.0, 0.3, 3.0)
+				_play_sfx("bear_push")
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
 			_play_sfx("jump")
@@ -823,6 +828,8 @@ func take_player_damage(amount: int, source: String = "") -> void:
 	var taken := float(amount)
 	if source != "Dive Recoil" and current_form and current_form.form_id == "bear" and _has_upg("bear_thick_hide"):
 		taken *= 0.6
+	if current_form and current_form.form_id == "bear" and WizardTree.has("bear_3"):
+		taken *= 0.6
 	hp_frac = maxf(0.0, hp_frac - taken / float(maxi(1, max_hp)))
 	if hp_frac < 0.001:
 		hp_frac = 0.0
@@ -1043,6 +1050,8 @@ func apply_form(form: Resource, is_transform: bool = false) -> void:
 	update_facing_visuals()
 	update_state_label()
 	
+	if is_transform and current_form.form_id == "bear" and WizardTree.has("bear_2") and beast:
+		beast.roar()
 	if is_transform:
 		var is_first_time: bool = not GameState.has_seen_form(current_form.form_id)
 		if is_first_time:
@@ -1502,6 +1511,7 @@ func _on_dive_body_entered(body: Node2D) -> void:
 		if _has_upg("bird_talons"):
 			dmg += 2
 		body.take_damage(dmg, "Bird Dive!")
+		_dive_killed = not is_instance_valid(body) or ("is_dead" in body and body.is_dead)
 		situation_changed.emit("damaged_enemy")
 		_finish_dive(true)
 		if _has_upg("bird_falcon"):
@@ -1510,6 +1520,8 @@ func _on_dive_body_entered(body: Node2D) -> void:
 			dive_cooldown_timer = 0.0
 			dive_stun_timer = 0.0
 			flight_time_remaining = maxf(flight_time_remaining, 1.0)
+
+var _dive_killed := false
 
 func _finish_dive(hit_enemy: bool) -> void:
 	if not is_diving:
@@ -1533,6 +1545,9 @@ func _finish_dive(hit_enemy: bool) -> void:
 	var self_dmg: int = current_form.dive_self_damage if "dive_self_damage" in current_form else 1
 	if hit_enemy and _has_upg("bird_soft_landing"):
 		self_dmg = 0
+	if _dive_killed and WizardTree.has("eagle_3"):
+		self_dmg = 0
+	_dive_killed = false
 	velocity = Vector2(-facing_direction * 140.0, -210.0)
 	dive_stun_timer = dive_stun_duration
 	var msg = (tr("Dive Hit! -%d HP") % self_dmg if hit_enemy else tr("Dive Recoil! -%d HP") % self_dmg) if self_dmg > 0 else tr("Soft Landing!")
@@ -1834,6 +1849,8 @@ func _on_attack_body_entered(body: Node2D) -> void:
 		if heavy:
 			is_heavy_hit = true
 		body.take_damage(damage, hit_name)
+		if current_form.form_id == "bird" and not is_on_floor() and WizardTree.has("eagle_2") and "max_flight_time" in current_form:
+			flight_time_remaining = minf(current_form.max_flight_time, flight_time_remaining + 0.6)
 		_on_skill_hit(body, heavy, finisher)
 		weapons.on_hit(body)
 		beast.on_hit(body)

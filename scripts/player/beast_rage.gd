@@ -41,7 +41,16 @@ func needed() -> int:
 	return roundi(lerpf(10.0, 5.0, GameState.bear_control))
 
 func _ease() -> float:
-	return 1.0 - 0.65 * GameState.bear_control
+	return (1.0 - 0.65 * GameState.bear_control) * (0.5 if WizardTree.has("bear_1") else 1.0)
+
+## The tree's second leaf: whoever stands near is stunned
+func roar() -> void:
+	AudioManager.play_sfx("yeti_roar")
+	player.trigger_screen_shake(5.0, 0.3)
+	ShockRing.spawn(player.get_parent(), player.global_position, Color(1.0, 0.8, 0.5), 120.0, 0.4, 3.0)
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e is Node2D and e.global_position.distance_to(player.global_position) < 130.0 and e.has_method("stagger"):
+			e.stagger(1.0)
 
 ## Called before every transformation. True = not now.
 func refuses(form_id: String) -> bool:

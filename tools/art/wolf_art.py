@@ -100,10 +100,20 @@ def bones():
     return outline(im)
 
 
-def sapling():
-    im, d = new(40, 48); d.rectangle([8, 42, 32, 47], fill=C("5a4030")); d.line([20, 43, 20, 22], fill=C("7a5234"), width=3); d.line([20, 30, 27, 23], fill=C("7a5234"), width=2)
-    for x, y, r, c in ((20, 16, 7, "4fae7a"), (28, 20, 5, "6cd096"), (17, 13, 4, "8ff0b8")): d.ellipse([x - r, y - r, x + r, y + r], fill=C(c))
-    for x, y in ((12, 40), (28, 41), (20, 44)): d.point((x, y), fill=C("9fe0ff"))
+def sapling(k=0):
+    """The wizard's tree after one, two and three shards"""
+    W, H = ((40, 48), (72, 92), (112, 140))[k]; im, d = new(W, H); q = random.Random(5 + k); c0 = W // 2
+    d.ellipse([c0 - 12 - k * 4, H - 6, c0 + 12 + k * 4, H + 6], fill=C("5a4030")); w, top = (3, 7, 12)[k], (22, 40, 58)[k]
+    d.polygon([(c0 - w * .8, H - 3), (c0 + w * .8, H - 3), (c0 + w * .35, top), (c0 - w * .35, top)], fill=C("7a5234")); d.line([c0 - w * .3, H - 4, c0 - w * .15, top], fill=C("a87a4c"), width=max(1, k))
+    tips = [((20, 16, 7), (28, 20, 5), (14, 14, 5)), ((36, 24, 15), (16, 36, 10), (56, 34, 11), (28, 14, 9)), ((56, 32, 24), (24, 52, 15), (88, 50, 16), (36, 26, 14), (78, 24, 15))][k]
+    for x, y, r in tips: d.line([c0, top + 12 + k * 6, x, y], fill=C("7a5234"), width=2 + k)
+    for x, y, r in tips: d.ellipse([x - r, y - r * .85, x + r, y + r * .85], fill=C("2f8a62"))
+    for x, y, r in tips:
+        d.ellipse([x - r * .85, y - r * .85, x + r * .55, y + r * .4], fill=C("4fae7a"))
+        for _ in range(int(r * 1.6)):
+            a, m = q.random() * math.tau, q.random() ** .5 * r * .85; lx, ly = x + math.cos(a) * m, y + math.sin(a) * m * .8; d.line([lx, ly, lx + 2, ly - 1], fill=C(q.choice(("8ff0b8", "6cd096", "c8ffd8", "3f9a6c"))))
+    for i in range(k + 1):
+        y = H - 14 - i * (10 + k * 4); d.polygon([(c0, y - 3), (c0 + 2, y), (c0, y + 4), (c0 - 2, y)], fill=C("ff6a55"))
     return outline(im)
 
 
@@ -115,4 +125,5 @@ if __name__ == "__main__":
     N = {"idle": 6, "run": 8, "windup": 3, "leap": 2, "bite": 4, "howl": 4, "hurt": 2, "lie": 6}
     for a, n in N.items(): save(sheet([wolf(a, i, n, 140, 92, 2.1) for i in range(n)]), "enemies/she_wolf/%s.png" % a)
     for a in ("idle", "run"): save(sheet([wolf(a, i, N[a], 40, 28, .62, True) for i in range(N[a])]), "npcs/wolf_cub/%s.png" % a)
-    for f in (paw, covered, nest, bones, sapling, shard): save(f(), "objects/%s.png" % {"covered": "covered_man", "paw": "paw_print", "nest": "wolf_nest", "sapling": "wizard_tree_0", "shard": "pendant_shard"}.get(f.__name__, f.__name__))
+    for k in range(3): save(sapling(k), "objects/wizard_tree_%d.png" % k)
+    for f in (paw, covered, nest, bones, shard): save(f(), "objects/%s.png" % {"covered": "covered_man", "paw": "paw_print", "nest": "wolf_nest", "shard": "pendant_shard"}.get(f.__name__, f.__name__))
