@@ -762,3 +762,31 @@ RU.update({
 "Hold toward an edge in the air: you catch it and climb up. Jump at a vine to swing.": "В воздухе держи в сторону края: зацепишься и заберёшься. На лиану просто прыгни и раскачивайся.",
 "In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air.": "В воде: вверх и вниз управляют, прыжок у поверхности выбрасывает на берег. Следи за пузырями, это воздух.",
 })
+
+
+# ---- building
+RU.update({
+"Building": "Стройка", "Village rebuilt": "Деревня готова", "Tavern": "Таверна", "Two-storey house": "Двухэтажный дом", "What do we build?": "Что строим?", "Build this": "Строим это", "Not now": "Не сейчас",
+"A place to sit together in the evening. Arm wrestling and axe throwing.": "Место, где вечером собираются все. Армрестлинг и метание топора.",
+"A roof for everyone who still sleeps in a tent. What else it will be, we'll see.": "Крыша для всех, кто ещё спит в палатках. Чем ещё станет этот дом, увидим.",
+"Three days: %d stone, %d wood": "Три дня: %d камня, %d дерева",
+"Break up the burnt beams: %d of %d": "Разбей обгоревшие балки: %d из %d", "Carry the logs from the pile: %d of %d": "Носи брёвна из кучи: %d из %d", "Carry the shingles up the scaffold: %d of %d": "Поднимай черепицу по лесам: %d из %d",
+"Now the hammer: come to the building": "Теперь молоток: подойди к стройке", "[E] take a log": "[E] взять бревно", "[E] take the shingles": "[E] взять черепицу", "[E] take the hammer": "[E] взять молоток",
+"Hammer in time!": "Бей в ритм!", "Once more!": "Ещё раз!", "Missed": "Мимо", "Good": "Хорошо", "Perfect!": "Идеально!", "[J] when the ring touches the nail": "[J], когда кольцо коснётся гвоздя",
+"Clean work!": "Чистая работа!", "Done for today": "На сегодня готово", "The building goes on tomorrow. Sleep by the fire": "Стройка продолжится завтра. Поспи у костра",
+"Talk to the carpenter: time to build": "Поговори с плотником: пора строить", "For the next stage gather: %d stone, %d wood": "Для следующего этапа собери: камень %d, дерево %d", "Talk to the carpenter: what do we build?": "Поговори с плотником: что строим?",
+"Break up those black beams. A bear would do it in no time.": "Разбей эти чёрные балки. Медведь бы управился мигом.",
+"Logs are in the pile on the right. A bear carries two at once.": "Брёвна в куче справа. Медведь носит сразу по два.",
+"Take the shingles up the scaffold. I'm not climbing any roof ever again.": "Поднимай черепицу по лесам. Я больше ни на одну крышу не полезу.",
+"That's all for today. Wood has to settle, and so do I. Come tomorrow.": "На сегодня всё. Дереву надо отлежаться, и мне тоже. Приходи завтра.",
+"Not enough for the next stage. Trees in the forest, boulders at the ruins and the mine.": "На следующий этап не хватает. Деревья в лесу, валуны у руин и у штольни.",
+"First we clear the place. Everything black goes.": "Сначала расчистим место. Всё чёрное долой.", "Now the walls. I hold, you carry.": "Теперь стены. Я держу, ты носишь.",
+"The roof! My favourite part, when someone else does it.": "Крыша! Моё любимое, когда её делает кто-то другой.",
+"Two houses and nobody fell off a roof. A good season.": "Два дома, и никто не упал с крыши. Хороший сезон.",
+"Two places are worth the work. One now, the other later. Which one first, you decide.": "Работы стоят два места. Одно сейчас, другое потом. С какого начать, решать тебе.",
+"One stands. Shall we take the second?": "Один стоит. Берёмся за второй?",
+"There. A tavern. It even stands straight, look.": "Вот. Таверна. Даже ровно стоит, смотри.", "The village smelled of smoke for so long. Tonight it will smell of soup.": "Деревня так долго пахла гарью. Сегодня будет пахнуть супом.",
+"And I'll put a proper table in. For arms, not for plates.": "И стол поставлю как надо. Для рук, а не для тарелок.",
+"Two floors! I only fell once, and not far.": "Два этажа! Упал всего раз, и то невысоко.", "A roof. A real one. Take the tents down before I start crying.": "Крыша. Настоящая. Убирайте палатки, пока я не расплакалась.",
+"For now everyone sleeps here. Later we'll see what this house wants to be.": "Пока здесь будут спать все. А потом посмотрим, чем этот дом захочет стать.",
+})

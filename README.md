@@ -101,6 +101,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v33: rebuilding the village
+
+Talk to the carpenter in the village and choose what goes up first: the **tavern** or the **two-storey house**. The other one can be built later.
+Each takes three days. Day 1: break up the burnt beams (the Bear is three times faster). Day 2: carry logs (the Bear takes two at once). Day 3: carry shingles up the scaffold. Every day ends with the hammer in rhythm.
+Test Mode: World → Building starts with enough wood and stone.
+
 ## v32: swimming, the world map, real platforming
 
 - **Swimming**: left/right swim, down dives, up rises, Shift is a burst, jump at the surface leaps out. Bubbles over the head show the air. The river, the sea and the outpost river can be swum now.

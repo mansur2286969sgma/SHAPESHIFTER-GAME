@@ -124,8 +124,8 @@ func _draw_map() -> void:
 		var t := _at(x, WorldLevel.ground_at(x))
 		_map.draw_colored_polygon(PackedVector2Array([t + Vector2(-3, 0), t + Vector2(0, -8), t + Vector2(3, 0)]), Color("2f7a58"))
 	_house(5130, true)
-	_house(4900, false)
-	_house(5850, false)
+	_house(4920, "house2" in GameState.world["built"])
+	_house(5850, "tavern" in GameState.world["built"])
 	_house(8500, true)
 	for x in [12750.0, 13200.0, 13950.0]:
 		var t := _at(x, 300)

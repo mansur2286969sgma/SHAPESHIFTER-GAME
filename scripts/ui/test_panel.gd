@@ -116,6 +116,9 @@ func _ready() -> void:
 	st = _row("Chapter 3")
 	for spec in [["Forest", "chapter3"], ["Ambush", "chapter3_ambush"], ["Camp", "chapter3_camp"], ["Outpost", "chapter3_tower"], ["Cellar", "chapter3_cellar"], ["Village", "chapter3_home"], ["Inner world", "chapter3_inner"], ["Beast", "chapter3_beast"], ["Finale", "chapter3_end"], ["World", "demo_world"]]:
 		st.add_child(button(spec[0], _go_story.bind(spec[1])))
+	st = _row("World")
+	st.add_child(button("Building", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40})))
+	st.add_child(button("Village rebuilt", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern", "house2"]})))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 10)
@@ -171,6 +174,13 @@ func _spawn_item(kind: String) -> void:
 func _go_story(part: String) -> void:
 	GameState.test_stage = part
 	_go(GameState.story_scene(part))
+
+func _go_world(setup: Dictionary) -> void:
+	GameState.world = SaveManager.default_world()
+	GameState.world["day"] = 2
+	for k in setup:
+		GameState.world[k] = setup[k].duplicate() if setup[k] is Array else setup[k]
+	_go_story("demo_world")
 
 func _go(scene: String) -> void:
 	SceneLoader.change_scene(scene)

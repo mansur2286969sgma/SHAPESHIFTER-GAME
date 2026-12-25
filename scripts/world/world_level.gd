@@ -83,6 +83,7 @@ const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6590, 
 
 var sky: WorldSky
 var ui: WorldHud
+var site: BuildingSite
 var _dark: Darkness
 var _fires: Array = []
 var _gather: Array = []
@@ -241,6 +242,7 @@ func _grow(kind: String, pos: Vector2, look := 0) -> void:
 	add_child(g)
 	g.gathered.connect(func(what, n):
 		ui.got(what)
+		_site_changed()
 		player._show_feedback("+%d %s" % [n, tr("wood" if what == "wood" else "stone")], Color(1.0, 0.93, 0.7)))
 	_gather.append(g)
 
@@ -300,13 +302,21 @@ func _cave_ways() -> void:
 	_list([["broken_cart", 3900], ["signpost", 3620], ["signpost", 4720]])
 
 func _village() -> void:
-	_list([["village_house_burnt", 4900], ["village_house", 5130], ["village_house_burnt", 5850, true], ["tent_home_0", 5010], ["tent_home_1", 5470, true], ["tent_home_0", 5590],
-		["tent_home_1", 5710, true], ["washing", 5760], ["barrel", 5075], ["barrel", 5420], ["camp_table", 5428], ["log_pile", 5960], ["camp_pot", 5450], ["weapon_rack", 6190],
-		["ring_fence", 6050], ["ring_fence", 6146], ["signpost", 6290], ["broken_cart", 4790]])
-	for x in [4950.0, 5220.0, 5640.0, 6000.0]:
+	_list([["village_house", 5130], ["barrel", 5075], ["barrel", 5420], ["camp_table", 5428], ["camp_pot", 5450], ["weapon_rack", 6230],
+		["ring_fence", 6100], ["ring_fence", 6196], ["signpost", 6290], ["broken_cart", 4760]])
+	# the tents go when there is a real roof
+	if not "house2" in GameState.world["built"]:
+		_list([["tent_home_0", 5035], ["tent_home_1", 5500, true], ["tent_home_0", 5600], ["washing", 5670]])
+	else:
+		_list([["washing", 5540], ["log_pile", 5640]])
+	site = BuildingSite.make(self)
+	add_child(site)
+	site.changed.connect(_site_changed)
+	site.finished_building.connect(_opening_day)
+	for x in [5060.0, 5220.0, 5560.0, 6052.0]:
 		CampProps.lantern(self, x, 300.0)
 	for s in [["guide", 5225.0, "sit", false, 307.0], ["woman", 5262.0, "idle", false, 300.0], ["wizard_free", 5412.0, "sit", true, 307.0], ["villager", 5150.0, "idle", false, 300.0],
-			["bear_man", 6120.0, "idle", true, 300.0], ["trainer", 6040.0, "idle", false, 300.0], ["daughter", 5990.0, "sit", false, 307.0]]:
+			["bear_man", 6170.0, "idle", true, 300.0], ["trainer", 6120.0, "idle", false, 300.0], ["daughter", 6080.0, "sit", false, 307.0]]:
 		_people[s[0]] = _person(s[0], s[1], s[4], s[2])
 		_people[s[0]].flip_h = s[3]
 	var cat := AnimatedSprite2D.new()
@@ -536,17 +546,82 @@ func _set_carpenter() -> void:
 		_carpenter.flip_h = true
 		ui.quest = "Find the carpenter: the sawmill in the east"
 	else:
-		_carpenter = _person("carpenter", 5900.0, 300.0)
+		_carpenter = _person("carpenter", 5716.0, 300.0)
 		_carpenter.flip_h = true
 		_carpenter_talk()
 		_mill = 2
 
 func _carpenter_talk() -> void:
-	add_child(StoryTalk.make(self, _carpenter, [
-		[["carpenter", "Carpenter", "I've had a look. Hm. Well. A nightmare."], ["carpenter", "Carpenter", "Twenty logs and ten stones, and we'll put up the first house. Which one, you decide."]],
-		[["carpenter", "Carpenter", "Gather wood and stone for now. I'm sharpening my tools. We'll start building soon."]],
-	]))
-	ui.quest = "Gather for the first house: 20 wood, 10 stone"
+	add_child(StoryTalk.make(self, _carpenter, [], _ask_carpenter))
+	_site_changed()
+
+func _say(lines: Array) -> void:
+	player.velocity.x = 0.0
+	var side := signf(player.global_position.x - _carpenter.position.x)
+	_carpenter.flip_h = side < 0.0
+	_carpenter.play("talk")
+	await DialogueBox.say(self, lines)
+	if is_instance_valid(_carpenter):
+		_carpenter.play("idle")
+
+func _site_changed() -> void:
+	if ui == null or int(GameState.world["carpenter"]) == 0:
+		return
+	if site.working():
+		ui.quest = site.job_text()
+	elif site.resting():
+		ui.quest = tr("The building goes on tomorrow. Sleep by the fire")
+	elif site.active():
+		var l := site.lacks()
+		ui.quest = tr("Talk to the carpenter: time to build") if l[0] + l[1] == 0 else tr("For the next stage gather: %d stone, %d wood") % l
+	elif site.left().is_empty():
+		ui.quest = ""
+	else:
+		ui.quest = tr("Talk to the carpenter: what do we build?")
+
+func _ask_carpenter() -> void:
+	if _busy or PlayerInput.locked:
+		return
+	if site.working():
+		await _say([["carpenter", "Carpenter", ["Break up those black beams. A bear would do it in no time.", "Logs are in the pile on the right. A bear carries two at once.", "Take the shingles up the scaffold. I'm not climbing any roof ever again."][int(site.state()["stage"])]]])
+	elif site.resting():
+		await _say([["carpenter", "Carpenter", "That's all for today. Wood has to settle, and so do I. Come tomorrow."]])
+	elif site.active():
+		var l := site.lacks()
+		if l[0] + l[1] > 0:
+			await _say([["carpenter", "Carpenter", "Not enough for the next stage. Trees in the forest, boulders at the ruins and the mine."]])
+		else:
+			await _say([["carpenter", "Carpenter", ["First we clear the place. Everything black goes.", "Now the walls. I hold, you carry.", "The roof! My favourite part, when someone else does it."][int(site.state()["stage"])]]])
+			site.start_stage()
+	elif site.left().is_empty():
+		await _say([["carpenter", "Carpenter", "Two houses and nobody fell off a roof. A good season."]])
+	else:
+		if GameState.world["built"].is_empty():
+			await _say([["carpenter", "Carpenter", "I've had a look. Hm. Well. A nightmare."], ["carpenter", "Carpenter", "Two places are worth the work. One now, the other later. Which one first, you decide."]])
+		else:
+			await _say([["carpenter", "Carpenter", "One stands. Shall we take the second?"]])
+		var panel := BuildPanel.open(self, site.left())
+		panel.chosen.connect(func(id):
+			site.choose(id)
+			_ask_carpenter.call_deferred())
+	_site_changed()
+
+## A finished house: everyone comes to look
+func _opening_day(id: String) -> void:
+	_busy = true
+	PlayerInput.locked = true
+	await _wait(1.2)
+	var x: float = BuildingSite.PLANS[id]["x"]
+	for i in 4:
+		ParticleBurst.spawn_at(self, Vector2(x - 60.0 + i * 40.0, 150.0), 14, Color("ffd873"), Color("ff9a8c"), 30.0, 120.0, 1.2, 3, 70.0)
+	AudioManager.play_sfx("achievement")
+	await DialogueBox.say(self, {
+		"tavern": [["carpenter", "Carpenter", "There. A tavern. It even stands straight, look."], ["guide", "Guide", "The village smelled of smoke for so long. Tonight it will smell of soup."], ["carpenter", "Carpenter", "And I'll put a proper table in. For arms, not for plates."]],
+		"house2": [["carpenter", "Carpenter", "Two floors! I only fell once, and not far."], ["woman", "Townswoman", "A roof. A real one. Take the tents down before I start crying."], ["guide", "Guide", "For now everyone sleeps here. Later we'll see what this house wants to be."]],
+	}[id])
+	PlayerInput.locked = false
+	_busy = false
+	_site_changed()
 
 func _mill_tick() -> void:
 	if _mill == 2:
@@ -767,6 +842,7 @@ func _sleep(i: int) -> void:
 func _morning() -> void:
 	for s in _slots:
 		s["dead"] = false
+	_site_changed()
 	for g in _gather:
 		if not g.visible or absf(g.global_position.x - player.global_position.x) > 20.0:
 			g.refresh()
