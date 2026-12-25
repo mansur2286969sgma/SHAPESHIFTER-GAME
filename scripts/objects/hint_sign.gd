@@ -43,15 +43,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 static func _style_label(l: Label) -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.07, 0.1, 0.82)
-	sb.border_color = Color(0.95, 0.85, 0.55, 0.9)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(3)
-	sb.content_margin_left = 5
-	sb.content_margin_right = 5
-	sb.content_margin_top = 3
-	sb.content_margin_bottom = 3
+	var sb := UIStyle.sign_board(5, 3)
 	l.add_theme_stylebox_override("normal", sb)
 	l.add_theme_font_size_override("font_size", 8)
 	l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.82))

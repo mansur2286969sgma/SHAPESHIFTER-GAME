@@ -46,6 +46,7 @@ var language: String = ""
 var _default_keys: Dictionary = {}
 
 func _ready() -> void:
+	UIStyle.install(get_tree())
 	# Remember the project's default keyboard bindings (for "Reset")
 	for a in REBINDABLE:
 		_default_keys[a[0]] = _kbm_events(a[0])

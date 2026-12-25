@@ -34,11 +34,7 @@ const DIM := Color(0.45, 0.45, 0.52)
 func _ready() -> void:
 	if panel:
 		panel.visible = false
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.06, 0.07, 0.11, 0.97)
-		sb.border_color = GOLD
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(6)
+		var sb := UIStyle.board(10, 8)
 		panel.add_theme_stylebox_override("panel", sb)
 		panel.offset_left = -228
 		panel.offset_right = 228
@@ -204,18 +200,17 @@ func refresh() -> void:
 		var owned := GameState.has_upgrade(u.id)
 		var ready := GameState.missing_requirements(u.id).is_empty()
 		var sb := StyleBoxFlat.new()
-		sb.set_corner_radius_all(4)
 		sb.set_border_width_all(2 if u.branch == 2 else 1)
 		if owned:
-			sb.bg_color = Color(0.12, 0.3, 0.18)
+			sb.bg_color = Color("3c4a24")
 			sb.border_color = OWNED
 			b.add_theme_color_override("font_color", OWNED)
 		elif ready:
-			sb.bg_color = Color(0.18, 0.15, 0.08)
+			sb.bg_color = Color("4a2f21")
 			sb.border_color = GOLD if GameState.tokens >= u.cost else GOLD.darkened(0.45)
 			b.add_theme_color_override("font_color", Color(1, 0.92, 0.7))
 		else:
-			sb.bg_color = Color(0.1, 0.1, 0.13)
+			sb.bg_color = Color("241816")
 			sb.border_color = DIM
 			b.add_theme_color_override("font_color", DIM)
 		var sbh := sb.duplicate() as StyleBoxFlat

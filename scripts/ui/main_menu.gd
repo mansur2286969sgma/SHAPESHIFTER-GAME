@@ -83,15 +83,7 @@ func _choose_difficulty() -> void:
 	panel.name = "DifficultyPanel"
 	panel.tree_exited.connect(func(): if is_instance_valid(dim): dim.queue_free())
 	panel.z_index = 20
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.07, 0.11, 0.98)
-	sb.border_color = Color(0.95, 0.78, 0.35)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 14
-	sb.content_margin_right = 14
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
+	var sb := UIStyle.board(14, 8)
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
@@ -155,15 +147,7 @@ func _show_ng_plus_panel() -> void:
 	panel.name = "NGPanel"
 	panel.tree_exited.connect(func(): if is_instance_valid(dim): dim.queue_free())
 	panel.z_index = 20
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.05, 0.11, 0.98)
-	sb.border_color = Color(1.0, 0.55, 0.95)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 14
-	sb.content_margin_right = 14
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 8
+	var sb := UIStyle.board(14, 8)
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
@@ -225,40 +209,53 @@ func _on_anim_viewer_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 
-## Night forest behind the menu, with fireflies
+## Evening forest slowly passing behind the menu, with fireflies
 func _add_menu_background() -> void:
-	var loader = preload("res://scripts/core/sprite_loader.gd")
-	var idx := 1 if get_node_or_null("Background") else 0
-	for i in 3:
-		var tex = loader.load_texture_safe("res://assets/backgrounds/forest/layer%d.png" % (i + 1))
-		if tex == null:
-			continue
-		var tr := TextureRect.new()
-		tr.texture = tex
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_SCALE if i == 0 else TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(tr)
-		move_child(tr, idx + i)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.05, 0.35)
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(shade)
-	move_child(shade, idx + 3)
+	var flat := get_node_or_null("Background") as CanvasItem
+	if flat:
+		flat.visible = false
+	var bd := Backdrop.apply(self, "forest", "evening", 300.0)
+	bd.rise = 230.0
+	# a strip of ground for the animals to run on
+	var place := Node2D.new()
+	place.name = "Place"
+	add_child(place)
+	move_child(place, 0)
+	var terrain := Node2D.new()
+	terrain.name = "Terrain"
+	place.add_child(terrain)
+	var body := StaticBody2D.new()
+	body.position = Vector2(240, 302)
+	var cs := CollisionShape2D.new()
+	cs.name = "CollisionShape2D"
+	var box := RectangleShape2D.new()
+	box.size = Vector2(620, 80)
+	cs.shape = box
+	body.add_child(cs)
+	terrain.add_child(body)
+	TerrainArt.build(place, "forest_evening", 340.0, true)
+	var title := get_node_or_null("Center/VBox/Title") as Label
+	if title:
+		title.add_theme_font_size_override("font_size", 24)
+		title.add_theme_color_override("font_color", Color("ffe6b0"))
+		title.add_theme_color_override("font_outline_color", UIStyle.DARK)
+		title.add_theme_constant_override("outline_size", 4)
+	var sub := get_node_or_null("Center/VBox/Subtitle") as Label
+	if sub:
+		sub.add_theme_color_override("font_color", UIStyle.CREAM)
+		sub.add_theme_color_override("font_outline_color", UIStyle.DARK)
+		sub.add_theme_constant_override("outline_size", 3)
 	var fx := AmbientFX.new()
 	fx.kind = "fireflies"
 	fx.count = 26
 	fx.z_as_relative = false
 	add_child(fx)
 	fx.set_deferred("z_index", 0)
-	move_child(fx, idx + 4)
+	move_child(fx, 2)
 	var parade := MenuParade.new()
 	parade.name = "Parade"
 	add_child(parade)
-	move_child(parade, idx + 5)
+	move_child(parade, 3)
 
 ## "Settings" and "Achievements" buttons (added in code, styled like the others)
 func _add_extra_buttons() -> void:
@@ -321,12 +318,7 @@ func _show_achievements() -> void:
 	var have: Array = data.get("achievements", GameState.achievements)
 	var panel := PanelContainer.new()
 	panel.z_index = 20
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.06, 0.09, 1.0)
-	sb.content_margin_left = 30
-	sb.content_margin_right = 30
-	sb.content_margin_top = 12
-	sb.content_margin_bottom = 12
+	var sb := UIStyle.board(30, 12)
 	panel.add_theme_stylebox_override("panel", sb)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 3)
@@ -336,18 +328,32 @@ func _show_achievements() -> void:
 	t.add_theme_font_size_override("font_size", 10)
 	t.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
 	vb.add_child(t)
+	var list := ScrollContainer.new()
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(list)
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 2)
+	list.add_child(rows)
 	for id in GameState.ACHIEVEMENTS:
 		var got: bool = id in have
 		var l := Label.new()
 		l.text = ("🏆 " if got else "🔒 ") + tr(GameState.ACHIEVEMENTS[id][0]) + "  —  " + tr(GameState.ACHIEVEMENTS[id][1])
 		l.add_theme_font_size_override("font_size", 7)
-		l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8) if got else Color(0.5, 0.52, 0.58))
-		vb.add_child(l)
+		l.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8) if got else Color("8a7866"))
+		rows.add_child(l)
 	var back := Button.new()
 	back.text = "Back"
 	back.add_theme_font_size_override("font_size", 8)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(panel.queue_free)
+	# up / down scroll the list while "Back" keeps the focus
+	back.gui_input.connect(func(e: InputEvent):
+		for d in [["ui_down", 28], ["ui_up", -28]]:
+			if e.is_action_pressed(d[0], true):
+				list.scroll_vertical += d[1]
+				back.accept_event())
 	vb.add_child(back)
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -390,12 +396,7 @@ func _show_stats(return_focus: Button) -> void:
 		rows.append([tr("Boss Rush best"), "%d:%04.1f" % [int(br) / 60, fmod(br, 60.0)]])
 	var panel := PanelContainer.new()
 	panel.z_index = 20
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.06, 0.09, 1.0)
-	sb.content_margin_left = 60
-	sb.content_margin_right = 60
-	sb.content_margin_top = 14
-	sb.content_margin_bottom = 12
+	var sb := UIStyle.board(60, 14)
 	panel.add_theme_stylebox_override("panel", sb)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)

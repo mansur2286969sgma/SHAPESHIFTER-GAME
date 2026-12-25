@@ -83,10 +83,9 @@ func _rebuild_wheel() -> void:
 		panel.pivot_offset = Vector2(19, 20)
 		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.08, 0.09, 0.14, 0.92)
+		sb.bg_color = Color("2a1a15", 0.94)
 		sb.border_color = form.form_color.darkened(0.2)
 		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(4)
 		sb.content_margin_left = 2
 		sb.content_margin_right = 2
 		sb.content_margin_top = 1

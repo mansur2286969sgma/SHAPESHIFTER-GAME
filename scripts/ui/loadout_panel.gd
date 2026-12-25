@@ -92,15 +92,7 @@ func _build() -> void:
 	_root.add_child(cc)
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(300, 0)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.08, 0.13, 0.96)
-	sb.border_color = Color(0.95, 0.78, 0.35)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 6
+	var sb := UIStyle.board(10, 6)
 	_panel.add_theme_stylebox_override("panel", sb)
 	cc.add_child(_panel)
 
@@ -127,7 +119,7 @@ func _build() -> void:
 	_slot_row.add_theme_constant_override("separation", 6)
 	vb.add_child(_slot_row)
 	for s in range(1, 5):
-		var b := _make_card(Vector2(44, 48))
+		var b := _make_card(Vector2(62, 58))
 		b.focus_mode = Control.FOCUS_NONE
 		var slot_idx := s
 		if s > 1:
@@ -150,7 +142,7 @@ func _build() -> void:
 	for fid in FormRegistryClass.FORM_ORDER:
 		if fid == "human" or not _forms.has(fid):
 			continue
-		var b := _make_card(Vector2(36, 50))
+		var b := _make_card(Vector2(56, 60))
 		var form_id: String = fid
 		b.pressed.connect(func(): _assign(form_id))
 		_grid.add_child(b)
@@ -223,7 +215,7 @@ func _make_card(min_size: Vector2) -> Button:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(min_size.x - 6, min_size.y - 21)
+	icon.custom_minimum_size = Vector2(min_size.x - 6, min_size.y - 30)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(icon)
 	var name_lbl := Label.new()
@@ -260,7 +252,7 @@ func _fill_card(b: Button, form: Resource, tag_text: String) -> void:
 func _style_card(b: Button, border: Color, width: int) -> void:
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.13, 0.15, 0.22) if state != "hover" else Color(0.2, 0.22, 0.32)
+		sb.bg_color = Color("33211a") if state != "hover" else Color("4a2f21")
 		if state == "focus":
 			sb.bg_color = Color(0, 0, 0, 0)
 			sb.draw_center = false
@@ -273,7 +265,6 @@ func _style_card(b: Button, border: Color, width: int) -> void:
 		else:
 			sb.border_color = border
 			sb.set_border_width_all(width)
-		sb.set_corner_radius_all(4)
 		b.add_theme_stylebox_override(state, sb)
 
 func _set_active_slot(s: int) -> void:

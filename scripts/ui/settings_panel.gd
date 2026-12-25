@@ -21,12 +21,7 @@ static func open(parent: Node) -> SettingsPanel:
 func _ready() -> void:
 	z_index = 20
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.06, 0.09, 1.0)
-	sb.content_margin_left = 24
-	sb.content_margin_right = 24
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
+	var sb := UIStyle.board(24, 10)
 	add_theme_stylebox_override("panel", sb)
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 4)
@@ -74,9 +69,12 @@ func _ready() -> void:
 		lb.pressed.connect(func(): Settings.set_language(code))
 		lang_row.add_child(lb)
 	
-	root.add_child(_title("CONTROLS  (click a slot, then press a key or mouse button · Backspace clears · Esc cancels)"))
+	var how := _label("CONTROLS  (click a slot, then press a key or mouse button · Backspace clears · Esc cancels)")
+	how.add_theme_color_override("font_color", UIStyle.GOLD)
+	root.add_child(how)
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, 66)
+	scroll.custom_minimum_size = Vector2(0, 60)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	root.add_child(scroll)
 	var keys := GridContainer.new()
 	keys.columns = 6
@@ -85,13 +83,13 @@ func _ready() -> void:
 	scroll.add_child(keys)
 	for a in Settings.REBINDABLE:
 		var nl := _label(a[1])
-		nl.custom_minimum_size = Vector2(86, 0)
+		nl.custom_minimum_size = Vector2(84, 0)
 		keys.add_child(nl)
 		var pair := HBoxContainer.new()
 		pair.add_theme_constant_override("separation", 2)
 		for slot in Settings.SLOTS:
 			var b := _small_button(Settings.binding_text(a[0], slot))
-			b.custom_minimum_size = Vector2(52, 12)
+			b.custom_minimum_size = Vector2(48, 12)
 			b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 			b.pressed.connect(_start_rebind.bind(a[0], slot, b))
 			pair.add_child(b)
@@ -116,7 +114,7 @@ func _ready() -> void:
 	pad.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pad.custom_minimum_size = Vector2(420, 0)
 	pad.size_flags_horizontal = Control.SIZE_FILL
-	pad.add_theme_color_override("font_color", Color(0.7, 0.74, 0.82))
+	pad.add_theme_color_override("font_color", UIStyle.SAND)
 	pad.add_theme_font_size_override("font_size", 6)
 	root.add_child(pad)
 	
@@ -126,7 +124,7 @@ func _title(t: String) -> Label:
 	var l := Label.new()
 	l.text = t
 	l.add_theme_font_size_override("font_size", 9)
-	l.add_theme_color_override("font_color", Color(0.4, 0.85, 1.0))
+	l.add_theme_color_override("font_color", UIStyle.GOLD)
 	return l
 
 func _label(t: String) -> Label:

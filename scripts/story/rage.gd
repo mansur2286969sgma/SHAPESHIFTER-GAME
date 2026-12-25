@@ -283,7 +283,7 @@ func _build_ui() -> void:
 		var c := Vector2(90, 24)
 		_ui.draw_rect(Rect2(c - Vector2(k, k * 0.62), Vector2(k, k * 0.62) * 2.0), Color(0.12, 0.05, 0.07).lerp(Color(1.0, 0.85, 0.5), _pop * 0.6))
 		_ui.draw_rect(Rect2(c - Vector2(k, k * 0.62), Vector2(k, k * 0.62) * 2.0), Color(1.0, 0.8, 0.5), false, 1.0)
-		_ui.draw_string(ThemeDB.fallback_font, c + Vector2(-20, 4), Settings.binding_text("block"), HORIZONTAL_ALIGNMENT_CENTER, 40, 10, Color(1.0, 0.95, 0.85)))
+		UIStyle.draw_text(_ui, c + Vector2(-20, 4), Settings.binding_text("block"), 12, Color(1.0, 0.95, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 40.0))
 	layer.add_child(_ui)
 	var l := GamePopup.label("RAGE", 8, Color(1.0, 0.7, 0.6))
 	l.position = Vector2(0, -14)

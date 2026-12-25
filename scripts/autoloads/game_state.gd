@@ -779,15 +779,7 @@ func _show_achievement_toast(title: String, desc: String) -> void:
 	layer.layer = 60
 	get_tree().root.add_child(layer)
 	var panel := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.07, 0.08, 0.12, 0.92)
-	sb.border_color = Color(1.0, 0.82, 0.3)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(3)
-	sb.content_margin_left = 6
-	sb.content_margin_right = 6
-	sb.content_margin_top = 3
-	sb.content_margin_bottom = 3
+	var sb := UIStyle.sign_board(12, 3)
 	panel.add_theme_stylebox_override("panel", sb)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)

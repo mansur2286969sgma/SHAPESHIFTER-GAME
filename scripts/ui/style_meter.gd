@@ -62,35 +62,26 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if _hits <= 0 and _switch_flash <= 0.0:
 		return
-	var font := get_theme_default_font()
 	var col: Color = RANK_COLORS[_rank]
 	var w := size.x
-	# rank letter (bigger and shaking a bit at S)
-	var scale_k := 1.0 + _pop * 0.5
-	var fs := int(26 * scale_k)
-	var shake := Vector2(randf_range(-1, 1), randf_range(-1, 1)) if _rank == 4 else Vector2.ZERO
-	var letter_pos := Vector2(w - 26 - fs * 0.25, 26) + shake
-	draw_string_outline(font, letter_pos, RANKS[_rank], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.05, 0.04, 0.08))
-	draw_string(font, letter_pos, RANKS[_rank], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
-	# rank word + hits
-	var word := tr(RANK_WORDS[_rank])
-	draw_string_outline(font, Vector2(0, 36), word, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 8, 3, Color(0.05, 0.04, 0.08))
-	draw_string(font, Vector2(0, 36), word, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 8, col)
-	var hits := tr("%d HITS") % _hits
-	draw_string_outline(font, Vector2(0, 46), hits, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 7, 3, Color(0.05, 0.04, 0.08))
-	draw_string(font, Vector2(0, 46), hits, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 7, Color(1, 0.96, 0.86))
+	# rank letter (a small hop on every new rank, a shake at S) with the word beside it
+	var hop := Vector2(0, -roundf(_pop * 4.0))
+	if _rank == 4:
+		hop += Vector2(randi_range(-1, 1), randi_range(-1, 1))
+	UIStyle.draw_text(self, Vector2(w - 18, 24) + hop, RANKS[_rank], 24, col)
+	UIStyle.draw_text(self, Vector2(0, 23), tr(RANK_WORDS[_rank]), 12, UIStyle.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, w - 24.0)
+	UIStyle.draw_text(self, Vector2(0, 40), tr("%d HITS") % _hits, 8, UIStyle.SAND, HORIZONTAL_ALIGNMENT_RIGHT, w - 4.0)
 	# animals used in this chain
 	for i in _forms:
-		draw_rect(Rect2(w - 8 - i * 6, 50, 4, 4), col)
+		draw_rect(Rect2(w - 8 - i * 6, 44, 4, 4), UIStyle.DARK)
+		draw_rect(Rect2(w - 7 - i * 6, 45, 2, 2), col)
 	# drain bar
-	var bw := 60.0
-	draw_rect(Rect2(w - 4 - bw, 57, bw, 3), Color(0, 0, 0, 0.6))
-	draw_rect(Rect2(w - 4 - bw * _frac, 57, bw * _frac, 3), col)
+	var bw := 68.0
+	draw_rect(Rect2(w - 5 - bw, 28, bw + 2, 3), UIStyle.DARK)
+	draw_rect(Rect2(w - 4 - bw, 29, roundf(bw * _frac), 1), col)
 	# free switch flash
 	if _switch_flash > 0.0:
 		var a := minf(1.0, _switch_flash * 2.0)
 		for li in 2:
 			var t: String = tr("SWITCH!") if li == 0 else _switch_text
-			var y := 70.0 + li * 9.0
-			draw_string_outline(font, Vector2(0, y), t, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 7, 3, Color(0.05, 0.04, 0.08, a))
-			draw_string(font, Vector2(0, y), t, HORIZONTAL_ALIGNMENT_RIGHT, w - 4, 7, Color(0.5, 1.0, 1.0, a))
+			UIStyle.draw_text(self, Vector2(0, 60.0 + li * 10.0), t, 8, Color(0.5, 1.0, 1.0, a), HORIZONTAL_ALIGNMENT_RIGHT, w - 4.0)

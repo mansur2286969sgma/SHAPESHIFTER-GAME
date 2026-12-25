@@ -29,34 +29,35 @@ func _ready() -> void:
 	layer = 35
 	add_to_group("dialogue")
 	PlayerInput.locked = true
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", GamePopup.style(Color(0.06, 0.06, 0.1, 0.95), Color(0.85, 0.68, 0.36), 1, 6))
-	panel.position = Vector2(50, 196)
-	panel.custom_minimum_size = Vector2(380, 64)
+	# a parchment between two sticks, a framed portrait on the left
+	var panel := TextureRect.new()
+	panel.texture = UIStyle.tex("parchment")
+	panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panel.position = Vector2(66, 197)
 	add_child(panel)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	panel.add_child(row)
+	var frame := TextureRect.new()
+	frame.texture = UIStyle.tex("portrait")
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	frame.position = Vector2(14, 15)
+	panel.add_child(frame)
 	_portrait = TextureRect.new()
-	_portrait.custom_minimum_size = Vector2(52, 52)
-	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.position = Vector2(4, 9)
 	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	row.add_child(_portrait)
-	var vb := VBoxContainer.new()
-	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_theme_constant_override("separation", 1)
-	row.add_child(vb)
-	_name = GamePopup.label("", 8, Color(1.0, 0.85, 0.45))
-	vb.add_child(_name)
-	_text = GamePopup.label("", 9, Color(0.96, 0.95, 0.9))
+	frame.add_child(_portrait)
+	_name = GamePopup.label("", 12, Color("7a2a22"))
+	_name.position = Vector2(58, 7)
+	panel.add_child(_name)
+	_text = GamePopup.label("", 12, UIStyle.INK)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_text.custom_minimum_size = Vector2(300, 32)
-	vb.add_child(_text)
-	_more = GamePopup.label("▼", 7, Color(1.0, 0.85, 0.45))
-	_more.position = Vector2(412, 248)
-	add_child(_more)
+	_text.add_theme_constant_override("line_spacing", 0)
+	_text.position = Vector2(58, 21)
+	_text.size = Vector2(278, 40)
+	_text.custom_minimum_size = Vector2(278, 0)
+	panel.add_child(_text)
+	_more = GamePopup.label("▼", 12, Color("7a2a22"))
+	_more.position = Vector2(328, 50)
+	panel.add_child(_more)
 	_next()
 
 func _next() -> void:

@@ -72,8 +72,7 @@ func _refresh(focus_slot: String, focus_id: String) -> void:
 			var worn: bool = str(GameState.body_equipped.get(slot, "")) == id
 			var b := button(part.display_name if part else EMPTY_NAMES[slot], _pick.bind(slot, id))
 			b.custom_minimum_size = Vector2(66, 14)
-			var border: Color = Color(1.0, 0.82, 0.3) if worn else Color(0.35, 0.38, 0.5)
-			b.add_theme_stylebox_override("normal", style(Color(0.15, 0.17, 0.25), border, 2 if worn else 1, 2))
+			b.add_theme_stylebox_override("normal", UIStyle.button_box("button_on" if worn else "button"))
 			b.focus_entered.connect(_show_info.bind(part))
 			b.mouse_entered.connect(_show_info.bind(part))
 			line.add_child(b)

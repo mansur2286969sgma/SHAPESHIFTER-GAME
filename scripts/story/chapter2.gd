@@ -24,6 +24,7 @@ var _said_gap := false
 func _setup() -> void:
 	level_id = "chapter2"
 	stage = "chapter2"
+	time = "night"
 	level_end = 3500.0
 	solids = [
 		[Vector2(-60, -500), Vector2(0, 380), false],

@@ -16,8 +16,10 @@ var spawns: Array = [Vector2(100, 270)]
 var level_end := 2000.0
 var biome := "forest"                # terrain style
 var background := "forest"
+var time := "day"                    # day / evening / night (forest only)
+var ground_y := 300.0                # usual height of the ground, for the scenery
 var camera_top := -260
-var camera_bottom := 400             # lowest line the camera shows
+var camera_bottom := 392             # lowest line the camera shows
 var world_bottom := 720.0            # the ground is drawn down to here
 var death_y := 520.0
 
@@ -77,14 +79,12 @@ func _physics_process(delta: float) -> void:
 # ------------------------------------------------------------------ world
 
 func _build_ground() -> void:
-	var pb := ParallaxBackground.new()
-	pb.name = "ParallaxBackground"
-	add_child(pb)
-	for i in 3:
-		var pl := ParallaxLayer.new()
-		pl.motion_scale = [Vector2.ZERO, Vector2(0.2, 0.12), Vector2(0.4, 0.22)][i]
-		pb.add_child(pl)
-	SpriteLoaderClass.apply_parallax_backgrounds(pb, background)
+	if background == "forest":
+		Backdrop.apply(self, background, time, ground_y)
+		if biome == "forest" and time != "day":
+			biome = "forest_" + time
+	else:
+		_old_background()
 	var terrain := Node2D.new()
 	terrain.name = "Terrain"
 	add_child(terrain)
@@ -107,6 +107,16 @@ func _build_ground() -> void:
 	TerrainArt.build(self, biome, world_bottom, true)
 	TerrainArt.skin_ledges(self, terrain, biome)
 	AmbientFX.add_to(self, "fireflies", 20)
+
+func _old_background() -> void:
+	var pb := ParallaxBackground.new()
+	pb.name = "ParallaxBackground"
+	add_child(pb)
+	for i in 3:
+		var pl := ParallaxLayer.new()
+		pl.motion_scale = [Vector2.ZERO, Vector2(0.2, 0.12), Vector2(0.4, 0.22)][i]
+		pb.add_child(pl)
+	SpriteLoaderClass.apply_parallax_backgrounds(pb, background)
 
 func _build_checkpoints() -> void:
 	for i in range(1, spawns.size()):
@@ -185,11 +195,11 @@ func _build_hint_panel() -> void:
 	add_child(layer)
 	var cc := CenterContainer.new()
 	cc.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	cc.offset_top = 30
+	cc.offset_top = 70
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(cc)
 	_hint_panel = PanelContainer.new()
-	_hint_panel.add_theme_stylebox_override("panel", GamePopup.style(Color(0.06, 0.07, 0.1, 0.88), Color(0.95, 0.85, 0.55, 0.9), 1, 5))
+	_hint_panel.add_theme_stylebox_override("panel", UIStyle.sign_board(12, 3))
 	_hint_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_panel.visible = false
 	cc.add_child(_hint_panel)
@@ -214,6 +224,10 @@ func _next_hint() -> void:
 	var t: String = Settings.format_keys(tr(h[0]))
 	t = t.replace("[Left]", "[%s]" % Settings.binding_text("move_left")).replace("[Right]", "[%s]" % Settings.binding_text("move_right"))
 	_hint_label.text = t
+	var long := UIStyle.big.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x > 420.0
+	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if long else TextServer.AUTOWRAP_OFF
+	_hint_label.custom_minimum_size.x = 420.0 if long else 0.0
+	_hint_panel.reset_size()
 	_hint_panel.visible = true
 	_hint_panel.modulate.a = 0.0
 	create_tween().tween_property(_hint_panel, "modulate:a", 1.0, 0.25)

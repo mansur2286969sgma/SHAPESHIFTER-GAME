@@ -7,6 +7,7 @@ render_mode unshaded;
 // so pieces of terrain that touch merge with no seams, and all biomes share one look.
 
 uniform sampler2D mask : filter_nearest, repeat_disable;
+uniform sampler2D depth_map : filter_linear, repeat_disable;   // px to the open air / 128, 16 px grid
 uniform vec2 origin;          // world position of mask cell (pad, pad)
 uniform vec2 draw_origin;     // world position of this chunk rect's top-left pixel
 uniform int pad = 16;         // mask cells of padding around the chunk
@@ -42,6 +43,10 @@ int cell(ivec2 w) {
 	if (m.r > 0.5) return 2;
 	if (m.g > 0.5) return 1;
 	return 0;
+}
+float bayer(ivec2 p) {
+	int m[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
+	return float(m[(p.y & 3) * 4 + (p.x & 3)]) / 16.0;
 }
 bool S(ivec2 w) { return cell(w) > 0; }
 
@@ -80,10 +85,14 @@ void fragment() {
 		if (ds == 0 && dt > 3 && h2(vec2(floor(pf.y / 3.0), float(dl == 0) + floor(pf.x / 64.0))) < 0.35) erase = true;
 		if (db == 0 && ds > 2 && h2(vec2(floor(pf.x / 3.0), 9.0)) < 0.4) erase = true;
 		if (!erase) {
-			// ---- body: strata + stones, continuous across the whole mass
-			float wav = sin(pf.x * 0.045 + h1(floor(pf.y / 11.0)) * 6.0) * 3.0;
-			float band = floor((pf.y + wav) / 11.0);
-			vec3 c = (mod(band, 2.0) < 1.0) ? fill_mid.rgb : mix(fill_mid.rgb, fill_hi.rgb, 0.45);
+			// ---- body: calm soil. Soft patches, dithered, darker the deeper it is
+			float around = texture(depth_map, (pf - floor(origin) + float(pad) * 2.0) / (vec2(textureSize(depth_map, 0)) * 16.0)).r * 128.0;
+			float fdepth = dt < 14 ? float(dt) : max(14.0, around);
+			float patchy = mix(mix(h2(floor(pf / vec2(26.0, 13.0))), h2(floor(pf / vec2(26.0, 13.0)) + vec2(1.0, 0.0)), smoothstep(0.0, 1.0, fract(pf.x / 26.0))),
+				mix(h2(floor(pf / vec2(26.0, 13.0)) + vec2(0.0, 1.0)), h2(floor(pf / vec2(26.0, 13.0)) + vec2(1.0, 1.0)), smoothstep(0.0, 1.0, fract(pf.x / 26.0))), smoothstep(0.0, 1.0, fract(pf.y / 13.0)));
+			float lum = clamp(1.0 - fdepth / 80.0, 0.0, 1.0) * (0.55 + 0.75 * patchy);
+			float lv = floor(lum * 5.0 + bayer(p)) / 5.0;
+			vec3 c = lv < 0.5 ? mix(fill_lo.rgb, fill_mid.rgb, lv * 2.0) : mix(fill_mid.rgb, fill_hi.rgb, lv * 2.0 - 1.0);
 			if (style == 4) {
 				// carved stone blocks for the sky ruins
 				float row = floor(pf.y / 8.0);
@@ -94,35 +103,24 @@ void fragment() {
 				else if (inb.y < 2.0) c = mix(c, fill_hi.rgb, 0.5);
 				if (h2(vec2(bx, row) + 3.0) < 0.12) c = mix(c, rock_lo.rgb, 0.5); // weathered block
 			}
-			// specks
-			float sp = h2(pf);
-			if (sp < 0.05) c = fill_lo.rgb;
-			else if (sp > 0.975) c = fill_hi.rgb;
-			// stones on a jittered grid
-			vec2 g = vec2(18.0, 13.0);
-			vec2 gi = floor(vec2(pf.x + floor(pf.y / g.y) * 7.0, pf.y) / g);
+			// a few big stones close to the surface, fewer below
+			vec2 g = vec2(46.0, 26.0);
+			vec2 gi = floor(vec2(pf.x + floor(pf.y / g.y) * 17.0, pf.y) / g);
 			float pick = h2(gi);
-			if (style != 4 && pick > 0.62) {
-				vec2 ctr = (gi + vec2(0.3 + 0.4 * h2(gi + 1.7), 0.3 + 0.4 * h2(gi + 5.1))) * g;
-				ctr.x -= floor(pf.y / g.y) * 7.0;
-				vec2 rad = vec2(2.5 + 3.0 * h2(gi + 2.2), 2.0 + 2.0 * h2(gi + 8.3));
+			if (style != 4 && pick > (fdepth < 46.0 ? 0.52 : 0.8)) {
+				vec2 ctr = (gi + vec2(0.35 + 0.3 * h2(gi + 1.7), 0.35 + 0.3 * h2(gi + 5.1))) * g;
+				ctr.x -= floor(pf.y / g.y) * 17.0;
+				vec2 rad = vec2(5.0 + 6.0 * h2(gi + 2.2), 3.5 + 2.5 * h2(gi + 8.3));
 				vec2 q = (pf - ctr) / rad;
-				float e = dot(q, q);
+				float e = pow(abs(q.x), 2.6) + pow(abs(q.y), 2.6);
 				if (e < 1.0) {
-					c = rock_lo.rgb;
-					if (q.y < -0.2 && q.x < 0.3) c = rock_hi.rgb;
-					if (e > 0.75) c = edge.rgb;
+					float l = -q.y * 0.8 + q.x * 0.35;
+					c = l > 0.62 ? rock_hi.rgb : (l > 0.05 ? mix(rock_lo.rgb, rock_hi.rgb, 0.45) : (l > -0.6 ? rock_lo.rgb : mix(rock_lo.rgb, edge.rgb, 0.55)));
+					c = mix(c, fill_lo.rgb, clamp(fdepth / 130.0, 0.0, 0.6));
 				}
 			}
-			// accent bits (shells / crystals / bones) here and there
-			if (pick < 0.025 && style != 4) {
-				vec2 ctr = (gi + 0.5) * g;
-				ctr.x -= floor(pf.y / g.y) * 7.0;
-				vec2 q = abs(pf - ctr);
-				if (q.x + q.y < 2.5) c = deco2.rgb;
-			}
 			// cap layer on exposed tops
-			float capT = 4.0 + floor(h1(floor(pf.x / 5.0)) * 3.0);
+			float capT = 4.0 + floor(2.4 * abs(sin(pf.x * 0.21)) + 2.0 * abs(sin(pf.x * 0.071 + 1.0)));
 			if (style == 3) capT = 2.0 + floor(h1(floor(pf.x / 4.0)) * 2.0);
 			if (style == 4) capT = 3.0;
 			float fdt = float(dt);
@@ -139,7 +137,7 @@ void fragment() {
 			// shading: depth, rims
 			float shade = clamp(deep / 9.0, 0.0, 1.0);
 			if (dt < 14) shade = 0.0;
-			c = mix(c, fill_lo.rgb * 0.8, shade * 0.6);
+			if (style == 4) c = mix(c, fill_lo.rgb * 0.8, shade * 0.6);
 			if (fdt >= capT) {
 				if (ds == 0 || db == 0) c = edge.rgb;
 				else if (ds == 1 || db == 1) c = mix(c, edge.rgb, 0.5);
@@ -155,7 +153,7 @@ void fragment() {
 		if (below > 0 && !S(p + ivec2(0, below - 1))) {
 			float colx = floor(pf.x);
 			float hgt;
-			if (style == 0) hgt = (h1(colx) < 0.55) ? 1.0 + floor(h1(colx + 3.1) * 5.0) : 0.0;
+			if (style == 0) hgt = (mod(colx, 2.0) < 1.0) ? max(0.0, floor(1.0 + 2.6 * sin(colx * 0.09) + 2.4 * sin(colx * 0.31 + 2.0) + h1(colx) * 3.0)) : 0.0;
 			else if (style == 1) hgt = (h1(floor(colx / 9.0)) < 0.18 && h1(colx) < 0.7) ? 1.0 + floor(h1(colx + 3.1) * 5.0) : 0.0;
 			else if (style == 2) hgt = (h1(floor(colx / 3.0)) < 0.35) ? 1.0 : 0.0;
 			else if (style == 3) hgt = (h1(colx) < 0.25) ? 1.0 + floor(h1(colx + 3.1) * 2.0) : 0.0;

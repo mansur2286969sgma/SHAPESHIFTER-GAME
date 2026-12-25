@@ -101,6 +101,15 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v24: A brighter world and a wooden interface
+
+- **Forest in layers** (`scripts/effects/backdrop.gd`, art `tools/art/backdrop_forest.py`): sky, clouds, three rows of pines, big trunks, leaves and sun rays, in three times of day. Story levels choose one with `time`: the prologue plays at sunset, the road of chapter two on a clear night. The forest level, Test Mode, the village and the menu use it too.
+- **Ground**: one calm shader for all biomes, soft dithered soil that gets darker away from the surface (`TerrainArt._depth_map`), a few big stones, ferns, flowers and mushrooms (`scripts/effects/ground_deco.gd`).
+- **Interface** (`scripts/ui/ui_style.gd`): wooden boards, parchment dialogues, `HudBoard` with hearts, weapons 1-3 and animals 4-6. Art `tools/art/ui_wood.py`.
+- **Two pixel fonts** with Russian and Kazakh letters (`tools/font/build_fonts.py`), under the SIL Open Font License (`assets/fonts/OFL.txt`).
+- **Slashes** are made of whole pixels with a dark rim, so they read on a bright sky.
+- Coast, Peak, Caves and Sky Ruins still have their old backgrounds.
+
 ## v23: Weapons and darkness
 
 - **Four weapons**, each with its own tempo and heavy blow: light sword, greatsword, mace (staggers even big foes), axe. All numbers are in `scripts/weapons/weapon_registry.gd`.

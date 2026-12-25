@@ -16,7 +16,7 @@ const PAD := 60   # cells (the shader looks up to ~112 px away)
 const FILL_GROUP := "terrain_fill"
 
 const STYLES := {
-	"forest": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4,
+	"forest": 0, "forest_evening": 0, "forest_night": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4,
 }
 
 static func _c(h: String) -> Color:
@@ -25,6 +25,16 @@ static func _c(h: String) -> Color:
 ## Palettes share structure (cap / fill / rock / edge / deco), tuned per biome.
 static func palette(biome: String) -> Dictionary:
 	match biome:
+		"forest_evening":
+			return {"cap_hi": _c("ffd470"), "cap_mid": _c("b0a050"), "cap_lo": _c("445c44"),
+				"fill_hi": _c("a87460"), "fill_mid": _c("684454"), "fill_lo": _c("28203c"),
+				"rock_hi": _c("a08c94"), "rock_lo": _c("5c5468"), "edge": _c("201830"),
+				"deco": _c("4c344c"), "deco2": _c("ffe6a0")}
+		"forest_night":
+			return {"cap_hi": _c("b4e098"), "cap_mid": _c("4a8c60"), "cap_lo": _c("245850"),
+				"fill_hi": _c("6c6c88"), "fill_mid": _c("3e4268"), "fill_lo": _c("181c38"),
+				"rock_hi": _c("8c9cb4"), "rock_lo": _c("4c5878"), "edge": _c("10142c"),
+				"deco": _c("2c3258"), "deco2": _c("dcecf0")}
 		"coast":
 			return {"cap_hi": _c("f3e3a8"), "cap_mid": _c("dcc27f"), "cap_lo": _c("b89a5c"),
 				"fill_hi": _c("a98a63"), "fill_mid": _c("8f7152"), "fill_lo": _c("5e4a3c"),
@@ -51,10 +61,10 @@ static func palette(biome: String) -> Dictionary:
 				"rock_hi": _c("a7a29a"), "rock_lo": _c("77726c"), "edge": _c("2a1c16"),
 				"deco": _c("5b3a26"), "deco2": _c("ffd166")}
 		_:
-			return {"cap_hi": _c("8ad35c"), "cap_mid": _c("4f9e3c"), "cap_lo": _c("2f6a31"),
-				"fill_hi": _c("8a5a3a"), "fill_mid": _c("6b432c"), "fill_lo": _c("40281d"),
-				"rock_hi": _c("9b968e"), "rock_lo": _c("6a655f"), "edge": _c("22160f"),
-				"deco": _c("4d311f"), "deco2": _c("f6e27a")}
+			return {"cap_hi": _c("bfe077"), "cap_mid": _c("5ca044"), "cap_lo": _c("34693a"),
+				"fill_hi": _c("8f6847"), "fill_mid": _c("5f4236"), "fill_lo": _c("2a1f24"),
+				"rock_hi": _c("a5aeb0"), "rock_lo": _c("565a68"), "edge": _c("21171a"),
+				"deco": _c("4a3330"), "deco2": _c("f6e27a")}
 
 ## level: the level root. biome: palette key. base_y: the world bottom ground is extended to.
 ## extend: false keeps floating islands (sky).
@@ -230,6 +240,7 @@ static func _paint(level: Node, solids: Array, deco: Array, biome: String) -> No
 			var mat := ShaderMaterial.new()
 			mat.shader = SHADER
 			mat.set_shader_parameter("mask", ImageTexture.create_from_image(img))
+			mat.set_shader_parameter("depth_map", _depth_map(img))
 			mat.set_shader_parameter("origin", org)
 			mat.set_shader_parameter("draw_origin", org - Vector2(0, 24))
 			mat.set_shader_parameter("pad", PAD)
@@ -239,11 +250,42 @@ static func _paint(level: Node, solids: Array, deco: Array, biome: String) -> No
 			cr.material = mat
 			root.add_child(cr)
 	level.add_child(root)
+	if biome.begins_with("forest"):
+		GroundDeco.grow(level, solids, {"forest": "day", "forest_evening": "evening", "forest_night": "night"}[biome])
 	# draw right under the terrain bodies so props and actors stay in front
 	var terrain := level.get_node_or_null("Terrain")
 	if terrain:
 		level.move_child(root, terrain.get_index())
 	return root
+
+## Distance to the nearest open air for a chunk, on a coarse 16 px grid (blurred by the
+## linear filter): soil gets darker away from every surface, not only below the top one.
+static func _depth_map(mask: Image) -> ImageTexture:
+	const K := 8                          # mask cells per depth cell
+	var n := int(ceil(mask.get_width() / float(K)))
+	var d := PackedFloat32Array()
+	d.resize(n * n)
+	for y in n:
+		for x in n:
+			var c := mask.get_pixel(mini(x * K + 4, mask.get_width() - 1), mini(y * K + 4, mask.get_height() - 1))
+			d[y * n + x] = 128.0 if c.r > 0.5 or c.g > 0.5 else 0.0
+	for y in n:
+		for x in n:
+			var i := y * n + x
+			if x > 0: d[i] = minf(d[i], d[i - 1] + 16.0)
+			if y > 0: d[i] = minf(d[i], d[i - n] + 16.0)
+			if x > 0 and y > 0: d[i] = minf(d[i], d[i - n - 1] + 22.6)
+			if x < n - 1 and y > 0: d[i] = minf(d[i], d[i - n + 1] + 22.6)
+	var img := Image.create(n, n, false, Image.FORMAT_R8)
+	for y in range(n - 1, -1, -1):
+		for x in range(n - 1, -1, -1):
+			var i := y * n + x
+			if x < n - 1: d[i] = minf(d[i], d[i + 1] + 16.0)
+			if y < n - 1: d[i] = minf(d[i], d[i + n] + 16.0)
+			if x < n - 1 and y < n - 1: d[i] = minf(d[i], d[i + n + 1] + 22.6)
+			if x > 0 and y < n - 1: d[i] = minf(d[i], d[i + n - 1] + 22.6)
+			img.set_pixel(x, y, Color(d[i] / 128.0, 0, 0))
+	return ImageTexture.create_from_image(img)
 
 ## Small one-way ledges (hub playground, boss rush) drawn as little islands in the same style.
 static func skin_ledges(level: Node, container: Node, biome: String) -> Node2D:

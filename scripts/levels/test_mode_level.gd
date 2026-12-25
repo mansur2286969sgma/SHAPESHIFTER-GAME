@@ -55,18 +55,15 @@ func _ready() -> void:
 	Lighting.apply(self)
 
 func _physics_process(_delta: float) -> void:
+	if player:
+		var x := player.global_position.x
+		var deep := (x > 1150.0 and x < 1510.0) or (x > 2150.0 and x < 2830.0)
+		player.camera.limit_bottom = int(move_toward(player.camera.limit_bottom, BOTTOM if deep else FLOOR_Y + 92.0, 4.0))
 	if player and player.global_position.y > BOTTOM + 80.0:
 		player.respawn_at(START)
 
 func _build_world() -> void:
-	var pb := ParallaxBackground.new()
-	pb.name = "ParallaxBackground"
-	add_child(pb)
-	for i in 3:
-		var pl := ParallaxLayer.new()
-		pl.motion_scale = [Vector2.ZERO, Vector2(0.2, 0.12), Vector2(0.4, 0.22)][i]
-		pb.add_child(pl)
-	SpriteLoaderClass.apply_parallax_backgrounds(pb, "forest")
+	Backdrop.apply(self, "forest", "day", FLOOR_Y)
 	var terrain := Node2D.new()
 	terrain.name = "Terrain"
 	add_child(terrain)

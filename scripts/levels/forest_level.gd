@@ -80,7 +80,7 @@ func _ready() -> void:
 	if goal_flag and goal_flag.has_signal("goal_reached"):
 		goal_flag.goal_reached.connect(_on_goal_reached)
 	
-	SpriteLoaderClass.apply_parallax_backgrounds(get_node_or_null("ParallaxBackground"), "forest")
+	Backdrop.apply(self, "forest", "day", 300.0)
 	TerrainArt.build(self, "forest", float(camera_limit_bottom) + 60.0, true)
 	var ts = SpriteLoaderClass.build_tileset("res://assets/sprites/tilesets/forest_tileset.png")
 	if ts != null:

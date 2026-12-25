@@ -40,12 +40,7 @@ extends CanvasLayer
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 
 var player_ref: CharacterBody2D = null
-var _hearts: Array = []
-var _heart_full: Texture2D = null
-var _heart_empty: Texture2D = null
-var _heart_half: Texture2D = null
-var _slot_icons: Array = []
-var _slot_styles: Array = []
+var board: HudBoard = null
 
 var refund_tween: Tween
 var warning_tween: Tween
@@ -121,6 +116,9 @@ func _toggle_pause() -> void:
 	get_tree().paused = will_pause
 	if pause_menu:
 		pause_menu.visible = will_pause
+	var card := get_node_or_null("ControlsTutorial") as Control
+	if card:
+		card.visible = not will_pause
 	if will_pause:
 		_refresh_pause_stats()
 		if resume_button:
@@ -171,12 +169,12 @@ func setup_player(player: CharacterBody2D) -> void:
 	
 	if GameState.test_mode:
 		_add_test_badge()
-	if player is Player and get_node_or_null("WeaponBar") == null:
-		var wb := WeaponBar.new()
-		wb.name = "WeaponBar"
-		wb.position = Vector2(5, 48)
-		add_child(wb)
-		wb.bind_player(player)
+	if player is Player and board == null:
+		board = HudBoard.new()
+		board.name = "HudBoard"
+		add_child(board)
+		move_child(board, 0)
+		board.bind_player(player)
 	
 	# Initial updates
 	if "current_hp" in player and "max_hp" in player:
@@ -194,40 +192,15 @@ func update_hp(current: int, max_val: int) -> void:
 		hp_bar.value = current
 	if hp_val_label:
 		hp_val_label.text = "%d / %d" % [current, max_val]
-	# Heart icons
-	var row: HBoxContainer = get_node_or_null("Margin/VBox/HPContainer")
-	if row == null or _heart_full == null:
-		return
-	while _hearts.size() < max_val:
-		var tr := TextureRect.new()
-		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		tr.stretch_mode = TextureRect.STRETCH_KEEP
-		row.add_child(tr)
-		_hearts.append(tr)
-	# Health is a fraction shared between forms: show it in half hearts.
-	var halves := current * 2
-	if player_ref and "hp_frac" in player_ref:
-		halves = 0 if player_ref.hp_frac <= 0.0 else maxi(1, int(floor(player_ref.hp_frac * max_val * 2.0 + 0.001)))
-	for i in _hearts.size():
-		var h: TextureRect = _hearts[i]
-		h.visible = i < max_val
-		var was_full: bool = h.texture == _heart_full
-		var tex := _heart_empty
-		if halves >= (i + 1) * 2:
-			tex = _heart_full
-		elif halves == i * 2 + 1 and _heart_half:
-			tex = _heart_half
-		h.texture = tex
-		if was_full and tex != _heart_full:
-			# Lost heart: little pop
-			h.pivot_offset = Vector2(4, 4)
-			h.scale = Vector2(1.6, 1.6)
-			create_tween().tween_property(h, "scale", Vector2.ONE, 0.25)
+	if board:
+		board.set_hp(current, max_val)
 
 func update_stamina(current: float, max_val: float) -> void:
 	if stamina_bar:
 		stamina_bar.max_value = max_val
 		stamina_bar.value = current
+	if board:
+		board.set_stamina(current, max_val)
 	if stamina_val_label:
 		stamina_val_label.text = "%d / %d" % [int(current), int(max_val)]
 
@@ -235,50 +208,13 @@ func _on_quick_slots_changed(_slots: Array) -> void:
 	refresh_quick_slots()
 
 func refresh_quick_slots() -> void:
-	var panels = [slot1_panel, slot2_panel, slot3_panel, slot4_panel]
-	var forms_map = player_ref.available_forms if (player_ref and "available_forms" in player_ref) else {}
-	for i in range(4):
-		var panel: PanelContainer = panels[i]
-		if not panel:
-			continue
-		var fid = GameState.get_slot_form_id(i + 1)
-		var color_rect = panel.get_node_or_null("Color")
-		var lbl = panel.get_node_or_null("Label")
-		if forms_map.has(fid):
-			var f = forms_map[fid]
-			panel.visible = f.unlocked   # animals the story has not opened yet are not shown
-			if color_rect:
-				color_rect.color = f.form_color
-			if lbl:
-				lbl.text = Settings.binding_text("transform_%d" % (i + 1)) if i > 0 else ""
-			if i < _slot_icons.size():
-				var icon_tex = _form_icon(f)
-				_slot_icons[i].texture = icon_tex
-				if color_rect:
-					color_rect.visible = icon_tex == null
-		elif lbl:
-			lbl.text = Settings.binding_text("transform_%d" % (i + 1)) if i > 0 else ""
-	if player_ref and "current_form" in player_ref and player_ref.current_form != null:
-		update_form(player_ref.current_form)
+	if board:
+		board.queue_redraw()
 
 func update_form(form: Resource) -> void:
 	if form_label and form:
 		form_label.text = tr("Form: %s (Cost: %d)") % [tr(form.display_name), int(form.stamina_cost)]
-	
-	# Highlight any quick-slot assigned to the active form
-	var slot_id = form.form_id if form else ""
-	_set_slot_active(slot1_panel, GameState.get_slot_form_id(1) == slot_id)
-	_set_slot_active(slot2_panel, GameState.get_slot_form_id(2) == slot_id)
-	_set_slot_active(slot3_panel, GameState.get_slot_form_id(3) == slot_id)
-	_set_slot_active(slot4_panel, GameState.get_slot_form_id(4) == slot_id)
-
-func _set_slot_active(panel: PanelContainer, is_active: bool) -> void:
-	if not panel:
-		return
-	panel.modulate = Color.WHITE if is_active else Color(0.7, 0.7, 0.75, 0.75)
-	var sb = panel.get_theme_stylebox("panel")
-	if sb is StyleBoxFlat:
-		(sb as StyleBoxFlat).border_color = Color(1.0, 0.84, 0.35) if is_active else Color(0.35, 0.38, 0.46)
+	refresh_quick_slots()
 
 func update_chain_window(active: bool, time_left: float, max_time: float) -> void:
 	if not chain_status_label or not chain_progress_bar:
@@ -319,7 +255,9 @@ func show_warning(reason: String) -> void:
 	if warning_tween and warning_tween.is_valid():
 		warning_tween.kill()
 	
-	warning_label.text = "⚠ " + tr(reason) + " ⚠"
+	if board and reason.begins_with(tr("NOT ENOUGH STAMINA (%d needed)").get_slice("(", 0)):
+		board.blink()
+	warning_label.text = "! " + tr(reason)
 	warning_label.visible = true
 	warning_label.modulate.a = 1.0
 	
@@ -368,7 +306,7 @@ func update_tokens(amount: int) -> void:
 	if token_label:
 		token_label.visible = GameState.story_stage == "" or GameState.test_mode
 	if token_label:
-		token_label.text = tr("✿ %d tokens") % amount
+		token_label.text = "✿ %d" % amount
 
 func show_level_complete(time_taken: float, found: int, total: int) -> void:
 	if end_screen:
@@ -428,116 +366,32 @@ func _show_stars() -> void:
 ## Visual restyle (keeps all node paths, so older code keeps working)
 ## ---------------------------------------------------------------------------
 func _restyle_hud() -> void:
-	_heart_full = _make_heart(Color(0.93, 0.27, 0.33), Color(1.0, 0.62, 0.62))
-	_heart_empty = _make_heart(Color(0.22, 0.2, 0.26), Color(0.32, 0.3, 0.36))
-	_heart_half = _make_heart(Color(0.93, 0.27, 0.33), Color(1.0, 0.62, 0.62), 4, Color(0.22, 0.2, 0.26))
-	for n in ["Margin/VBox/HPContainer/HPLabel", "Margin/VBox/HPContainer/HPBar", "Margin/VBox/HPContainer/HPValLabel",
-			"Margin/VBox/StaminaContainer/StaminaValLabel", "Margin/VBox/FormLabel"]:
-		var node = get_node_or_null(n)
+	# hearts, stamina and slots are drawn by HudBoard; the old rows only keep their data
+	for n in ["Margin/VBox/HPContainer", "Margin/VBox/StaminaContainer", "Margin/VBox/FormLabel", "Margin/VBox/SlotsHBox"]:
+		var node := get_node_or_null(n) as Control
 		if node:
 			node.visible = false
-	var hp_row: HBoxContainer = get_node_or_null("Margin/VBox/HPContainer")
-	if hp_row:
-		hp_row.add_theme_constant_override("separation", 1)
-	var stm_label: Label = get_node_or_null("Margin/VBox/StaminaContainer/StaminaLabel")
-	if stm_label:
-		stm_label.text = "⚡"
-		stm_label.custom_minimum_size = Vector2(8, 0)
-		stm_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
-	if stamina_bar:
-		stamina_bar.custom_minimum_size = Vector2(70, 5)
-		var fg := StyleBoxFlat.new()
-		fg.bg_color = Color(0.98, 0.78, 0.25)
-		fg.set_corner_radius_all(2)
-		fg.border_width_bottom = 1
-		fg.border_color = Color(0.8, 0.5, 0.12)
-		stamina_bar.add_theme_stylebox_override("fill", fg)
-		var bg := StyleBoxFlat.new()
-		bg.bg_color = Color(0.08, 0.08, 0.12, 0.85)
-		bg.set_corner_radius_all(2)
-		bg.set_border_width_all(1)
-		bg.border_color = Color(0.25, 0.25, 0.32)
-		stamina_bar.add_theme_stylebox_override("background", bg)
+	var margin := get_node_or_null("Margin") as Control
+	if margin:
+		margin.offset_top = 68.0
 	if chain_status_label:
 		chain_status_label.visible = false
-	# Slots: dark rounded tiles with the form's sprite and a small key number
-	for i in 4:
-		var panel: PanelContainer = get_node_or_null("Margin/VBox/SlotsHBox/Slot%d" % (i + 1))
-		if panel == null:
-			continue
-		panel.custom_minimum_size = Vector2(22, 20)
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.08, 0.09, 0.13, 0.85)
-		sb.set_border_width_all(1)
-		sb.border_color = Color(0.35, 0.38, 0.46)
-		sb.set_corner_radius_all(3)
-		panel.add_theme_stylebox_override("panel", sb)
-		var icon := TextureRect.new()
-		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.custom_minimum_size = Vector2(20, 18)
-		panel.add_child(icon)
-		panel.move_child(icon, 1)
-		_slot_icons.append(icon)
-		var lbl: Label = panel.get_node_or_null("Label")
-		if lbl:
-			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			lbl.add_theme_font_size_override("font_size", 5)
-			lbl.add_theme_constant_override("outline_size", 2)
 	for l in [collectible_label, token_label]:
 		if l:
-			l.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.08))
+			l.add_theme_font_size_override("font_size", 12)
+			l.add_theme_color_override("font_outline_color", UIStyle.DARK)
 			l.add_theme_constant_override("outline_size", 2)
-
-func _form_icon(f: Resource) -> Texture2D:
-	var fid: String = f.form_id
-	if fid == "human" and "use_female_variant" in f and f.use_female_variant:
-		fid = "human_female"
-	var tex = SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % fid)
-	if tex == null:
-		return null
-	var at := AtlasTexture.new()
-	at.atlas = tex
-	at.region = Rect2(0, 0, f.frame_size.x, f.frame_size.y)
-	return at
-
-## 8x7 pixel heart
-static func _make_heart(col: Color, hi: Color, split_x: int = 99, empty_col: Color = Color.BLACK) -> Texture2D:
-	var rows = [
-		".##.##..",
-		"#h######",
-		"#h######",
-		"########",
-		".######.",
-		"..####..",
-		"...##...",
-	]
-	var img := Image.create(9, 8, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0, 0, 0, 0))
-	var outline := Color(0.08, 0.05, 0.08)
-	for y in rows.size():
-		for x in rows[y].length():
-			var ch: String = rows[y][x]
-			if ch == ".":
-				continue
-			if x >= split_x:
-				img.set_pixel(x, y, empty_col)
-			else:
-				img.set_pixel(x, y, hi if ch == "h" else col)
-	# 1px outline around the shape
-	var out := img.duplicate()
-	for y in 8:
-		for x in 9:
-			if img.get_pixel(x, y).a > 0.0:
-				continue
-			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var q = Vector2i(x, y) + d
-				if q.x >= 0 and q.y >= 0 and q.x < 9 and q.y < 8 and img.get_pixel(q.x, q.y).a > 0.0:
-					out.set_pixel(x, y, outline)
-					break
-	return ImageTexture.create_from_image(out)
+			l.offset_left = -110.0
+	if token_label:
+		# a little plank with the coins
+		token_label.add_theme_stylebox_override("normal", UIStyle.sign_board(12, 1))
+		token_label.add_theme_color_override("font_color", UIStyle.CREAM)
+		token_label.add_theme_constant_override("outline_size", 0)
+		token_label.offset_left = -20.0
+		token_label.offset_top = 5.0
+		token_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	if collectible_label:
+		collectible_label.offset_top = 24.0
 
 var _streak_label: Label = null
 var _streak_tween: Tween = null
@@ -567,7 +421,6 @@ func _on_spark_streak(streak: int) -> void:
 	_streak_tween.tween_interval(0.8)
 	_streak_tween.tween_property(_streak_label, "modulate:a", 0.0, 0.4)
 
-
 ## Short dark flash + "Ouch!" when the player falls / faints and respawns
 func flash_death() -> void:
 	var am = get_node_or_null("/root/AudioManager")
@@ -596,27 +449,22 @@ func flash_death() -> void:
 func show_controls_tutorial() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "ControlsTutorial"
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.07, 0.1, 0.88)
-	sb.border_color = Color(0.95, 0.85, 0.55, 0.9)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(4)
-	sb.content_margin_left = 8
-	sb.content_margin_right = 8
-	sb.content_margin_top = 5
-	sb.content_margin_bottom = 5
+	var sb := UIStyle.board(10, 6)
 	panel.add_theme_stylebox_override("panel", sb)
 	var l := Label.new()
 	var B := func(a: String) -> String: return Settings.binding_text(a, 0)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.text = tr("%s / %s  move     %s  jump     %s  light attack     %s  heavy attack     %s  ability / dash     %s  block\nWings: press and hold %s in the air to glide     %s  body parts     %s  pick up\nhold %s + point or scroll  form wheel     %s  next form     1-3  weapons     4-6  animals\nMix light and heavy hits into strings and switch animals mid-string: the combo carries on!") % [B.call("move_left"), B.call("move_right"), B.call("jump"), B.call("attack"), B.call("dive_attack"), B.call("dash"), B.call("block"), B.call("jump"), B.call("body_menu"), B.call("interact"), B.call("form_wheel"), B.call("form_next")]
+	l.text = l.text.replace("     ", "   ")
 	l.add_theme_font_size_override("font_size", 7)
 	l.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(420, 0)
 	panel.add_child(l)
 	add_child(panel)
-	panel.position = Vector2(60, 204)
-	panel.size = Vector2(360, 0)
+	panel.position = Vector2(20, 186)
+	panel.size = Vector2(440, 0)
 	panel.modulate.a = 0.0
 	var tw = panel.create_tween()
 	tw.tween_property(panel, "modulate:a", 1.0, 0.4)
@@ -637,12 +485,12 @@ func show_boss_bar(boss_name: String, max_hp: int) -> void:
 		tut.queue_free()
 	if _boss_bar == null:
 		_boss_label = Label.new()
-		_boss_label.add_theme_font_size_override("font_size", 8)
-		_boss_label.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
+		_boss_label.add_theme_font_size_override("font_size", 12)
+		_boss_label.add_theme_color_override("font_color", UIStyle.CREAM)
 		_boss_label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.1))
 		_boss_label.add_theme_constant_override("outline_size", 3)
 		_boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_boss_label.position = Vector2(140, 240)
+		_boss_label.position = Vector2(140, 235)
 		_boss_label.size = Vector2(200, 10)
 		add_child(_boss_label)
 		_boss_bar = ProgressBar.new()
@@ -650,14 +498,15 @@ func show_boss_bar(boss_name: String, max_hp: int) -> void:
 		_boss_bar.position = Vector2(140, 252)
 		_boss_bar.size = Vector2(200, 7)
 		var fg := StyleBoxFlat.new()
-		fg.bg_color = Color(0.55, 0.8, 1.0)
-		fg.set_corner_radius_all(2)
+		fg.bg_color = Color("c23b3f")
+		fg.border_width_top = 1
+		fg.border_color = Color("f08a72")
 		_boss_bar.add_theme_stylebox_override("fill", fg)
 		var bg := StyleBoxFlat.new()
-		bg.bg_color = Color(0.06, 0.07, 0.12, 0.9)
+		bg.bg_color = Color("241a18")
 		bg.set_border_width_all(1)
-		bg.border_color = Color(0.3, 0.35, 0.5)
-		bg.set_corner_radius_all(2)
+		bg.border_color = Color("835a36")
+		bg.set_expand_margin_all(1)
 		_boss_bar.add_theme_stylebox_override("background", bg)
 		add_child(_boss_bar)
 	_boss_label.text = boss_name

@@ -36,15 +36,7 @@ func _ready() -> void:
 	offset_right = 170
 	offset_top = -125
 	offset_bottom = 125
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.05, 0.06, 0.1, 0.98)
-	sb.border_color = Color(0.95, 0.78, 0.35)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 8
-	sb.content_margin_right = 8
-	sb.content_margin_top = 6
-	sb.content_margin_bottom = 6
+	var sb := UIStyle.board(8, 6)
 	add_theme_stylebox_override("panel", sb)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 3)

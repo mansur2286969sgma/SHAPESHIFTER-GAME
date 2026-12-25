@@ -14,6 +14,7 @@ var _step := 0
 func _setup() -> void:
 	level_id = "chapter2_ruins"
 	stage = "chapter2_ruins"
+	time = "day"
 	level_end = 1500.0
 	solids = [
 		[Vector2(-60, -500), Vector2(0, 380), false],

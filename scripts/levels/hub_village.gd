@@ -10,7 +10,7 @@ const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 @export var camera_limit_left: int = -350
 @export var camera_limit_top: int = -400
 @export var camera_limit_right: int = 1470
-@export var camera_limit_bottom: int = 550
+@export var camera_limit_bottom: int = 452
 
 @onready var player: Node2D = $Player
 @onready var hud: CanvasLayer = $HUD
@@ -69,7 +69,7 @@ func _ready() -> void:
 	AmbientFX.add_to(self, "fireflies", 24)
 	AmbientFX.add_to(self, "leaves", 10)
 	GrassTufts.add_to(self)
-	TerrainArt.build(self, "hub", float(camera_limit_bottom) + 60.0, true)
+	TerrainArt.build(self, "forest_evening", float(camera_limit_bottom) + 60.0, true)
 	var env = get_node_or_null("Environment")
 	if env:
 		var hs = SpriteLoaderClass.apply_object_sprite(env, "hub_house", [env.get_node_or_null("House1"), env.get_node_or_null("Roof1")], Vector2(140, 180))
@@ -140,16 +140,7 @@ func _add_form_totem() -> void:
 func _add_background() -> void:
 	if get_node_or_null("ParallaxBackground"):
 		return
-	var pb := ParallaxBackground.new()
-	pb.name = "ParallaxBackground"
-	for spec in [["SkyLayer", Vector2(0, 0)], ["FarLayer", Vector2(0.25, 0.15)], ["MidLayer", Vector2(0.45, 0.25)]]:
-		var l := ParallaxLayer.new()
-		l.name = spec[0]
-		l.motion_scale = spec[1]
-		pb.add_child(l)
-	add_child(pb)
-	move_child(pb, 0)
-	SpriteLoaderClass.apply_parallax_backgrounds(pb, "forest")
+	Backdrop.apply(self, "forest", "evening", 360.0)
 
 ## Small optional playground above the village: bounce mushroom -> floating ledge ->
 ## moving platform over the level doors -> far ledge, with sparks along the way.
@@ -178,7 +169,7 @@ func _build_playground() -> void:
 		cs.one_way_collision = true
 		b.add_child(cs)
 		ledges.add_child(b)
-	TerrainArt.skin_ledges.call_deferred(self, ledges, "hub")
+	TerrainArt.skin_ledges.call_deferred(self, ledges, "forest_evening")
 	var mp := MovingPlatform.new()
 	mp.position = Vector2(600, 206)
 	mp.size = Vector2(64, 12)

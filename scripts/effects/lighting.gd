@@ -1,7 +1,7 @@
 class_name Lighting
 extends RefCounted
 
-## Night lighting: darkens the world with a CanvasModulate and adds soft 2D lights to the hero,
+## Lighting: colours the world with a CanvasModulate and adds soft 2D lights to the hero,
 ## checkpoint lanterns, crystals, berries and mushrooms. The sky / parallax and the HUD live on
 ## their own canvas layers, so they keep their colours. Can be turned off in Settings.
 
@@ -53,18 +53,21 @@ static func apply(level: Node) -> void:
 	if level.get_node_or_null("NightTint") == null:
 		var cm := CanvasModulate.new()
 		cm.name = "NightTint"
-		cm.color = TINTS.get(lid, TINTS[""])
+		var bd := level.get_node_or_null("Backdrop") as Backdrop
+		cm.color = Backdrop.TINTS[bd.time] if bd else TINTS.get(lid, TINTS[""])
 		level.add_child(cm)
 	var caves := lid == "level_4"
 	var p := level.get_node_or_null("Player")
 	if p and p.get_node_or_null("GlowLight") == null:
-		add_light(p, Color(1.0, 0.92, 0.78), 0.75 if caves else 0.55, 1.8 if caves else 1.3)
+		var by_day := level.get_node_or_null("Backdrop") != null and (level.get_node("Backdrop") as Backdrop).time != "night"
+		if not by_day:
+			add_light(p, Color(1.0, 0.92, 0.78), 0.75 if caves else 0.14, 1.8 if caves else 1.3)
 	for n in level.find_children("*", "", true, false):
 		if not (n is Node2D) or n.get_node_or_null("GlowLight"):
 			continue
 		var sp := str(n.get_script().resource_path) if n.get_script() else ""
 		if sp.ends_with("checkpoint.gd"):
-			add_light(n, Color(1.0, 0.8, 0.45), 1.0, 0.9, Vector2(0, -16))
+			add_light(n, Color(1.0, 0.8, 0.45), 0.25 if level.get_node_or_null("Backdrop") else 1.0, 0.9, Vector2(0, -16))
 		elif sp.ends_with("collectible.gd"):
 			add_light(n, Color(0.4, 1.0, 0.9), 0.8, 0.4)
 		elif sp.ends_with("berry_bush.gd"):

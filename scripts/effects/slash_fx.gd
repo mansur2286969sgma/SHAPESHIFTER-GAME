@@ -1,7 +1,7 @@
 class_name SlashFX
 extends Node2D
 
-## Smooth attack trails that replace the old flat hitbox rectangle.
+## Pixel attack trails that replace the old flat hitbox rectangle.
 ## The arc sweeps through its angle, a bright leading edge with a fading tail,
 ## then thins out. Kinds:
 ##   "arc"    light swing in front
@@ -21,6 +21,7 @@ var color := Color(1, 1, 1)
 var life := 0.18
 var thickness := 7.0
 var _t := 0.0
+var _px: Dictionary = {}
 
 static func spawn(parent: Node, pos: Vector2, dir: float, r: float, col: Color, k: String = "arc", dur: float = 0.18) -> SlashFX:
 	if parent == null:
@@ -53,44 +54,37 @@ func _ease_out(x: float) -> float:
 
 ## A crescent from angle a0 to a1 (sweeping), with the head at 'head' (0..1 along it).
 func _crescent(center: Vector2, r: float, a0: float, a1: float, head: float, tail_len: float, thick: float, alpha: float, squash: float = 1.0) -> void:
-	var seg := 18
 	var tail := maxf(0.0, head - tail_len)
 	if head - tail < 0.03 or thick < 0.8 or alpha < 0.03:
-		return   # too thin to be a polygon
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
-	var cols_o := PackedColorArray()
-	var cols_i := PackedColorArray()
-	for i in seg + 1:
-		var u := lerpf(tail, head, float(i) / float(seg))
-		var a := lerpf(a0, a1, u)
-		var k := float(i) / float(seg)                 # 0 at the tail, 1 at the head
-		var th := thick * (0.15 + 0.85 * sin(k * PI * 0.5 + 0.05))
+		return   # too thin to see
+	# walk along the arc and collect whole pixels: white edge, the colour, a dark rim
+	# around it, so the swing reads on a bright sky as well as in a cave
+	var steps := maxi(6, int(absf(a1 - a0) * (head - tail) * r * 1.6))
+	for i in steps + 1:
+		var k := float(i) / float(steps)               # 0 at the tail, 1 at the head
+		var a := lerpf(a0, a1, lerpf(tail, head, k))
+		var th := thick * (0.1 + 0.9 * sin(k * PI * 0.5)) * (1.0 if k < 0.9 else 1.0 - (k - 0.9) * 5.0)
+		if (1.0 - k) * 0.7 + (1.0 - alpha) > 0.95:
+			continue
 		var dir := Vector2(cos(a), sin(a) * squash)
-		outer.append(center + dir * r)
-		inner.append(center + dir * (r - th))
-		var c := color.lerp(Color(1, 1, 1), k * k * 0.65)
-		c.a = minf(1.0, alpha * (0.25 + 0.95 * k))
-		cols_o.append(c)
-		var ci := c
-		ci.a *= 0.55
-		cols_i.append(ci)
-	var pts := PackedVector2Array()
-	var cs := PackedColorArray()
-	for i in outer.size():
-		pts.append(outer[i])
-		cs.append(cols_o[i])
-	for i in range(inner.size() - 1, -1, -1):
-		pts.append(inner[i])
-		cs.append(cols_i[i])
-	draw_polygon(pts, cs)
-	# bright rim on the outside
-	var rim := color.lightened(0.6)
-	rim.a = alpha
-	for i in range(outer.size() - 1):
-		var c2 := rim
-		c2.a = alpha * float(i) / float(outer.size())
-		draw_line(outer[i], outer[i + 1], c2, 1.0)
+		var n := int(ceilf(th))
+		for j in range(-1, n + 1):
+			var px := Vector2i((center + dir * (r - j)).floor())
+			var part := 0 if j < 0 or j >= n else (3 if float(j) < th * 0.22 else (2 if float(j) < th * 0.6 else 1))
+			if part > int(_px.get(px, -1)):
+				_px[px] = part
+
+## Paint the pixels collected by _crescent, joined into short rows
+func _flush(alpha: float) -> void:
+	var cols := [Color(0.08, 0.07, 0.12, 0.55 * alpha), Color(color.darkened(0.25), 0.8 * alpha), Color(color.lerp(Color.WHITE, 0.35), alpha), Color(1, 1, 1, alpha)]
+	for px in _px:
+		if _px.get(px - Vector2i(1, 0), -1) == _px[px]:
+			continue
+		var w := 1
+		while _px.get(px + Vector2i(w, 0), -1) == _px[px]:
+			w += 1
+		draw_rect(Rect2(px, Vector2(w, 1)), cols[_px[px]])
+	_px.clear()
 
 func _draw() -> void:
 	var p := clampf(_t / life, 0.0, 1.0)
@@ -162,3 +156,4 @@ func _draw() -> void:
 					c0 = PI - a0
 					c1 = PI - a1
 				_crescent(Vector2(radius * 0.2 * f, 0), radius * 0.8, c0, c1, 1.0, 1.0, thickness * 0.7 * fade, fade)
+	_flush(fade)

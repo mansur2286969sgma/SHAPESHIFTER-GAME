@@ -38,6 +38,7 @@ var _camp_won := false
 func _setup() -> void:
 	level_id = "prologue"
 	stage = "prologue"
+	time = "evening"
 	solids = SOLIDS
 	spawns = SPAWNS
 	level_end = 5400.0
