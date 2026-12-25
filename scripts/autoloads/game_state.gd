@@ -129,6 +129,7 @@ const BEAR_CONTROL_ALONE := 0.35      # the rest only a trainer can teach
 const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
 const CHEAT_DEFAULTS := {"god": false, "stamina": false, "damage": 1.0, "speed": 1.0, "gravity": 1.0, "bear_rage": true}
 var test_mode: bool = false
+var test_stage := ""             # the story part picked in the test panel
 var cheats: Dictionary = CHEAT_DEFAULTS.duplicate()
 var reduce_screen_shake: bool = false
 var music_volume: float = 0.8
@@ -405,6 +406,8 @@ const STORY_SCENES := {
 	"chapter3_home": "res://scenes/levels/chapter3_home.tscn",
 	"chapter3_inner": "res://scenes/levels/chapter3_inner.tscn",
 	"chapter3_beast": "res://scenes/levels/chapter3_inner.tscn",
+	"chapter3_end": "res://scenes/levels/chapter3_end.tscn",
+	"demo_end": "res://scenes/levels/chapter3_end.tscn",
 }
 
 func story_scene(for_stage: String) -> String:

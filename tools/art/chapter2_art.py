@@ -44,6 +44,8 @@ def bear(anim, i, n, fur=C("6a4630"), eye=C("ffd23e"), mark=None):
         tilt = -0.3; hd = [22.0, -14.0 + (i % 2)]; mouth = 6 + i % 2
     elif anim == "hurt":
         tilt = 0.12; hd = [19.0, 1.0]; by += 2; bx -= 3
+    elif anim == "lie":
+        b = [0, 0, 1, 1][i % 4]; by += 12 + b * .5; hd = [25.0, 5.0 + b]; feet = [(-16, 0), (-9, 0), (25, 0), (31, 0)]
     elif anim == "transform_intro":
         tilt = -0.5; hd = [20.0, -14.0 + i % 2]; mouth = 6; feet = [(-12, 0), (-6, 0), (18, 18), (24, 22)]
     ct, st = math.cos(tilt), math.sin(tilt)

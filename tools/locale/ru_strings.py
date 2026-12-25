@@ -675,3 +675,34 @@ RU.update({
 "Chapter three, part four": "Глава третья, часть четвёртая",
 })
 RU.update({"Forest": "Лес"})
+
+# ---- the beast and the end of the demo
+RU.update({
+"The Beast Inside": "Внутренний зверь", "Beast": "Зверь", "Finale": "Финал",
+"When it scrapes the ground, get up on a ledge. When it leaps, jump over the waves.": "Роет землю: заберись на уступ. Прыгает: перепрыгни волны.",
+"You are afraid of me!": "Ты меня боишься!", "WHY WON'T YOU FALL?!": "ПОЧЕМУ ТЫ НЕ ПАДАЕШЬ?!",
+"The sky is falling: step out of the light.": "Небо падает: выйди из света.",
+"Hit me! You've always hit me. Finish it!": "Бей! Ты всегда меня бил. Добивай!",
+"Enough, boy. Put your hands down. You can't win against yourself.": "Хватит, парень. Опусти руки. Самого себя не победить.",
+"Don't strike. Come up to it.": "Не бей. Подойди к нему.", "Don't strike!": "Не бей!",
+"Hit me!": "Ударь меня!", "Run! Everyone runs!": "Беги! Все бегут!", "Why... are you still here?": "Почему... ты ещё здесь?",
+"Stand. Press [Block] again and again!": "Стой. Жми [Block] снова и снова!", "Not yet. Again.": "Ещё нет. Снова.",
+"You're not afraid?": "Ты не боишься?", "I am. But you're mine. And I'm yours.": "Боюсь. Но ты мой. А я твой.",
+"Rest. The next road will be longer.": "Отдыхай. Следующая дорога будет длиннее.",
+"Father smiled today. I'd forgotten he could.": "Отец сегодня улыбнулся. Я и забыла, что он умеет.",
+"I've seen that shadow twice in my life. Both times I was lucky.": "Я видел эту тень дважды в жизни. Оба раза мне повезло.",
+"Mine hasn't lain down yet. But it listens.": "Мой ещё не лёг. Но он слушает.",
+"Ash... Where do I know that smell from?": "Пепел... Откуда я знаю этот запах?",
+"Eat while it's hot, dragon or no dragon.": "Ешьте, пока горячее, дракон там или не дракон.",
+"The story goes on in the full game. Thank you for playing!": "История продолжится в полной игре. Спасибо, что поиграл!",
+"You sat there till evening. Well?": "Ты просидел до вечера. Ну?",
+"It lay down next to me.": "Он лёг рядом со мной.", "Just... lay down?": "Просто... лёг?",
+"It was tired of being afraid too.": "Он тоже устал бояться.",
+"The king's guard needed a year for that. Don't let it go to your head.": "Королевской страже на это нужен был год. Не зазнавайся.",
+"Father, that was a compliment. Write down the date.": "Отец, это была похвала. Запишите дату.",
+"Sit down, all of you! The soup is getting cold.": "Садитесь все! Суп стынет.",
+"Snow? In summer?": "Снег? Летом?", "It's not snow... It's ash.": "Это не снег... Это пепел.",
+"My mark is burning...": "Моя метка горит...", "Mine too. It's... calling us.": "Моя тоже. Она... зовёт нас.",
+"END OF THE DEMO": "КОНЕЦ ДЕМО", "Somewhere behind the ash, someone is waiting for the marked ones.": "Где-то там, за пеплом, кто-то ждёт людей с метками.",
+"Time played: %d min": "Время в игре: %d мин", "Enemies beaten: %d": "Побеждено врагов: %d", "Falls: %d": "Падений: %d", "Thank you for playing!": "Спасибо, что поиграл!",
+})

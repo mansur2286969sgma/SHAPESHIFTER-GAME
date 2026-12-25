@@ -101,6 +101,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v29: The beast inside and the end of the demo
+
+- **The last boss** (`beast_boss.gd`): the hero's own bear, 2.4 times bigger. Three phases: claws, a charge (get up on a ledge) and a leap with waves; then shards of the sky; then moves in a row. It feeds on rage. After a fall the fight goes on from the phase you reached.
+- **It can't be killed.** Worn out, it backs away: put your hands down, come up to it and stand three roars. The darkness leaves it, and it lies down.
+- **The finale** (`chapter3_end`): an evening at the fire, ash instead of snow, a shadow over the village, the marks light up. Then the end card with your time.
+
 ## v28: Chapter three, part four: home, the trainer, the inner demons
 
 - **The village is alive again** (`chapter3_home`): tents, scaffolding, a repaired house, people to talk to (`story_talk.gd`). The old warrior meets his daughter.
