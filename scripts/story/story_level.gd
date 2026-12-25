@@ -55,6 +55,10 @@ func _ready() -> void:
 	player.position = spawns[spawn_index]
 	add_child(player)
 	player.holds.enabled = true
+	# the bird of the story is a real eagle
+	var eagle := EagleForm.new()
+	eagle.unlocked = GameState.is_form_unlocked("bird")
+	player.available_forms["bird"] = eagle
 	hud = HudScene.instantiate()
 	add_child(hud)
 	player.set_camera_limits(0, camera_top, int(level_end), camera_bottom)
@@ -81,7 +85,7 @@ func _physics_process(delta: float) -> void:
 # ------------------------------------------------------------------ world
 
 func _build_ground() -> void:
-	if background == "forest":
+	if background in ["forest", "heaven"]:
 		Backdrop.apply(self, background, time, ground_y)
 		if biome == "forest" and time != "day":
 			biome = "forest_" + time
@@ -106,7 +110,7 @@ func _build_ground() -> void:
 		cs.one_way_collision = solids[i][2]
 		body.add_child(cs)
 		terrain.add_child(body)
-	TerrainArt.build(self, biome, world_bottom, true)
+	TerrainArt.build(self, biome, world_bottom, not biome in ["sky", "heaven"])
 	TerrainArt.skin_ledges(self, terrain, biome)
 	AmbientFX.add_to(self, "fireflies", 20)
 

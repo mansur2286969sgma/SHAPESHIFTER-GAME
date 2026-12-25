@@ -5,6 +5,7 @@ extends CanvasLayer
 ## and the name of a place when the hero comes to it.
 
 var quest := ""
+var quest4 := ""                  # the winged man's
 var quest3 := ""                  # the carpenter's errand
 var quest2 := ""                  # a friend's errand
 var quiet := false                # a hint is on the screen: the errand waits
@@ -63,7 +64,7 @@ func _paint() -> void:
 		UIStyle.draw_text(_box, Vector2(x + 16, 58), str(int(w[k])), 8, Color("fff2b0") if _pop[k] > 0.0 else UIStyle.CREAM)
 		x += 35.0 if more else 37.0
 	var y := 68.0
-	for q in [[quest, "ffe6a8"], [quest2, "ffb49a"], [quest3, "c8e6a0"]]:
+	for q in [[quest, "ffe6a8"], [quest2, "ffb49a"], [quest3, "c8e6a0"], [quest4, "bfe4ff"]]:
 		if q[0] == "" or quiet:
 			continue
 		var t2 := Settings.format_keys(tr(q[0]))

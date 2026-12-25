@@ -176,7 +176,7 @@ func _animals() -> Array:
 ## The animal's idle frame, cut to its visible part
 func _icon(f: Resource) -> Texture2D:
 	if not _icons.has(f.form_id):
-		var t := SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % f.form_id)
+		var t := SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % (f.sprite_folder if f.sprite_folder != "" else f.form_id))
 		if t == null:
 			return null
 		var at := AtlasTexture.new()

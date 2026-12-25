@@ -101,6 +101,16 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v37: the winged people and the eagle
+
+A new story in the open world (after the first building, once the bear man's story has begun):
+- the guide teaches herbs and how to cook a salve: first what cools, then what warms, then what binds;
+- next morning a man with white wings falls into the boar forest: save him from the wolves, find three rare herbs;
+- black wings come to the village: hide the guest and answer the questions. If he does not believe you, the guide goes with him;
+- the hero cooks the serum himself, by memory, and flies to the islands: warm air, sinking clouds, rings, guards;
+- the fight in two parts. In the fall the hero has to let go and becomes a full **eagle** (key 5). It stays with him in the world.
+Test Mode: World → White wings, or Chapter 3 → Sky.
+
 ## v36: the carpenter and his sawmill
 
 The second friend. After the first building talk to the carpenter: he misses three tools (the map shows them). Then the sawmill is repaired, and at the end a log is sawn with a saw for two.

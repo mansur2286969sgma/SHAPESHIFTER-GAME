@@ -155,7 +155,18 @@ func _draw_map() -> void:
 				var tp := _at(Sawmill.TOOLS[id]["at"].x, Sawmill.TOOLS[id]["at"].y - 60.0)
 				_map.draw_circle(tp, 4.0, Color("241820"))
 				_map.draw_circle(tp, 3.0, Color("c8e6a0"))
-	elif Sawmill.step_of() in [2, 4]:
+	if SkyGuest.step_of() in [1, 3]:
+		var hl: Dictionary = SkyGuest.LESSON if SkyGuest.step_of() == 1 else SkyGuest.RARE
+		for id in hl:
+			if not id in SkyGuest.data()["items"]:
+				var hp := _at(hl[id].x, hl[id].y - 60.0)
+				_map.draw_circle(hp, 4.0, Color("241820"))
+				_map.draw_circle(hp, 3.0, Color("bfe4ff"))
+	elif SkyGuest.step_of() == 2:
+		var fp := _at(SkyGuest.FELL.x, 180)
+		_map.draw_circle(fp, 4.0, Color("241820"))
+		_map.draw_circle(fp, 3.0, Color("bfe4ff"))
+	if Sawmill.step_of() in [2, 4]:
 		var mp := _at(8500, 130)
 		_map.draw_circle(mp, 4.0, Color("241820"))
 		_map.draw_circle(mp, 3.0, Color("c8e6a0"))

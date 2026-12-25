@@ -86,6 +86,7 @@ var ui: WorldHud
 var site: BuildingSite
 var friend: BearFriend
 var mill: Sawmill
+var guest: SkyGuest
 var _mill_pic: Sprite2D
 var _old_bridge: Array = []
 var tavern: TavernRoom
@@ -564,9 +565,14 @@ func _talks() -> void:
 	add_child(tavern)
 	mill = Sawmill.make(self)
 	add_child(mill)
+	guest = SkyGuest.make(self)
+	add_child(guest)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
+	if id == "guide" and friend.guide_lines().is_empty() and await guest.guide_talk():
+		_site_changed()
+		return true
 	var lines: Array = friend.guide_lines() if id == "guide" else friend.daughter_lines()
 	if lines.is_empty():
 		return false
@@ -612,6 +618,8 @@ func _site_changed() -> void:
 			ui.quest2 = "The guide wants to talk to you"
 	if ui and mill:
 		ui.quest3 = mill.errand()
+	if ui and guest:
+		ui.quest4 = guest.errand()
 	if ui == null or int(GameState.world["carpenter"]) == 0:
 		return
 	if mill and mill.away():

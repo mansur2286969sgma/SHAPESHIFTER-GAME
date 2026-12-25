@@ -146,7 +146,7 @@ static func form_icon(f: Resource) -> Texture2D:
 	var fid: String = f.form_id
 	if fid == "human" and "use_female_variant" in f and f.use_female_variant:
 		fid = "human_female"
-	var tex = SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % fid)
+	var tex = SpriteLoaderClass.load_texture_safe("res://assets/sprites/%s/idle.png" % (f.sprite_folder if f.sprite_folder != "" else fid))
 	if tex == null:
 		return null
 	var at := AtlasTexture.new()

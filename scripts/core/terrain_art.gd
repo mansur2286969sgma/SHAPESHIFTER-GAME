@@ -16,7 +16,7 @@ const PAD := 60   # cells (the shader looks up to ~112 px away)
 const FILL_GROUP := "terrain_fill"
 
 const STYLES := {
-	"forest": 0, "forest_evening": 0, "forest_night": 0, "forest_dream": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4,
+	"forest": 0, "forest_evening": 0, "forest_night": 0, "forest_dream": 0, "hub": 0, "coast": 1, "peak": 2, "caves": 3, "sky": 4, "heaven": 4,
 }
 
 static func _c(h: String) -> Color:
@@ -55,6 +55,11 @@ static func palette(biome: String) -> Dictionary:
 				"fill_hi": _c("4d3f55"), "fill_mid": _c("3c3145"), "fill_lo": _c("251e2c"),
 				"rock_hi": _c("6b5d73"), "rock_lo": _c("4a3e52"), "edge": _c("150f1a"),
 				"deco": _c("4a3e52"), "deco2": _c("7ee9ff")}
+		"heaven":           # pale stone of the winged people
+			return {"cap_hi": _c("d2ea9a"), "cap_mid": _c("86bf6e"), "cap_lo": _c("4f8a5c"),
+				"fill_hi": _c("e0d6c2"), "fill_mid": _c("b9ab9c"), "fill_lo": _c("7c7084"),
+				"rock_hi": _c("efe8d8"), "rock_lo": _c("9a8f98"), "edge": _c("4a4058"),
+				"deco": _c("5f9a62"), "deco2": _c("ffe08a")}
 		"sky":
 			return {"cap_hi": _c("c9f0c8"), "cap_mid": _c("8fcf9a"), "cap_lo": _c("5d9a7a"),
 				"fill_hi": _c("b3a3d9"), "fill_mid": _c("9282c2"), "fill_lo": _c("5d5088"),

@@ -176,5 +176,7 @@ func process_glide(input_axis: float, delta: float) -> void:
 		return
 	player.is_gliding = true
 	player.velocity.y = minf(player.velocity.y, part.glide_fall_speed)
+	if player.in_updraft:            # warm air is stronger than the weight of a man
+		player.velocity.y = move_toward(player.velocity.y, -165.0, 2800.0 * delta)
 	var target := (input_axis if input_axis != 0.0 else player.facing_direction * 0.5) * part.glide_speed
 	player.velocity.x = move_toward(player.velocity.x, target, 900.0 * delta)

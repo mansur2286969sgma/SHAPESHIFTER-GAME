@@ -87,6 +87,8 @@ func set_time(set_id: String, time_id: String) -> void:
 	_place(0.0)
 
 func _sprite(path: String) -> Sprite2D:
+	if not ResourceLoader.exists(path) and not FileAccess.file_exists(path):
+		return null            # not every set has every strip
 	var tex := SpriteLoaderClass.load_texture_safe(path)
 	if tex == null:
 		return null

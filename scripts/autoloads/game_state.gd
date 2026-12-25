@@ -395,6 +395,7 @@ func start_story(hard: bool = false) -> void:
 
 ## Story stage -> its level
 const STORY_SCENES := {
+	"demo_sky": "res://scenes/levels/sky_islands.tscn",
 	"prologue": PROLOGUE_SCENE,
 	"chapter1_done": "res://scenes/levels/chapter2.tscn",
 	"chapter2": "res://scenes/levels/chapter2.tscn",
