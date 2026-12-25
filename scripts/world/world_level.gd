@@ -1,0 +1,636 @@
+class_name WorldLevel
+extends StoryLevel
+
+## The open world after the demo: every place of chapter three and the ways between them in one
+## piece, without loading. From the west: mountain, ruins, cave, village, forest, sawmill,
+## bandit camp, mine, river, outpost, old tower with its cellar, sea shore.
+## The ground is a line of SURFACE pieces with HOLES cut into it. Enemies appear near the hero
+## only; what is dead stays dead till the next morning.
+
+const WIDTH := 15600.0
+const DEEP := 860.0
+## [from, to, height]
+const SURFACE := [
+	[0, 160, -480], [160, 520, -640], [520, 640, -520], [640, 780, -400], [780, 960, -290], [960, 1090, -160],
+	[1090, 1240, -40], [1240, 1400, 70], [1400, 1560, 170], [1560, 1720, 240],
+	[1720, 2200, 300], [2200, 2700, 250], [2700, 3340, 300], [3340, 3560, 470], [3560, 4480, 300], [4480, 4600, 470],
+	[4600, 6500, 300], [6500, 6800, 260], [6800, 7100, 300], [7100, 7300, 330], [7300, 7450, 300], [7450, 7620, 430],
+	[7620, 9150, 300], [9150, 9420, 240], [9420, 10700, 300],
+	[10700, 10850, 130], [10850, 11050, 40], [11050, 11350, -20], [11350, 11550, 40], [11550, 11700, 130],
+	[11700, 11900, 300], [11900, 12300, 400], [12300, 14400, 300], [14400, 14800, 330], [14800, 15100, 350], [15100, 15600, 440],
+]
+## Caves, the mine and the cellar, cut out of the ground
+const HOLES := [
+	Rect2(2755, 385, 590, 85), Rect2(2400, 370, 360, 150),
+	Rect2(3555, 385, 350, 85), Rect2(3900, 390, 450, 250), Rect2(4345, 385, 140, 85),
+	Rect2(10690, 210, 1020, 90), Rect2(11150, 295, 80, 350), Rect2(10850, 550, 750, 90),
+	Rect2(14070, 290, 70, 275), Rect2(13560, 450, 585, 110),
+]
+## [area behind which the wall is drawn, tile]
+const WALLS := [
+	[Rect2(2400, 366, 1160, 158), "mine_wall"], [Rect2(3340, 304, 220, 170), "mine_wall"], [Rect2(3556, 366, 930, 278), "mine_wall"], [Rect2(4480, 304, 120, 170), "mine_wall"],
+	[Rect2(7450, 304, 170, 130), "mine_wall"], [Rect2(10704, 200, 992, 104), "mine_wall"], [Rect2(10850, 300, 750, 344), "mine_wall"], [Rect2(13560, 304, 585, 260), "cellar_wall"],
+]
+## Where it is dark
+const DARK := [Rect2(2390, 365, 950, 170), Rect2(3560, 365, 920, 290), Rect2(10700, 200, 1000, 500), Rect2(13550, 420, 610, 160)]
+## [from, to, water, bed]
+const WATERS := [[11900.0, 12300.0, 322.0, 400.0], [15100.0, 15600.0, 372.0, 440.0]]
+const ZONES := [[0, "Lonely Mountain"], [1720, "Old Ruins"], [3300, "The Guide's Road"], [4750, "Home Village"], [6350, "Boar Forest"],
+	[7800, "Abandoned Sawmill"], [9150, "Bandit Camp"], [10680, "Old Mine"], [11720, "River"], [12320, "Outpost"], [13780, "Old Tower"], [14420, "Sea Shore"]]
+const FIRES := [Vector2(330, -640), Vector2(2950, 300), Vector2(5325, 300), Vector2(7730, 300), Vector2(9080, 300), Vector2(11790, 300), Vector2(13650, 300), Vector2(14600, 330)]
+const HOME_FIRE := 2
+const MILL_X := 8500.0
+## [kind, x, ground, when: any / day / night, route from, route to (0 = no guard, he simply attacks)]
+const FOES := [
+	["wolf", 1650, 240, "any"], ["wolf", 1900, 300, "night"], ["rogue", 2330, 250, "any"], ["archer", 2620, 250, "any"], ["wolf", 2450, 250, "night"],
+	["wolf", 2560, 520, "any"], ["wolf", 3000, 470, "any"], ["brute", 4120, 640, "any"], ["wolf", 4000, 640, "any"],
+	["wolf", 3800, 300, "day"], ["wolf", 4250, 300, "night"], ["rogue", 4050, 300, "night"],
+	["boar", 6620, 260, "day"], ["boar", 6950, 300, "any"], ["boar", 7200, 330, "day"], ["wolf", 6700, 260, "night"], ["wolf", 7000, 300, "night"], ["wolf", 7380, 300, "night"],
+	["boar", 7900, 300, "day"], ["wolf", 8900, 300, "night"], ["rogue", 9280, 240, "any"],
+	["rogue", 9600, 300, "any", 9560, 9760], ["archer", 9900, 300, "any", 9850, 9960], ["brute", 10200, 300, "any", 10120, 10330], ["rogue", 10480, 300, "any", 10420, 10600],
+	["rogue", 11000, 300, "any", 10900, 11110], ["rogue", 11500, 300, "any", 11300, 11620], ["brute", 11400, 640, "any"], ["wolf", 11000, 640, "any"],
+	["wolf", 11100, -20, "any"], ["wolf", 11280, -20, "night"],
+	["rogue", 12560, 300, "any", 12500, 12640], ["brute", 12980, 300, "any", 12930, 13060], ["rogue", 13380, 300, "any", 13330, 13500],
+	["rogue", 13700, 560, "any", 13640, 13900], ["archer", 14000, 560, "any", 13920, 14040],
+	["wolf", 14300, 300, "night"], ["boar", 14250, 300, "day"], ["wolf", 14950, 350, "night"],
+]
+## [x of the tower, light from, light to, side]
+const TOWERS := [[12750.0, 12500.0, 12900.0, -1.0], [13200.0, 13000.0, 13480.0, 1.0]]
+const MILL_WOLVES := [8310.0, 8400.0, 8620.0, 8700.0]
+const PINES := [1800, 1980, 2120, 2790, 3130, 3640, 3760, 3980, 4180, 4390, 4700, 6400, 6560, 6730, 6860, 7040, 7360, 7690, 7990, 8080, 8170, 8230, 8800, 8860, 8980, 9210, 9340, 9470, 13760, 14220, 14340, 14480]
+const STONES := [[1300, 70], [1470, 170], [880, -290], [590, -520], [2300, 250], [2680, 250], [2470, 520], [2640, 520], [4060, 640], [4200, 640], [7540, 430], [10770, 130], [11200, -20], [10920, 640], [11080, 640], [11330, 640], [11560, 640], [11760, 300], [14700, 330], [14900, 350]]
+const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6620, 6790, 6900, 7060, 7330, 7660, 7860, 8130, 8930, 9060, 9380, 9540, 10050, 10640, 11740, 12380, 12860, 13540, 14180, 14380]
+
+var sky: WorldSky
+var ui: WorldHud
+var _dark: Darkness
+var _fires: Array = []
+var _gather: Array = []
+var _slots: Array = []            # {spec, node, dead}
+var _zone := -1
+var _busy := false
+var _people := {}
+var _carpenter: AnimatedSprite2D
+var _mill := 0                    # 0 far, 1 the fight, 2 free
+var _mill_wolves: Array = []
+var _safe := Vector2.ZERO
+var _spawn_check := 0.0
+var _sea_seen := false
+
+# ------------------------------------------------------------------ ground
+
+## SURFACE minus HOLES as boxes that go down to DEEP
+static func carve() -> Array:
+	var xs := {}
+	for s in SURFACE:
+		xs[float(s[0])] = true
+		xs[float(s[1])] = true
+	for h in HOLES:
+		xs[h.position.x] = true
+		xs[h.end.x] = true
+	var cuts: Array = xs.keys()
+	cuts.sort()
+	var out: Array = []
+	var open: Array = []          # [x0, x1, spans]
+	for i in cuts.size() - 1:
+		var a: float = cuts[i]
+		var b: float = cuts[i + 1]
+		var mid := (a + b) * 0.5
+		var top := 300.0
+		for s in SURFACE:
+			if mid > s[0] and mid < s[1]:
+				top = s[2]
+		var spans: Array = [[top, DEEP]]
+		for h in HOLES:
+			if mid > h.position.x and mid < h.end.x:
+				var next: Array = []
+				for sp in spans:
+					if h.end.y <= sp[0] or h.position.y >= sp[1]:
+						next.append(sp)
+						continue
+					if h.position.y > sp[0]:
+						next.append([sp[0], h.position.y])
+					if h.end.y < sp[1]:
+						next.append([h.end.y, sp[1]])
+				spans = next
+		if not open.is_empty() and str(open.back()[2]) == str(spans):
+			open.back()[1] = b
+		else:
+			open.append([a, b, spans])
+	for o in open:
+		for sp in o[2]:
+			out.append([Vector2(o[0], sp[0]), Vector2(o[1], sp[1]), false])
+	return out
+
+static func ground_at(x: float) -> float:
+	for s in SURFACE:
+		if x >= s[0] and x < s[1]:
+			return s[2]
+	return 300.0
+
+func _setup() -> void:
+	level_id = "world"
+	stage = "demo_world"
+	var w: Dictionary = GameState.world
+	if GameState.story_stage == "demo_end":
+		GameState.set_story_stage("demo_world")
+	time = WorldSky.phase_at(w["clock"])
+	level_end = WIDTH
+	world_bottom = DEEP
+	death_y = 1100.0
+	camera_top = -1100
+	solids = carve()
+	solids.append([Vector2(-60, -1400), Vector2(0, DEEP), false])
+	solids.append([Vector2(WIDTH, -1400), Vector2(WIDTH + 60, DEEP), false])
+	# grassy ledges on the way up the mountain
+	for l in [[1565, 205, 60], [1405, 120, 55], [1250, 15, 60], [1100, -98, 55], [975, -225, 60], [790, -345, 55], [650, -460, 55], [530, -580, 55]]:
+		solids.append([Vector2(l[0], l[1]), Vector2(l[0] + l[2], l[1] + 12), true])
+	var at := int(w["fire"])
+	if at < 0 or at >= FIRES.size():
+		at = HOME_FIRE
+	spawns = [FIRES[at] + Vector2(26, -26)]
+
+func _build_checkpoints() -> void: pass
+
+## No grass underground, sand by the sea
+func _bare_floors() -> void:
+	var rects: Array = [Rect2(3336, 380, 228, 110), Rect2(4476, 380, 128, 110), Rect2(7446, 330, 178, 120)]
+	for h in HOLES:
+		rects.append(h.grow_individual(4, 0, 4, 16))
+	var list := PackedVector4Array()
+	for r in rects:
+		list.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+	list.resize(14)
+	for c in get_node("TerrainArt").get_children():
+		if c is ColorRect:
+			c.material.set_shader_parameter("bare", list)
+			c.material.set_shader_parameter("bare_count", rects.size())
+			c.material.set_shader_parameter("sand_from", 14640.0)
+	var deco := get_node_or_null("GroundDeco")
+	if deco:
+		for s in deco.get_children():
+			if s.position.x > 14640.0 or rects.any(func(r): return r.has_point(s.position + Vector2(0, 8))):
+				s.queue_free()
+
+# ------------------------------------------------------------------ places
+
+func _decorate() -> void:
+	for w in WALLS:
+		CampProps.wall(self, w[1], w[0])
+	for w in WATERS:
+		_water(w[0], w[1], w[2], w[3])
+	for x in BIG_TREES:
+		_timed("big_tree_%s", x, ground_at(x) + 4.0, -7)
+	for x in PINES:
+		_grow("wood", Vector2(x, ground_at(x) + 1.0), int(x))
+	for s in STONES:
+		_grow("stone", Vector2(s[0], s[1] + 1.0))
+	for i in FIRES.size():
+		var f := WorldFire.make(i, FIRES[i])
+		add_child(f)
+		f.reached.connect(_fire_reached)
+		f.rest.connect(_sleep)
+		_fires.append(f)
+	_mountain_and_ruins()
+	_cave_ways()
+	_village()
+	_forest_and_mill()
+	_camp_and_mine()
+	_east()
+
+func _grow(kind: String, pos: Vector2, look := 0) -> void:
+	var g := GatherNode.make(kind, pos, look)
+	add_child(g)
+	g.gathered.connect(func(what, n):
+		ui.got(what)
+		player._show_feedback("+%d %s" % [n, tr("wood" if what == "wood" else "stone")], Color(1.0, 0.93, 0.7)))
+	_gather.append(g)
+
+var _timed_props: Array = []
+
+func _timed(pattern: String, x: float, ground: float, z: int) -> Sprite2D:
+	var s := _prop(pattern % time, x, ground)
+	s.z_index = z
+	_timed_props.append([s, pattern])
+	return s
+
+func _water(x0: float, x1: float, top: float, bed: float) -> void:
+	var w := CampProps.picture("water_deep", Vector2((x0 + x1) * 0.5, (top + bed) * 0.5), 2)
+	w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	w.region_enabled = true
+	w.region_rect = Rect2(0, 0, x1 - x0, bed - top)
+	w.modulate = Color(0.5, 0.85, 0.75, 0.62)
+	add_child(w)
+	var fx := WaterSurfaceFX.new()
+	fx.size = w.region_rect.size
+	fx.position = w.position
+	add_child(fx)
+	fx.z_index = 3
+
+func _ring(x: float, y: float) -> void:
+	var r := GrappleRing.new()
+	r.position = Vector2(x, y)
+	add_child(r)
+
+func _list(props: Array) -> void:
+	for p in props:
+		var s := _prop(p[0], p[1], ground_at(p[1]), p.size() > 2 and p[2])
+		if p[0] in ["palisade", "stone_arch", "village_house", "village_house_burnt", "sawmill", "old_tower"]:
+			s.z_index = -6
+
+func _mountain_and_ruins() -> void:
+	# hooks: the quick way up for a man
+	for r in [[1470, 60], [1300, -70], [1160, -160], [1020, -290], [860, -420], [700, -540], [560, -680]]:
+		_ring(r[0], r[1])
+	_list([["standing_stone_0", 210], ["standing_stone_2", 470], ["signpost", 1740], ["standing_stone_1", 1300]])
+	add_child(WeaponChest.make("world_summit", "greatsword", Vector2(400, -640)))
+	_list([["stone_arch", 2060], ["standing_stone_0", 2240], ["standing_stone_1", 2380], ["standing_stone_2", 2540], ["standing_stone_0", 2660], ["stone_arch", 2880, true], ["standing_stone_1", 3080], ["barrel", 2985]])
+
+func _cave_ways() -> void:
+	# two ravines with steps, and the road over them
+	CampProps.planks(self, 3420.0, 3480.0, 300.0)
+	for p in [[3342, 3410, 418], [3490, 3558, 366], [3342, 3410, 322], [4482, 4530, 418], [4550, 4598, 366], [4484, 4535, 336], [4540, 4600, 300]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	for p in [[4250, 4345, 590], [4120, 4200, 540], [4240, 4345, 496], [3905, 3980, 590], [4010, 4080, 540], [3905, 3985, 500]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	for x in [2850.0, 3100.0, 3650.0, 3820.0]:
+		_prop("mine_support", x, 471.0)
+	add_child(WeaponChest.make("world_cave", "axe", Vector2(2440, 520)))
+	_list([["broken_cart", 3900], ["signpost", 3620], ["signpost", 4720]])
+
+func _village() -> void:
+	_list([["village_house_burnt", 4900], ["village_house", 5130], ["village_house_burnt", 5850, true], ["tent_home_0", 5010], ["tent_home_1", 5470, true], ["tent_home_0", 5590],
+		["tent_home_1", 5710, true], ["washing", 5760], ["barrel", 5075], ["barrel", 5420], ["camp_table", 5428], ["log_pile", 5960], ["camp_pot", 5450], ["weapon_rack", 6190],
+		["ring_fence", 6050], ["ring_fence", 6146], ["signpost", 6290], ["broken_cart", 4790]])
+	for x in [4950.0, 5220.0, 5640.0, 6000.0]:
+		CampProps.lantern(self, x, 300.0)
+	for s in [["guide", 5225.0, "sit", false, 307.0], ["woman", 5262.0, "idle", false, 300.0], ["wizard_free", 5412.0, "sit", true, 307.0], ["villager", 5150.0, "idle", false, 300.0],
+			["bear_man", 6120.0, "idle", true, 300.0], ["trainer", 6040.0, "idle", false, 300.0], ["daughter", 5990.0, "sit", false, 307.0]]:
+		_people[s[0]] = _person(s[0], s[1], s[4], s[2])
+		_people[s[0]].flip_h = s[3]
+	var cat := AnimatedSprite2D.new()
+	cat.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/npcs/cat", Vector2i(32, 26), {"sit": {"frames": 4, "fps": 2.0, "loop": true}})
+	cat.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	cat.position = Vector2(5386, 288)
+	cat.flip_h = true
+	cat.play("sit")
+	add_child(cat)
+	_people["cat"] = cat
+
+func _forest_and_mill() -> void:
+	CampProps.planks(self, 7440.0, 7500.0, 300.0)
+	CampProps.planks(self, 7570.0, 7630.0, 300.0)
+	CampProps.planks(self, 7452.0, 7515.0, 378.0)
+	CampProps.planks(self, 7560.0, 7618.0, 336.0)
+	for x in [6440.0, 6980.0, 7400.0, 8020.0]:
+		_grass(x, 1 + int(x) % 2)
+	_list([["signpost", 7820], ["sawmill", MILL_X], ["log_pile", 8265], ["log_pile", 8318, true], ["log_pile", 8690], ["broken_cart", 8760], ["barrel", 8640], ["crate", 8245], ["signpost", 9110]])
+	# the roof can be stood on
+	CampProps.crates(self, [[8372.0, 2]])
+	var roof := CampProps._body(Vector2(186, 10), true)
+	roof.position = Vector2(MILL_X, 195)
+	add_child(roof)
+	CampProps.lantern(self, 8610.0, 300.0)
+
+func _grass(x: float, n: int) -> void:
+	var g := HidingGrass.make(x, ground_at(x) + 1.0, n, time)
+	add_child(g)
+	var i := 0
+	for s in g._sway:
+		_timed_props.append([s, "tall_grass_%s_" + str(i % 2)])
+		i += 1
+
+func _camp_and_mine() -> void:
+	_list([["palisade", 9490], ["palisade", 9586], ["bandit_banner", 9540], ["tent", 9700], ["tent", 9960, true], ["tent", 10300], ["bandit_banner", 10390], ["palisade", 10560], ["weapon_rack", 9820], ["camp_table", 10080], ["barrel", 10180], ["barrel", 10204], ["log_pile", 10440]])
+	for x in [9800.0, 10260.0]:
+		CampProps.lantern(self, x, 300.0)
+		CampProps.sleeper(self, x + 70.0, 300.0, x > 10000.0)
+	for x in [9640.0, 10040.0, 10380.0]:
+		_grass(x, 1)
+	CampProps.crates(self, [[10110.0, 2]])
+	_prop("mine_gate", 10706.0, 300.0)
+	_prop("mine_gate", 11694.0, 300.0, true)
+	for x in [10800.0, 10900.0, 11020.0, 11300.0, 11420.0, 11540.0]:
+		_prop("mine_support", x, 302.0)
+	# over the hill
+	for p in [[10640, 10702, 250], [10600, 10660, 200], [10650, 10702, 165], [11698, 11760, 250], [11740, 11800, 200], [11698, 11750, 165], [10790, 10850, 85], [11000, 11050, 10], [11350, 11400, 10], [11550, 11610, 85]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	# down the shaft
+	CampProps.planks(self, 11192.0, 11230.0, 300.0)
+	for p in [[11150, 11188, 352], [11192, 11230, 404], [11150, 11188, 456], [11192, 11230, 508], [11150, 11188, 556], [11160, 11222, 604]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	add_child(WeaponChest.make("world_mine", "mace", Vector2(11540, 640)))
+
+func _east() -> void:
+	for p in [[11896, 11965, 300], [12005, 12090, 284], [12130, 12205, 270], [12235, 12304, 300]]:
+		CampProps.planks(self, p[0], p[1], p[2], 400.0)
+	for t in TOWERS:
+		TowerWatch.tower(self, t[0], 300.0, t[1], t[2], t[3]).queue_free()       # only the wood; the sentry comes with the others
+	_list([["palisade", 12420], ["palisade", 13040], ["bandit_banner", 12470], ["tent", 12620], ["tent", 13120, true], ["tent", 13430], ["weapon_rack", 12830], ["camp_table", 13300], ["barrel", 12690], ["barrel", 13360], ["old_tower", 13950], ["barrel", 14160], ["signpost", 14410]])
+	CampProps.crates(self, [[12960.0, 2], [13270.0, 2]])
+	for x in [12540.0, 12800.0, 13080.0, 13400.0]:
+		_grass(x, 1)
+	for x in [12900.0, 13500.0, 13860.0]:
+		CampProps.lantern(self, x, 300.0)
+	# the stairs behind the tower
+	CampProps.planks(self, 14108.0, 14140.0, 300.0)
+	for p in [[14070, 14104, 352], [14106, 14140, 404], [14070, 14104, 456], [14106, 14140, 508]]:
+		CampProps.planks(self, p[0], p[1], p[2])
+	for q in [["wine_rack", 13640.0], ["wine_rack", 13780.0], ["barrel", 13850.0], ["wine_rack", 13960.0]]:
+		_prop(q[0], q[1], 560.0)
+	add_child(WeaponChest.make("world_cellar", "short_sword", Vector2(13590, 560)))
+	_prop("old_boat", 15010.0, 352.0)
+	_prop("signpost", 14850.0, 350.0)
+
+# ------------------------------------------------------------------ start
+
+func _begin() -> void:
+	player.beast.always = false
+	sky = WorldSky.new()
+	sky.setup(self, get_node("Backdrop"))
+	for t in _timed_props:
+		sky.track(t[0], t[1])
+	add_child(sky)
+	sky.shade(_gather.map(func(g): return g._sprite) + _gather.map(func(g): return g._rest))
+	_bare_floors()
+	sky.changed.connect(func(_p): _music())
+	sky.new_day.connect(func(_d): _morning())
+	ui = WorldHud.new()
+	add_child(ui)
+	_dark = Darkness.new()
+	_dark.player = player
+	_dark.strength = 0.0
+	add_child(_dark)
+	for f in FOES:
+		_slots.append({"spec": f, "node": null, "dead": false})
+	for t in TOWERS:
+		_slots.append({"spec": ["sentry", t[0], 300, "any"], "tower": t, "node": null, "dead": false})
+	_talks()
+	_set_carpenter()
+	_safe = player.global_position
+	_music()
+	if int(GameState.world["day"]) == 1 and float(GameState.world["clock"]) < 0.08 and int(GameState.world["carpenter"]) == 0:
+		_opening.call_deferred()
+
+func _opening() -> void:
+	PlayerInput.locked = true
+	await _wait(1.0)
+	await DialogueBox.say(self, [
+		["guide", "Guide", "Morning, boy. The ash is gone. And the houses still have no roofs."],
+		["guide", "Guide", "We need a carpenter. The best one lived at the sawmill, east of the forest. Haven't heard from him for a long time."],
+		["hero", "Hero", "I'll find him."],
+	])
+	PlayerInput.locked = false
+	_hint("The whole world is open. Trees give wood, boulders give stone. Fires remember you.", func(): return absf(player.global_position.x - 5325.0) > 420.0)
+
+func _music() -> void:
+	var x := player.global_position.x
+	AudioManager.set_music_state("village" if x > 4750.0 and x < 6350.0 else "exploration", "forest")
+
+func _talks() -> void:
+	for id in {"guide": 1, "woman": 1, "wizard_free": 1, "villager": 1, "bear_man": 1, "trainer": 1, "daughter": 1, "cat": 1}:
+		var t: Array = {
+			"guide": [[["guide", "Guide", "The sawmill is east, past the forest. Follow the signs."]], [["guide", "Guide", "West are the ruins and the mountain. From the top you can see everything, even the sea."]]],
+			"woman": [[["woman", "Townswoman", "Eat while it's hot, dragon or no dragon."]], [["woman", "Townswoman", "The boars come out in the daytime. At night it's wolves. Better boars."]]],
+			"wizard_free": [[["wizard_free", "Wizard", "Ash... Where do I know that smell from?"]], [["wizard_free", "Wizard", "There's a cave under the road. Dark. I went in once and came out very quickly."]]],
+			"villager": [[["villager", "Townsman", "I'd build it myself. But then it would have to be built again."]]],
+			"bear_man": [[["bear_man", "Bear Man", "Mine hasn't lain down yet. But it listens."]]],
+			"trainer": [[["trainer", "Old Warrior", "Rest. The next road will be longer."]], [["trainer", "Old Warrior", "An axe for trees, a mace for stone. And a bear for both, if you're in a hurry."]]],
+			"daughter": [[["daughter", "Warrior's Daughter", "Father smiled today. I'd forgotten he could."]]],
+			"cat": [[["hero", "Hero", "You again. And how did you get here before me?"]]],
+		}[id]
+		add_child(StoryTalk.make(self, _people[id], t))
+
+# ------------------------------------------------------------------ the carpenter
+
+func _set_carpenter() -> void:
+	if int(GameState.world["carpenter"]) == 0:
+		_carpenter = _person("carpenter", MILL_X + 52.0, 197.0, "sit")
+		_carpenter.flip_h = true
+		ui.quest = "Find the carpenter: the sawmill in the east"
+	else:
+		_carpenter = _person("carpenter", 5900.0, 300.0)
+		_carpenter.flip_h = true
+		_carpenter_talk()
+		_mill = 2
+
+func _carpenter_talk() -> void:
+	add_child(StoryTalk.make(self, _carpenter, [
+		[["carpenter", "Carpenter", "I've had a look. Hm. Well. A nightmare."], ["carpenter", "Carpenter", "Twenty logs and ten stones, and we'll put up the first house. Which one, you decide."]],
+		[["carpenter", "Carpenter", "Gather wood and stone for now. I'm sharpening my tools. We'll start building soon."]],
+	]))
+	ui.quest = "Gather for the first house: 20 wood, 10 stone"
+
+func _mill_tick() -> void:
+	if _mill == 2:
+		return
+	var x := player.global_position.x
+	if _mill == 0 and absf(x - MILL_X) < 330.0:
+		_mill = 1
+		_mill_wolves.clear()
+		for wx in MILL_WOLVES:
+			var f := Foe.create("wolf")
+			f.position = Vector2(wx, 300.0 - Foe.KINDS["wolf"]["size"].y * 0.5 - 1.0)
+			add_child(f)
+			_mill_wolves.append(f)
+		_call_for_help()
+	elif _mill == 1:
+		if _mill_wolves.all(func(f): return not is_instance_valid(f) or f.is_dead):
+			if not _busy and player.is_on_floor():
+				_saved()
+		elif absf(x - MILL_X) > 1100.0:
+			for f in _mill_wolves:
+				if is_instance_valid(f):
+					f.queue_free()
+			_mill = 0
+
+func _call_for_help() -> void:
+	_carpenter.play("talk")
+	player.focus_camera_on(Vector2(MILL_X, 230), 1.6)
+	player._show_feedback(tr("\"Hey! Up here! Wolves!\""), Color(1.0, 0.9, 0.6))
+	AudioManager.play_sfx("yeti_roar")
+
+func _saved() -> void:
+	_mill = 2
+	_busy = true
+	PlayerInput.locked = true
+	player.velocity.x = 0.0
+	await _wait(0.6)
+	# he climbs down at last
+	var side := -1.0 if player.global_position.x < MILL_X else 1.0
+	_carpenter.play("idle")
+	var tw := create_tween()
+	tw.tween_property(_carpenter, "position:x", MILL_X + side * 104.0, 0.7)
+	tw.tween_property(_carpenter, "position:y", 277.0, 0.45).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	_carpenter.flip_h = side < 0.0
+	await tw.finished
+	AudioManager.play_sfx("step_heavy")
+	player.facing_direction = signf(_carpenter.position.x - player.global_position.x)
+	player.update_facing_visuals()
+	_carpenter.flip_h = player.global_position.x < _carpenter.position.x
+	_carpenter.play("talk")
+	await DialogueBox.say(self, [
+		["carpenter", "Carpenter", "Two days! Two days on that roof! I ate moss, boy."],
+		["hero", "Hero", "Are you the carpenter?"],
+		["carpenter", "Carpenter", "After the wolves, the first thing you ask about is work. I like you."],
+		["hero", "Hero", "Our village burned down. We need houses."],
+		["carpenter", "Carpenter", "Houses I can do. The sawmill's a wreck, but the hands are fine. Bring wood and stone, I'll wait for you there."],
+	])
+	PlayerInput.locked = true
+	GameState.world["carpenter"] = 1
+	GameState.save_progress()
+	AudioManager.play_sfx("star")
+	_carpenter.flip_h = true
+	_carpenter.play("walk")
+	PlayerInput.locked = false
+	_busy = false
+	var old := _carpenter
+	var go := create_tween()
+	go.tween_property(old, "position:x", old.position.x - 260.0, 2.8)
+	go.parallel().tween_property(old, "modulate:a", 0.0, 0.8).set_delay(2.0)
+	go.tween_callback(old.queue_free)
+	_set_carpenter()
+
+# ------------------------------------------------------------------ every moment
+
+func _tick(delta: float) -> void:
+	if finished:
+		return
+	var at := player.global_position
+	# the camera shows the ground a little below the middle, underground too
+	player.camera.limit_bottom = int(maxf(392.0, at.y + 128.0))
+	var dark := 0.0
+	for r in DARK:
+		if r.has_point(at):
+			dark = maxf(dark, clampf(minf(at.x - r.position.x, r.end.x - at.x) / 60.0, 0.0, 1.0) * clampf((at.y - r.position.y) / 40.0, 0.0, 1.0))
+	_dark.strength = move_toward(_dark.strength, dark, delta * 2.5)
+	for w in WATERS:
+		if at.x > w[0] and at.x < w[1] and at.y > w[2] + 26.0:
+			player.hazard_hit(1)
+	var z := 0
+	for i in ZONES.size():
+		if at.x >= ZONES[i][0]:
+			z = i
+	if z != _zone:
+		if _zone >= 0:
+			_music()
+		_zone = z
+		ui.place(ZONES[z][1])
+	if at.x > 15020.0 and not _sea_seen:
+		_sea_seen = true
+		player._show_feedback(tr("Only the sea from here on. For now."), Color(0.85, 0.95, 1.0))
+	sky.shore(clampf((at.x - 14480.0) / 420.0, 0.0, 1.0))
+	_mill_tick()
+	_spawn_check -= delta
+	if _spawn_check <= 0.0:
+		_spawn_check = 0.25
+		_stream()
+
+## Enemies live only near the hero
+func _stream() -> void:
+	var at := player.global_position
+	var night := sky.phase == "night"
+	for s in _slots:
+		var f = s["node"]
+		if f != null:
+			if not is_instance_valid(f) or f.is_dead:
+				s["node"] = null
+				s["dead"] = true
+			elif absf(f.global_position.x - at.x) > 1100.0 or absf(f.global_position.y - at.y) > 800.0:
+				f.queue_free()
+				s["node"] = null
+			continue
+		if s["dead"]:
+			continue
+		var sp: Array = s["spec"]
+		if (sp[3] == "night" and not night) or (sp[3] == "day" and night):
+			continue
+		var d := absf(sp[1] - at.x)
+		if d < 430.0 and absf(sp[2] - at.y) < 260.0 or d > 760.0 or absf(sp[2] - at.y) > 620.0:
+			continue            # never in plain sight, never too far
+		s["node"] = _make(s)
+
+func _make(s: Dictionary) -> Foe:
+	var sp: Array = s["spec"]
+	if s.has("tower"):
+		var t: Array = s["tower"]
+		return TowerWatch.sentry(self, t[0], 300.0, t[1], t[2], t[3])
+	var f: Foe
+	if sp.size() > 4:
+		f = Watch.guard(sp[0], sp[4], sp[5], sp[2], 1.0 if int(sp[1]) % 20 == 0 else -1.0)
+	else:
+		f = Foe.create(sp[0])
+		f.position = Vector2(sp[1], sp[2] - Foe.KINDS[sp[0]]["size"].y * 0.5 - 1.0)
+	add_child(f)
+	return f
+
+func _clear_foes() -> void:
+	for s in _slots:
+		if s["node"] != null and is_instance_valid(s["node"]):
+			s["node"].queue_free()
+		s["node"] = null
+
+# ------------------------------------------------------------------ fires, nights, falls
+
+func _fire_reached(i: int) -> void:
+	if int(GameState.world["fire"]) == i:
+		return
+	GameState.world["fire"] = i
+	spawns[0] = FIRES[i] + Vector2(26, -26)
+	player.heal_full()
+	GameState.save_progress()
+	AudioManager.play_sfx("checkpoint")
+
+func _sleep(i: int) -> void:
+	if _busy:
+		return
+	if get_tree().get_nodes_in_group("foes").any(func(f): return not f.is_dead and f.global_position.distance_to(player.global_position) < 260.0):
+		player._show_feedback(tr("Not with enemies around"), Color(1.0, 0.8, 0.5))
+		return
+	_busy = true
+	PlayerInput.locked = true
+	player.velocity.x = 0.0
+	_fire_reached(i)
+	player.story_anim = "kneel"
+	var layer := CanvasLayer.new()
+	layer.layer = 45
+	add_child(layer)
+	var veil := ColorRect.new()
+	veil.color = Color(0.03, 0.03, 0.08, 0.0)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(veil)
+	await create_tween().tween_property(veil, "color:a", 1.0, 0.9).finished
+	GameState.world["day"] = int(GameState.world["day"]) + 1
+	GameState.world["clock"] = 0.0
+	sky.jump()
+	_clear_foes()
+	_morning()
+	player.heal_full()
+	await _wait(0.5)
+	await create_tween().tween_property(veil, "color:a", 0.0, 1.0).finished
+	layer.queue_free()
+	player.story_anim = ""
+	PlayerInput.locked = false
+	_busy = false
+
+func _morning() -> void:
+	for s in _slots:
+		s["dead"] = false
+	for g in _gather:
+		if not g.visible or absf(g.global_position.x - player.global_position.x) > 20.0:
+			g.refresh()
+	GameState.save_progress()
+
+func _after_fall() -> void:
+	_clear_foes()
+	for s in _slots:
+		s["dead"] = false
+	if _mill == 1:
+		for f in _mill_wolves:
+			if is_instance_valid(f):
+				f.queue_free()
+		_mill = 0
+
+func _exit_tree() -> void:
+	if GameState.story_stage == stage or GameState.test_mode:
+		GameState.save_progress()

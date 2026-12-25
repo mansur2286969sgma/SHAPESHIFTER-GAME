@@ -1,0 +1,66 @@
+class_name WorldHud
+extends CanvasLayer
+
+## Right side of the screen in the open world: day, wood and stone, what to do next,
+## and the name of a place when the hero comes to it.
+
+var quest := ""
+var _box: Control
+var _title: Label
+var _pop := {"wood": 0.0, "stone": 0.0}
+
+func _ready() -> void:
+	layer = 6
+	_box = Control.new()
+	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_box.draw.connect(_paint)
+	add_child(_box)
+	_title = GamePopup.label("", 24, Color(1.0, 0.93, 0.72))
+	_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_title.add_theme_color_override("font_outline_color", Color(0.12, 0.07, 0.1))
+	_title.add_theme_constant_override("outline_size", 4)
+	_title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_title.offset_top = 44
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title.modulate.a = 0.0
+	add_child(_title)
+
+func _process(delta: float) -> void:
+	for k in _pop:
+		_pop[k] = maxf(0.0, _pop[k] - delta * 3.0)
+	_box.queue_redraw()
+
+func got(what: String) -> void:
+	_pop[what] = 1.0
+
+func place(text: String) -> void:
+	_title.text = tr(text)
+	var tw := create_tween()
+	tw.tween_property(_title, "modulate:a", 1.0, 0.4)
+	tw.tween_interval(1.8)
+	tw.tween_property(_title, "modulate:a", 0.0, 0.8)
+
+func _paint() -> void:
+	var w: Dictionary = GameState.world
+	var r := Rect2(396, 29, 79, 36)
+	_box.draw_style_box(UIStyle.board(), r)
+	# the sun or the moon moves over the board
+	var t := float(w["clock"])
+	var night := WorldSky.phase_at(t) == "night"
+	_box.draw_rect(Rect2(402, 36, 7, 7), Color("c8d4f0") if night else Color("ffd873"))
+	_box.draw_rect(Rect2(404, 34, 3, 11), Color("c8d4f0") if night else Color("ffd873"))
+	if night:
+		_box.draw_rect(Rect2(406, 36, 3, 4), Color("3a2a22"))
+	UIStyle.draw_text(_box, Vector2(414, 44), tr("Day %d") % int(w["day"]), 8, UIStyle.CREAM)
+	var x := 401.0
+	for k in ["wood", "stone"]:
+		_box.draw_texture(CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/icon_%s.png" % k), Vector2(x, 48 - roundf(_pop[k] * 3.0)))
+		UIStyle.draw_text(_box, Vector2(x + 16, 58), str(int(w[k])), 8, Color("fff2b0") if _pop[k] > 0.0 else UIStyle.CREAM)
+		x += 37.0
+	if quest != "":
+		var s := Settings.format_keys(tr(quest))
+		var width := UIStyle.small.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		var q := Rect2(475.0 - width - 12.0, 68, width + 12.0, 14)
+		_box.draw_rect(q, Color(UIStyle.DARK, 0.62))
+		UIStyle.draw_text(_box, q.position + Vector2(6, 10), s, 8, Color("ffe6a8"))

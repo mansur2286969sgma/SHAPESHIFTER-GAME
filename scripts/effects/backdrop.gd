@@ -14,6 +14,7 @@ const HORIZON := 268.0      # where the foot of the scenery is while the hero st
 # strip, speed x, speed y, drift px/s, foot of the strip inside its picture
 const STRIPS := [
 	["clouds", 0.04, 0.03, 2.5, 258.0],
+	["sea", 0.08, 0.1, -3.0, 60.0],
 	["far", 0.12, 0.08, 0.0, 158.0],
 	["mid", 0.22, 0.14, 0.0, 210.0],
 	["near", 0.36, 0.22, 0.0, 266.0],
@@ -53,6 +54,8 @@ func set_time(set_id: String, time_id: String) -> void:
 	for c in get_children():
 		c.queue_free()
 	_rows.clear()
+	_woods.clear()
+	_sea = null
 	var dir := "res://assets/backgrounds/%s/%s/" % [set_id, time_id]
 	_sprite(dir + "sky.png")
 	for s in STRIPS:
@@ -62,6 +65,11 @@ func set_time(set_id: String, time_id: String) -> void:
 		sp.region_enabled = true
 		sp.region_rect = Rect2(0, 0, TILE * 2.0, sp.texture.get_height())
 		_rows.append([sp, s[1], s[2], s[3], s[4]])
+		if s[0] == "sea":
+			_sea = sp
+			sp.visible = false
+		elif s[0] != "clouds":
+			_woods.append(sp)
 		if s[0] == "near":
 			# solid colour under the last row of trees, for deep places
 			_fill = ColorRect.new()
@@ -91,6 +99,28 @@ func _sprite(path: String) -> Sprite2D:
 	add_child(s)
 	return s
 
+## 0..1: one time of day fades over another (WorldSky)
+var alpha := 1.0
+## 0 forest .. 1 open sea instead of the trees (the shore at the end of the world)
+var shore := 0.0
+var _sea: Sprite2D
+var _woods: Array = []
+
+func set_shore(k: float) -> void:
+	if is_equal_approx(k, shore):
+		return
+	shore = k
+	set_alpha(alpha)
+
+func set_alpha(a: float) -> void:
+	alpha = a
+	for c in get_children():
+		if c is CanvasItem:
+			c.modulate.a = a * (1.0 - shore) if c in _woods or c == _fill or c == _canopy else a
+	if _sea:
+		_sea.visible = shore > 0.0
+		_sea.modulate.a = a * shore
+
 func _process(delta: float) -> void:
 	_place(delta)
 
@@ -109,4 +139,4 @@ func _place(delta: float) -> void:
 		_canopy.position = Vector2(-fposmod(c.x * 0.62, TILE), minf(0.0, dy * 0.12 - 4.0)) * ZOOM
 	var rays := get_node_or_null("Rays") as Sprite2D
 	if rays:
-		rays.modulate.a = 0.85 + 0.15 * sin(_t * 0.7)
+		rays.modulate.a = (0.85 + 0.15 * sin(_t * 0.7)) * alpha

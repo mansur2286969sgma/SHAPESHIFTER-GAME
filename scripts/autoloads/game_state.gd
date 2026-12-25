@@ -124,6 +124,7 @@ var abilities: Array = []
 var eye_adapt_time: float = 4.0
 ## How well the hero holds the Bear back, 0..1. Grows from useful blows, see BeastRage.
 var bear_control: float = 0.0
+var world: Dictionary = SaveManager.default_world()
 const BEAR_CONTROL_ALONE := 0.35      # the rest only a trainer can teach
 ## Test Mode: everything unlocked, own save file, cheats from the test panel
 const TEST_SCENE := "res://scenes/levels/test_mode.tscn"
@@ -317,6 +318,7 @@ func reset_runtime_state() -> void:
 	chests_opened = {}
 	abilities = []
 	bear_control = 0.0
+	world = SaveManager.default_world()
 	eye_adapt_time = 4.0
 	body_parts = defaults["body_parts"].duplicate()
 	body_equipped = defaults["body_equipped"].duplicate()
@@ -364,6 +366,7 @@ func continue_game() -> void:
 	chests_opened = data["chests_opened"].duplicate()
 	abilities = data["abilities"].duplicate()
 	bear_control = data.get("bear_control", 0.0)
+	world = (data.get("world", SaveManager.default_world()) as Dictionary).duplicate(true)
 	eye_adapt_time = data["eye_adapt_time"]
 	body_parts = data["body_parts"].duplicate()
 	body_equipped = data["body_equipped"].duplicate()
@@ -407,7 +410,8 @@ const STORY_SCENES := {
 	"chapter3_inner": "res://scenes/levels/chapter3_inner.tscn",
 	"chapter3_beast": "res://scenes/levels/chapter3_inner.tscn",
 	"chapter3_end": "res://scenes/levels/chapter3_end.tscn",
-	"demo_end": "res://scenes/levels/chapter3_end.tscn",
+	"demo_end": "res://scenes/levels/world.tscn",
+	"demo_world": "res://scenes/levels/world.tscn",
 }
 
 func story_scene(for_stage: String) -> String:
@@ -566,6 +570,7 @@ func save_progress() -> void:
 		"chests_opened": chests_opened,
 		"abilities": abilities,
 		"bear_control": bear_control,
+		"world": world,
 		"eye_adapt_time": eye_adapt_time,
 		"body_parts": body_parts,
 		"body_equipped": body_equipped,

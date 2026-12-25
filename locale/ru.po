@@ -3,6 +3,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
 
+msgid "\"Hey! Up here! Wolves!\""
+msgstr "«Эй! Я наверху! Волки!»"
+
 msgid "%d HITS"
 msgstr "УДАРЫ: %d"
 
@@ -117,6 +120,9 @@ msgstr "ГНЕВ"
 msgid "ARMOR SHATTERED!"
 msgstr "БРОНЯ РАЗБИТА!"
 
+msgid "Abandoned Sawmill"
+msgstr "Заброшенная лесопилка"
+
 msgid "Ability / dash"
 msgstr "Способность / рывок"
 
@@ -131,6 +137,9 @@ msgstr "Достижения: %d / %d"
 
 msgid "Acorn Toss"
 msgstr "Бросок жёлудя"
+
+msgid "After the wolves, the first thing you ask about is work. I like you."
+msgstr "После волков первым делом про работу. Ты мне нравишься."
 
 msgid "Again!"
 msgstr "Ещё раз!"
@@ -149,6 +158,9 @@ msgstr "Засада"
 
 msgid "Ambush! I'll hide!"
 msgstr "Засада! Я спрячусь!"
+
+msgid "An axe for trees, a mace for stone. And a bear for both, if you're in a hurry."
+msgstr "Для дерева топор, для камня булава. А медведь для всего, если спешишь."
 
 msgid "And him? Why is he tied up?"
 msgstr "А он? Почему он связан?"
@@ -182,6 +194,9 @@ msgstr "Высший хищник"
 
 msgid "Archer"
 msgstr "Лучник"
+
+msgid "Are you the carpenter?"
+msgstr "Ты плотник?"
 
 msgid "Arms"
 msgstr "Руки"
@@ -239,6 +254,9 @@ msgstr "Назад в человека"
 
 msgid "Bandit"
 msgstr "Разбойник"
+
+msgid "Bandit Camp"
+msgstr "Лагерь разбойников"
 
 msgid "Bandits"
 msgstr "Новые враги"
@@ -299,6 +317,9 @@ msgstr "Блок: закрываешься панцирем, сил уходит
 
 msgid "Boar"
 msgstr "Кабан"
+
+msgid "Boar Forest"
+msgstr "Кабаний лес"
 
 msgid "Boar Meat"
 msgstr "Мясо кабана"
@@ -392,6 +413,9 @@ msgstr "Он научит меня его сдерживать?"
 
 msgid "Cancel"
 msgstr "Отмена"
+
+msgid "Carpenter"
+msgstr "Плотник"
 
 msgid "Cat eyes"
 msgstr "Глаза кота"
@@ -566,6 +590,9 @@ msgstr "Рывок на [K] проносит сквозь стрелу."
 
 msgid "Dashing through an enemy readies a boosted SWITCH STRIKE."
 msgstr "Рывок сквозь врага заряжает усиленный УДАР-ПЕРЕХВАТ."
+
+msgid "Day %d"
+msgstr "День %d"
 
 msgid "Dead end? Dig DOWN as the Mole."
 msgstr "Тупик? Копай ВНИЗ Кротом."
@@ -831,6 +858,9 @@ msgstr "Наконец-то. Ты перестал прятаться."
 msgid "Find all 31 crystals."
 msgstr "Найди все 31 кристалл."
 
+msgid "Find the carpenter: the sawmill in the east"
+msgstr "Найди плотника: лесопилка на востоке"
+
 msgid "Finish New Game+."
 msgstr "Пройди Новую игру+."
 
@@ -915,6 +945,9 @@ msgstr "Укус Лисы"
 msgid "Fox Dash"
 msgstr "Рывок Лисы"
 
+msgid "Free world"
+msgstr "Свободный мир"
+
 msgid "Frenzy"
 msgstr "Неистовство"
 
@@ -962,6 +995,12 @@ msgstr "Пропасть 1: Лиса [K] ИЛИ Птица [4]"
 
 msgid "Gap 2: Bird [4] -> Bear [2]"
 msgstr "Пропасть 2: Птица [4] -> Медведь [2]"
+
+msgid "Gather for the first house: 20 wood, 10 stone"
+msgstr "Собери на первый дом: 20 дерева, 10 камня"
+
+msgid "Gather wood and stone for now. I'm sharpening my tools. We'll start building soon."
+msgstr "Пока собирай дерево и камень. Я точу инструмент. Скоро начнём строить."
 
 msgid "Get 3 stars on a level."
 msgstr "Получи 3 звезды на уровне."
@@ -1116,8 +1155,14 @@ msgstr "Держи [Q] — колесо форм (Рыба/Тигр)!\nГлав�
 msgid "Hold [Space] in the air to glide, even through storm winds. Small and fragile."
 msgstr "Держи [Пробел] в воздухе, чтобы планировать — даже сквозь ветер. Маленькая и хрупкая."
 
+msgid "Home Village"
+msgstr "Родная деревня"
+
 msgid "Hookmaster"
 msgstr "Мастер крюка"
+
+msgid "Houses I can do. The sawmill's a wreck, but the hands are fine. Bring wood and stone, I'll wait for you there."
+msgstr "Дома я могу. Лесопилка развалилась, но руки целы. Неси дерево и камень, буду ждать тебя там."
 
 msgid "Human"
 msgstr "Человек"
@@ -1176,6 +1221,12 @@ msgstr "Я коснулся его метки. А потом... красное. 
 msgid "I was sent by the guide. Teach me to hold the beast."
 msgstr "Меня послал проводник. Научи меня сдерживать зверя."
 
+msgid "I'd build it myself. But then it would have to be built again."
+msgstr "Я бы и сам построил. Но потом пришлось бы строить заново."
+
+msgid "I'll find him."
+msgstr "Я найду его."
+
 msgid "I'll find him. Wait for me here."
 msgstr "Я найду его. Ждите меня здесь."
 
@@ -1184,6 +1235,9 @@ msgstr "Я здесь. То есть мой голос. Они придут од
 
 msgid "I'm scared. But if you can do it, I'll try too."
 msgstr "Мне страшно. Но если ты сможешь, я тоже попробую."
+
+msgid "I've had a look. Hm. Well. A nightmare."
+msgstr "Осмотрелся я тут. Хм. Так. Кошмар."
 
 msgid "I've seen that shadow twice in my life. Both times I was lucky."
 msgstr "Я видел эту тень дважды в жизни. Оба раза мне повезло."
@@ -1377,6 +1431,9 @@ msgstr "Закрыто: %s"
 msgid "Locked: complete the previous level"
 msgstr "Закрыто: пройди прошлый уровень"
 
+msgid "Lonely Mountain"
+msgstr "Одинокая гора"
+
 msgid "Long Glide"
 msgstr "Дальний полёт"
 
@@ -1427,6 +1484,9 @@ msgstr "Когти Крота"
 
 msgid "Mole claws x2!"
 msgstr "Когти Крота x2!"
+
+msgid "Morning, boy. The ash is gone. And the houses still have no roofs."
+msgstr "Доброе утро, парень. Пепел ушёл. А крыш у домов как не было, так и нет."
 
 msgid "Mossvale celebrates its shifter.\nBut the world is big, and there is always another shape to learn..."
 msgstr "Моховая празднует своего оборотня.\nНо мир большой, и всегда найдётся новый облик..."
@@ -1557,6 +1617,9 @@ msgstr "Не меня. Мою дочь. Пока она у них, я учу э�
 msgid "Not while they're after me"
 msgstr "Не сейчас, за мной гонятся"
 
+msgid "Not with enemies around"
+msgstr "Рядом враги, не до сна"
+
 msgid "Not yet. Again."
 msgstr "Ещё нет. Снова."
 
@@ -1571,6 +1634,15 @@ msgstr "МОЖНО"
 
 msgid "Old Boar of the Woods"
 msgstr "Старый вепрь леса"
+
+msgid "Old Mine"
+msgstr "Старая штольня"
+
+msgid "Old Ruins"
+msgstr "Старые руины"
+
+msgid "Old Tower"
+msgstr "Старая башня"
 
 msgid "Old Warrior"
 msgstr "Старый воин"
@@ -1596,6 +1668,9 @@ msgstr "Ещё один прыжок в воздухе."
 msgid "Only the commander knows. He sleeps in the outpost, behind the old mine. It's so dark in there that even his men carry lanterns."
 msgstr "Знает только командир. Он спит в заставе, за старой штольней. Там так темно, что даже его люди ходят с фонарями."
 
+msgid "Only the sea from here on. For now."
+msgstr "Дальше только море. Пока."
+
 msgid "Open"
 msgstr "Открыто"
 
@@ -1610,6 +1685,9 @@ msgstr "Ай, колючки! Заставь его врезаться в сте
 
 msgid "Our marks... they are glowing!"
 msgstr "Наши метки... они светятся!"
+
+msgid "Our village burned down. We need houses."
+msgstr "Наша деревня сгорела. Нужны дома."
 
 msgid "Outpost"
 msgstr "Аванпост"
@@ -1755,6 +1833,9 @@ msgstr "В деревню"
 msgid "Returned to shore!"
 msgstr "Выплыл на берег!"
 
+msgid "River"
+msgstr "Река"
+
 msgid "Rock Claws"
 msgstr "Каменные когти"
 
@@ -1838,6 +1919,9 @@ msgstr "Разведчик"
 
 msgid "Sea Legs"
 msgstr "Морской волк"
+
+msgid "Sea Shore"
+msgstr "Берег моря"
 
 msgid "Seed"
 msgstr "Семечко"
@@ -2166,6 +2250,9 @@ msgstr "Внизу таится ВЕЛИКИЙ ЗЕМЛЕРОЙ!\nЕго шку�
 msgid "The Great Burrower"
 msgstr "Великий Землерой"
 
+msgid "The Guide's Road"
+msgstr "Дорога проводника"
+
 msgid "The Peak is cold and windy. They say something huge lives at the summit..."
 msgstr "На Вершине холодно и ветрено. Говорят, на самом верху живёт что-то огромное..."
 
@@ -2210,6 +2297,9 @@ msgstr "Медведем был ты. Ты ранил волшебника и у
 
 msgid "The big one ignores light hits. Wait for his swing, then use [L]!"
 msgstr "Здоровяк не замечает лёгких ударов. Дождись его замаха и бей [L]!"
+
+msgid "The boars come out in the daytime. At night it's wolves. Better boars."
+msgstr "Днём выходят кабаны. Ночью волки. Лучше кабаны."
 
 msgid "The bridge is broken. Jump from plank to plank."
 msgstr "Мост разрушен. Прыгай с настила на настил."
@@ -2271,6 +2361,9 @@ msgstr "Река. А башня на той стороне."
 msgid "The same mark... On a cat?"
 msgstr "Такая же метка... У кота?"
 
+msgid "The sawmill is east, past the forest. Follow the signs."
+msgstr "Лесопилка на востоке, за лесом. Иди по указателям."
+
 msgid "The sky is falling: step out of the light."
 msgstr "Небо падает: выйди из света."
 
@@ -2288,6 +2381,9 @@ msgstr "Дорога домой откроется в следующей час�
 
 msgid "The way to the tower opens in the next part."
 msgstr "Путь к башне откроется в следующей части."
+
+msgid "The whole world is open. Trees give wood, boulders give stone. Fires remember you."
+msgstr "Весь мир открыт. С деревьев дрова, с валунов камень. Костры тебя запоминают."
 
 msgid "The wizard lives beyond the forest, in the circle of old stones."
 msgstr "Волшебник живёт за лесом, в круге старых камней."
@@ -2321,6 +2417,9 @@ msgstr "Раньше было больше. Идём, тебя там ждут."
 
 msgid "There were people there..."
 msgstr "Там были люди..."
+
+msgid "There's a cave under the road. Dark. I went in once and came out very quickly."
+msgstr "Под дорогой есть пещера. Тёмная. Я зашёл туда однажды и очень быстро вышел."
 
 msgid "These are not shadows..."
 msgstr "Это не тени..."
@@ -2502,8 +2601,14 @@ msgstr "Стать медведем"
 msgid "Turtle Shell"
 msgstr "Панцирь черепахи"
 
+msgid "Twenty logs and ten stones, and we'll put up the first house. Which one, you decide."
+msgstr "Двадцать брёвен и десять камней, и поставим первый дом. Какой, решать тебе."
+
 msgid "Twin Tails"
 msgstr "Двойной хвост"
+
+msgid "Two days! Two days on that roof! I ate moss, boy."
+msgstr "Два дня! Два дня на этой крыше! Я мох ел, парень."
 
 msgid "Unlock every form."
 msgstr "Открой все формы."
@@ -2580,6 +2685,9 @@ msgstr "Вода и лазанье (тест)"
 msgid "We have the same mark. Where does it come from?"
 msgstr "У нас одинаковый знак. Откуда он?"
 
+msgid "We need a carpenter. The best one lived at the sawmill, east of the forest. Haven't heard from him for a long time."
+msgstr "Нам нужен плотник. Лучший жил на лесопилке, к востоку от леса. Давно о нём ничего не слышно."
+
 msgid "We'll find out. First we have a village to rebuild."
 msgstr "Разберёмся. А сначала надо отстроить деревню."
 
@@ -2612,6 +2720,9 @@ msgstr "Молодец! За дюнами ждёт Побережье. Там п
 
 msgid "Well done, lad!"
 msgstr "Молодец, парень!"
+
+msgid "West are the ruins and the mountain. From the top you can see everything, even the sea."
+msgstr "На западе руины и гора. С вершины видно всё, даже море."
 
 msgid "What a quiet evening... Wait. Do you hear that?"
 msgstr "Какой тихий вечер... Постой. Ты слышишь?"
@@ -2696,6 +2807,9 @@ msgstr "Волк"
 
 msgid "Wolf! [J] strikes with claws. Press it again and again: the third hit is the strongest."
 msgstr "Волк! [J] — удар когтями. Жми подряд: третий удар самый сильный."
+
+msgid "World"
+msgstr "Мир"
 
 msgid "Worm Wrangler"
 msgstr "Укротитель червя"
@@ -2823,6 +2937,9 @@ msgstr "[E] Поговорить: %s"
 msgid "[E] Upgrades"
 msgstr "[E] Улучшения"
 
+msgid "[E] sleep till morning"
+msgstr "[E] спать до утра"
+
 msgid "[E] take · hold [E]: eat"
 msgstr "[E] взять · держи [E]: съесть"
 
@@ -2849,6 +2966,12 @@ msgstr "нажми клавишу..."
 
 msgid "press..."
 msgstr "нажми..."
+
+msgid "stone"
+msgstr "камень"
+
+msgid "wood"
+msgstr "дерево"
 
 msgid "★ REFUND! +%d STAMINA (%s) ★"
 msgstr "★ ВОЗВРАТ! +%d ВЫНОСЛИВОСТИ (%s) ★"

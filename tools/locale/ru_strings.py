@@ -714,3 +714,32 @@ RU.update({
 "Block: turn your back and hide behind the shell, blocks cost far less stamina, but you can't walk. In the air, down + attack: crash down on the shell.": "Блок: закрываешься панцирем, сил уходит мало, но стоишь на месте. В воздухе вниз + атака: удар о землю.",
 "Slipped away!": "Вырвался!", "Thrown!": "Швырнул!", "Crocodile Bite": "Укус крокодила", "Crocodile Chew": "Жуёт", "Shell Slam": "Удар панцирем",
 })
+
+# ---- the open world
+RU.update({
+"World": "Мир", "Free world": "Свободный мир", "Day %d": "День %d", "wood": "дерево", "stone": "камень", "[E] sleep till morning": "[E] спать до утра",
+"Lonely Mountain": "Одинокая гора", "Old Ruins": "Старые руины", "The Guide's Road": "Дорога проводника", "Home Village": "Родная деревня", "Boar Forest": "Кабаний лес",
+"Abandoned Sawmill": "Заброшенная лесопилка", "Bandit Camp": "Лагерь разбойников", "Old Mine": "Старая штольня", "River": "Река", "Old Tower": "Старая башня", "Sea Shore": "Берег моря",
+"Carpenter": "Плотник", "Only the sea from here on. For now.": "Дальше только море. Пока.", "Not with enemies around": "Рядом враги, не до сна",
+"Morning, boy. The ash is gone. And the houses still have no roofs.": "Доброе утро, парень. Пепел ушёл. А крыш у домов как не было, так и нет.",
+"We need a carpenter. The best one lived at the sawmill, east of the forest. Haven't heard from him for a long time.": "Нам нужен плотник. Лучший жил на лесопилке, к востоку от леса. Давно о нём ничего не слышно.",
+"I'll find him.": "Я найду его.",
+"The whole world is open. Trees give wood, boulders give stone. Fires remember you.": "Весь мир открыт. С деревьев дрова, с валунов камень. Костры тебя запоминают.",
+"The sawmill is east, past the forest. Follow the signs.": "Лесопилка на востоке, за лесом. Иди по указателям.",
+"West are the ruins and the mountain. From the top you can see everything, even the sea.": "На западе руины и гора. С вершины видно всё, даже море.",
+"The boars come out in the daytime. At night it's wolves. Better boars.": "Днём выходят кабаны. Ночью волки. Лучше кабаны.",
+"There's a cave under the road. Dark. I went in once and came out very quickly.": "Под дорогой есть пещера. Тёмная. Я зашёл туда однажды и очень быстро вышел.",
+"I'd build it myself. But then it would have to be built again.": "Я бы и сам построил. Но потом пришлось бы строить заново.",
+"An axe for trees, a mace for stone. And a bear for both, if you're in a hurry.": "Для дерева топор, для камня булава. А медведь для всего, если спешишь.",
+"Find the carpenter: the sawmill in the east": "Найди плотника: лесопилка на востоке",
+"Gather for the first house: 20 wood, 10 stone": "Собери на первый дом: 20 дерева, 10 камня",
+"I've had a look. Hm. Well. A nightmare.": "Осмотрелся я тут. Хм. Так. Кошмар.",
+"Twenty logs and ten stones, and we'll put up the first house. Which one, you decide.": "Двадцать брёвен и десять камней, и поставим первый дом. Какой, решать тебе.",
+"Gather wood and stone for now. I'm sharpening my tools. We'll start building soon.": "Пока собирай дерево и камень. Я точу инструмент. Скоро начнём строить.",
+"\"Hey! Up here! Wolves!\"": "«Эй! Я наверху! Волки!»",
+"Two days! Two days on that roof! I ate moss, boy.": "Два дня! Два дня на этой крыше! Я мох ел, парень.",
+"Are you the carpenter?": "Ты плотник?",
+"After the wolves, the first thing you ask about is work. I like you.": "После волков первым делом про работу. Ты мне нравишься.",
+"Our village burned down. We need houses.": "Наша деревня сгорела. Нужны дома.",
+"Houses I can do. The sawmill's a wreck, but the hands are fine. Bring wood and stone, I'll wait for you there.": "Дома я могу. Лесопилка развалилась, но руки целы. Неси дерево и камень, буду ждать тебя там.",
+})

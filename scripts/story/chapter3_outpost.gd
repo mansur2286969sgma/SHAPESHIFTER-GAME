@@ -40,10 +40,10 @@ func _setup() -> void:
 
 func _decorate() -> void:
 	# what is left of the bridge
-	CampProps.planks(self, 400.0, 470.0, 294.0, 400.0)
+	CampProps.planks(self, 400.0, 470.0, 300.0, 400.0)
 	CampProps.planks(self, 525.0, 580.0, 284.0, 400.0)
 	CampProps.planks(self, 640.0, 690.0, 268.0, 400.0)
-	CampProps.planks(self, 748.0, 840.0, 292.0, 400.0)
+	CampProps.planks(self, 748.0, 840.0, 300.0, 400.0)
 	var w := CampProps.picture("water_deep", Vector2((RIVER_L + RIVER_R) * 0.5, (WATER + 400.0) * 0.5), 2)
 	w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	w.region_enabled = true

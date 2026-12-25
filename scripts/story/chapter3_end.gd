@@ -3,12 +3,11 @@ extends StoryLevel
 
 ## The evening after the training. Everybody is at the fire. Then ash begins to fall like snow,
 ## and something huge crosses the sky. End of the demo.
-## Coming back later (stage "demo_end") it is simply a quiet evening in the village.
+## After that the open world begins (scripts/world/world_level.gd).
 
 var _people := {}
 var _ash: _Ash
 var _fire_fx: FireFX
-var _after := false
 
 func _setup() -> void:
 	level_id = "chapter3_end"
@@ -21,9 +20,6 @@ func _setup() -> void:
 		[Vector2(1500, -500), Vector2(1560, 380), false],
 	]
 	spawns = [Vector2(800, 270)]
-	if GameState.story_stage == "demo_end":
-		stage = "demo_end"
-		_after = true
 
 func _build_checkpoints() -> void: pass
 
@@ -57,24 +53,7 @@ func _begin() -> void:
 	AudioManager.set_music_state("village")
 	_ash = _Ash.new()
 	add_child(_ash)
-	if _after:
-		_free_evening()
-	else:
-		_scene.call_deferred()
-
-func _free_evening() -> void:
-	PlayerInput.locked = false
-	var talks := {
-		"trainer": [["trainer", "Old Warrior", "Rest. The next road will be longer."]],
-		"daughter": [["daughter", "Warrior's Daughter", "Father smiled today. I'd forgotten he could."]],
-		"guide": [["guide", "Guide", "I've seen that shadow twice in my life. Both times I was lucky."]],
-		"bear_man": [["bear_man", "Bear Man", "Mine hasn't lain down yet. But it listens."]],
-		"wizard_free": [["wizard_free", "Wizard", "Ash... Where do I know that smell from?"]],
-		"woman": [["woman", "Townswoman", "Eat while it's hot, dragon or no dragon."]],
-	}
-	for id in talks:
-		add_child(StoryTalk.make(self, _people[id], [talks[id]]))
-	_hint("The story goes on in the full game. Thank you for playing!", func(): return absf(player.global_position.x - 800.0) > 260.0)
+	_scene.call_deferred()
 
 func _scene() -> void:
 	PlayerInput.locked = true
@@ -214,17 +193,22 @@ func _the_end() -> void:
 		l.modulate.a = 0.0
 		vb.add_child(l)
 		fade.append(l)
-	var b := GamePopup.button("Main Menu", func(): SceneLoader.change_scene(GameState.TEST_SCENE if GameState.test_mode else GameState.MAIN_MENU_SCENE))
-	b.custom_minimum_size = Vector2(110, 18)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.modulate.a = 0.0
-	vb.add_child(b)
-	fade.append(b)
+	var first: Button = null
+	for spec in [["Free world", GameState.story_scene("demo_world")], ["Main Menu", GameState.TEST_SCENE if GameState.test_mode else GameState.MAIN_MENU_SCENE]]:
+		var target: String = spec[1]
+		var b := GamePopup.button(spec[0], func(): SceneLoader.change_scene(target))
+		b.custom_minimum_size = Vector2(130, 18)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		b.modulate.a = 0.0
+		vb.add_child(b)
+		fade.append(b)
+		if first == null:
+			first = b
 	var tw := create_tween()
 	tw.tween_property(black, "color:a", 1.0, 1.6)
 	for f in fade:
 		tw.tween_property(f, "modulate:a", 1.0, 0.45)
-	tw.tween_callback(b.grab_focus)
+	tw.tween_callback(first.grab_focus)
 
 ## Flakes of ash over the whole view
 class _Ash extends Node2D:

@@ -101,6 +101,17 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v31: the open world
+
+After the end card there is a new button, **Free world** (also in Test Mode: Chapter 3 → World). One piece without loading, from the mountain in the west to the sea in the east:
+mountain · ruins · cave under the road · home village · boar forest · abandoned sawmill · bandit camp · old mine with a deep hall · river · outpost · old tower with its cellar · sea shore.
+
+- Day, evening and night follow each other (a day is 9 minutes). Boars come out by day, wolves by night.
+- Trees give wood, boulders give stone. An axe is twice as fast on trees, a mace on stone, the Bear on both. They grow back in two days.
+- Fires remember the hero (a fall brings him back there); [E] at a fire sleeps till morning. Dead enemies return the next day.
+- First errand: find the carpenter at the sawmill. Building houses comes next.
+- The bridge ends at the outpost are level with the bank now.
+
 ## v30: The crocodile and the turtle (Test Mode)
 
 - **Crocodile jaws** (head, `croc_bite.gd`): with empty hands two light attacks, then a heavy one. The bite holds an ordinary enemy for a second. On a boss the hero hangs on and chews until it grabs him: press the shown key in time or get thrown. A boss is wary for 9 seconds after that; the flying wizard and the Commander behind his guard can't be caught.

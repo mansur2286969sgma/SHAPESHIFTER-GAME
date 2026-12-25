@@ -38,10 +38,16 @@ func get_default_data() -> Dictionary:
 		"chests_opened": {},
 		"abilities": [],
 		"bear_control": 0.0,
+		"world": default_world(),
 		"eye_adapt_time": 4.0,
 		"body_parts": BodyPartRegistry.STARTING.duplicate(),
 		"body_equipped": BodyPartRegistry.default_equipped(),
 	}
+
+## The open world after the demo: calendar, clock (0..1), what the hero has gathered,
+## what he has cut down {id: day}, how far the carpenter is
+func default_world() -> Dictionary:
+	return {"day": 1, "clock": 0.06, "wood": 0, "stone": 0, "gone": {}, "carpenter": 0, "fire": -1}
 
 func has_save() -> bool:
 	return FileAccess.file_exists(current_path)
@@ -192,6 +198,16 @@ func load_game() -> Dictionary:
 		clean["abilities"] = raw["abilities"].filter(func(a): return a is String)
 	if raw.get("bear_control") is float or raw.get("bear_control") is int:
 		clean["bear_control"] = clampf(float(raw["bear_control"]), 0.0, 1.0)
+	if raw.get("world") is Dictionary:
+		var wd := default_world()
+		for k in wd:
+			var v = raw["world"].get(k)
+			if k == "gone":
+				if v is Dictionary:
+					wd[k] = v
+			elif v is float or v is int:
+				wd[k] = clampf(float(v), 0.0, 0.999) if k == "clock" else int(v)
+		clean["world"] = wd
 	if raw.get("eye_adapt_time") is float or raw.get("eye_adapt_time") is int:
 		clean["eye_adapt_time"] = clampf(float(raw["eye_adapt_time"]), 0.3, 10.0)
 	# Old saves have no body parts yet: they keep the starting ones from the defaults
