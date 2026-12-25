@@ -170,6 +170,10 @@ func _draw_map() -> void:
 		var bp := _at(level.smith.map_spot().x, level.smith.map_spot().y)
 		_map.draw_circle(bp, 4.0, Color("241820"))
 		_map.draw_circle(bp, 3.0, Color("e2d4ff"))
+	if level.tale and level.tale.map_spot() != Vector2.ZERO:
+		var dp := _at(level.tale.map_spot().x, level.tale.map_spot().y)
+		_map.draw_circle(dp, 4.0, Color("241820"))
+		_map.draw_circle(dp, 3.0, Color("8fd4ff"))
 	if level.hunt and level.hunt.map_spot() != Vector2.ZERO:
 		var wp := _at(level.hunt.map_spot().x, level.hunt.map_spot().y)
 		_map.draw_circle(wp, 4.0, Color("241820"))

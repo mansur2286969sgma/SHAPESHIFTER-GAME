@@ -93,6 +93,7 @@ var mill: Sawmill
 var guest: SkyGuest
 var smith: Blacksmith
 var hunt: WolfHunt
+var tale: DragonTale
 var _mill_pic: Sprite2D
 var _old_bridge: Array = []
 var tavern: TavernRoom
@@ -569,7 +570,7 @@ func _talks() -> void:
 		elif id == "woman":
 			talk.special = func(): return await hunt.woman_talk()
 		elif id == "wizard_free":
-			talk.special = func(): return await hunt.wizard_talk()
+			talk.special = func(): return await hunt.wizard_talk() or await tale.wizard_talk()
 		add_child(talk)
 	friend = BearFriend.make(self)
 	add_child(friend)
@@ -583,6 +584,8 @@ func _talks() -> void:
 	add_child(smith)
 	hunt = WolfHunt.make(self)
 	add_child(hunt)
+	tale = DragonTale.make(self)
+	add_child(tale)
 
 ## The guide and the daughter have something to say about the bear man
 func _worried(id: String) -> bool:
@@ -640,6 +643,8 @@ func _site_changed() -> void:
 		ui.quest5 = smith.errand()
 	if ui and hunt:
 		ui.quest6 = hunt.errand()
+	if ui and tale:
+		ui.quest7 = tale.errand()
 	if ui == null or int(GameState.world["carpenter"]) == 0:
 		return
 	if mill and mill.away():

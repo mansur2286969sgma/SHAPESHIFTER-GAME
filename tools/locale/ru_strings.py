@@ -1142,3 +1142,33 @@ RU.update({
 "Wind under the wing": "Ветер под крылом", "Each hit in the air gives the eagle some of its strength back.": "Каждый удар в воздухе возвращает орлу немного сил.", "True dive": "Верное пике", "A dive that finishes an enemy costs no heart.": "Пике, которое добило врага, не стоит сердца.",
 "A tree. It grows as much as I remember. Three leaves for one shard. Put them where you like, and your beasts will learn.": "Дерево. Растёт настолько, насколько я вспоминаю. За осколок три листа. Вешай их куда хочешь, и твои звери научатся.",
 })
+
+
+# ---- v42: the blue dragon under the sea
+RU.update({
+"Blue Dragon": "Синий дракон", "Blue dragon": "Синий дракон", "Under the sea": "Под морем", "[E] swim into the crack": "[E] заплыть в расщелину", "[E] back to the sea": "[E] обратно в море", "[E] tear out the thorn": "[E] вырвать шип",
+"The wizard feels the second shard": "Волшебник чует второй осколок", "The second shard: a crack at the bottom of the sea": "Второй осколок: расщелина на дне моря", "Break the thorns in the cave under the sea": "Сломай шипы в пещере под морем", "Bring the second shard to the wizard": "Отнеси второй осколок волшебнику",
+"Dive under the rock. Watch the bubbles.": "Проплыви под скалой. Следи за пузырьками.", "Thorns left: %d": "Осталось шипов: %d", "Too hard for a man": "Человеку не по силам", "A shard of the pendant: 2 of 3": "Осколок кулона: 2 из 3", "The tree has grown: three new leaves": "Древо подросло: три новых листа",
+"Look at the tree. All its leaves are turned to one side. To the sea.": "Посмотри на дерево. Все листья повёрнуты в одну сторону. К морю.",
+"I feel the second shard. It's cold and it's... breathing. At the very bottom, where the old wreck lies.": "Чую второй осколок. Он холодный и... дышит. На самом дне, где старая лодка.",
+"I found a blue scale there.": "Я нашёл там синюю чешуйку.", "Blue? I remember something blue. In glass. Lots of glass. I didn't like looking at it.": "Синюю? Помню что-то синее. В стекле. Много стекла. Мне не нравилось на него смотреть.",
+"It was you. Over the sea.": "Это был ты. Над морем.", "Closer you shouldn't come, little one. They drink from everyone who stands near.": "Ближе не надо, маленький. Они пьют из каждого, кто рядом.", "Who are they?": "Кто они?",
+"Three thorns. One drinks from above, one from the water, one from behind the stone. I got as far as the sea with them. Further I couldn't.": "Три шипа. Один пьёт сверху, один из воды, один из-за камня. Я дотащил их до моря. Дальше не смог.",
+"Then lie still. I'll be quick.": "Тогда лежи. Я быстро.", "I'm good at lying still. It's nearly everything I can do now.": "Лежать я умею. Сейчас это почти всё, что я умею.",
+"Careful. What he drank from me has got used to his hands. It doesn't want to go home.": "Осторожно. То, что он из меня выпил, привыкло к его рукам. Оно не хочет домой.",
+"How quiet. They buzzed for so many years that I took it for my own thoughts.": "Как тихо. Они гудели столько лет, что я принимал это за свои мысли.", "Who did this to you?": "Кто это с тобой сделал?",
+"A man. He came not with a sword but with a question: \"How do you manage to live so long?\" I was flattered. I answered.": "Человек. Он пришёл не с мечом, а с вопросом: «Как у тебя получается жить так долго?» Мне стало приятно. Я ответил.",
+"He has a friend. A red one. The friend will live a thousand years, and the man another forty. He couldn't put up with that.": "У него есть друг. Красный. Друг проживёт тысячу лет, а человек ещё сорок. Он не смог с этим смириться.",
+"So he drinks my power by drops and pours it into people. He's looking for a vessel he could move into himself. That's what your mark is. A drop.": "Вот он и пьёт мою силу по капле и вливает в людей. Ищет сосуд, в который мог бы переселиться сам. Твоя метка это и есть. Капля.",
+"So I'm... yours?": "Значит, я... твой?", "You're your own. Only the drop is mine. It doesn't put a beast in. It wakes the one who has always slept there.": "Ты свой собственный. Моя только капля. Она не вселяет зверя. Она будит того, кто всегда там спал.",
+"And those in whom nobody woke up?": "А те, в ком никто не проснулся?", "I remember each of them.": "Я помню каждого.", "There's a boy in our village. Son of a she-wolf. He was born with a mark.": "У нас в деревне есть мальчик. Сын волчицы. Он родился с меткой.",
+"Born... So it can be passed on. The man doesn't know that. Let him never find out.": "Родился... Значит, её можно передать. Тот человек этого не знает. Пусть и не узнает.",
+"Here. Someone with a wolf's eyes left this with me. He said: when all three come together, a door will open. And he went to look for that door himself.": "Держи. Это оставил мне один, с волчьими глазами. Сказал: когда сойдутся все три, откроется дверь. И ушёл искать эту дверь сам.",
+"And one more thing. Breathe under water as you like. It's a small thing, but I have no big ones left.": "И вот ещё. Дыши под водой сколько хочешь. Мелочь, но крупного у меня не осталось.", "And you? Come with us.": "А ты? Пошли с нами.",
+"I can barely lift my tail. But hurry home. The red one is looking for his gold, and he already knows where it smells.": "Я хвост еле поднимаю. А ты спеши домой. Красный ищет своё золото и уже знает, где оно пахнет.",
+"You again. Sit down. It's rare to have a guest who doesn't want to drain you.": "Снова ты. Садись. Редко бывает гость, который не хочет тебя выпить.", "The wound heals slowly. I'm not in a hurry. I've never been in a hurry.": "Рана заживает медленно. Я не спешу. Я никогда не спешил.",
+"The second one. A dragon kept it. A blue one.": "Второй. Его хранил дракон. Синий.", "So he's alive. Good. Give it here, quickly, before I change my mind.": "Значит, жив. Хорошо. Давай сюда, быстрее, пока я не передумал.",
+"I was his pupil. I carried the glass. I thought we were making a medicine.": "Я был его учеником. Носил стекло. Думал, мы делаем лекарство.", "When I understood what was in the glass, I said I was leaving. Then he put the pendant on me. He cried when he did it.": "Когда понял, что в стекле, сказал, что ухожу. Тогда он и надел на меня кулон. Он плакал, когда это делал.",
+"He cried and still did it.": "Плакал и всё равно сделал.", "Yes. That's the worst thing about him. He isn't a monster. He's a man who won't stop.": "Да. Это в нём самое страшное. Он не чудовище. Он человек, который не остановится.",
+"And the pendant isn't only a collar, boy. It's a key. Whoever serves him must be able to come home.": "А кулон не только ошейник, парень. Это ключ. Кто ему служит, должен уметь вернуться домой.", "And the third one?": "А третий?", "The third one is hot. It's coming here by itself.": "Третий горячий. Он идёт сюда сам.",
+})

@@ -120,7 +120,7 @@ func _splash() -> void:
 
 func _breathe(delta: float, below: bool, fish: bool) -> void:
 	under = below
-	if below and not fish:
+	if below and not fish and not SeaCave.gift():
 		air -= delta
 		if air <= 0.0:
 			air = 1.6
