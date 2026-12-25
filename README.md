@@ -101,6 +101,11 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v34: the first friend
+
+Talk to the guide once the carpenter is home: he worries about the bear man, and the warrior's daughter agrees. Three steps (acquaintance, pal, friend): a night by the fence, a search in the boar forest with a breathing game, and the post in the old ruins that only two bears can break. A friend's bear lesson makes the hero's Bear calmer, and the bear man helps with the building.
+Test Mode: World → Bear man.
+
 ## v33: rebuilding the village
 
 Talk to the carpenter in the village and choose what goes up first: the **tavern** or the **two-storey house**. The other one can be built later.

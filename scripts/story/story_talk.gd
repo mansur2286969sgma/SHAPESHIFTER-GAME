@@ -10,6 +10,8 @@ var talks: Array = []
 var action := Callable()
 var enabled := true
 var _n := 0
+## Asked first: true = something special was said, no usual lines now
+var special := Callable()
 
 static func make(lv: StoryLevel, person: AnimatedSprite2D, what: Array, act := Callable()) -> StoryTalk:
 	var t := StoryTalk.new()
@@ -50,6 +52,8 @@ func interact(by: Node2D) -> void:
 	by.velocity.x = 0.0
 	if action.is_valid():
 		action.call()
+		return
+	if special.is_valid() and await special.call():
 		return
 	var side := signf(by.global_position.x - who.global_position.x)
 	var had := who.flip_h

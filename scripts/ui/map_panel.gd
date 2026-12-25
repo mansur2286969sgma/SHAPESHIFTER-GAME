@@ -144,6 +144,11 @@ func _draw_map() -> void:
 	if int(_t * 2.5) % 2 == 0:
 		_map.draw_rect(Rect2(q + Vector2(-1, -10), Vector2(3, 7)), Color("ff6a4a"))
 		_map.draw_rect(Rect2(q + Vector2(-1, -1), Vector2(3, 3)), Color("ff6a4a"))
+	var fs := BearFriend.step_of()
+	if fs in [1, 2, 3, 5] and int(_t * 2.5) % 2 == 1:
+		var fq := _at(BearFriend.HOME, 230) if fs < 3 else (_at(BearFriend.FOREST.x, 210) if fs == 3 else _at(BearFriend.POST_X, 150))
+		_map.draw_circle(fq, 4.0, Color("241820"))
+		_map.draw_circle(fq, 3.0, Color("ffb49a"))
 	# names
 	var zone := _zone()
 	for i in WorldLevel.ZONES.size():

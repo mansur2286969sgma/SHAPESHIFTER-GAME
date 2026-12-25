@@ -5,6 +5,7 @@ extends CanvasLayer
 ## and the name of a place when the hero comes to it.
 
 var quest := ""
+var quest2 := ""                  # a friend's errand
 var quiet := false                # a hint is on the screen: the errand waits
 var _box: Control
 var _title: Label
@@ -59,9 +60,13 @@ func _paint() -> void:
 		_box.draw_texture(CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/icon_%s.png" % k), Vector2(x, 48 - roundf(_pop[k] * 3.0)))
 		UIStyle.draw_text(_box, Vector2(x + 16, 58), str(int(w[k])), 8, Color("fff2b0") if _pop[k] > 0.0 else UIStyle.CREAM)
 		x += 37.0
-	if quest != "" and not quiet:
-		var s := Settings.format_keys(tr(quest))
-		var width := UIStyle.small.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
-		var q := Rect2(475.0 - width - 12.0, 68, width + 12.0, 14)
-		_box.draw_rect(q, Color(UIStyle.DARK, 0.62))
-		UIStyle.draw_text(_box, q.position + Vector2(6, 10), s, 8, Color("ffe6a8"))
+	var y := 68.0
+	for q in [[quest, "ffe6a8"], [quest2, "ffb49a"]]:
+		if q[0] == "" or quiet:
+			continue
+		var t2 := Settings.format_keys(tr(q[0]))
+		var width := UIStyle.small.get_string_size(t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+		var r2 := Rect2(475.0 - width - 12.0, y, width + 12.0, 14)
+		_box.draw_rect(r2, Color(UIStyle.DARK, 0.62))
+		UIStyle.draw_text(_box, r2.position + Vector2(6, 10), t2, 8, Color(q[1]))
+		y += 16.0

@@ -118,6 +118,7 @@ func _ready() -> void:
 		st.add_child(button(spec[0], _go_story.bind(spec[1])))
 	st = _row("World")
 	st.add_child(button("Building", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40})))
+	st.add_child(button("Bear man", _go_world.bind({"carpenter": 1, "friends": {"bear_man": {"step": 1, "day": 1}}})))
 	st.add_child(button("Village rebuilt", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40, "built": ["tavern", "house2"]})))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -179,7 +180,7 @@ func _go_world(setup: Dictionary) -> void:
 	GameState.world = SaveManager.default_world()
 	GameState.world["day"] = 2
 	for k in setup:
-		GameState.world[k] = setup[k].duplicate() if setup[k] is Array else setup[k]
+		GameState.world[k] = setup[k].duplicate() if setup[k] is Array or setup[k] is Dictionary else setup[k]
 	_go_story("demo_world")
 
 func _go(scene: String) -> void:

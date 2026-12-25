@@ -14,6 +14,7 @@ const PERFECT := 0.07
 const GOOD := 0.15
 
 var title := "Hammer in time!"
+var style := "hammer"                  # hammer / breath
 var _t := -0.8
 var _times: Array = []
 var _marks: Array = []                 # -1 not yet, 0 miss, 1 good, 2 perfect
@@ -24,8 +25,9 @@ var _flash := 0.0
 var _word := ""
 var _done := false
 
-static func play(host: Node, text := "Hammer in time!") -> RhythmGame:
+static func play(host: Node, text := "Hammer in time!", look := "hammer") -> RhythmGame:
 	var g := RhythmGame.new()
+	g.style = look
 	g.title = text
 	host.add_child(g)
 	return g
@@ -63,7 +65,7 @@ func _process(delta: float) -> void:
 	if _i < BEATS:
 		if _t > _times[_i] + GOOD:
 			_judge(0)
-		elif Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("interact"):
+		elif Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("block"):
 			var off := absf(_t - _times[_i])
 			if off < 0.45:
 				_judge(2 if off <= PERFECT else (1 if off <= GOOD else 0))
@@ -89,8 +91,8 @@ func _judge(q: int) -> void:
 	_flash = 1.0
 	if q > 0:
 		_hit = 1.0
-		AudioManager.play_sfx_pitch("worm_clang", (1.0 + _i * 0.06) if not last else 0.7, 0.0)
-		if last:
+		AudioManager.play_sfx_pitch("worm_clang" if style == "hammer" else "refund", (1.0 + _i * 0.06) if not last else 0.7, 0.0)
+		if last and style == "hammer":
 			AudioManager.play_sfx("wall_break")
 	else:
 		AudioManager.play_sfx("step_heavy")
@@ -107,6 +109,9 @@ func _draw_game() -> void:
 	var c := Vector2(240, 201)
 	# the nail goes in with every good blow
 	var deep := 0.0
+	if style == "breath":
+		_draw_breath(c)
+		return
 	for m in _marks:
 		deep += [0.0, 4.0, 5.0][m] if m > 0 else 0.0
 	_paint.draw_texture_rect_region(_tex("ui_nail"), Rect2(c + Vector2(-8, -16 + deep), Vector2(16, 40 - deep)), Rect2(0, 0, 16, 40 - deep))
@@ -124,10 +129,32 @@ func _draw_game() -> void:
 	_paint.draw_set_transform(top + Vector2(-34, 10 - 26 * swing), 0.35 - 0.6 * swing)
 	_paint.draw_texture(_tex("ui_hammer"), Vector2(-12, -34))
 	_paint.draw_set_transform(Vector2.ZERO)
+	_draw_rest("[J] when the ring touches the nail")
+
+## Two hearts, a man's and a beast's: the ring is one breath
+func _draw_breath(c: Vector2) -> void:
+	c.y -= 2.0
+	var calm := float(_marks.filter(func(m): return m > 0).size()) / BEATS
+	var red := Color("d8453e").lerp(Color("7df0ff"), calm)
+	var beat := 1.0 + 0.25 * _hit
+	for s in [-1.0, 1.0]:
+		var h := c + Vector2(s * lerpf(26.0, 9.0, calm), 0)
+		var r := (8.0 if s < 0 else 11.0) * beat
+		_paint.draw_circle(h, r + 2.0, Color("1c1218"))
+		_paint.draw_circle(h, r, red if s > 0 else Color("7df0ff"))
+		_paint.draw_circle(h - Vector2(r * 0.35, r * 0.35), r * 0.25, Color(1, 1, 1, 0.7))
+	_paint.draw_arc(c, 24.0, 0.0, TAU, 40, Color("fff2d8") if _flash < 0.6 else Color("9be07a") if _marks[maxi(0, _i - 1)] > 0 else Color("ff7a6a"), 2.0)
+	if _i < BEATS:
+		var left: float = _times[_i] - _t
+		if left < LEAD:
+			_paint.draw_arc(c, 24.0 + clampf(left / LEAD, -0.2, 1.0) * 40.0, 0.0, TAU, 48, Color("bfeaff"), 2.0)
+	_draw_rest("[Block] when the rings meet")
+
+func _draw_rest(text: String) -> void:
 	if _flash > 0.0 and _word != "":
 		UIStyle.draw_text(_paint, Vector2(292, 196 - (1.0 - _flash) * 6.0), tr(_word), 12, Color(1, 0.95, 0.8, minf(1.0, _flash * 1.6)))
 	for k in BEATS:
 		var col: Color = [Color("ff7a6a"), Color("ffe08a"), Color("9be07a")][_marks[k]] if _marks[k] >= 0 else Color(0.25, 0.18, 0.16)
 		_paint.draw_rect(Rect2(134 + k * 9, 192, 6, 6 if k < BEATS - 1 else 10), Color("1c1218"))
 		_paint.draw_rect(Rect2(135 + k * 9, 193, 4, 4 if k < BEATS - 1 else 8), col)
-	UIStyle.draw_text(_paint, Vector2(120, 236), Settings.format_keys(tr("[J] when the ring touches the nail")), 8, UIStyle.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 240)
+	UIStyle.draw_text(_paint, Vector2(120, 236), Settings.format_keys(tr(text)), 8, UIStyle.CREAM, HORIZONTAL_ALIGNMENT_CENTER, 240)

@@ -108,7 +108,8 @@ func job_text() -> String:
 	return tr(JOBS[n]) % [done, AMOUNT[n]]
 
 func _begin_work() -> void:
-	done = 0
+	# the bear man does a part of it before you come
+	done = 1 if BearFriend.step_of() >= 6 and int(state()["stage"]) > 0 else 0
 	_carry = 0
 	redraw_all()
 	var x: float = PLANS[state()["id"]]["x"]

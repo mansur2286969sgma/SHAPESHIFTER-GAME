@@ -142,3 +142,16 @@ if __name__ == "__main__":
     for s in range(3): save(house2(s), "objects/house2_%d.png" % s); save(tavern(s), "objects/tavern_%d.png" % s)
     for k in range(3): save(rubble(k), "objects/rubble_%d.png" % k)
     for n, f in dict(carry_log=log, carry_shingles=shingles, ui_hammer=hammer, ui_nail=nail).items(): save(f(), "objects/%s.png" % n)
+    # the post in the ruins where the wizard kept the bear man: whole, cracked, broken
+    for k in range(3):
+        im, d = new(56, 92); s = C("565a74")
+        if k < 2:
+            d.polygon([(20, 91), (22, 8), (28, 3), (35, 8), (38, 91)], fill=s); d.polygon([(30, 4), (35, 8), (38, 91), (31, 91)], fill=mul(s, .74)); d.line([(22, 8), (28, 3)], fill=mul(s, 1.5), width=2)
+            for y in (26, 48): d.rectangle([18, y, 39, y + 4], fill=C("3a3440")); d.line([18, y, 39, y], fill=C("8d95ac"))
+            for x, y in ((26, 14), (28, 38), (26, 62)): d.line([x, y, x + 4, y + 5], fill=C("c86aff"))
+        if k == 1: d.line([(22, 20), (30, 33), (24, 44), (34, 58), (27, 72)], fill=C("16121e"), width=2)
+        if k == 2: d.polygon([(20, 91), (21, 70), (27, 63), (31, 72), (36, 66), (38, 91)], fill=s); d.polygon([(31, 72), (36, 66), (38, 91), (31, 91)], fill=mul(s, .74))
+        for a, b in (((18, 50), (4, 88)), ((39, 50), (52, 88))):
+            for i in range(9 if k < 2 else 4):
+                t = i / 8 if k < 2 else .75 + i / 12; x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + 5 * (t - t * t) * 4; d.ellipse([x - 2, min(89, y) - 2, x + 2, min(89, y) + 1], outline=C("8d95ac"))
+        save(outline(im), "objects/chain_post_%d.png" % k)

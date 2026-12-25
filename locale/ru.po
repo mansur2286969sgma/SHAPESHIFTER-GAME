@@ -96,6 +96,9 @@ msgstr "Огромная пропасть! Перенесут только кр�
 msgid "A little longer, and it would not have let me go. I need that old man."
 msgstr "Ещё немного, и он бы меня не отпустил. Мне нужен этот старик."
 
+msgid "A man won't break it. But there are two bears here. Hit it, and I'll hit it."
+msgstr "Человеку его не сломать. Но нас тут два медведя. Бей, и я ударю."
+
 msgid "A place to sit together in the evening. Arm wrestling and axe throwing."
 msgstr "Место, где вечером собираются все. Армрестлинг и метание топора."
 
@@ -380,6 +383,9 @@ msgstr "Разбей обгоревшие балки: %d из %d"
 
 msgid "Break up those black beams. A bear would do it in no time."
 msgstr "Разбей эти чёрные балки. Медведь бы управился мигом."
+
+msgid "Breathe together"
+msgstr "Дышите вместе"
 
 msgid "Brute"
 msgstr "Здоровяк"
@@ -672,6 +678,9 @@ msgstr "Победи Йети."
 msgid "Defence"
 msgstr "Защита"
 
+msgid "Did they send you? The old man, right?"
+msgstr "Тебя послали? Старик, да?"
+
 msgid "Difficulty"
 msgstr "Сложность"
 
@@ -704,6 +713,9 @@ msgstr "Пике [L] наносит +2 урона."
 
 msgid "Dive [L] impact shatters breakable walls."
 msgstr "Пике [L] разбивает хрупкие стены."
+
+msgid "Do you hear yours too? At night?"
+msgstr "Ты своего тоже слышишь? По ночам?"
 
 msgid "Don't stand under the scaffold! That is, on it. That is... just be careful."
 msgstr "Не стой под лесами! То есть на лесах. То есть... просто осторожнее."
@@ -807,6 +819,9 @@ msgstr "Хватит... Ты дерёшься, как зверь."
 msgid "Every hit in the air gives back your air moves."
 msgstr "Каждое попадание в воздухе возвращает приёмы в воздухе."
 
+msgid "Every night. It breathes. I used to think it was the wind."
+msgstr "Каждую ночь. Он дышит. Раньше думал, это ветер."
+
 msgid "Every shifter could borrow their shapes: the strength of the Bear,\nthe speed of the Fox, the wings of the Bird."
 msgstr "Каждый оборотень мог взять их облик: силу Медведя,\nскорость Лисы, крылья Птицы."
 
@@ -873,6 +888,9 @@ msgstr "Быстрая. Рывок в воздухе [K] через широки
 msgid "Father smiled today. I'd forgotten he could."
 msgstr "Отец сегодня улыбнулся. Я и забыла, что он умеет."
 
+msgid "Father teaches him to stand. But somebody has to simply sit beside him."
+msgstr "Отец учит его стоять на ногах. Но кто-то должен просто посидеть рядом."
+
 msgid "Father's alive? Then he agreed to teach them. Stubborn old man..."
 msgstr "Отец жив? Значит, согласился их учить. Упрямый старик..."
 
@@ -902,6 +920,9 @@ msgstr "Наконец-то. Ты перестал прятаться."
 
 msgid "Find all 31 crystals."
 msgstr "Найди все 31 кристалл."
+
+msgid "Find the bear man in the boar forest"
+msgstr "Найди человека-медведя в кабаньем лесу"
 
 msgid "Find the carpenter: the sawmill in the east"
 msgstr "Найди плотника: лесопилка на востоке"
@@ -989,6 +1010,9 @@ msgstr "Формы"
 
 msgid "Four bosses in a row. Fainting starts over."
 msgstr "Четыре босса подряд. Обморок — всё сначала."
+
+msgid "Four nights he hasn't slept. He thinks nobody notices."
+msgstr "Он четыре ночи не спит. Думает, никто не замечает."
 
 msgid "Fox"
 msgstr "Лиса"
@@ -1131,6 +1155,9 @@ msgstr "ОЗ %d · Сила %d"
 msgid "HP FULL!"
 msgstr "ЗДОРОВЬЕ ПОЛНОЕ!"
 
+msgid "Ha. That's the first time I've... wait. Quiet."
+msgstr "Ха. Я впервые за... стой. Тихо."
+
 msgid "Hammer in time!"
 msgstr "Бей в ритм!"
 
@@ -1149,14 +1176,26 @@ msgstr "Сокрушительный замах"
 msgid "He did it for you."
 msgstr "Он сделал это ради тебя."
 
+msgid "He isn't fighting back!"
+msgstr "Он не отбивается!"
+
 msgid "He made me hold a sword at five. Now he says I hold it wrong."
 msgstr "Он дал мне меч в пять лет. А теперь говорит, что я его неправильно держу."
+
+msgid "He ran for the forest! He ran away from us, not at us. Go, he'll listen to you!"
+msgstr "Он убежал в лес! От нас убежал, не на нас. Иди, тебя он послушает!"
+
+msgid "He walks along the fence all night. Back and forth. I counted four hundred steps and fell asleep."
+msgstr "Он всю ночь ходит вдоль ограды. Туда-сюда. Я насчитала четыреста шагов и уснула."
 
 msgid "He's alive! He came back!"
 msgstr "Он живой! Он вернулся!"
 
 msgid "He's good with a sword. Don't hit his guard. Wait, or strike hard."
 msgstr "Мечом он владеет хорошо. Не бей в защиту. Жди или бей сильно."
+
+msgid "He's worried. Do you sleep at all?"
+msgstr "Он волнуется. Ты вообще спишь?"
 
 msgid "Head"
 msgstr "Голова"
@@ -1182,8 +1221,14 @@ msgstr "Тяжело! (нужен Медведь)"
 msgid "Hello, Father. You've got thinner."
 msgstr "Здравствуй, отец. Ты похудел."
 
+msgid "Here it is. I thought it was bigger."
+msgstr "Вот он. Я думал, он больше."
+
 msgid "Hero"
 msgstr "Герой"
+
+msgid "Hey. It's me. You didn't touch anyone, hear me?"
+msgstr "Эй. Это я. Ты никого не тронул, слышишь?"
 
 msgid "High Ledge (Bird [4] Only)"
 msgstr "Высокий уступ (только Птица [4])"
@@ -1208,6 +1253,9 @@ msgstr "Бей! Ты всегда меня бил. Добивай!"
 
 msgid "Hits in the air deal 50% more damage."
 msgstr "Удары в воздухе наносят на 50% больше урона."
+
+msgid "Hm. Then maybe we aren't that hopeless. The two of us. The four of us."
+msgstr "Хм. Может, мы не такие уж пропащие. Мы двое. Точнее, четверо."
 
 msgid "Hold Q and point / scroll at an animal, release Q to transform.  Gamepad: A jump, X attack, B special, Y pick up, LB form wheel, LT/RT switch form, RB bird dive"
 msgstr "Держи Q и наведи / крути колесо на зверя, отпусти Q — превращение.  Геймпад: A прыжок, X атака, B способность, Y поднять, LB колесо форм, LT/RT смена формы, RB пике"
@@ -1254,6 +1302,9 @@ msgstr "Вежливо попросил."
 msgid "I called it. Myself. And it came..."
 msgstr "Я позвал его. Сам. И он пришёл..."
 
+msgid "I can bring him soup. But I can't tell him I know what it's like. You can."
+msgstr "Супа я ему принесу. Но сказать, что знаю, каково ему, не могу. А ты можешь."
+
 msgid "I can't see a thing..."
 msgstr "Ничего не вижу..."
 
@@ -1275,26 +1326,50 @@ msgstr "Не знаю. Я даже не помню, кто я такой."
 msgid "I don't want trouble. I'm looking for an old warrior."
 msgstr "Мне не нужны неприятности. Я ищу старого воина."
 
+msgid "I keep dreaming of that post. In the ruins. The chain is short, and it's cold."
+msgstr "Мне всё снится тот столб. В руинах. Цепь короткая, и холодно."
+
 msgid "I keep trying to remember who gave me the pendant. A voice... and a smell of ash. Nothing more."
 msgstr "Всё пытаюсь вспомнить, кто дал мне кулон. Голос... и запах пепла. Больше ничего."
 
 msgid "I know. That's why I've been filing these bars for a week. One more night and I'd have saved him myself."
 msgstr "Знаю. Поэтому я неделю пилила эту решётку. Ещё ночь, и я бы сама его спасла."
 
+msgid "I noticed. It asked. It never asked before."
+msgstr "Заметил. Он спросил. Раньше он никогда не спрашивал."
+
+msgid "I remember all of it. I remember running. For the first time I remember!"
+msgstr "Я всё помню. Помню, как бежал. Впервые помню!"
+
 msgid "I remember nothing. Only the pendant, and then darkness."
 msgstr "Я ничего не помню. Только кулон, а потом темнота."
+
+msgid "I sat in a cellar and knew: the door will open one day. He's locked in with himself. There's no door there."
+msgstr "Я сидела в подвале и знала: однажды дверь откроется. А он заперт сам с собой. Там двери нет."
+
+msgid "I slept. Can you imagine? Two whole hours."
+msgstr "Я спал. Представляешь? Целых два часа."
 
 msgid "I spotted 5 shiny crystals hidden across the Forest branches!"
 msgstr "Я видел 5 блестящих кристаллов, спрятанных на ветках в Лесу!"
 
+msgid "I still don't remember my name. But now I'm in no hurry."
+msgstr "Имени я так и не вспомнил. Но теперь не тороплюсь."
+
 msgid "I touched his mark. And then... red. Only red."
 msgstr "Я коснулся его метки. А потом... красное. Только красное."
+
+msgid "I want to go there myself. On my own legs. And not alone."
+msgstr "Хочу прийти туда сам. Своими ногами. И не один."
 
 msgid "I was sent by the guide. Teach me to hold the beast."
 msgstr "Меня послал проводник. Научи меня сдерживать зверя."
 
 msgid "I'd build it myself. But then it would have to be built again."
 msgstr "Я бы и сам построил. Но потом пришлось бы строить заново."
+
+msgid "I'll be there. If I'm not, then I got scared. Come anyway."
+msgstr "Я буду там. Если меня нет, значит, испугался. Ты всё равно приходи."
 
 msgid "I'll find him."
 msgstr "Я найду его."
@@ -1314,6 +1389,12 @@ msgstr "Осмотрелся я тут. Хм. Так. Кошмар."
 msgid "I've seen that shadow twice in my life. Both times I was lucky."
 msgstr "Я видел эту тень дважды в жизни. Оба раза мне повезло."
 
+msgid "I... I heard you. In there. Before, I never heard anyone."
+msgstr "Я... слышал тебя. Там, внутри. Раньше я никого не слышал."
+
+msgid "If I fall asleep, it wakes up. So one of us has to be on watch."
+msgstr "Если я усну, проснётся он. Вот и дежурим по очереди."
+
 msgid "If anyone can, it's him. He hasn't been seen for a while, though..."
 msgstr "Если кто и сможет, то он. Только давно его не видно..."
 
@@ -1325,6 +1406,9 @@ msgstr "Если станет жарко, я спрячусь. Боец из м�
 
 msgid "If the beast gets out, I'll hit it on the nose. Father says that helps."
 msgstr "Если зверь вырвется, я дам ему по носу. Отец говорит, помогает."
+
+msgid "If you need something heavy carried, call. We're good at heavy."
+msgstr "Надо будет тяжёлое нести, зови. Тяжёлое мы умеем."
 
 msgid "Immune! Use the %s"
 msgstr "Не берёт! Нужен %s"
@@ -1359,6 +1443,9 @@ msgstr "Прыгает со стен! Успеет только ЛИСА."
 msgid "It nearly got out. But I heard you all. Before, I never heard anyone."
 msgstr "Он почти вырвался. Но я слышал вас всех. Раньше я не слышал никого."
 
+msgid "It snores. My bear. Does yours snore?"
+msgstr "Он храпит. Мой медведь. А твой храпит?"
+
 msgid "It was tired of being afraid too."
 msgstr "Он тоже устал бояться."
 
@@ -1370,6 +1457,12 @@ msgstr "Не изменить. Но он сидит у твоего костра
 
 msgid "It's about to break!"
 msgstr "Вот-вот сломается!"
+
+msgid "It's awake. Get away. GET AWAY FROM ME!"
+msgstr "Он проснулся. Уйди. УЙДИ ОТ МЕНЯ!"
+
+msgid "It's bad for him. Ask the guide, he sees it too."
+msgstr "Плохо ему. Спроси гида, он тоже это видит."
 
 msgid "It's dazed. Strike now!"
 msgstr "Он оглушён. Бей!"
@@ -1473,6 +1566,9 @@ msgstr "Урок первый. Выпусти его, пусть ломает ч
 msgid "Let it break loose. And when it does, don't be afraid and don't get angry. Just hold on."
 msgstr "Пусть вырвется. А когда вырвется, не бойся и не злись. Просто держи."
 
+msgid "Let me be quiet today. It's a good quiet."
+msgstr "Дай сегодня помолчать. Это хорошая тишина."
+
 msgid "Let me out. Together we will burn them all."
 msgstr "Выпусти меня. Вместе мы сожжём их всех."
 
@@ -1493,6 +1589,9 @@ msgstr "Лёгкие удары [J] наносят на 35% больше уро�
 
 msgid "Listen, both of you. The beast is not an enemy. It's a dog nobody has walked for a year."
 msgstr "Слушайте оба. Зверь вам не враг. Это пёс, которого год никто не выгуливал."
+
+msgid "Listen. When yours pulls, don't pull back. Stand next to it, like you stood next to me."
+msgstr "Слушай. Когда твой тянет, не тяни назад. Встань рядом, как встал со мной."
 
 msgid "Locked"
 msgstr "Закрыто"
@@ -1553,6 +1652,9 @@ msgstr "Мой ещё не лёг. Но он слушает."
 
 msgid "Mine too. It's... calling us."
 msgstr "Моя тоже. Она... зовёт нас."
+
+msgid "Mine wants out too. Let's do it together. Breathe in."
+msgstr "Мой тоже рвётся. Давай вместе. Вдох."
 
 msgid "Missed"
 msgstr "Мимо"
@@ -1725,6 +1827,9 @@ msgstr "Теперь молоток: подойди к стройке"
 msgid "Now the walls. I hold, you carry."
 msgstr "Теперь стены. Я держу, ты носишь."
 
+msgid "Now there are two of us."
+msgstr "Теперь нас двое."
+
 msgid "Now you can swim. A cave under the right bank, a chest in it."
 msgstr "Теперь можно плавать. Под правым берегом пещера, в ней сундук."
 
@@ -1769,6 +1874,9 @@ msgstr "Ещё один прыжок в воздухе."
 
 msgid "One stands. Shall we take the second?"
 msgstr "Один стоит. Берёмся за второй?"
+
+msgid "Only a bear can break it: [Animal1]"
+msgstr "Сломает только медведь: [Animal1]"
 
 msgid "Only the commander knows. He sleeps in the outpost, behind the old mine. It's so dark in there that even his men carry lanterns."
 msgstr "Знает только командир. Он спит в заставе, за старой штольней. Там так темно, что даже его люди ходят с фонарями."
@@ -2307,6 +2415,9 @@ msgstr "Попутный ветер"
 msgid "Take the shingles up the scaffold. I'm not climbing any roof ever again."
 msgstr "Поднимай черепицу по лесам. Я больше ни на одну крышу не полезу."
 
+msgid "Talk to the bear man by the fence"
+msgstr "Поговори с человеком-медведем у ограды"
+
 msgid "Talk to the carpenter: time to build"
 msgstr "Поговори с плотником: пора строить"
 
@@ -2346,11 +2457,17 @@ msgstr "Спасибо, парень! Я уж думал, что не выйду
 msgid "Thanks for playing!"
 msgstr "Спасибо за игру!"
 
+msgid "Thanks, brother. If something heavy has to be carried, I'm in."
+msgstr "Спасибо, брат. Надо будет нести тяжёлое, я с тобой."
+
 msgid "That pendant on his chest... it's glowing!"
 msgstr "Этот кулон у него на груди... он светится!"
 
 msgid "That's all for today. Wood has to settle, and so do I. Come tomorrow."
 msgstr "На сегодня всё. Дереву надо отлежаться, и мне тоже. Приходи завтра."
+
+msgid "That's it? Just a stone. I was afraid of a stone."
+msgstr "И всё? Просто камень. Я боялся камня."
 
 msgid "The Bear is not listening! Press [Block] again and again to hold it back!"
 msgstr "Медведь не слушается! Жми [Block] снова и снова, чтобы сдержать его!"
@@ -2418,6 +2535,9 @@ msgstr "Разбойники пришли не сами. Их натравил �
 msgid "The bandits talked about them. They were told to look for people with marks. And to bring them alive."
 msgstr "Разбойники о них говорили. Им велено искать людей с метками. И приводить живыми."
 
+msgid "The bear man wants to say something"
+msgstr "Человек-медведь хочет что-то сказать"
+
 msgid "The bear was you. You wounded the wizard and ran off into the forest."
 msgstr "Медведем был ты. Ты ранил волшебника и убежал в лес."
 
@@ -2463,6 +2583,12 @@ msgstr "У первого дома снова есть крыша. Ещё два
 msgid "The game as intended. Berries heal you."
 msgstr "Игра как задумано. Ягоды лечат."
 
+msgid "The guide sent you to him? He's right."
+msgstr "Гид тебя к нему послал? Он прав."
+
+msgid "The guide wants to talk to you"
+msgstr "Гид хочет поговорить с тобой"
+
 msgid "The ice is too thick right now!"
 msgstr "Лёд пока слишком толстый!"
 
@@ -2492,6 +2618,9 @@ msgstr "Старая башня: Тигр лезет [W].\nВетер не пу�
 
 msgid "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter."
 msgstr "Путь в Небесные руины открыт. Тень ждёт тебя. Будь смелым, оборотень."
+
+msgid "The post in the old ruins: come to the bear man"
+msgstr "Столб в старых руинах: приди к человеку-медведю"
 
 msgid "The river. And the tower is on the other side."
 msgstr "Река. А башня на той стороне."
@@ -2547,8 +2676,14 @@ msgstr "Тогда выходи."
 msgid "Then let's find him."
 msgstr "Тогда идём его искать."
 
+msgid "Then let's go."
+msgstr "Тогда пошли."
+
 msgid "Then the Shadow came. It stole the light of the spirits\nand hid in the ruins above the clouds."
 msgstr "Но пришла Тень. Она украла свет духов\nи спряталась в руинах над облаками."
+
+msgid "Then tonight there will be two of us."
+msgstr "Тогда сегодня дежурим вдвоём."
 
 msgid "Then we'll buy new straw."
 msgstr "Тогда купим новую солому."
@@ -2832,6 +2967,9 @@ msgstr "ВЕТЕР: здесь не полетать!"
 msgid "WIZARD"
 msgstr "ВОЛШЕБНИК"
 
+msgid "Wait, boy. Look over there, by the fence."
+msgstr "Постой, парень. Глянь вон туда, на ограду."
+
 msgid "Wait. Is that smoke, over there behind the trees?"
 msgstr "Стоп. Это дым, вон там, за деревьями?"
 
@@ -3000,6 +3138,9 @@ msgstr "Почти сломать"
 msgid "YETI"
 msgstr "ЙЕТИ"
 
+msgid "Yes! Like wind, but warm. I thought I was the only one losing my mind."
+msgstr "Да! Как ветер, только тёплый. Я думал, один я с ума схожу."
+
 msgid "Yeti"
 msgstr "Йети"
 
@@ -3042,6 +3183,9 @@ msgstr "Драться нет сил. Просто иди: [Left] / [Right]."
 msgid "You held it back!"
 msgstr "Ты его сдержал!"
 
+msgid "You ran away from the village. Away from people. You chose that, not it."
+msgstr "Ты бежал из деревни. Подальше от людей. Это ты выбрал, а не он."
+
 msgid "You sat there till evening. Well?"
 msgstr "Ты просидел до вечера. Ну?"
 
@@ -3050,6 +3194,12 @@ msgstr "Ты натравил на нас разбойников. Ты посл�
 
 msgid "You slept two days, lad. How is the arm?"
 msgstr "Два дня спал, парень. Как рука?"
+
+msgid "You turned and turned back. Did you notice?"
+msgstr "Ты превратился и вернулся. Заметил?"
+
+msgid "You two are in the same boat. Make friends with him. It will be easier to row."
+msgstr "Вы с ним в одной лодке. Подружись с ним. Вдвоём грести легче."
 
 msgid "You wounded the one who tried to help you."
 msgstr "Ты ранил того, кто пытался тебе помочь."
@@ -3062,6 +3212,9 @@ msgstr "Худой ты. Принеси в следующий раз кабан�
 
 msgid "You've seen one like it?"
 msgstr "Ты видела такую?"
+
+msgid "Your bear is calmer now. And the bear man will help with the building."
+msgstr "Твой медведь стал спокойнее. А человек-медведь поможет на стройке."
 
 msgid "Your eyes are glowing. Are you here to rescue me or to eat me?"
 msgstr "У тебя глаза светятся. Ты меня спасать пришёл или съесть?"
@@ -3080,6 +3233,9 @@ msgstr "[Animal1]: стань медведем. Он вырвется. Жми [B
 
 msgid "[Animal1]: call the Bear."
 msgstr "[Animal1]: призвать медведя."
+
+msgid "[Block] when the rings meet"
+msgstr "[Block], когда кольца сойдутся"
 
 msgid "[E] Enter"
 msgstr "[E] Войти"
@@ -3156,6 +3312,12 @@ msgstr "[Left] / [Right] — бежать, [Space] — прыгать. Иди п
 msgid "[M]: map of the world. Gold names are new places."
 msgstr "[M]: карта мира. Золотые названия - новые места."
 
+msgid "acquaintance"
+msgstr "знакомый"
+
+msgid "friend"
+msgstr "друг"
+
 msgid "known from the story"
 msgstr "знакомо по сюжету"
 
@@ -3164,6 +3326,9 @@ msgstr "новое место"
 
 msgid "not visited yet"
 msgstr "ещё не был"
+
+msgid "pal"
+msgstr "приятель"
 
 msgid "press a key..."
 msgstr "нажми клавишу..."

@@ -84,6 +84,7 @@ const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6590, 
 var sky: WorldSky
 var ui: WorldHud
 var site: BuildingSite
+var friend: BearFriend
 var _dark: Darkness
 var _fires: Array = []
 var _gather: Array = []
@@ -504,6 +505,7 @@ func _begin() -> void:
 		_slots.append({"spec": ["sentry", t[0], 300, "any"], "tower": t, "node": null, "dead": false})
 	_talks()
 	_set_carpenter()
+	_site_changed()
 	_safe = player.global_position
 	_music()
 	if int(GameState.world["day"]) == 1 and float(GameState.world["clock"]) < 0.08 and int(GameState.world["carpenter"]) == 0:
@@ -536,7 +538,28 @@ func _talks() -> void:
 			"daughter": [[["daughter", "Warrior's Daughter", "Father smiled today. I'd forgotten he could."]]],
 			"cat": [[["hero", "Hero", "You again. And how did you get here before me?"]]],
 		}[id]
-		add_child(StoryTalk.make(self, _people[id], t))
+		if id == "bear_man":
+			continue
+		var talk := StoryTalk.make(self, _people[id], t)
+		if id in ["guide", "daughter"]:
+			talk.special = _worried.bind(id)
+		add_child(talk)
+	friend = BearFriend.make(self)
+	add_child(friend)
+
+## The guide and the daughter have something to say about the bear man
+func _worried(id: String) -> bool:
+	var lines: Array = friend.guide_lines() if id == "guide" else friend.daughter_lines()
+	if lines.is_empty():
+		return false
+	player.velocity.x = 0.0
+	await DialogueBox.say(self, lines)
+	if id == "guide":
+		friend.guide_done()
+	else:
+		friend.daughter_done()
+	_site_changed()
+	return true
 
 # ------------------------------------------------------------------ the carpenter
 
@@ -565,6 +588,10 @@ func _say(lines: Array) -> void:
 		_carpenter.play("idle")
 
 func _site_changed() -> void:
+	if ui and friend:
+		ui.quest2 = friend.errand()
+		if ui.quest2 == "" and not friend.guide_lines().is_empty():
+			ui.quest2 = "The guide wants to talk to you"
 	if ui == null or int(GameState.world["carpenter"]) == 0:
 		return
 	if site.working():
