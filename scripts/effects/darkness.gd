@@ -14,6 +14,8 @@ var lamps: Array = []
 ## 0..1, extra blackness (deep dark: even the near circle shrinks)
 var depth := 0.0
 var radius := NEAR
+## 0 = daylight, 1 = full darkness (a level can fade it at the mouth of a cave)
+var strength := 1.0
 var _rect: ColorRect
 var _mat: ShaderMaterial
 
@@ -23,7 +25,7 @@ func _ready() -> void:
 	sh.code = """
 shader_type canvas_item;
 render_mode unshaded;
-uniform vec2 size = vec2(620.0, 400.0);
+uniform vec2 size = vec2(700.0, 440.0);
 uniform vec2 hero;
 uniform float radius = 60.0;
 uniform vec3 lamps[12];
@@ -42,13 +44,18 @@ void fragment() {
 	_mat = ShaderMaterial.new()
 	_mat.shader = sh
 	_rect = ColorRect.new()
-	_rect.size = Vector2(620, 400)
+	_rect.size = Vector2(700, 440)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rect.material = _mat
 	add_child(_rect)
 
 func _process(delta: float) -> void:
 	if player == null:
+		return
+	_rect.visible = strength > 0.01
+	_mat.set_shader_parameter("alpha", 0.97 * strength)
+	if strength <= 0.01:
+		radius = NEAR
 		return
 	var goal := FAR if GameState.has_ability("cat_eyes") else lerpf(NEAR, 26.0, depth)
 	var speed := (FAR - NEAR) / maxf(0.3, GameState.eye_adapt_time) if goal > radius else 90.0
@@ -61,7 +68,7 @@ func _process(delta: float) -> void:
 	var arr := PackedVector3Array()
 	for l in lamps:
 		var at: Vector2 = l[0] - corner
-		if at.x > -150.0 and at.x < 770.0 and arr.size() < 12:
+		if at.x > -150.0 and at.x < 850.0 and arr.size() < 12:
 			arr.append(Vector3(at.x, at.y, l[1]))
 	_mat.set_shader_parameter("lamp_count", arr.size())
 	while arr.size() < 12:

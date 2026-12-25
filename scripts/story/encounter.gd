@@ -85,6 +85,14 @@ func _wall(x: float) -> void:
 	add_child(b)
 	_walls.append(b)
 
+## Move the fire: the arena gets smaller
+func set_bounds(l: float, r: float) -> void:
+	left = l
+	right = r
+	if _walls.size() == 2:
+		_walls[0].position.x = l - 14.0
+		_walls[1].position.x = r + 14.0
+
 func _drop_walls() -> void:
 	for w in _walls:
 		w.queue_free()

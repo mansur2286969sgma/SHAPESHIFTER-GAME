@@ -49,6 +49,8 @@ var max_attackers := MAX_ATTACKERS
 var asleep := false
 ## The boar after a crash: dazed, every hit hurts it more
 var dazed := false
+## A guard on his route: he has to notice the hero first
+var watch: Watch = null
 
 var _t := 0.0            # time left in the current state
 var _kb := Vector2.ZERO
@@ -132,12 +134,16 @@ func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta
 	var want := 0.0
 	var p := _player()
-	var seen := p != null and not asleep and p.current_hp > 0
+	var seen := p != null and not asleep and p.current_hp > 0 and (watch == null or watch.alarmed)
 	var to_p := (p.global_position - global_position) if p else Vector2.ZERO
 	var dist := absf(to_p.x)
 	match state:
 		State.IDLE, State.PATROL:
-			if seen and dist < float(stats["sight"]) and absf(to_p.y) < 130.0:
+			if watch and not watch.alarmed:
+				want = watch.step(delta)
+				state = State.PATROL
+				_play_if("run" if want != 0.0 else "idle")
+			elif seen and dist < float(stats["sight"]) and absf(to_p.y) < 130.0:
 				_enter(State.CHASE)
 			elif _t <= 0.0:
 				if state == State.IDLE and not asleep:
@@ -289,6 +295,13 @@ func apply_knockback(v: Vector2) -> void:
 func take_damage(amount: int, source: String) -> void:
 	if is_dead:
 		return
+	if watch and not watch.alarmed:
+		var p := _player()
+		if watch.off_guard(p):
+			amount = current_health     # never knew what hit him
+			p._show_feedback(tr("Silent!"), Color(0.7, 1.0, 0.8))
+		else:
+			watch.alarm()
 	if dazed:
 		amount = ceili(amount * 1.5)
 	current_health = maxi(0, current_health - amount)

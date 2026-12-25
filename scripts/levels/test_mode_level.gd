@@ -10,7 +10,7 @@ const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
 const BOSSES := [
 	["Thornback", "res://scenes/objects/boar_boss.tscn"], ["Yeti", "res://scenes/objects/yeti_boss.tscn"],
 	["Great Burrower", "res://scenes/objects/burrower_boss.tscn"], ["Shadow", "res://scenes/objects/shadow_boss.tscn"],
-	["Wizard", ""], ["Great Bear", ""],
+	["Wizard", ""], ["Great Bear", ""], ["Commander", ""],
 ]
 const FLOOR_Y := 300.0
 const BOTTOM := 520.0
@@ -132,7 +132,7 @@ func spawn_boss(index: int) -> void:
 		hud.hide_boss_bar()
 	if BOSSES[index][1] == "":
 		# bosses of the new campaign are built in code
-		var b: StoryBoss = WizardBoss.new() if BOSSES[index][0] == "Wizard" else BearBoss.new()
+		var b: StoryBoss = WizardBoss.new() if BOSSES[index][0] == "Wizard" else (CaptainBoss.new() if BOSSES[index][0] == "Commander" else BearBoss.new())
 		_boss = b
 		b.floor_y = FLOOR_Y
 		b.beaten.connect(func(x): x.queue_free())

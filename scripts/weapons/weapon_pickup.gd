@@ -66,6 +66,8 @@ func _physics_process(delta: float) -> void:
 	if _landed:
 		return
 	velocity.y = minf(velocity.y + 900.0 * delta, 500.0)
+	if velocity.x != 0.0 and not get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(global_position, global_position + Vector2(signf(velocity.x) * 14.0, 0), 2)).is_empty():
+		velocity.x = 0.0
 	_icon.rotation += delta * 7.0
 	var from := global_position
 	global_position += velocity * delta

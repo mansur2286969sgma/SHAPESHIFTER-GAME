@@ -3,7 +3,8 @@ extends Node
 
 ## The weapon in the Human's hands: draws it, swings it, wears it out.
 ## Keys 1-3 draw a slot, the same key again puts the weapon away (then claws or fists work).
-## With a weapon in hand he fights only with it. The slots themselves live in GameState.
+## With a weapon in hand he fights only with it. Food is held the same way: a strike eats it.
+## Holding [E] with nothing around throws away what is in the hand. The slots themselves live in GameState.
 
 signal changed()
 
@@ -21,6 +22,9 @@ var _token := 0
 var _counted := true       # this swing has already worn the weapon
 var _stun := 0.0
 var _shake := 0.0
+var _food: Sprite2D
+var _throw := -1.0        # how long [E] is held, -1 = not counting
+const THROW_HOLD := 0.4
 
 func setup(p: Player) -> void:
 	player = p
@@ -30,6 +34,11 @@ func setup(p: Player) -> void:
 	_sprite.offset = FRAME_OFFSET
 	_sprite.visible = false
 	player.anim_sprite.add_child(_sprite)
+	_food = Sprite2D.new()
+	_food.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_food.scale = Vector2(0.45, 0.45)
+	_food.visible = false
+	player.anim_sprite.add_child(_food)
 	GameState.weapons_changed.connect(func():
 		if active >= 0 and GameState.weapon_slots[active].is_empty():
 			active = -1
@@ -43,22 +52,62 @@ func data() -> Dictionary:
 
 ## True while the Human holds a weapon
 func armed() -> bool:
+	return _in_hand() and not Food.is_food(current())
+
+func holding_food() -> bool:
+	return _in_hand() and Food.is_food(current())
+
+func _in_hand() -> bool:
 	return active >= 0 and not player.weak and player.current_form != null and player.current_form.form_id == "human"
 
 func update() -> void:
 	for i in 3:
 		if PlayerInput.is_action_just_pressed("weapon_%d" % (i + 1)):
 			toggle(i)
+	_update_throw()
+
+## [E] held with nothing to pick up or talk to nearby: the thing in the hand goes on the ground
+func _update_throw() -> void:
+	if PlayerInput.is_action_just_pressed("interact") and _in_hand() and _nothing_near():
+		_throw = 0.0
+	if _throw < 0.0:
+		return
+	if not PlayerInput.is_action_pressed("interact") or not _in_hand():
+		_throw = -1.0
+		return
+	_throw += player.get_physics_process_delta_time()
+	if _throw >= THROW_HOLD:
+		_throw = -1.0
+		throw_away()
+
+func _nothing_near() -> bool:
+	for a in player.pickup_detector.get_overlapping_areas():
+		if a is Interactable or (a is PickupItem and not a.is_held):
+			return false
+	return true
+
+func throw_away() -> void:
+	if not _in_hand():
+		return
+	var w := current()
+	var slot := active
+	active = -1
+	_token += 1
+	GameState.set_weapon(slot, {})
+	var p := WeaponPickup.spawn(player.get_parent(), player.global_position + Vector2(player.facing_direction * 14.0, -10.0), w)
+	p.velocity = Vector2(player.facing_direction * 130.0, -190.0)
+	player._play_sfx("human_throw")
+	changed.emit()
+
+## How far [E] has been held, 0..1 (the slot shows it)
+func throw_progress() -> float:
+	return clampf(_throw / THROW_HOLD, 0.0, 1.0) if _throw > 0.08 else 0.0
 
 func toggle(slot: int) -> void:
 	if player.weak or player.is_transform_intro:
 		return
 	if GameState.weapon_slots[slot].is_empty():
 		player._show_feedback(tr("Empty slot"), Color(0.7, 0.72, 0.8))
-		return
-	if Food.is_food(GameState.weapon_slots[slot]):
-		if Food.eat(player, GameState.weapon_slots[slot]["id"]):
-			GameState.set_weapon(slot, {})
 		return
 	var human: bool = player.current_form.form_id == "human"
 	if human and active == slot:
@@ -73,6 +122,8 @@ func toggle(slot: int) -> void:
 			player.held_item.on_drop(player.global_position + Vector2(player.facing_direction * 24.0, 0.0))
 			player.held_item = null
 			player.update_held_item_visual()
+		if Food.is_food(GameState.weapon_slots[slot]):
+			player._show_feedback(Settings.format_keys(tr("[J] eat · hold [E]: throw away")), Color(1.0, 0.92, 0.75))
 	_token += 1
 	_step = 0
 	player._play_sfx("human_pickup")
@@ -109,7 +160,18 @@ func take(w: Dictionary) -> Dictionary:
 
 # ------------------------------------------------------------------ swings
 
+func _eat() -> void:
+	player.attack_cooldown_timer = 0.35
+	if Food.eat(player, current()["id"]):
+		var slot := active
+		active = -1
+		GameState.set_weapon(slot, {})
+		changed.emit()
+
 func attack_light() -> bool:
+	if holding_food():
+		_eat()
+		return true
 	if not armed() or data().is_empty():
 		return false
 	var moves: Array = data()["light"]
@@ -120,6 +182,9 @@ func attack_light() -> bool:
 	return true
 
 func attack_heavy() -> bool:
+	if holding_food():
+		_eat()
+		return true
 	if not armed() or data().is_empty():
 		return false
 	_swing(data()["heavy"], "H")
@@ -187,6 +252,12 @@ func _break(w: Dictionary) -> void:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
+	_food.visible = holding_food() and player.anim_sprite.visible
+	if _food.visible:
+		var f := player.anim_sprite.flip_h
+		_food.texture = WeaponRegistry.icon(current()["id"])
+		_food.flip_h = f
+		_food.position = Vector2(-9.0 if f else 9.0, 3.0 + (player.anim_sprite.frame % 2))
 	var tex: Texture2D = null
 	if armed():
 		tex = _sheet(str(current().get("id", "")), player.anim_sprite.animation)

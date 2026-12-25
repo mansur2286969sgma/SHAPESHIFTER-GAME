@@ -69,6 +69,9 @@ msgstr "Лагерь разбойников... И этот старик. Дер�
 msgid "A boar! It runs straight ahead. Jump over it and let it hit the rock."
 msgstr "Кабан! Он бежит только прямо. Перепрыгни его, и он врежется в камень."
 
+msgid "A cat with a mark? Touch it: [E]."
+msgstr "Кот с меткой? Прикоснись: [E]."
+
 msgid "A dive hit bounces you up, ready to dive again."
 msgstr "Попадание пике подкидывает вверх — можно пикировать снова."
 
@@ -273,8 +276,8 @@ msgstr "Кабан"
 msgid "Boar Meat"
 msgstr "Мясо кабана"
 
-msgid "Boar meat heals. Tap [E] to take it into a slot (its key eats it), hold [E] to eat it right here."
-msgstr "Мясо кабана лечит. Нажми [E], и оно ляжет в слот (съешь его той же клавишей). Держи [E], чтобы съесть сразу."
+msgid "Boar meat heals. Tap [E] to take it into a slot, hold [E] to eat it right here. From the hand: [J] eats, holding [E] throws away."
+msgstr "Мясо кабана лечит. Нажми [E], чтобы взять в слот, держи [E], чтобы съесть сразу. Из руки: [J] съесть, держать [E] выбросить."
 
 msgid "Body"
 msgstr "Тело"
@@ -351,6 +354,9 @@ msgstr "КРИСТАЛЬНЫЙ РЫВОК (Лиса)\nПрыжок и рывок
 msgid "Called by the pendant"
 msgstr "Призван кулоном"
 
+msgid "Camp"
+msgstr "Лагерь"
+
 msgid "Can he teach me to hold it?"
 msgstr "Он научит меня его сдерживать?"
 
@@ -380,6 +386,9 @@ msgstr "Глава 3"
 
 msgid "Chapter three, part one"
 msgstr "Глава третья, часть первая"
+
+msgid "Chapter three, part two"
+msgstr "Глава третья, часть вторая"
 
 msgid "Cheats"
 msgstr "Читы"
@@ -440,6 +449,9 @@ msgstr "Кристаллы: %d / %d"
 
 msgid "Come up to the kneeling man and touch the mark: [E]."
 msgstr "Подойди к человеку на коленях и коснись метки: [E]."
+
+msgid "Commander"
+msgstr "Командир"
 
 msgid "Continue"
 msgstr "Продолжить"
@@ -506,6 +518,9 @@ msgstr "Рывок сквозь врага заряжает усиленный �
 
 msgid "Dead end? Dig DOWN as the Mole."
 msgstr "Тупик? Копай ВНИЗ Кротом."
+
+msgid "Deal with the guards first"
+msgstr "Сначала разберись со стражей"
 
 msgid "Deep Down"
 msgstr "В глубине"
@@ -636,6 +651,9 @@ msgstr "Враг"
 msgid "Enough! Rise, beast!"
 msgstr "Довольно! Восстань, зверь!"
 
+msgid "Enough... You fight like a beast."
+msgstr "Хватит... Ты дерёшься, как зверь."
+
 msgid "Every hit in the air gives back your air moves."
 msgstr "Каждое попадание в воздухе возвращает приёмы в воздухе."
 
@@ -738,6 +756,9 @@ msgstr "Пройди Небесные руины в Новой игре+."
 msgid "Finish the Sky Ruins."
 msgstr "Пройди Небесные руины."
 
+msgid "First, the old man. He must be by the fire."
+msgstr "Сначала старик. Он должен быть у костра."
+
 msgid "Fish"
 msgstr "Рыба"
 
@@ -795,6 +816,9 @@ msgstr "Неистовство"
 msgid "Frog"
 msgstr "Лягушка"
 
+msgid "From behind or out of the grass one blow is enough. If you're noticed, you'll have to fight."
+msgstr "Со спины или из травы хватит одного удара. Если заметят, придётся драться."
+
 msgid "Frozen lake! Fish [Q]: swim down\nand hit the gate to open the door."
 msgstr "Замёрзшее озеро! Рыба [Q]: плыви вниз\nи ударь ворота, чтобы открыть дверь."
 
@@ -833,6 +857,9 @@ msgstr "Пропасть 2: Птица [4] -> Медведь [2]"
 
 msgid "Get 3 stars on a level."
 msgstr "Получи 3 звезды на уровне."
+
+msgid "Get to the mine at the far end of the camp."
+msgstr "Доберись до штольни в конце лагеря."
 
 msgid "Glide slower and further."
 msgstr "Планирует медленнее и дальше."
@@ -902,6 +929,9 @@ msgstr "Сокрушительный замах"
 
 msgid "He's alive! He came back!"
 msgstr "Он живой! Он вернулся!"
+
+msgid "He's good with a sword. Don't hit his guard. Wait, or strike hard."
+msgstr "Мечом он владеет хорошо. Не бей в защиту. Жди или бей сильно."
 
 msgid "Head"
 msgstr "Голова"
@@ -992,6 +1022,9 @@ msgstr "Я видел 5 блестящих кристаллов, спрятан�
 
 msgid "I touched his mark. And then... red. Only red."
 msgstr "Я коснулся его метки. А потом... красное. Только красное."
+
+msgid "I was sent by the guide. Teach me to hold the beast."
+msgstr "Меня послал проводник. Научи меня сдерживать зверя."
 
 msgid "I'll find him. Wait for me here."
 msgstr "Я найду его. Ждите меня здесь."
@@ -1209,6 +1242,9 @@ msgstr "Ходьба: A/D или стрелки | Прыжок: Пробел\nУ
 msgid "Music"
 msgstr "Музыка"
 
+msgid "My eyes sting. And that's all. What did you give me, little one?"
+msgstr "Глаза щиплет. И всё. Что ты мне дал, малыш?"
+
 msgid "NEW FORM: %s!"
 msgstr "НОВАЯ ФОРМА: %s!"
 
@@ -1293,6 +1329,9 @@ msgstr "Обычная"
 msgid "Normal (No Climb)"
 msgstr "Обычная (не залезть)"
 
+msgid "Not me. My daughter. While they have her, I teach these fools to hold a sword."
+msgstr "Не меня. Мою дочь. Пока она у них, я учу этих дурней держать меч."
+
 msgid "Nothing found yet"
 msgstr "Пока ничего не найдено"
 
@@ -1319,6 +1358,9 @@ msgstr "Ещё разок"
 
 msgid "One more jump in the air."
 msgstr "Ещё один прыжок в воздухе."
+
+msgid "Only the commander knows. He sleeps in the outpost, behind the old mine. It's so dark in there that even his men carry lanterns."
+msgstr "Знает только командир. Он спит в заставе, за старой штольней. Там так темно, что даже его люди ходят с фонарями."
 
 msgid "Open"
 msgstr "Открыто"
@@ -1418,6 +1460,9 @@ msgstr "Форма 3"
 
 msgid "Quick form 4"
 msgstr "Форма 4"
+
+msgid "Quiet, boy. You walk like a cow. How are you still alive?"
+msgstr "Тише, парень. Топаешь, как корова. Как ты ещё жив?"
 
 msgid "Quit"
 msgstr "Выход"
@@ -1581,6 +1626,9 @@ msgstr "Ударная волна"
 msgid "Shoulders"
 msgstr "Спина"
 
+msgid "Silent!"
+msgstr "Тихо!"
+
 msgid "Skull Breaker"
 msgstr "Черепокол"
 
@@ -1608,6 +1656,12 @@ msgstr "Снежный"
 msgid "Snowball"
 msgstr "Снежок"
 
+msgid "So he found himself an errand boy. Beat me, and I'll tell you. One on one."
+msgstr "Значит, нашёл себе мальчика на побегушках. Победишь, скажу. Один на один."
+
+msgid "So that's your gift, cat."
+msgstr "Так вот что ты мне подарил, кот."
+
 msgid "So the pendant ruled him. And who is this man?"
 msgstr "Значит, им управлял кулон. А кто этот человек?"
 
@@ -1619,6 +1673,9 @@ msgstr "Мягкая посадка"
 
 msgid "Soft Landing!"
 msgstr "Мягкая посадка!"
+
+msgid "Someone came through the mine without a light. Interesting."
+msgstr "Кто-то прошёл через штольню без огня. Любопытно."
 
 msgid "Something is chained in there...\nTiger needs STRONG CLAWS."
 msgstr "Там что-то на цепи...\nТигру нужны КРЕПКИЕ КОГТИ."
@@ -1737,6 +1794,9 @@ msgstr "Врежься в него Рыбой!"
 msgid "Swims in deep water. Turbo [K] rams gates. Leaps out at the shore."
 msgstr "Плавает на глубине. Турбо [K] таранит ворота. Выпрыгивает на берег."
 
+msgid "Sword up: strike hard [L]. Cuts: block [Block]. Lunge: jump."
+msgstr "Меч поднят: бей сильно [L]. Удары: блок [Block]. Выпад: прыгай."
+
 msgid "TARGET"
 msgstr "МИШЕНЬ"
 
@@ -1784,6 +1844,9 @@ msgstr "Когти"
 
 msgid "Tasty!"
 msgstr "Вкусно!"
+
+msgid "Tell your men to let the old man go. Or I'll be back. And not alone: with the bear."
+msgstr "Скажи своим, чтобы отпустили старика. Иначе я вернусь. И не один, а с медведем."
 
 msgid "Terror of the Deep"
 msgstr "Ужас глубин"
@@ -1869,6 +1932,15 @@ msgstr "Здоровяк не замечает лёгких ударов. Дож
 msgid "The camp is empty. [E]: open the cage."
 msgstr "Лагерь пуст. [E] — открыть клетку."
 
+msgid "The cat ran into the mine."
+msgstr "Кот убежал в штольню."
+
+msgid "The daughter. Where?"
+msgstr "Дочь. Где?"
+
+msgid "The fire is closing in!"
+msgstr "Огонь подступает!"
+
 msgid "The game as intended. Berries heal you."
 msgstr "Игра как задумано. Ягоды лечат."
 
@@ -1878,17 +1950,35 @@ msgstr "Лёд пока слишком толстый!"
 msgid "The mark is burning. I'm afraid the bear will come back."
 msgstr "Метка горит. Боюсь, медведь вернётся."
 
+msgid "The mark... So it's true. I would. But I'm not leaving."
+msgstr "Метка... Значит, правда. Я бы научил. Но я отсюда не уйду."
+
+msgid "The old tower beyond the river. In the cellar. Nobody can see a thing there..."
+msgstr "Старая башня за рекой. В подвале. Там никто ничего не видит..."
+
 msgid "The old tower: Tiger climbs [W].\nThe wind keeps birds away."
 msgstr "Старая башня: Тигр лезет [W].\nВетер не пускает птиц."
 
 msgid "The path to the Sky Ruins is open. The Shadow is waiting for you. Be brave, shifter."
 msgstr "Путь в Небесные руины открыт. Тень ждёт тебя. Будь смелым, оборотень."
 
+msgid "The same mark... On a cat?"
+msgstr "Такая же метка... У кота?"
+
 msgid "The smoke rises behind the hill."
 msgstr "Дым идёт из-за холма."
 
+msgid "The way to the tower opens in the next part."
+msgstr "Путь к башне откроется в следующей части."
+
 msgid "The wizard lives beyond the forest, in the circle of old stones."
 msgstr "Волшебник живёт за лесом, в круге старых камней."
+
+msgid "The yellow light is what a guard sees. In tall grass you are hidden."
+msgstr "Жёлтым показано, что видит страж. В высокой траве тебя не видно."
+
+msgid "Then I'll ask him."
+msgstr "Значит, спрошу у него."
 
 msgid "Then let's find him."
 msgstr "Тогда идём его искать."
@@ -1913,6 +2003,12 @@ msgstr "Эти дома... Это моя деревня."
 
 msgid "They are people! Press [Block] again and again to hold yourself back!"
 msgstr "Это люди! Жми [Block] снова и снова, чтобы сдержать себя!"
+
+msgid "They keep you here? I can get you out!"
+msgstr "Тебя держат? Я выведу тебя!"
+
+msgid "They're asleep. Only the guards walk around."
+msgstr "Они спят. Только стража ходит."
 
 msgid "Thick Hide"
 msgstr "Толстая шкура"
@@ -2100,6 +2196,9 @@ msgstr "ВОЛШЕБНИК"
 msgid "Wait. Is that smoke, over there behind the trees?"
 msgstr "Стоп. Это дым, вон там, за деревьями?"
 
+msgid "Wait... I can see. In complete darkness!"
+msgstr "Стоп... Я вижу. В полной темноте!"
+
 msgid "Walker"
 msgstr "Ходок"
 
@@ -2172,8 +2271,17 @@ msgstr "Где я?.. Что я наделал?"
 msgid "Where did they go?"
 msgstr "Куда они ушли?"
 
+msgid "Where is she?"
+msgstr "Где она?"
+
+msgid "Where is the old man's daughter?"
+msgstr "Где дочь старика?"
+
 msgid "Whirl"
 msgstr "Вихрь"
+
+msgid "Why are you looking at me like that? What's wrong with your eyes?.."
+msgstr "Почему ты так смотришь? Что у тебя с глазами?.."
 
 msgid "Why did they take you?"
 msgstr "Зачем они тебя схватили?"
@@ -2250,6 +2358,9 @@ msgstr "Два дня спал, парень. Как рука?"
 msgid "Your hands turn into tiger paws for a strike: right, then left. Heavy attack: both at once. No stamina cost."
 msgstr "На время удара руки превращаются в лапы тигра: правая, потом левая. Тяжёлая атака — обеими сразу. Выносливость не тратят."
 
+msgid "[Animal1]: call the Bear."
+msgstr "[Animal1]: призвать медведя."
+
 msgid "[E] Enter"
 msgstr "[E] Войти"
 
@@ -2288,6 +2399,9 @@ msgstr "[E] Улучшения"
 
 msgid "[E] take · hold [E]: eat"
 msgstr "[E] взять · держи [E]: съесть"
+
+msgid "[J] eat · hold [E]: throw away"
+msgstr "[J] съесть · держи [E]: выбросить"
 
 msgid "[L] is a heavy strike with both paws. Try [J] [J] [L]!"
 msgstr "[L] — тяжёлый удар двумя лапами. Попробуй [J] [J] [L]!"

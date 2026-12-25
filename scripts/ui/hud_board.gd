@@ -62,6 +62,8 @@ func _process(delta: float) -> void:
 	if player and player.beast and (player.beast.ruling() or player.beast.rage > 0.0 or player.beast.tired > 0.0 or _was_beast):
 		_was_beast = player.beast.rage > 0.0 or player.beast.tired > 0.0
 		busy = true
+	if player and player.weapons.throw_progress() > 0.0:
+		busy = true
 	if busy:
 		queue_redraw()
 
@@ -103,6 +105,8 @@ func _draw() -> void:
 		_slot(c, on, not wp.is_empty())
 		if not wp.is_empty():
 			var food := Food.is_food(wp)
+			if on and player.weapons.throw_progress() > 0.0:
+				draw_arc(c, 14.0, -PI * 0.5, -PI * 0.5 + TAU * player.weapons.throw_progress(), 24, Color("ff9a6a"), 2.0)
 			var icon: Texture2D = WeaponRegistry.icon(wp["id"])
 			if icon:
 				draw_texture_rect(icon, Rect2(c - Vector2(10, 10), Vector2(20, 20)), false, Color.WHITE if on else Color(0.82, 0.8, 0.78))

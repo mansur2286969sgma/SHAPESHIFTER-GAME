@@ -383,6 +383,13 @@ def held(d, c, j, anim, i):
         a2 = a - 0.5 if anim != "idle" else a - 1.1
         d.line([x, y, x + math.cos(a2) * 8, y + math.sin(a2) * 8], fill=C("dfe6ef"), width=2)
         d.line([x, y, x + math.cos(a2) * 2, y + math.sin(a2) * 2], fill=C("6b4a30"), width=3)
+    elif w == "sword":
+        a2 = -1.25 if anim in ("idle", "run", "hurt", "kneel", "talk") else (-2.5 if anim == "windup" else (-1.7 if anim == "block" else a - 0.15))
+        if anim == "kneel":
+            return
+        cx, cy = math.cos(a2), math.sin(a2)
+        d.line([x, y, x + cx * 17, y + cy * 17], fill=C("8d99ac"), width=3); d.line([x, y, x + cx * 17, y + cy * 17], fill=C("e6edf6"), width=1)
+        d.line([x + cx * 3 - cy * 3, y + cy * 3 + cx * 3, x + cx * 3 + cy * 3, y + cy * 3 - cx * 3], fill=C("d8b05a"), width=2)
     elif w == "club":
         a2 = -1.05 if anim in ("idle", "run", "hurt") else (-2.3 if anim == "windup" else a - 0.35)
         tx, ty = x + math.cos(a2) * 13, y + math.sin(a2) * 13
@@ -481,6 +488,8 @@ PEOPLE = {
                    boots=C("3a2c22"), belt=C("3a2c22"), pack=C("7a4a2c"), weapon="bow", blink=False),
     "brute": dict(skin=C("d09468"), bald=True, beard=C("7a3f26"), beard_len=3, top=C("7d3a34"), sleeve=C("d09468"), wrap=C("4f3a30"), pants=C("4a3d38"),
                   boots=C("2f2622"), belt=C("2a1f1c"), strap=C("2a1f1c"), wide=7, tall=1.12, weapon="club", brow=C("5a2f20"), blink=False),
+    "captain": dict(skin=C("d39a72"), hair=C("2f2430"), beard=C("2f2430"), beard_len=2, top=C("4c5266"), trim=C("d8b05a"), sleeve=C("6a7288"), wrap=C("8a92a4"), pants=C("33303f"),
+                    boots=C("231d28"), belt=C("d8b05a"), strap=C("2a2430"), cloak=C("9a2f38"), wide=6, tall=1.14, brow=C("2a1c24"), blink=False, weapon="sword"),
     "trainer": dict(skin=C("c98f66"), hair=C("9c9a98"), beard=C("aeaca8"), beard_len=2, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("c98f66"), wrap=C("4f3a30"), pants=C("3f3a44"),
                     boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), wide=5, tall=1.1, brow=C("6f6c6a"), scarf=C("4a4a58")),
     "elder": dict(skin=C("e4b38c"), bald=True, beard=C("f0eee8"), beard_len=9, top=C("8a6fa8"), trim=C("e9c46a"), sleeve=C("9a80b8"), wrap=C("9a80b8"), pants=C("4a3c5c"),
@@ -497,7 +506,7 @@ HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
-EXTRA = {"guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+EXTRA = {"captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 
@@ -523,7 +532,7 @@ def main():
             save(sheet(f, n, HERO_SIZE), "%s/%s.png" % (folder, a))
             count += 1
     for name, c in PEOPLE.items():
-        foe = name in ("rogue", "archer", "brute")
+        foe = name in ("rogue", "archer", "brute", "captain")
         anims = dict(FOE_ANIMS if foe else NPC_ANIMS)
         anims.update(EXTRA.get(name, {}))
         for a, n in anims.items():

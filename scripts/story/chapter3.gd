@@ -9,7 +9,12 @@ const HOUSES := [150.0, 470.0]
 const ROCKS := [[1290.0, 300.0, 1], [2700.0, 300.0, 0], [3060.0, 300.0, 1], [3290.0, 300.0, 2]]
 const BOARS := [Vector2(1150, 300), Vector2(2840, 300), Vector2(3180, 300)]
 
+## Others on the way. Bandit scouts closer to the ambush.
+const OTHERS := [["wolf", 1430.0, 300.0], ["wolf", 1500.0, 300.0], ["wolf", 2520.0, 300.0], ["wolf", 2960.0, 300.0], ["rogue", 3330.0, 300.0],
+	["archer", 3440.0, 300.0], ["rogue", 3540.0, 256.0]]
+
 var _guide: AnimatedSprite2D
+var _others: Array = []
 var _woman: AnimatedSprite2D
 var _bear_man: AnimatedSprite2D
 var _wizard: AnimatedSprite2D
@@ -100,6 +105,18 @@ func _spawn_boars() -> void:
 		add_child(f)
 		_boars.append(f)
 
+	for o in _others:
+		if is_instance_valid(o):
+			o.queue_free()
+	_others.clear()
+	for spec in OTHERS:
+		if spec[1] < spawns[spawn_index].x:
+			continue
+		var f := Foe.create(spec[0])
+		f.position = Vector2(spec[1], spec[2] - Foe.KINDS[spec[0]]["size"].y * 0.5 - 1.0)
+		add_child(f)
+		_others.append(f)
+
 func _after_fall() -> void:
 	_spawn_boars()
 
@@ -125,7 +142,7 @@ func _tick(_delta: float) -> void:
 	if x > 930.0 and _once("boar"):
 		_hint("A boar! It runs straight ahead. Jump over it and let it hit the rock.", func(): return _boars[0] == null or not is_instance_valid(_boars[0]) or _boars[0].is_dead or _boars[0].dazed)
 		_hint("It's dazed. Strike now!", func(): return _boars[0] == null or not is_instance_valid(_boars[0]) or _boars[0].is_dead)
-		_hint("Boar meat heals. Tap [E] to take it into a slot (its key eats it), hold [E] to eat it right here.", func(): return player.global_position.x > 1450.0 or _no_meat())
+		_hint("Boar meat heals. Tap [E] to take it into a slot, hold [E] to eat it right here. From the hand: [J] eats, holding [E] throws away.", func(): return player.global_position.x > 1450.0 or _no_meat())
 	if x > 1770.0 and x < 2150.0 and _once("ravine"):
 		_hint("Jump from ledge to ledge. Wings will help: [Space] in the air and hold.", func(): return player.global_position.x > 2200.0)
 	if x > 3700.0 and _once("lost"):

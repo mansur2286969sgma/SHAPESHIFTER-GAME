@@ -6,12 +6,19 @@ extends StoryLevel
 
 const ARENA_L := 700.0
 const ARENA_R := 1500.0
-const FIRST_MAX := 9                     # bandits before the Bear, if the hero holds out that long
+const TIGHT_L := 860.0                   # how small the ring of fire gets by the last wave
+const TIGHT_R := 1340.0
+const CREEP := 11.0                      # px per second
+const FIRST_MAX := 14                    # bandits before the Bear, if the hero holds out that long
+## Big trees in the arena: the bandits hide behind them
+const TREES := [760.0, 905.0, 1035.0, 1160.0, 1290.0, 1440.0]
 ## Waves for the Bear: [kind, side]
 const WAVES := [
-	[["rogue", -1], ["rogue", 1], ["archer", 1]],
-	[["brute", 1], ["wolf", -1], ["wolf", 1]],
-	[["rogue", -1], ["brute", 1], ["archer", -1], ["rogue", 1]],
+	[["rogue", -1], ["rogue", 1], ["archer", 1], ["wolf", -1]],
+	[["brute", 1], ["wolf", -1], ["wolf", 1], ["rogue", -1]],
+	[["rogue", -1], ["rogue", 1], ["archer", -1], ["archer", 1], ["wolf", 1]],
+	[["brute", -1], ["brute", 1], ["rogue", -1], ["rogue", 1]],
+	[["wolf", -1], ["wolf", 1], ["rogue", -1], ["rogue", 1], ["brute", 1], ["archer", -1]],
 ]
 enum Ph { ROAD, TALK, MANY, CALL, BEAR, DONE, CAMP }
 
@@ -24,6 +31,7 @@ var _filter: RageFilter
 var _leader: Foe
 var _wild_told := false
 var _called := false
+var _said_fire := false
 var _trainer: AnimatedSprite2D
 
 func _setup() -> void:
@@ -44,9 +52,6 @@ func _setup() -> void:
 	]
 	# not lanterns, only places to come back to
 	spawns = [Vector2(120, 270), Vector2(640, 270), Vector2(2040, 154)]
-	if GameState.story_stage == "chapter3_camp":
-		stage = "chapter3_camp"
-		GameState.story_checkpoint = 2
 
 func _build_checkpoints() -> void: pass
 
@@ -68,6 +73,8 @@ func _decorate() -> void:
 		f.position = Vector2(spec[1], 300.0 - Foe.KINDS[spec[0]]["size"].y * 0.5 - 1.0)
 		f.remove_from_group("foes")
 		add_child(f)
+	for x in TREES:
+		_prop("big_tree_evening", x, 304.0).z_index = -6
 	_fire_ring = Encounter.new().setup(ARENA_L, ARENA_R, 300.0, [])
 	_fire_ring.is_cleared = true
 	add_child(_fire_ring)
@@ -97,6 +104,7 @@ func _tick(delta: float) -> void:
 		Ph.CALL:
 			_calling()
 		Ph.BEAR:
+			_close_in(delta)
 			if _alive().is_empty():
 				if wave < WAVES.size():
 					_next_wave()
@@ -113,17 +121,53 @@ func _foe(kind: String, x: float) -> Foe:
 	var f := Foe.create(kind)
 	f.set_meta("ambush", true)
 	f.max_attackers = 3 if ph == Ph.MANY else 2
-	f.position = Vector2(clampf(x, ARENA_L + 24.0, ARENA_R - 24.0), 300.0 - Foe.KINDS[kind]["size"].y * 0.5 - 1.0)
+	f.position = Vector2(clampf(x, _fire_ring.left + 24.0, _fire_ring.right - 24.0), 300.0 - Foe.KINDS[kind]["size"].y * 0.5 - 1.0)
 	add_child(f)
-	ParticleBurst.spawn_at(self, f.position, 8, Color(0.6, 0.5, 0.45), Color.WHITE, 30.0, 90.0, 0.35, 3, 80.0)
 	return f
 
-func _edge(side: float) -> float:
-	# from behind the fire on that side, but never right on top of the hero
-	var x := ARENA_L + 40.0 if side < 0.0 else ARENA_R - 40.0
-	if absf(x - player.global_position.x) < 110.0:
-		x = player.global_position.x - signf(x - player.global_position.x) * 190.0
-	return x + randf_range(-14.0, 14.0)
+## Someone runs out from behind a tree on that side, never right on top of the hero
+func _from_tree(kind: String, side: float) -> void:
+	var px := player.global_position.x
+	var best := -1.0
+	var score := -9999.0
+	for x: float in TREES:
+		if x < _fire_ring.left + 20.0 or x > _fire_ring.right - 20.0 or absf(x - px) < 75.0:
+			continue
+		var v := (300.0 if signf(x - px) == side else 0.0) - absf(x - px) * 0.5 + randf_range(0.0, 90.0)
+		if v > score:
+			score = v
+			best = x
+	if best < 0.0:
+		best = _fire_ring.left + 30.0 if px > (_fire_ring.left + _fire_ring.right) * 0.5 else _fire_ring.right - 30.0
+	var f := _foe(kind, best)
+	f.asleep = true
+	f.z_index = -7                       # still behind the trunk
+	f.facing = signf(px - best) if px != best else 1.0
+	f.modulate = Color(0.35, 0.3, 0.45)
+	ParticleBurst.spawn_at(self, Vector2(best, 210), 9, Color(0.75, 0.42, 0.35), Color(1.0, 0.75, 0.4), 20.0, 70.0, 0.9, 3, 90.0)
+	AudioManager.play_sfx("step", 0.1)
+	await _wait(randf_range(0.2, 0.55))
+	if not is_instance_valid(f) or f.is_dead:
+		return
+	f._play("run")
+	var tw := f.create_tween()
+	tw.tween_property(f, "position:x", clampf(best + f.facing * 38.0, _fire_ring.left + 24.0, _fire_ring.right - 24.0), 0.28)
+	tw.parallel().tween_property(f, "modulate", Color.WHITE, 0.28)
+	tw.tween_callback(func():
+		f.z_index = 0
+		f.asleep = false
+		f._enter(Foe.State.CHASE))
+
+## The fire creeps in, wave after wave
+func _close_in(delta: float) -> void:
+	var k := clampf(float(wave) / float(WAVES.size() - 1), 0.0, 1.0)
+	var l := move_toward(_fire_ring.left, lerpf(ARENA_L, TIGHT_L, k), CREEP * delta)
+	var rr := move_toward(_fire_ring.right, lerpf(ARENA_R, TIGHT_R, k), CREEP * delta)
+	if l != _fire_ring.left or rr != _fire_ring.right:
+		if not _said_fire and wave > 1:
+			_said_fire = true
+			player._show_feedback(tr("The fire is closing in!"), Color(1.0, 0.65, 0.35))
+		_fire_ring.set_bounds(l, rr)
 
 func _talk() -> void:
 	ph = Ph.TALK
@@ -142,12 +186,14 @@ func _talk() -> void:
 		])
 	PlayerInput.locked = false
 	_leader.asleep = false
+	_fire_ring.set_bounds(ARENA_L, ARENA_R)
 	_fire_ring._wall(ARENA_L - 14.0)
 	_fire_ring._wall(ARENA_R + 14.0)
 	AudioManager.set_boss_music(true)
 	wave = 0
 	if _knows_bear():
 		ph = Ph.BEAR
+		_hint("[Animal1]: call the Bear.", func(): return player.current_form.form_id == "bear" or ph != Ph.BEAR)
 		_teach()
 	else:
 		ph = Ph.MANY
@@ -156,9 +202,9 @@ func _talk() -> void:
 
 func _many() -> void:
 	var alive := _alive().size()
-	if spawned < FIRST_MAX and alive < 4 and _t > 1.1:
+	if spawned < FIRST_MAX and alive < 5 and _t > 0.9:
 		_t = 0.0
-		_foe(["rogue", "archer", "rogue", "wolf", "rogue", "archer", "rogue", "wolf"][spawned % 8], _edge(-1.0 if spawned % 2 else 1.0))
+		_from_tree(["rogue", "archer", "rogue", "wolf", "rogue", "archer", "rogue", "wolf"][spawned % 8], -1.0 if spawned % 2 else 1.0)
 		spawned += 1
 	if player.hp_frac <= 0.45 or (spawned >= FIRST_MAX and alive <= 2):
 		_call()
@@ -217,7 +263,7 @@ func _on_wild() -> void:
 
 func _next_wave() -> void:
 	for spec in WAVES[wave]:
-		_foe(spec[0], _edge(spec[1]))
+		_from_tree(spec[0], spec[1])
 	wave += 1
 
 func _won() -> void:
@@ -279,4 +325,4 @@ func _see_camp() -> void:
 		["hero", "Hero", "Too many eyes. I'll have to go in quietly."],
 	])
 	_trainer.play("idle")
-	end_chapter("chapter3_camp", "Chapter three, part one")
+	end_chapter("chapter3_camp", "Chapter three, part one", GameState.STORY_SCENES["chapter3_camp"])

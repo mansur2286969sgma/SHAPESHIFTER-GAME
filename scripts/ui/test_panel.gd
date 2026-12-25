@@ -111,7 +111,7 @@ func _ready() -> void:
 		lv.add_child(b)
 	lv.add_child(button("Boss Rush", _go.bind(GameState.LEVEL_SCENES["boss_rush"])))
 	var st := _row("Story")
-	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"], ["Chapter 3", "chapter3"], ["Ambush", "chapter3_ambush"]]:
+	for spec in [["Prologue", "prologue"], ["Chapter 2", "chapter2"], ["Cave", "chapter2_cave"], ["Ruins", "chapter2_ruins"], ["Chapter 3", "chapter3"], ["Ambush", "chapter3_ambush"], ["Camp", "chapter3_camp"]]:
 		st.add_child(button(spec[0], _go.bind(GameState.story_scene(spec[1]))))
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER

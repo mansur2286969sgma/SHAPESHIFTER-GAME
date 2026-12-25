@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v26: Chapter three, part two: the camp
+
+- **Stealth** (`scripts/stealth/`): guards walk their routes with a visible field of view. "?" fills, then "!" and the nearest ones come running. After 6 seconds without seeing the hero they calm down. Tall grass hides a human (not a bear), crates block the view, one blow from behind or out of the grass is a silent takedown. Being noticed only means a normal fight.
+- **The camp** (`chapter3_camp`): the old warrior and his daughter, a black cat with a mark (cat eyes), a pitch-dark mine with a hidden chest, a one-on-one duel with the Commander (`captain_boss.gd`).
+- **Food is held in the hand**: attack eats it, holding [E] throws it away like a weapon.
+- **More enemies in the forest**, and the ambush: bandits come out from behind the trees, the ring of fire slowly closes in.
+
 ## v25: Chapter three, part one
 
 - **Morning forest** (`scripts/story/chapter3.gd`): the guide tells about an old trainer; ledges over a ravine, a hidden mace, wild boars.
