@@ -101,6 +101,13 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v30: The crocodile and the turtle (Test Mode)
+
+- **Crocodile jaws** (head, `croc_bite.gd`): with empty hands two light attacks, then a heavy one. The bite holds an ordinary enemy for a second. On a boss the hero hangs on and chews until it grabs him: press the shown key in time or get thrown. A boss is wary for 9 seconds after that; the flying wizard and the Commander behind his guard can't be caught.
+- **Turtle shell** (a new slot, Defence): the block turns the hero's back to the enemy. Blocks cost less than half the stamina, but he can't walk. In the air, down + attack is a crash on the shell.
+- Only in Test Mode for now; the story does not give them yet.
+- Art: the blue dragon (`npcs/blue_dragon`: flight and rest), not used in the game yet.
+
 ## v29: The beast inside and the end of the demo
 
 - **The last boss** (`beast_boss.gd`): the hero's own bear, 2.4 times bigger. Three phases: claws, a charge (get up on a ledge) and a leap with waves; then shards of the sky; then moves in a row. It feeds on rage. After a fall the fight goes on from the phase you reached.

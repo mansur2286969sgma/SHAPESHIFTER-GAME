@@ -37,6 +37,8 @@ func _init() -> void:
 		"spin": {"frames": 7, "fps": 16.0, "loop": false},
 		"kneel": {"frames": 4, "fps": 4.0, "loop": true},
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
+		"bite": {"frames": 5, "fps": 15.0, "loop": false}, "bite_hold": {"frames": 2, "fps": 6.0, "loop": true},
+		"shell": {"frames": 2, "fps": 3.0, "loop": true}, "shell_slam": {"frames": 2, "fps": 12.0, "loop": true},
 	}
 	move_speed = 240.0
 	acceleration = 1400.0

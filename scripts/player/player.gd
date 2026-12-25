@@ -80,6 +80,8 @@ signal switch_cancelled(from_id: String, to_id: String)
 ## Partial transformations (claws, wings...) and the block; both only work for the Human
 var body: BodyParts = null
 var guard: PlayerGuard = null
+var bite: CrocBite = null
+var _shell_slam := false          # the slam that is on is the turtle's, not the Bear's
 var weapons: WeaponHands = null
 var beast: BeastRage = null
 ## Story scenes: a pose to hold, no strength to fight, no harm from anything
@@ -235,6 +237,10 @@ func _ready() -> void:
 	guard.name = "Guard"
 	add_child(guard)
 	guard.setup(self)
+	bite = CrocBite.new()
+	bite.name = "CrocBite"
+	add_child(bite)
+	bite.setup(self)
 	weapons = WeaponHands.new()
 	weapons.name = "Weapons"
 	add_child(weapons)
@@ -318,7 +324,7 @@ func _physics_process(delta: float) -> void:
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
 		if visuals_node:
-			visuals_node.modulate.a = (0.85 if beast.wild else 0.5) if fmod(invuln_timer, 0.16) < 0.08 else 1.0
+			visuals_node.modulate.a = (0.85 if beast.wild else 0.5) if fmod(invuln_timer, 0.16) < 0.08 and not (bite and bite.busy()) else 1.0
 			if invuln_timer <= 0.0:
 				visuals_node.modulate.a = 1.0
 	
@@ -360,6 +366,10 @@ func _physics_process(delta: float) -> void:
 	
 	guard.update(delta)
 	weapons.update()
+	if bite.busy():
+		bite.step(delta)
+		_update_animation(delta)
+		return
 	
 	# Stamina regeneration (not while gliding on the wings or holding a block)
 	if GameState.cheat("stamina"):
@@ -617,7 +627,7 @@ func _physics_process(delta: float) -> void:
 	# Attack with a short input buffer, so mashing during recovery chains the next hit cleanly
 	if PlayerInput.is_action_just_pressed("attack") and _wants_down_strike():
 		_attack_buffer = 0.0
-		if current_form.form_id == "bear":
+		if current_form.form_id == "bear" or body.shell() != null:
 			_start_slam()
 		else:
 			perform_down_strike()
@@ -794,6 +804,8 @@ func take_player_damage(amount: int, source: String = "") -> void:
 	_anim_hurt_timer = 0.25
 	if beast:
 		beast.on_hurt()
+	if bite:
+		bite.cancel()       # a blow from the side opens the jaws
 	_play_sfx("hurt")
 	Settings.rumble(0.4, 0.7, 0.25)
 	var taken := float(amount)
@@ -1108,8 +1120,10 @@ func _update_animation(delta: float) -> void:
 		target_anim = "climb"
 	elif _anim_attack_timer > 0.0:
 		target_anim = _anim_attack_name
+	elif _slamming and _shell_slam:
+		target_anim = "shell_slam"
 	elif guard.active:
-		target_anim = "block"
+		target_anim = "shell" if body.shell() != null else "block"
 	elif is_digging:
 		target_anim = "dig"
 	elif _anim_hurt_timer > 0.0:
@@ -2154,6 +2168,8 @@ func _pogo_probe(slam: bool) -> bool:
 		if c == null or c == self:
 			continue
 		if c.has_method("take_damage") and (c.is_in_group("enemies") or c.is_in_group("boss")):
+			if slam and _shell_slam:
+				continue           # the shell goes all the way down to the ground
 			var dmg: int = (3 if current_form.form_id == "bear" else 1) + (1 if current_form.form_id == "tiger" else 0)
 			c.take_damage(dmg, "Down Strike")
 			_register_style_hit(false, false)
@@ -2179,6 +2195,7 @@ func _start_slam() -> void:
 	if _slamming:
 		return
 	_slamming = true
+	_shell_slam = current_form.form_id == "human"
 	velocity = Vector2(0.0, SLAM_SPEED)
 	_play_sfx("bear_push")
 	_sprite_squash = Vector2(0.8, 1.25)
@@ -2193,7 +2210,8 @@ func _land_slam() -> void:
 		ShockRing.spawn(get_parent(), feet, Color(0.95, 0.8, 0.55), 46.0, 0.35, 3.0)
 		ParticleBurstClass.spawn_at(get_parent(), feet, 14, Color(0.7, 0.6, 0.5), Color(0.95, 0.9, 0.8), 60.0, 170.0, 0.4, 3, 300.0, Vector2.UP, 80.0)
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(96.0, 40.0)
+	var turtle: BodyPart = body.shell() if _shell_slam else null
+	shape.size = Vector2(96.0 if turtle == null else turtle.slam_width, 40.0)
 	var q := PhysicsShapeQueryParameters2D.new()
 	q.shape = shape
 	q.transform = Transform2D(0.0, feet + Vector2(0, -8.0))
@@ -2205,7 +2223,10 @@ func _land_slam() -> void:
 		if c == null or c == self:
 			continue
 		if c.has_method("take_damage") and (c.is_in_group("enemies") or c.is_in_group("boss")):
-			c.take_damage(4 if _has_upg("bear_heavy_smash") else 3, "Bear Slam")
+			if turtle:
+				c.take_damage(turtle.slam_damage, "Shell Slam")
+			else:
+				c.take_damage(4 if _has_upg("bear_heavy_smash") else 3, "Bear Slam")
 			if c.has_method("apply_knockback") and not c.is_in_group("boss"):
 				c.apply_knockback(Vector2(signf(c.global_position.x - global_position.x + 0.01) * 260.0, -220.0))
 			_register_style_hit(true, false)
@@ -2681,7 +2702,7 @@ const HEAVY_MOVES := {
 func perform_heavy_attack() -> void:
 	if current_form == null or attack_cooldown_timer > 0.0 or is_transform_intro:
 		return
-	if weapons.attack_heavy():
+	if weapons.attack_heavy() or body.try_bite():
 		return
 	var fid: String = current_form.form_id
 	if fid == "bear" and not is_on_floor() and not in_deep_water:

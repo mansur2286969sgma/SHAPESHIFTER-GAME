@@ -706,3 +706,11 @@ RU.update({
 "END OF THE DEMO": "КОНЕЦ ДЕМО", "Somewhere behind the ash, someone is waiting for the marked ones.": "Где-то там, за пеплом, кто-то ждёт людей с метками.",
 "Time played: %d min": "Время в игре: %d мин", "Enemies beaten: %d": "Побеждено врагов: %d", "Falls: %d": "Падений: %d", "Thank you for playing!": "Спасибо, что поиграл!",
 })
+
+# ---- the crocodile and the turtle
+RU.update({
+"Defence": "Защита", "Crocodile Jaws": "Пасть крокодила", "Turtle Shell": "Панцирь черепахи",
+"Empty hands: two light attacks, then a heavy one. The bite holds an enemy for a second. You hang on to a boss: when it grabs you, press the shown key!": "Пустые руки: два лёгких удара, потом сильный. Держит врага секунду. Босс схватит в ответ: жми показанную клавишу!",
+"Block: turn your back and hide behind the shell, blocks cost far less stamina, but you can't walk. In the air, down + attack: crash down on the shell.": "Блок: закрываешься панцирем, сил уходит мало, но стоишь на месте. В воздухе вниз + атака: удар о землю.",
+"Slipped away!": "Вырвался!", "Thrown!": "Швырнул!", "Crocodile Bite": "Укус крокодила", "Crocodile Chew": "Жуёт", "Shell Slam": "Удар панцирем",
+})

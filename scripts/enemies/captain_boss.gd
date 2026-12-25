@@ -153,7 +153,7 @@ func take_damage(amount: int, source: String) -> void:
 			ParticleBurst.spawn_at(get_parent(), global_position + Vector2(facing * 16.0, -8), 6, Color(1.0, 0.9, 0.6), Color.WHITE, 40.0, 120.0, 0.2, 2, 200.0)
 			_t = minf(_t, 0.12)       # and he answers
 			return
-	if not is_dead and source in ["Down Strike", "Slam", "Bear Slam"] and p and p.global_position.y < global_position.y - 26.0:
+	if not is_dead and source in ["Down Strike", "Slam", "Bear Slam", "Shell Slam"] and p and p.global_position.y < global_position.y - 26.0:
 		if _s == S.RISE:
 			AudioManager.play_sfx("worm_clang", 0.1)
 			return

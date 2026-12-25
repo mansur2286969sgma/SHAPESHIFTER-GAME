@@ -14,6 +14,7 @@ var player: Player
 var _sprites: Dictionary = {}   # "part/layer" -> Sprite2D
 var _fade: Dictionary = {}      # part id -> 0..1, how much of the part is grown
 var _left_hand := false
+var claw_hits := 0              # light attacks in this string: two of them open the way to a bite
 var _glide_armed := false       # jump was pressed again in the air and is still held
 
 func setup(p: Player) -> void:
@@ -116,12 +117,14 @@ func attack_light() -> bool:
 	var a := part.light
 	if player._combo_step_timer <= 0.0:
 		_left_hand = false
+		claw_hits = 0
 	var anims: Array = a.get("anims", ["punch", "punch"])
 	player.attack_cooldown_timer = a["cd"]
 	player._play_sfx(a.get("sfx", "human_punch"))
 	player._heavy_opts = {"fx": a["fx"], "anim": anims[1 if _left_hand else 0]}
 	player._trigger_attack_hitbox(a["reach"], player.current_form.collider_size.y * 0.8, a["dmg"], a["name"], a["col"])
 	_left_hand = not _left_hand
+	claw_hits += 1
 	return true
 
 ## Heavy move of the worn arms, or {} for the normal Human one
@@ -130,6 +133,23 @@ func heavy_move() -> Dictionary:
 	if not active() or part == null or player.held_item != null:
 		return {}
 	return part.heavy
+
+## Claw, claw, bite. True = the jaws are on their way.
+func try_bite() -> bool:
+	var part := part_in("head")
+	if not active() or part == null or not part.can_bite or player.held_item != null or player.weapons.armed():
+		return false
+	if claw_hits < 2 or player._combo_step_timer <= 0.0 or not player.is_on_floor() or player.in_deep_water:
+		return false
+	claw_hits = 0
+	_burst(part)
+	player.bite.start()
+	return true
+
+## The shell he wears, or null
+func shell() -> BodyPart:
+	var part := part_in("shell")
+	return part if active() and part != null and part.is_shell else null
 
 # ------------------------------------------------------------------ glide
 

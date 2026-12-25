@@ -6,7 +6,7 @@ extends Resource
 ## Full animal forms are a separate system, see scripts/forms/.
 
 @export var id: String = ""
-## "arms", "back", "head" or "legs": one part per slot, parts of different animals mix freely
+## "arms", "back", "head", "shell" or "legs": one part per slot, parts of different animals mix freely
 @export var slot: String = "arms"
 @export var display_name: String = ""
 @export_multiline var description: String = ""
@@ -19,6 +19,17 @@ extends Resource
 @export var light: Dictionary = {}
 ## Heavy attack, same keys as Player.HEAVY_MOVES plus "anim"
 @export var heavy: Dictionary = {}
+
+## Heavy attack after two light ones turns into a bite (CrocBite)
+@export var can_bite: bool = false
+
+@export_group("Shell (defence)")
+## Replaces the arms in a block, and "down + attack" in the air
+@export var is_shell: bool = false
+@export var block_stamina: float = 8.0
+@export var block_move: float = 0.0
+@export var slam_damage: int = 3
+@export var slam_width: float = 92.0
 
 @export_group("Glide (back)")
 @export var can_glide: bool = false

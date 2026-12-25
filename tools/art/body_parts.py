@@ -100,9 +100,59 @@ def eagle_wings(layer, anim, i, n):
     return im
 
 
+CROC, CROC_D, CROC_L, CROC_B = C("5d8a3e"), C("3c5f2e"), C("86b04f"), C("d9d6a0")
+# frame -> (size of the head, how far the jaws are open in degrees)
+BITE = {"bite": [(0.55, 14), (0.95, 40), (1.12, 46), (1.1, 3), (0.6, 4)], "bite_hold": [(1.1, 3), (1.1, 13)]}
+
+
+def croc_jaws(layer, anim, i, n):
+    """The hero's head turns into the head of a crocodile"""
+    im, d = blank(); j = joints(anim, i, n); g, op = BITE[anim][i]
+    hx, hy = j["head"][0] + 1, j["head"][1] + 1; L = 23 * g
+    def jaw(a, up):
+        ca, sa = math.cos(a), math.sin(a); at = lambda x, y: (hx + x * ca - y * sa, hy + x * sa + y * ca); s = -1 if up else 1
+        teeth = [(L * t, 0.6) for t in (0.34, 0.5, 0.66, 0.82, 0.95)]
+        for x, y in teeth: d.polygon([at(x - 1.6, y), at(x + 1.6, y), at(x + 0.3, -s * 4.2 * g)], fill=C("fffdf0"))
+        if up: pts = [(-7 * g, -5 * g), (0, -8 * g), (8 * g, -6 * g), (L * .6, -3.6 * g), (L * .84, -4.6 * g), (L, -3 * g), (L, 0.6), (0, 1.5)]
+        else: pts = [(-5 * g, 5 * g), (2 * g, 6.4 * g), (L * .6, 4 * g), (L * .95, 2.6 * g), (L * .95, -0.4), (0, -1)]
+        d.polygon([at(*q) for q in pts], fill=CROC if up else mul(CROC, .84))
+        if up:
+            for t in (.3, .48, .64): x, y = at(L * t, -4.8 * g); d.point((round(x), round(y)), fill=CROC_D); d.point((round(x) + 1, round(y)), fill=CROC_D)
+            d.line([at(L * .3, -5 * g), at(L * .62, -3.4 * g)], fill=CROC_L); x, y = at(L * .93, -4 * g); d.point((round(x), round(y)), fill=CROC_D)
+            x, y = at(5 * g, -8 * g); d.ellipse([x - 3, y - 2.4, x + 2.6, y + 2.6], fill=CROC); d.rectangle([round(x) - 1, round(y) - 1, round(x) + 1, round(y)], fill=C("ffd84a")); d.point((round(x) + 1, round(y)), fill=C("201018"))
+            for q in range(3): x, y = at(-2 * g - q * 3, -7.6 * g + q * 1.6); d.polygon([(x - 2, y + 2), (x - 1, y - 3), (x + 2, y + 1)], fill=CROC_D)
+        else: d.line([at(2 * g, 5 * g), at(L * .9, 2.2 * g)], fill=CROC_B, width=2)
+    r = 6.6 * g; d.ellipse([hx - r, hy - r, hx + r, hy + r * .95], fill=CROC); o = math.radians(op)
+    if op > 8: d.polygon([(hx, hy), (hx + L * .5 * math.cos(o * .55), hy - L * .5 * math.sin(o * .55)), (hx + L * .5 * math.cos(o * .45), hy + L * .5 * math.sin(o * .45))], fill=C("8a2f38"))
+    jaw(o * .45, False); jaw(-o * .55, True); return outline(im)
+
+
+SHELL, SHELL_D, SHELL_L, RIM = C("5f7d3c"), C("40592c"), C("8aa656"), C("c9a55e")
+
+
+def turtle_shell(layer, anim, i, n):
+    """On the ground a big shell on his back, turned to the enemy; in the slam he rides on it"""
+    im, d = blank(); j = joints(anim, i, n)
+    if anim == "shell":
+        cx, cy, a, b = W - (j["sh"][0] + j["hip"][0]) / 2 + 4, (j["sh"][1] + j["hip"][1]) / 2 + 1, 10, 17
+        d.ellipse([cx - a, cy - b, cx + a, cy + b], fill=RIM); d.ellipse([cx - a + 3, cy - b + 2, cx + a, cy + b - 2], fill=SHELL)
+        d.chord([cx - a + 3, cy - b + 2, cx + a, cy + b - 2], 300, 20, fill=SHELL_L); d.rectangle([cx - a, cy - b, cx - 4, cy + b], fill=(0, 0, 0, 0)); d.line([cx - 3, cy - b + 2, cx - 3, cy + b - 2], fill=RIM, width=2)
+        for y in (-9, 0, 9): d.line([cx - 1, cy + y, cx + a - abs(y) * .35, cy + y + 1], fill=SHELL_D)
+        d.line([cx + 3, cy - b + 4, cx + 4, cy - 9], fill=SHELL_D); d.line([cx + 5, cy - 8, cx + 5, cy], fill=SHELL_D); d.line([cx + 4, cy + 1, cx + 5, cy + 9], fill=SHELL_D); d.line([cx + 3, cy + 10, cx + 2, cy + b - 4], fill=SHELL_D)
+    else:
+        # under him, along the whole back
+        cx, cy, a, b = OX + 17, OY + 32, 16, 11
+        d.chord([cx - a, cy - b, cx + a, cy + b], 0, 180, fill=SHELL); d.chord([cx - a + 3, cy - b + 2, cx + a - 6, cy + b - 3], 20, 160, fill=SHELL_L)
+        for x in (-10, -3, 4, 11): d.line([cx + x, cy, cx + x * .7, cy + b - 2 - abs(x) * .3], fill=SHELL_D)
+        d.line([cx - 13, cy + 5, cx + 13, cy + 5], fill=SHELL_D); d.rounded_rectangle([cx - a - 1, cy - 2, cx + a + 1, cy + 1], 1, fill=RIM)
+    return outline(im)
+
+
 PARTS = {
     "tiger_claws": (tiger_claws, ("front", "back"), ("claw_r", "claw_l", "claw_heavy")),
     "eagle_wings": (eagle_wings, ("back",), ("glide",)),
+    "croc_jaws": (croc_jaws, ("front",), ("bite", "bite_hold")),
+    "turtle_shell": (turtle_shell, ("front",), ("shell", "shell_slam")),
 }
 
 

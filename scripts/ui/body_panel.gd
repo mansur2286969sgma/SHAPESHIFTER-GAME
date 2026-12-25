@@ -5,7 +5,7 @@ extends GamePopup
 ## The figure on the left shows the result right away.
 
 const SpriteLoaderClass = preload("res://scripts/core/sprite_loader.gd")
-const EMPTY_NAMES := {"arms": "Fists", "back": "None", "head": "None", "legs": "None"}
+const EMPTY_NAMES := {"arms": "Fists", "back": "None", "head": "None", "shell": "None", "legs": "None"}
 
 var _figure: Control
 var _rows: VBoxContainer
@@ -93,6 +93,10 @@ func _draw_figure() -> void:
 	var show: Array = [["idle", 1.2]]
 	if GameState.body_equipped.has("arms"):
 		show.append_array([["claw_r", 0.45], ["claw_l", 0.45], ["claw_heavy", 0.6], ["idle", 0.8]])
+	if GameState.body_equipped.has("head"):
+		show.append_array([["bite", 0.35], ["bite_hold", 0.9], ["idle", 0.6]])
+	if GameState.body_equipped.has("shell"):
+		show.append_array([["shell", 1.2], ["shell_slam", 0.6], ["idle", 0.5]])
 	if GameState.body_equipped.has("back"):
 		show.append(["glide", 1.4])
 	var total := 0.0

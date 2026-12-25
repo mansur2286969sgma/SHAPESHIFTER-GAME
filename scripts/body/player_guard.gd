@@ -13,6 +13,7 @@ signal blocked()
 
 var player: Player
 var active := false
+var cost := 18.0
 var _grace := 0.0
 
 func setup(p: Player) -> void:
@@ -27,6 +28,9 @@ func _can_guard() -> bool:
 func update(delta: float) -> void:
 	_grace = maxf(0.0, _grace - delta)
 	active = PlayerInput.is_action_pressed("block") and _can_guard()
+	var sh := player.body.shell()
+	move_factor = sh.block_move if sh else 0.4
+	cost = sh.block_stamina if sh else stamina_per_damage
 
 ## True = the hit was stopped (or falls into the short pause after a block)
 func try_block(amount: int, from_pos: Vector2, enemy: Node = null) -> bool:
@@ -37,13 +41,13 @@ func try_block(amount: int, from_pos: Vector2, enemy: Node = null) -> bool:
 	var side := signf(from_pos.x - player.global_position.x)
 	if side != 0.0 and side != signf(player.facing_direction):
 		return false   # hit from behind
-	if not player.spend_stamina(stamina_per_damage * amount):
+	if not player.spend_stamina(cost * amount):
 		active = false
 		player._show_feedback(tr("Guard broken!"), Color(1.0, 0.4, 0.3))
 		return false
 	_grace = grace_time
 	blocked.emit()
-	player.velocity.x = -player.facing_direction * 130.0
+	player.velocity.x = -player.facing_direction * (130.0 if player.body.shell() == null else 30.0)
 	if enemy != null and enemy.has_method("on_blocked"):
 		enemy.on_blocked()   # the attacker staggers: a chance to strike back
 	player._show_feedback(tr("BLOCK"), Color(0.6, 0.9, 1.0))

@@ -517,7 +517,12 @@ func start_test_mode() -> void:
 	unlocked_upgrades = []
 	for u in upgrade_catalog.get_all_upgrades():
 		unlocked_upgrades.append(u.id)
-	body_parts = BodyPartRegistry.all().keys()
+	for id in BodyPartRegistry.all():       # new parts are put on at once, the rest stays as it was
+		if not (id in body_parts):
+			body_parts.append(id)
+			var slot: String = BodyPartRegistry.get_part(id).slot
+			if str(body_equipped.get(slot, "")) == "":
+				body_equipped[slot] = id
 	tokens = 999
 	save_progress()
 	tokens_changed.emit(tokens)

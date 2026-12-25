@@ -4,8 +4,8 @@ extends RefCounted
 ## Every body part in the game. To add one: describe it here, add its sheets in
 ## tools/art/body_parts.py and unlock it with GameState.unlock_body_part(id).
 
-const SLOTS: Array[String] = ["head", "arms", "back", "legs"]
-const SLOT_NAMES := {"head": "Head", "arms": "Arms", "back": "Shoulders", "legs": "Legs"}
+const SLOTS: Array[String] = ["head", "arms", "back", "shell", "legs"]
+const SLOT_NAMES := {"head": "Head", "arms": "Arms", "back": "Shoulders", "shell": "Defence", "legs": "Legs"}
 ## The hero owns and wears these from the very beginning
 const STARTING: Array[String] = ["tiger_claws", "eagle_wings"]
 
@@ -35,6 +35,24 @@ static func all() -> Dictionary:
 		wings.layers = ["back"]
 		wings.can_glide = true
 		_add(wings)
+
+		var jaws := BodyPart.new()
+		jaws.id = "croc_jaws"
+		jaws.slot = "head"
+		jaws.display_name = "Crocodile Jaws"
+		jaws.description = "Empty hands: two light attacks, then a heavy one. The bite holds an enemy for a second. You hang on to a boss: when it grabs you, press the shown key!"
+		jaws.color = Color(0.5, 0.72, 0.34)
+		jaws.can_bite = true
+		_add(jaws)
+
+		var shell := BodyPart.new()
+		shell.id = "turtle_shell"
+		shell.slot = "shell"
+		shell.display_name = "Turtle Shell"
+		shell.description = "Block: turn your back and hide behind the shell, blocks cost far less stamina, but you can't walk. In the air, down + attack: crash down on the shell."
+		shell.color = Color(0.55, 0.68, 0.34)
+		shell.is_shell = true
+		_add(shell)
 	return _parts
 
 static func _add(p: BodyPart) -> void:

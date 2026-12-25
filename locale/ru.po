@@ -294,6 +294,9 @@ msgstr "Пике птицы"
 msgid "Block (hold)"
 msgstr "Блок (держать)"
 
+msgid "Block: turn your back and hide behind the shell, blocks cost far less stamina, but you can't walk. In the air, down + attack: crash down on the shell."
+msgstr "Блок: закрываешься панцирем, сил уходит мало, но стоишь на месте. В воздухе вниз + атака: удар о землю."
+
 msgid "Boar"
 msgstr "Кабан"
 
@@ -510,6 +513,15 @@ msgstr "Треснувшая стена: удар Медведя [J]\n(или К
 msgid "Cracked wall: Bear smash [J]."
 msgstr "Треснувшая стена: удар Медведя [J]."
 
+msgid "Crocodile Bite"
+msgstr "Укус крокодила"
+
+msgid "Crocodile Chew"
+msgstr "Жуёт"
+
+msgid "Crocodile Jaws"
+msgstr "Пасть крокодила"
+
 msgid "Crystal Hoarder"
 msgstr "Собиратель кристаллов"
 
@@ -587,6 +599,9 @@ msgstr "Победи Йети на вершине."
 
 msgid "Defeat the Yeti."
 msgstr "Победи Йети."
+
+msgid "Defence"
+msgstr "Защита"
 
 msgid "Difficulty"
 msgstr "Сложность"
@@ -680,6 +695,9 @@ msgstr "Ешьте, пока горячее, дракон там или не д�
 
 msgid "Elder"
 msgstr "Старейшина"
+
+msgid "Empty hands: two light attacks, then a heavy one. The bite holds an enemy for a second. You hang on to a boss: when it grabs you, press the shown key!"
+msgstr "Пустые руки: два лёгких удара, потом сильный. Держит врага секунду. Босс схватит в ответ: жми показанную клавишу!"
 
 msgid "Empty slot"
 msgstr "Пустой слот"
@@ -1848,6 +1866,9 @@ msgstr "Зоркий глаз"
 msgid "Sheer cliff! Tiger: hold toward the wall + [W].\nBird can fly up too."
 msgstr "Отвесная скала! Тигр: жми к стене + [W].\nПтица тоже может взлететь."
 
+msgid "Shell Slam"
+msgstr "Удар панцирем"
+
 msgid "Shield higher! Again! You swing it like a broom!"
 msgstr "Щит выше! Ещё раз! Машешь, как метлой!"
 
@@ -1877,6 +1898,9 @@ msgstr "Небесный камень"
 
 msgid "Slide down walls slowly and wall-jump higher."
 msgstr "Медленно скользишь по стенам и выше отталкиваешься."
+
+msgid "Slipped away!"
+msgstr "Вырвался!"
 
 msgid "Smash [J] +2 damage, breaks Reinforced Walls."
 msgstr "Удар [J] +2 урона, ломает укреплённые стены."
@@ -2355,6 +2379,9 @@ msgstr "Бросок"
 msgid "Throw the held Stick or Stone with [K]."
 msgstr "Бросай палку или камень на [K]."
 
+msgid "Thrown!"
+msgstr "Швырнул!"
+
 msgid "Tidal Ram"
 msgstr "Таран прилива"
 
@@ -2471,6 +2498,9 @@ msgstr "Турбо-заплыв ломает хрупкие стены и реш
 
 msgid "Turn into the Bear"
 msgstr "Стать медведем"
+
+msgid "Turtle Shell"
+msgstr "Панцирь черепахи"
 
 msgid "Twin Tails"
 msgstr "Двойной хвост"

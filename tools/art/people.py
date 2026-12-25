@@ -185,6 +185,18 @@ def pose(anim, i, n):
         return P(hip=(-2, b), lean=5, fh=(9, -3 + b), bh=(-7, -2 + b), ff=(-6, 5), bf=(-9, 7), wind=1.3 + 0.2 * s, head=(1, 0))
     if anim == "block":
         return P(hip=(-1, 2), lean=-1, fh=(6, -4), bh=(9, -1), ff=(5, 0), bf=(-5, 0), chest=i % 2, wind=0.2)
+    if anim == "bite":      # crouch, throw the head forward, hold, straighten up
+        return [P(hip=(-2, 2), lean=-2, fh=(-3, 3), bh=(-5, 3), ff=(5, 0), bf=(-5, 0), head=(-1, 0)),
+                P(hip=(0, 2), lean=3, fh=(-4, 1), bh=(-7, 2), ff=(7, 0), bf=(-6, 0), head=(1, 0), wind=-0.6),
+                P(hip=(3, 3), lean=7, fh=(-5, 0), bh=(-8, 1), ff=(9, 0), bf=(-8, 0), head=(2, 1), wind=-1.0),
+                P(hip=(3, 3), lean=7, fh=(-4, 2), bh=(-7, 3), ff=(9, 0), bf=(-8, 0), head=(2, 2), wind=-0.4),
+                P(hip=(1, 2), lean=3, fh=(0, 4), bh=(-4, 4), ff=(6, 0), bf=(-5, 0))][min(i, 4)]
+    if anim == "bite_hold":
+        return P(hip=(3 - i, 3), lean=7 - i, fh=(-4, 2), bh=(-7, 3), ff=(9, 0), bf=(-8, 0), head=(2, 2 - i), wind=-0.4)
+    if anim == "shell":     # curled up behind the shell (the picture is turned round when it is saved)
+        return P(hip=(0, 5), lean=4, chest=i % 2, fh=(3, 5), bh=(5, 6), ff=(4, 0), bf=(-4, 0), head=(1, 3), look=1)
+    if anim == "shell_slam":
+        return P(hip=(-2, 0), lean=1, fh=(9, 1 - i), bh=(8, 4 + i), ff=(9, 3 + i), bf=(5, 1 + i), head=(1, 1), wind=-0.3)
     if anim == "kneel":
         b = [0, 0, 1, 1][i % 4]
         return P(hip=(-1, 6), lean=3, chest=b, fh=(4, 9), bh=(3, 9), ff=(5, 0), bf=(-6, 0), head=(1, 1 + b), look=1)
@@ -505,7 +517,7 @@ PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("
 PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
 PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
-              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4,
+              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4, "bite": 5, "bite_hold": 2, "shell": 2, "shell_slam": 2,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}
@@ -532,6 +544,12 @@ def main():
     for folder, c in (("human", HERO), ("human_female", HERO_F)):
         for a, n in HERO_ANIMS.items():
             f = lambda i: sparkles(person(c, a, i, n, HERO_SIZE), i, n) if a == "transform_intro" else person(c, a, i, n, HERO_SIZE)
+            if a == "shell":     # he turns his back to the enemy
+                f = lambda i: person(c, a, i, n, HERO_SIZE).transpose(Image.FLIP_LEFT_RIGHT)
+            if a == "shell_slam":     # falls flat on his back: the standing figure turned on its side
+                def f(i):
+                    im = Image.new("RGBA", HERO_SIZE, (0, 0, 0, 0)); q = person(c, a, i, n, HERO_SIZE).transpose(Image.ROTATE_90); b = q.getbbox()
+                    im.alpha_composite(q.crop(b), (max(0, 20 - (b[2] - b[0]) // 2), 35 - (b[3] - b[1]))); return im
             save(sheet(f, n, HERO_SIZE), "%s/%s.png" % (folder, a))
             count += 1
     for name, c in PEOPLE.items():
