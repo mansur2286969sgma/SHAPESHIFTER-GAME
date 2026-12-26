@@ -135,7 +135,7 @@ func _tick(_delta: float) -> void:
 		if not _met:
 			_met = true
 			player._show_feedback(tr("The keys!"), Color(1.0, 0.9, 0.5))
-			_hint("The jailer had the keys. Open the cell: [E].", func(): return _busy)
+			_hint("The jailer had the keys. Open the cell: [E].", func(): return _busy, true)
 		if absf(x - CELL_L) < 40.0 and player.is_on_floor() and PlayerInput.is_action_just_pressed("interact"):
 			_free_her()
 	elif absf(x - CELL_L) < 40.0 and PlayerInput.is_action_just_pressed("interact"):

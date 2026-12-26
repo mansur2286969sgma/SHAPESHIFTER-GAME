@@ -34,6 +34,7 @@ func get_default_data() -> Dictionary:
 		"story_stage": "",
 		"story_checkpoint": 0,
 		"story_forms": [],
+		"tips_seen": [],
 		"weapon_slots": [{}, {}, {}],
 		"chests_opened": {},
 		"abilities": [],
@@ -180,6 +181,8 @@ func load_game() -> Dictionary:
 		clean["story_stage"] = raw["story_stage"]
 	if raw.get("story_checkpoint") is float or raw.get("story_checkpoint") is int:
 		clean["story_checkpoint"] = maxi(0, int(raw["story_checkpoint"]))
+	if raw.get("tips_seen") is Array:
+		clean["tips_seen"] = raw["tips_seen"].filter(func(f): return f is String)
 	if raw.get("story_forms") is Array:
 		clean["story_forms"] = raw["story_forms"].filter(func(f): return f is String)
 	if raw.get("weapon_slots") is Array and raw["weapon_slots"].size() == 3:

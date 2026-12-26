@@ -234,9 +234,9 @@ func _start_lesson(n: int) -> void:
 	if player.global_position.x < YARD_L + 40.0:
 		pass
 	if n == 1:
-		_hint("[Animal1]: become the Bear and break all four straw men. Then [Animal1] again: be a man before the red bar is full.", func(): return lesson != 1)
+		_hint("[Animal1]: become the Bear and break all four straw men. Then [Animal1] again: be a man before the red bar is full.", func(): return lesson != 1, true)
 	else:
-		_hint("[Animal1]: become the Bear. It will break loose. Press [Block] again and again!", func(): return lesson != 2 or player.beast.wild)
+		_hint("[Animal1]: become the Bear. It will break loose. Press [Block] again and again!", func(): return lesson != 2 or player.beast.wild, true)
 
 func _restore() -> void:
 	for s in _straws:

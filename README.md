@@ -101,6 +101,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v45: quieter tips
+
+- A tip is shown once in a whole game and leaves by itself in 5 seconds. Before, the map and the vines were explained again after every return to the world.
+- Only the keys a scene can't go on without stay until they are pressed.
+- Settings: "Tips" turns the rest off completely.
+
 ## v44: the right beasts at the right time
 
 - In the lair the hero always has the Bear and the Eagle. The door in the tree waits until the Eagle is found.

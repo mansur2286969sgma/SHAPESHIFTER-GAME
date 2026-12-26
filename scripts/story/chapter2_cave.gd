@@ -94,7 +94,7 @@ func _wake() -> void:
 		["hero", "Hero", "I touched his mark. And then... red. Only red."],
 	])
 	player.story_anim = ""
-	_hint("You have no strength to fight. Just walk: [Left] / [Right].", func(): return player.global_position.x > 520.0)
+	_hint("You have no strength to fight. Just walk: [Left] / [Right].", func(): return player.global_position.x > 520.0, true)
 
 func _tick(_delta: float) -> void:
 	if not player.weak:

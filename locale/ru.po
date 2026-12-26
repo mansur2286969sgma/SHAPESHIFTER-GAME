@@ -4779,6 +4779,9 @@ msgstr "Время: %02d:%04.1f"
 msgid "Time: %s"
 msgstr "Время: %s"
 
+msgid "Tips"
+msgstr "Подсказки"
+
 msgid "To be continued"
 msgstr "Продолжение следует"
 

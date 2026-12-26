@@ -42,6 +42,7 @@ func _ready() -> void:
 	root.add_child(checks)
 	for spec in [["Fullscreen", Settings.fullscreen, func(on): Settings.set_fullscreen(on)],
 			["Reduce screen shake", GameState.reduce_screen_shake, func(on): GameState.set_reduce_screen_shake(on)],
+			["Tips", Settings.show_tips, func(on): Settings.set_show_tips(on)],
 			["Speedrun timer", Settings.show_timer, func(on): Settings.set_show_timer(on)],
 			["Night lighting", Settings.lighting, func(on): Settings.set_lighting(on)],
 			["Gamepad vibration", Settings.vibration, func(on): Settings.set_vibration(on)]]:

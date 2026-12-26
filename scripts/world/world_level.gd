@@ -827,8 +827,7 @@ var _taught := {}
 func _teach(at: Vector2) -> void:
 	if not _taught.has("map") and absf(at.x - 5325.0) > 440.0:
 		_taught["map"] = true
-		_hint("[M]: map of the world. Gold names are new places.", func(): return _taught.has("map_seen"))
-		get_tree().create_timer(9.0).timeout.connect(func(): _taught["map_seen"] = true)
+		_hint("[M]: map of the world. Gold names are new places.", func(): return Input.is_action_just_pressed("map"))
 	if not _taught.has("swim") and player.swim.active:
 		_taught["swim"] = true
 		_hint("In the water: up and down steer, jump at the surface leaps out. Watch the bubbles, that is your air.", func(): return not player.swim.active)

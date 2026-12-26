@@ -70,7 +70,7 @@ func start(from_pos: Vector2) -> void:
 	player.story_anim = ""
 	PlayerInput.locked = false
 	AudioManager.set_boss_music(true)
-	level._hint("Shadows are everywhere! Smash them: [J], [L].", func(): return phase != 1)
+	level._hint("Shadows are everywhere! Smash them: [J], [L].", func(): return phase != 1, true)
 	phase = 1
 	_t = 0.0
 
@@ -137,7 +137,7 @@ func _faces() -> void:
 		create_tween().tween_property(people[id], "modulate", Color(1.0, 0.8, 0.8), 0.7)
 	_filter.fade_to(0.75, 0.6)
 	await get_tree().create_timer(1.0, false).timeout
-	level._hint("They are people! Press [Block] again and again to hold yourself back!", func(): return phase != 2)
+	level._hint("They are people! Press [Block] again and again to hold yourself back!", func(): return phase != 2, true)
 	player.current_stamina = player.max_stamina
 	rage = 45.0
 	_ui.visible = true

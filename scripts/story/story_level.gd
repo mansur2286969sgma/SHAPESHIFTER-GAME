@@ -31,6 +31,7 @@ var finished := false
 var _talking := false
 var _hint_panel: PanelContainer
 var _hint_label: Label
+var _hint_left := INF
 var _hint_done := Callable()
 var _hint_queue: Array = []
 
@@ -78,7 +79,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if player.global_position.y > death_y and not _deep_room():
 		_fall_back()
-	if _hint_done.is_valid() and _hint_done.call():
+	_hint_left -= delta
+	if _hint_done.is_valid() and (_hint_left <= 0.0 or _hint_done.call()):
 		_next_hint()
 	_flown_over()
 	_tick(delta)
@@ -229,8 +231,16 @@ func _build_hint_panel() -> void:
 	_hint_panel.add_child(_hint_label)
 
 ## Show a hint until done() is true; further hints wait for their turn
-func _hint(text: String, done: Callable) -> void:
-	_hint_queue.append([text, done])
+const TIP_TIME := 5.0            # a tip is on the screen this long at most
+
+## A tip is shown once in a whole game, for a few seconds. `must` = the hero can't go on without it
+## (a key for the scene that is running): it stays until it is done and may come again.
+func _hint(text: String, done: Callable, must := false) -> void:
+	if not must:
+		if not Settings.show_tips or text in GameState.tips_seen:
+			return
+		GameState.tips_seen.append(text)
+	_hint_queue.append([text, done, must])
 	if not _hint_done.is_valid():
 		_next_hint()
 
@@ -241,6 +251,7 @@ func _next_hint() -> void:
 		return
 	var h: Array = _hint_queue.pop_front()
 	_hint_done = h[1]
+	_hint_left = INF if h[2] else TIP_TIME
 	var t: String = Settings.format_keys(tr(h[0]))
 	t = t.replace("[Left]", "[%s]" % Settings.binding_text("move_left")).replace("[Right]", "[%s]" % Settings.binding_text("move_right"))
 	_hint_label.text = t

@@ -43,6 +43,8 @@ var lighting: bool = true
 var vibration: bool = true
 ## Mini-games whose rules window the player has switched off (see GameIntro)
 var skip_intros: Array = []
+## Short tips on the wooden board
+var show_tips := true
 ## "" = follow the system language (Russian if the OS is Russian, otherwise English)
 var language: String = ""
 var _default_keys: Dictionary = {}
@@ -239,6 +241,10 @@ func set_fullscreen(on: bool) -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
 	save_settings()
 
+func set_show_tips(on: bool) -> void:
+	show_tips = on
+	save_settings()
+
 func save_settings() -> void:
 	var cf := ConfigFile.new()
 	cf.set_value("audio", "music", GameState.music_volume)
@@ -250,6 +256,7 @@ func save_settings() -> void:
 	cf.set_value("input", "controls_v", CONTROLS_VERSION)
 	cf.set_value("video", "reduce_shake", GameState.reduce_screen_shake)
 	cf.set_value("general", "language", language)
+	cf.set_value("general", "show_tips", show_tips)
 	cf.set_value("general", "skip_intros", ",".join(skip_intros))
 	for a in REBINDABLE:
 		var codes: Array = []
@@ -266,6 +273,7 @@ func load_settings() -> void:
 	GameState.sfx_volume = clampf(float(cf.get_value("audio", "sfx", GameState.sfx_volume)), 0.0, 1.0)
 	GameState.reduce_screen_shake = bool(cf.get_value("video", "reduce_shake", false))
 	language = str(cf.get_value("general", "language", ""))
+	show_tips = bool(cf.get_value("general", "show_tips", true))
 	skip_intros = Array(str(cf.get_value("general", "skip_intros", "")).split(",", false))
 	var am = get_node_or_null("/root/AudioManager")
 	if am:

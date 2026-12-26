@@ -212,13 +212,13 @@ func _build_encounters() -> void:
 	encounters = [wolves, road, ledge, camp]
 
 func _wing_hint() -> void:
-	_hint("Too far to jump! Leap off, press [Space] again in the air and hold it: wings open.", func(): return player.global_position.x > 3240.0)
+	_hint("Too far to jump! Leap off, press [Space] again in the air and hold it: wings open.", func(): return player.global_position.x > 3240.0, true)
 
 # ------------------------------------------------------------------ the guide
 
 func _on_camp_won() -> void:
 	_camp_won = true
-	_hint("The camp is empty. [E]: open the cage.", func(): return _talking)
+	_hint("The camp is empty. [E]: open the cage.", func(): return _talking, true)
 
 func _free_guide() -> void:
 	_talking = true

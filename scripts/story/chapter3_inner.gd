@@ -150,7 +150,7 @@ func _tick(delta: float) -> void:
 		f.anger = move_toward(f.anger, a, delta * 1.5)
 	if a > 0.5 and not _warned:
 		_warned = true
-		_hint("They feed on your rage! Become a man, calm down, and they will shrink.", func(): return anger() < 0.05 or not running)
+		_hint("They feed on your rage! Become a man, calm down, and they will shrink.", func(): return anger() < 0.05 or not running, true)
 	_spawn_t -= delta
 	if not _queue.is_empty() and _spawn_t <= 0.0 and alive.size() < WAVES[wave][3]:
 		_spawn_t = 0.8
@@ -345,7 +345,7 @@ func _worn_out() -> void:
 	trust = 1
 	_busy = false
 	player.weapons.put_away()
-	_hint("Don't strike. Come up to it.", func(): return trust != 1)
+	_hint("Don't strike. Come up to it.", func(): return trust != 1, true)
 
 func _build_look() -> void:
 	# the same bear without the darkness shows through
@@ -407,7 +407,7 @@ func _trust_tick(delta: float) -> void:
 			player.update_facing_visuals()
 			AudioManager.play_sfx("yeti_roar")
 			_say(tr(["Hit me!", "Run! Everyone runs!", "Why... are you still here?"][calm]), 1.7, 12)
-			_hint("Stand. Press [Block] again and again!", func(): return trust != 2)
+			_hint("Stand. Press [Block] again and again!", func(): return trust != 2, true)
 	elif trust == 2:
 		_roar_t -= delta
 		player.trigger_screen_shake(2.0 + 2.0 * _roar_t / ROAR_TIME, 0.1)

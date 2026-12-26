@@ -181,7 +181,7 @@ func _tick(_delta: float) -> void:
 		else:
 			_meet_trainer()
 	elif _cat.visible and absf(x - CAT_X) < 40.0 and _once("cat"):
-		_hint("A cat with a mark? Touch it: [E].", func(): return not _cat.visible or absf(player.global_position.x - CAT_X) > 160.0)
+		_hint("A cat with a mark? Touch it: [E].", func(): return not _cat.visible or absf(player.global_position.x - CAT_X) > 160.0, true)
 	if _cat.visible and absf(x - CAT_X) < 34.0 and PlayerInput.is_action_just_pressed("interact") and not _alarm():
 		_touch_cat()
 	if x > MINE_L + 40.0 and GameState.has_ability("cat_eyes") and _dark.radius > 150.0 and _once("eyes"):

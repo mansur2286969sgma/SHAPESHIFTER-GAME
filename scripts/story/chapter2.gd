@@ -300,7 +300,7 @@ func _offer_touch() -> void:
 	_can_touch = true
 	if Settings.lighting:
 		Lighting.add_light(_bear_man, Color(0.4, 0.95, 1.0), 0.9, 0.45, Vector2(6, 6))
-	_hint("Come up to the kneeling man and touch the mark: [E].", func(): return not _can_touch)
+	_hint("Come up to the kneeling man and touch the mark: [E].", func(): return not _can_touch, true)
 
 func _after_fall() -> void:
 	if not _fighting:

@@ -1255,3 +1255,4 @@ RU.update({
 "Father, I can hear you.": "Папа, я всё слышу.", "That's why I'm saying it so loudly.": "Поэтому и говорю громко.",
 })
 RU.update({"Before the door in the tree: find your Eagle (the birdman)": "Перед дверью в дереве: найди своего Орла (человек-птица)"})
+RU.update({"Tips": "Подсказки"})

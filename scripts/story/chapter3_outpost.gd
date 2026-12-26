@@ -129,7 +129,7 @@ func _tick(_delta: float) -> void:
 		return
 	if not _warned:
 		_warned = true
-		_hint("[E]: go down into the tower.", func(): return absf(player.global_position.x - DOOR) > 90.0)
+		_hint("[E]: go down into the tower.", func(): return absf(player.global_position.x - DOOR) > 90.0, true)
 	if PlayerInput.is_action_just_pressed("interact"):
 		if _alarm():
 			player._show_feedback(tr("Not while they're after me"), Color(1.0, 0.8, 0.5))

@@ -115,6 +115,7 @@ const PROLOGUE_SCENE := "res://scenes/levels/prologue.tscn"
 var story_stage: String = ""
 var story_checkpoint: int = 0
 var story_forms: Array = []
+var tips_seen: Array = []         # tips already shown in this game (StoryLevel._hint)
 ## Weapon slots 1-3: {} or {id, left, max} (hits left before it breaks)
 signal weapons_changed()
 var weapon_slots: Array = [{}, {}, {}]
@@ -314,6 +315,7 @@ func reset_runtime_state() -> void:
 	story_stage = ""
 	story_checkpoint = 0
 	story_forms = []
+	tips_seen = []
 	weapon_slots = [{}, {}, {}]
 	chests_opened = {}
 	abilities = []
@@ -362,6 +364,7 @@ func continue_game() -> void:
 	story_stage = data["story_stage"]
 	story_checkpoint = data["story_checkpoint"]
 	story_forms = data["story_forms"].duplicate()
+	tips_seen = data["tips_seen"].duplicate()
 	weapon_slots = data["weapon_slots"].duplicate(true)
 	chests_opened = data["chests_opened"].duplicate()
 	abilities = data["abilities"].duplicate()
@@ -572,6 +575,7 @@ func save_progress() -> void:
 		"story_stage": story_stage,
 		"story_checkpoint": story_checkpoint,
 		"story_forms": story_forms,
+		"tips_seen": tips_seen,
 		"weapon_slots": weapon_slots,
 		"chests_opened": chests_opened,
 		"abilities": abilities,

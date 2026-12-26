@@ -193,7 +193,7 @@ func _talk() -> void:
 	wave = 0
 	if _knows_bear():
 		ph = Ph.BEAR
-		_hint("[Animal1]: call the Bear.", func(): return player.current_form.form_id == "bear" or ph != Ph.BEAR)
+		_hint("[Animal1]: call the Bear.", func(): return player.current_form.form_id == "bear" or ph != Ph.BEAR, true)
 		_teach()
 	else:
 		ph = Ph.MANY
@@ -223,7 +223,7 @@ func _call() -> void:
 	add_child(_filter)
 	_filter.fade_to(0.5, 0.08)
 	AudioManager.play_sfx("yeti_roar")
-	_hint("There are too many of them... The beast inside asks to be let out. Press [Animal1]!", func(): return ph != Ph.CALL)
+	_hint("There are too many of them... The beast inside asks to be let out. Press [Animal1]!", func(): return ph != Ph.CALL, true)
 	if hud.board:
 		hud.board.queue_redraw()
 
@@ -259,7 +259,7 @@ func _on_wild() -> void:
 		return
 	_wild_told = true
 	_clear_hints()
-	_hint("The Bear is not listening! Press [Block] again and again to hold it back!", func(): return not player.beast.wild)
+	_hint("The Bear is not listening! Press [Block] again and again to hold it back!", func(): return not player.beast.wild, true)
 
 func _next_wave() -> void:
 	for spec in WAVES[wave]:
