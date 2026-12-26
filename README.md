@@ -16,7 +16,7 @@ You need a Windows computer. No programming, nothing to set up. (По-русск
 
 1. Click the green **Code** button at the top of this page, then **Download ZIP**.
 2. When it has downloaded, right-click the file, choose **Extract All...**, then **Extract**. Remember where the folder is.
-3. Open <https://godotengine.org/download/windows/> and download **Godot Engine 4.7.2** (the ordinary one, not ".NET"). It is free, and it is the program the game is made in.
+3. Open <https://godotengine.org/download/archive/4.7.2-stable/>, find **Windows** in the list (the ordinary one, not "Windows - .NET") and click **x86_64**. This is Godot, the free program the game is made in.
 4. Extract that file too and double-click **`Godot_v4.7.2-stable_win64.exe`**. It does not need to be installed.
 5. In the window that opens click **Import**, find the folder from step 2, choose the file **`project.godot`** in it, then **Open** and **Import**.
 6. The first time, Godot prepares the pictures and sounds. Wait until the progress bar is gone (a minute or two).
@@ -38,7 +38,7 @@ You need a Windows computer. No programming, nothing to set up. (По-русск
 
 1. Вверху страницы нажми зелёную кнопку **Code**, потом **Download ZIP**.
 2. Когда скачается, нажми на файл правой кнопкой → **Извлечь все...** → **Извлечь**. Запомни, где лежит папка.
-3. Открой <https://godotengine.org/download/windows/> и скачай **Godot Engine 4.7.2** (обычный, не «.NET»). Это бесплатная программа, в которой сделана игра.
+3. Открой <https://godotengine.org/download/archive/4.7.2-stable/>, найди в списке **Windows** (обычный, не «Windows - .NET») и нажми **x86_64**. Скачается Godot, бесплатная программа, в которой сделана игра.
 4. Этот файл тоже распакуй и дважды нажми на **`Godot_v4.7.2-stable_win64.exe`**. Устанавливать его не нужно.
 5. В открывшемся окне нажми **Import** (Импорт), найди папку из шага 2, выбери в ней файл **`project.godot`**, потом **Open** и **Import**.
 6. В первый раз Godot готовит картинки и звуки. Подожди, пока исчезнет полоса загрузки (минута-две).
