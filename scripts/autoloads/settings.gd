@@ -51,12 +51,21 @@ var _default_keys: Dictionary = {}
 
 func _ready() -> void:
 	UIStyle.install(get_tree())
+	_use_key_places()
 	# Remember the project's default keyboard bindings (for "Reset")
 	for a in REBINDABLE:
 		_default_keys[a[0]] = _kbm_events(a[0])
 	_add_gamepad_defaults()
 	load_settings()
 	apply_language()
+
+## Keys are told apart by their place on the keyboard, not by the letter: with a Russian layout
+## the browser says "Ф" instead of "A", and A / D would not work
+func _use_key_places() -> void:
+	for action in InputMap.get_actions():
+		for ev in InputMap.action_get_events(action):
+			if ev is InputEventKey and ev.physical_keycode != 0:
+				ev.keycode = KEY_NONE
 
 func _key_events(action: String) -> Array:
 	var out: Array = []
