@@ -61,6 +61,7 @@ func crystal(dx: float, dy: float) -> void:
 	for y in [dy + 32.0, dy - 32.0]:
 		var c := DashCrystal.new()
 		c.scale = Vector2(1.7, 1.7)
+		c.regrow_time = 1.2
 		add_at(c, cx + dx, cy + y)
 
 func mover(dx: float, dy: float, travel: Vector2, period: float) -> void:
@@ -189,6 +190,9 @@ func _slip(to: Vector2) -> void:
 	player.invuln_timer = 0.8
 	player._wall_jump_lock = 0.2
 	player.refill_air_actions()
+	# everything is ready for the next try
+	for c in get_tree().get_nodes_in_group("dash_crystals"):
+		c._gone = 0.0
 	AudioManager.play_sfx("bounce")
 	ShockRing.spawn(self, to, Color(1.0, 0.8, 0.5), 40.0, 0.3, 3.0)
 	dark.place(minf(dark.edge, to.x - 420.0))
