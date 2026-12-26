@@ -209,7 +209,7 @@ const LANGUAGES: Array = [["", "Auto"], ["en", "English"], ["ru", "Русски�
 func apply_language() -> void:
 	var loc := language
 	if loc == "":
-		loc = "ru" if OS.get_locale_language() in ["ru", "kk", "uk", "be"] else "en"
+		loc = "en" if ChaseEdition.on() else "ru" if OS.get_locale_language() in ["ru", "kk", "uk", "be"] else "en"
 	TranslationServer.set_locale(loc)
 
 func set_language(code: String) -> void:

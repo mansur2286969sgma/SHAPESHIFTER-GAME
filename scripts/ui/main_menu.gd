@@ -18,6 +18,9 @@ func _ready() -> void:
 	GameState.leave_test_mode()
 	GameState.leave_show()
 	_add_menu_background()
+	if ChaseEdition.on():
+		ChaseEdition.build_menu(self)
+		return
 	_add_extra_buttons()
 	if continue_btn:
 		continue_btn.disabled = not SaveManager.has_save()
@@ -463,7 +466,10 @@ func _show_presentation(back_to: Button) -> void:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 5)
 	panel.add_child(vb)
-	for spec in [["Presentation", 12, Color(1.0, 0.88, 0.5)], ["Another girl, another story. Your save is safe.", 8, Color(0.95, 0.9, 0.8)]]:
+	var heads := [["Presentation", 12, Color(1.0, 0.88, 0.5)], ["Another girl, another story. Your save is safe.", 8, Color(0.95, 0.9, 0.8)]]
+	if ChaseEdition.on():
+		heads = [["The Chase", 12, Color(1.0, 0.88, 0.5)]]
+	for spec in heads:
 		var l := GamePopup.label(spec[0], spec[1], spec[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(l)

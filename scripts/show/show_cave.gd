@@ -243,7 +243,10 @@ func _the_end() -> void:
 	vb.add_theme_constant_override("separation", 10)
 	vb.modulate.a = 0.0
 	layer.add_child(vb)
-	for spec in [["SHAPESHIFTER", 24, Color("ffd873")], ["To be continued", 12, Color("c8a8ff")]]:
+	var words := [["SHAPESHIFTER", 24, Color("ffd873")], ["To be continued", 12, Color("c8a8ff")]]
+	if ChaseEdition.on():
+		words.append(["Want the full game? Tell me in the comments!", 9, Color("ffe6b0")])
+	for spec in words:
 		var l := GamePopup.label(spec[0], spec[1], spec[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(l)

@@ -89,6 +89,8 @@ func _ready() -> void:
 			get_tree().paused = false
 			SceneLoader.change_scene(GameState.HUB_SCENE)
 		)
+	if ChaseEdition.on() and pause_return_village_button:
+		pause_return_village_button.visible = false
 	if pause_main_menu_button:
 		pause_main_menu_button.pressed.connect(func():
 			get_tree().paused = false

@@ -5891,3 +5891,18 @@ msgstr "★ финиш   ★ все кристаллы   ★ быстрее %d:%
 
 msgid "✿ %d tokens"
 msgstr "✿ %d жетонов"
+
+msgid "The Chase"
+msgstr "Погоня"
+
+msgid "Choose a part"
+msgstr "Выбрать часть"
+
+msgid "Want the full game? Tell me in the comments!"
+msgstr "Нужна полная игра? Напиши в комментариях!"
+
+msgid "Move: A D   Jump: Space   Dash: Shift"
+msgstr "Бег: A D   Прыжок: Space   Рывок: Shift"
+
+msgid "Attack: LMB   Heavy: RMB   Lynx: 4   Pause: Esc"
+msgstr "Удар: ЛКМ   Сильный: ПКМ   Рысь: 4   Пауза: Esc"
