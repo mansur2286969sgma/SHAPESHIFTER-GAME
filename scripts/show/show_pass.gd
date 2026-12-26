@@ -50,12 +50,11 @@ func _setup() -> void:
 	ground(300, -230)
 	spring(40, 800)
 	ground(260, -230)
-	# 5. riding
-	cliffs(-60, 760)
-	mover(90, 4, Vector2(200, 0), 3.4)
-	mover(420, -20, Vector2(200, -30), 3.4)
-	gap(730)
-	ground(420, 40)
+	# 5. the avalanche
+	_tip("An avalanche! Jump on the blocks of snow, they ride down.", 760.0)
+	cliffs(-120, 900, -250)
+	avalanche(800, 150)
+	ground(420)
 	checkpoint(340)
 	# 6. everything at once
 	cliffs(-60, 1560, -330)

@@ -44,11 +44,29 @@ func _decorate() -> void:
 		if Settings.lighting:
 			Lighting.add_light(c, Color(0.62, 0.5, 0.95), 0.38, 1.0)
 	for x in [LEFT + 130.0, RIGHT - 210.0]:
-		CampProps.planks(self, x, x + 84.0, FLOOR - 84.0)
+		_shelf(x + 42.0, FLOOR - 84.0)
 	_slab = Slab.new()
 	_slab.position = Vector2(TRAP, FLOOR)
 	_slab.width = TRAP_W
 	add_child(_slab)
+
+## A flat stone on a stump of rock
+func _shelf(x: float, y: float) -> void:
+	var b := CampProps._body(Vector2(84, 12), true)
+	b.position = Vector2(x, y + 6.0)
+	b.z_index = -2
+	var s := Sprite2D.new()
+	s.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/shelf_cave_84.png")
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.position.y = 15.0
+	b.add_child(s)
+	add_child(b)
+	var st := Sprite2D.new()
+	st.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/pillar_cave.png")
+	st.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	st.position = Vector2(x, FLOOR - 41.0)
+	st.z_index = -4
+	add_child(st)
 
 func _begin() -> void:
 	super._begin()

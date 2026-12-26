@@ -2,11 +2,53 @@
 
 A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human, Bear, Fox, Bird, Fish, Tiger, Mole, Squirrel) to get through five levels, find secrets, buy upgrades in the village and beat a boss at the end of every level. Chaining transformations smartly refunds stamina.
 
-## Play
+## How to start the game, step by step
 
-Download the latest build from **[Releases](https://github.com/mansur2286969sgma/SHAPESHIFTER-GAME/releases)**: unzip and run `Shapeshifter.exe` (Windows) or `Shapeshifter.x86_64` (Linux). No install needed.
+You need a Windows computer. No programming, nothing to set up. (По-русски: [ниже](#как-запустить-игру-по-шагам).)
 
-**Controls**: A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–3 weapons · 4–6 animals (same key again: Human) · mouse wheel next/previous form · hold F form wheel · tap F last form · hold Q block (Human) · B body parts · M world map · jump again in the air and hold: glide · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
+**If somebody gave you a file like `Shapeshifter-Windows-v48.zip`:**
+
+1. Right-click the file, choose **Extract All...**, then **Extract**.
+2. Open the new folder and double-click **`Shapeshifter.exe`**.
+3. If a blue window says *"Windows protected your PC"*, click **More info**, then **Run anyway**. It appears because the game has no paid signature.
+
+**If you only have this page:**
+
+1. Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. When it has downloaded, right-click the file, choose **Extract All...**, then **Extract**. Remember where the folder is.
+3. Open <https://godotengine.org/download/windows/> and download **Godot Engine 4.7.2** (the ordinary one, not ".NET"). It is free, and it is the program the game is made in.
+4. Extract that file too and double-click **`Godot_v4.7.2-stable_win64.exe`**. It does not need to be installed.
+5. In the window that opens click **Import**, find the folder from step 2, choose the file **`project.godot`** in it, then **Open** and **Import**.
+6. The first time, Godot prepares the pictures and sounds. Wait until the progress bar is gone (a minute or two).
+7. Press **F5** (or the ▶ button in the upper right corner). The game starts.
+
+**In the game:** click **New Game** for the whole story (about an hour), or **Presentation** to see the best in a few minutes. Language: **Settings → Language**.
+
+### Как запустить игру по шагам
+
+Нужен компьютер с Windows. Программировать и что-то настраивать не надо.
+
+**Если тебе дали файл вроде `Shapeshifter-Windows-v48.zip`:**
+
+1. Нажми на файл правой кнопкой → **Извлечь все...** → **Извлечь**.
+2. Открой новую папку и дважды нажми на **`Shapeshifter.exe`**.
+3. Если появилось синее окно «Система Windows защитила ваш компьютер», нажми **Подробнее** → **Выполнить в любом случае**. Оно появляется, потому что у игры нет платной подписи.
+
+**Если есть только эта страница:**
+
+1. Вверху страницы нажми зелёную кнопку **Code**, потом **Download ZIP**.
+2. Когда скачается, нажми на файл правой кнопкой → **Извлечь все...** → **Извлечь**. Запомни, где лежит папка.
+3. Открой <https://godotengine.org/download/windows/> и скачай **Godot Engine 4.7.2** (обычный, не «.NET»). Это бесплатная программа, в которой сделана игра.
+4. Этот файл тоже распакуй и дважды нажми на **`Godot_v4.7.2-stable_win64.exe`**. Устанавливать его не нужно.
+5. В открывшемся окне нажми **Import** (Импорт), найди папку из шага 2, выбери в ней файл **`project.godot`**, потом **Open** и **Import**.
+6. В первый раз Godot готовит картинки и звуки. Подожди, пока исчезнет полоса загрузки (минута-две).
+7. Нажми **F5** (или кнопку ▶ справа вверху). Игра запустится.
+
+**В игре:** **Новая игра** — вся история (около часа), **Презентация** — самое интересное за несколько минут. Язык меняется в **Настройках**.
+
+## Controls
+
+A/D move · Space jump · LMB (J) light attack · RMB (L) heavy attack, in the air as the Bird: dive · Shift (K) ability / dash · E pick up / talk · 1–3 weapons · 4–6 animals (same key again: Human) · mouse wheel next/previous form · hold F form wheel · tap F last form · hold Q block (Human) · B body parts · M world map · jump again in the air and hold: glide · Esc pause. Gamepad works too; every action can be rebound in **Settings**.
 
 **Forms**: health is shared as a percentage, but every form has its own max hearts and strength.
 
@@ -100,6 +142,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v48: everything belongs to its place
+
+- Breaking stones are shelves on pillars of rock now, and the shelves in the golem's cave stand on stone.
+- **The avalanche** instead of riding platforms: blocks of old snow slide down the slope, ride them or jump from one to the next.
+- Vines hang from the boughs of real trees, in the presentation and in the boar forest of the free world.
+- A mountain stands behind the walls you jump between.
+- This page begins with instructions for people who have never started a game from GitHub.
 
 ## v47: the presentation grows a mountain
 

@@ -11,6 +11,18 @@ var pump := 0.0
 var rider: Node2D = null
 var _t := 0.0
 
+## Put a tree under the vine: its bough holds the hook
+func grow_tree(look := "", flip := false) -> SwingVine:
+	var s := Sprite2D.new()
+	s.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/vine_tree%s.png" % look)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	s.centered = false
+	s.flip_h = flip
+	s.position = Vector2(-(420.0 - 106.0) if flip else -106.0, -126.0)
+	s.z_index = -3
+	add_child(s)
+	return self
+
 static func make(x: float, y: float, long: float) -> SwingVine:
 	var v := SwingVine.new()
 	v.position = Vector2(x, y)

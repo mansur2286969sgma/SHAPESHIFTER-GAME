@@ -50,7 +50,30 @@ func wall(h: float) -> void:
 
 ## Two walls close together: jump from one to the other. The way goes on at the top.
 func shaft(h: float, width := 128.0) -> void:
-	solids.append([Vector2(cx - width - 34.0, cy - h), Vector2(cx - width, cy - 92.0), false])
+	var x0 := cx - width - 64.0
+	solids.append([Vector2(x0, cy - h), Vector2(cx - width, cy - 100.0), false])
+	var top := cy - h
+	var foot := cy - 100.0
+	var mid := cx - width * 0.5
+	var id := "night" if time == "night" else "evening"
+	things.append(func():
+		# the whole mountain is behind it, the wall is only its nearest rib
+		for q in [[-390.0, -250.0, 0, false], [-60.0, -210.0, 0, true], [-235.0, -300.0, 1, false]]:
+			var s := Sprite2D.new()
+			s.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/cliff_%s_%d.png" % [id, q[2]])
+			s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			s.centered = false
+			s.flip_h = q[3]
+			s.position = Vector2(mid + q[0], top + q[1])
+			s.z_index = -6
+			s.light_mask = 0
+			add_child(s)
+		var under := Sprite2D.new()       # broken rock instead of a flat lower edge
+		under.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/shelf_%s_62.png" % look())
+		under.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		under.position = Vector2(x0 + 32.0, foot + 12.0)
+		under.z_index = -5
+		add_child(under))
 	cy -= h
 
 func hook(dx: float, dy := -190.0) -> void:
@@ -64,12 +87,30 @@ func crystal(dx: float, dy: float) -> void:
 		c.regrow_time = 1.2
 		add_at(c, cx + dx, cy + y)
 
-func mover(dx: float, dy: float, travel: Vector2, period: float) -> void:
-	var m := MovingPlatform.new()
-	m.size = Vector2(76, 12)
-	m.travel = travel
-	m.period = period
-	add_at(m, cx + dx, cy + dy)
+func avalanche(width: float, drop: float) -> void:
+	var a := Avalanche.new()
+	a.width = width
+	a.drop = drop
+	a.level = self
+	add_at(a, cx, cy)
+	cx += width
+	cy += drop
+
+## Which rock this place is made of
+func look() -> String:
+	return "cave" if biome == "caves" else (("forest" if biome.begins_with("forest") else "night") if time == "night" else "evening")
+
+## The rock under a shelf: it stands far below and stays when the shelf breaks
+func _pillar(x: float, y: float) -> void:
+	var id := "pillar_" + look()
+	things.append(func():
+		var s := Sprite2D.new()
+		s.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/%s.png" % id)
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		s.position = Vector2(x, y + s.texture.get_height() * 0.5)
+		s.z_index = -4
+		s.light_mask = 0
+		add_child(s))
 
 ## Rock pillars behind this part of the way; the mountains rise over the trees there
 func cliffs(from: float, to: float, top := -300.0) -> void:
@@ -105,8 +146,10 @@ func crumbs(list: Array) -> void:       # [x from the cursor, y from the ground]
 	for q in list:
 		var c := CrumblePlatform.new()
 		c.platform_size = Vector2(62, 12)
+		c.skin = "shelf_%s_62" % look()
 		c.shake_time = 0.32
 		add_at(c, cx + q[0], cy + q[1])
+		_pillar(cx + q[0], cy + q[1] + 8.0)
 
 func ring(dx: float, dy: float) -> void:
 	add_at(GrappleRing.new(), cx + dx, cy + dy)
@@ -114,7 +157,7 @@ func ring(dx: float, dy: float) -> void:
 func vine(dx: float, dy: float, long: float) -> void:
 	var x := cx + dx
 	var y := cy + dy
-	things.append(func(): add_child(SwingVine.make(x, y, long)))
+	things.append(func(): add_child(SwingVine.make(x, y, long).grow_tree()))
 
 func spring(back: float, force: float) -> void:
 	var s := SpringPad.new()

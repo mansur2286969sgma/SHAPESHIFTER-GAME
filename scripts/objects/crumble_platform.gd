@@ -8,6 +8,10 @@ extends StaticBody2D
 @export var shake_time: float = 0.45
 @export var respawn_time: float = 2.6
 
+## A picture of the place (rock, snow...) instead of the plain slab; its surface is on line 4
+@export var skin := ""
+
+var _skin: Sprite2D
 var _state := 0   # 0 solid, 1 shaking, 2 gone
 var _t := 0.0
 var _cs: CollisionShape2D
@@ -32,6 +36,12 @@ func _ready() -> void:
 	_sensor.add_child(scs)
 	add_child(_sensor)
 	add_to_group("crumble_platforms")
+	if skin != "":
+		_skin = Sprite2D.new()
+		_skin.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/%s.png" % skin)
+		_skin.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_skin.position.y = _skin.texture.get_height() * 0.5 - 4.0 - platform_size.y * 0.5
+		add_child(_skin)
 
 func _physics_process(delta: float) -> void:
 	match _state:
@@ -68,6 +78,11 @@ func _player_inside() -> bool:
 	return d.x < half.x and d.y < half.y
 
 func _draw() -> void:
+	if _skin:
+		_skin.position.x = randf_range(-1.5, 1.5) if _state == 1 else 0.0
+		_skin.visible = _state != 2 or _t < respawn_time * 0.25
+		_skin.modulate.a = 1.0 if _state != 2 else 0.4
+		return
 	if _state == 2:
 		var k := 1.0 - clampf(_t / respawn_time, 0.0, 1.0)
 		if k > 0.75:

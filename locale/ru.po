@@ -300,6 +300,9 @@ msgstr "Засада"
 msgid "Ambush! I'll hide!"
 msgstr "Засада! Я спрячусь!"
 
+msgid "An avalanche! Jump on the blocks of snow, they ride down."
+msgstr "Лавина! Прыгай на глыбы снега, они едут вниз."
+
 msgid "An axe for trees, a mace for stone. And a bear for both, if you're in a hurry."
 msgstr "Для дерева топор, для камня булава. А медведь для всего, если спешишь."
 

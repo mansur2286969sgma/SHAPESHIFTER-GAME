@@ -1273,3 +1273,4 @@ RU.update({
 "Between two walls: jump from one to the other.": "Между двух стен: прыгай с одной на другую.", "A crystal in the air gives back the jump and the dash.": "Кристалл в воздухе возвращает прыжок и рывок.", "Up. It's slower up there.": "Наверх. Там он медленнее.", "You could have been a bird.": "Тебе бы птицей быть.",
 "It's curling up. Over it! Let it hit the wall.": "Сворачивается. Через него! Пусть врежется в стену.", "The light is in its head now. From above!": "Свет теперь в голове. Надо сверху!",
 })
+RU.update({"An avalanche! Jump on the blocks of snow, they ride down.": "Лавина! Прыгай на глыбы снега, они едут вниз."})

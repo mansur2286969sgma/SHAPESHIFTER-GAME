@@ -484,11 +484,11 @@ func _heart_of_the_mountain() -> void:
 func _treetops() -> void:
 	for p in [[6392, 6440, 236], [6440, 6486, 172], [6520, 6600, 118], [6800, 6862, 104], [7210, 7262, 84], [7410, 7480, 70], [7650, 7740, 84], [7752, 7796, 150], [7800, 7846, 222]]:
 		CampProps.planks(self, p[0], p[1], p[2])
-	add_child(SwingVine.make(6700, -70, 176))
+	add_child(SwingVine.make(6700, -70, 176).grow_tree("_day"))
 	_crumble(6918, 92, 56.0)
 	CampProps.planks(self, 6972.0, 7036.0, 78.0)       # a place to wait for the moving one
 	_mover(7072, 72, Vector2(84, 0), 3.4)
-	add_child(SwingVine.make(7336, -100, 172))
+	add_child(SwingVine.make(7336, -100, 172).grow_tree("_day"))
 	_crystal(7566, 26)
 	add_child(WeaponChest.make("world_treetop", "greatsword", Vector2(7694, 84)))
 	for x in [6560.0, 6832.0, 7446.0]:
