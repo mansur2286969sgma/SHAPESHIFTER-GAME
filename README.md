@@ -101,6 +101,12 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v44: the right beasts at the right time
+
+- In the lair the hero always has the Bear and the Eagle. The door in the tree waits until the Eagle is found.
+- In the fight of two dragons there is only the dragon: no other forms on the board, on the keys or on the wheel.
+- When the story is over, all three are yours: the Bear, the Eagle and the dragon.
+
 ## v43: the last door — the end of the first story
 
 - **The door in the tree** opens after the night of fire: three shards, and the way to the lair. The old warrior's daughter goes with you, with Excalibur in her hands.

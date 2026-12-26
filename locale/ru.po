@@ -579,6 +579,9 @@ msgstr "Потому что его мечи не ломаются. А твой �
 msgid "Because twice he went out to look at the stars. With his hammer. And a bag."
 msgstr "А он два раза выходил на звёзды посмотреть. С молотом. И с мешком."
 
+msgid "Before the door in the tree: find your Eagle (the birdman)"
+msgstr "Перед дверью в дереве: найди своего Орла (человек-птица)"
+
 msgid "Before the third shard: get the sword from the stone"
 msgstr "Перед третьим осколком: достань меч из камня"
 

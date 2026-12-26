@@ -25,7 +25,11 @@ static func blue() -> int:
 
 ## The way to the lair, until the story is over
 func door_open() -> bool:
-	return night() >= 4 and int(DragonLair.data()["step"]) < 4
+	return night() >= 4 and int(DragonLair.data()["step"]) < 4 and has_eagle()
+
+## Both beasts stand by the hero in the lair, so the Eagle has to be found first
+func has_eagle() -> bool:
+	return GameState.is_form_unlocked("bird")
 
 func go_in() -> void:
 	if _busy:
@@ -66,7 +70,10 @@ func errand() -> String:
 		0, 1: return "The third shard is coming by itself: talk to the old warrior" if Blacksmith.step_of() >= 7 else "Before the third shard: get the sword from the stone"
 		2: return "Hold the village"
 		3: return "Bring the third shard to the wizard"
-		4: return "The door in the tree is open: when you are ready" if door_open() else ""
+		4:
+			if int(DragonLair.data()["step"]) < 4 and not has_eagle():
+				return "Before the door in the tree: find your Eagle (the birdman)"
+			return "The door in the tree is open: when you are ready" if door_open() else ""
 	return ""
 
 func map_spot() -> Vector2:
@@ -221,7 +228,8 @@ func _third_shard() -> void:
 	NightRaid.data()["step"] = 4
 	GameState.save_progress()
 	level.hunt._plant()
-	_show_door()
+	if door_open():
+		_show_door()
 	ParticleBurst.spawn_at(level, Vector2(WolfHunt.TREE_X, 230), 60, Color("6cd096"), Color("ffd873"), 30.0, 200.0, 1.5, 3, -20.0)
 	AudioManager.play_sfx("achievement")
 	level.player._show_feedback(tr("The tree has grown: three new leaves"), Color(0.7, 1.0, 0.8))

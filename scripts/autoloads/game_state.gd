@@ -662,7 +662,20 @@ func add_tokens(amount: int) -> void:
 	if SaveManager.has_save():
 		save_progress()
 
+## While this is set the hero has one form and no others (the dragon in the last fight). Never saved.
+var only_form := "":
+	set(v):
+		only_form = v
+		quick_slots_changed.emit(quick_slots)
+
+## The beasts of the story on their keys: the Bear, then the Eagle
+func story_slots() -> void:
+	set_quick_slot(2, "bear")
+	set_quick_slot(3, "bird")
+
 func get_slot_form_id(slot_index: int) -> String:
+	if only_form != "":
+		return only_form if slot_index == 2 else ""
 	var idx = slot_index - 1
 	if idx >= 0 and idx < quick_slots.size():
 		return quick_slots[idx]

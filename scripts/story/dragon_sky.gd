@@ -42,7 +42,10 @@ func _decorate() -> void:
 
 func _begin() -> void:
 	_backdrop = get_node("Backdrop")
+	GameState.story_slots()
 	GameState.unlock_story_form("dragon", 4)
+	# until the story is over the power of the dragon leaves room for nothing else
+	GameState.only_form = "dragon"
 	player.available_forms["dragon"].unlocked = true
 	player.available_forms["dragon"].flight_time_limited = false
 	player.apply_form(player.available_forms["dragon"], false)
@@ -59,6 +62,7 @@ func _begin() -> void:
 
 func _exit_tree() -> void:
 	DragonForm.rider_strike = Callable()
+	GameState.only_form = ""
 
 func _make_boss() -> void:
 	boss = RedBoss.new()

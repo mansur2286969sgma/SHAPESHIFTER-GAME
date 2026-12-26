@@ -1254,3 +1254,4 @@ RU.update({
 "She let him go. I wouldn't have been able to. That means I raised her better than myself.": "Она его отпустила. Я бы не смог. Значит, вырастил её лучше, чем себя.", "She hasn't put the sword down since then. She sits and looks at it. I sat like that too, once.": "С тех пор меч из рук не выпускает. Сидит и смотрит на него. Я тоже так сидел когда-то.",
 "Father, I can hear you.": "Папа, я всё слышу.", "That's why I'm saying it so loudly.": "Поэтому и говорю громко.",
 })
+RU.update({"Before the door in the tree: find your Eagle (the birdman)": "Перед дверью в дереве: найди своего Орла (человек-птица)"})

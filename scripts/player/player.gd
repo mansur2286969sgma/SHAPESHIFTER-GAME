@@ -916,6 +916,8 @@ func request_transformation(slot_index: int) -> bool:
 func request_transformation_by_id(form_id: String) -> bool:
 	if not available_forms.has(form_id):
 		return false
+	if GameState.only_form != "" and form_id != GameState.only_form:
+		return false
 	
 	var target_form: Resource = available_forms[form_id]
 	if "unlocked" in target_form and not target_form.unlocked:

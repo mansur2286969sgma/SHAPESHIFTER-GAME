@@ -177,7 +177,7 @@ func _process(delta: float) -> void:
 			_suppress_until_release = false
 		return
 
-	if held and unlocked_forms.size() > 1:
+	if held and GameState.only_form == "" and unlocked_forms.size() > 1:
 		if not is_open:
 			_open_wheel()
 		_open_time += delta / maxf(0.05, Engine.time_scale)

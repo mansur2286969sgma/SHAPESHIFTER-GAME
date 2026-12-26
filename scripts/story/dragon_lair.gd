@@ -81,6 +81,7 @@ func _decorate() -> void:
 
 func _begin() -> void:
 	AudioManager.set_music_state("exploration", "caves")
+	GameState.story_slots()
 	if int(data()["step"]) < 1:
 		data()["step"] = 1
 	girl = Ally.make("daughter_excalibur", player.global_position.x - 40.0)
