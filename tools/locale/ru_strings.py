@@ -1267,3 +1267,9 @@ RU.update({
 "Stones don't breathe... do they?": "Камни же не дышат... правда?", "When its fists are stuck, the light is open: strike!": "Когда кулаки застрянут, свет открыт: бей!", "Out. I see the light!": "Выход. Вижу свет!",
 "Got away...": "Оторвалась...", "There's nobody behind.": "Сзади никого.", "I wasn't chasing you.": "Я за тобой не гнался.", "I was leading you.": "Я тебя вёл.", "Fists won't do. Claws!": "Руками не взять. Нужны когти!",
 })
+# ---- v47
+RU.update({
+"Mountains: parkour": "Горы: паркур", "[Animal1] again: the girl. Jump, [K] near a rock: swing. [Space]: let go.": "Снова [Animal1]: девушка. В прыжке [K] у камня: раскачка. [Space]: отпустить.", "[Animal1]: the lynx. Run straight up the slope.": "[Animal1]: рысь. Беги прямо вверх по склону.",
+"Between two walls: jump from one to the other.": "Между двух стен: прыгай с одной на другую.", "A crystal in the air gives back the jump and the dash.": "Кристалл в воздухе возвращает прыжок и рывок.", "Up. It's slower up there.": "Наверх. Там он медленнее.", "You could have been a bird.": "Тебе бы птицей быть.",
+"It's curling up. Over it! Let it hit the wall.": "Сворачивается. Через него! Пусть врежется в стену.", "The light is in its head now. From above!": "Свет теперь в голове. Надо сверху!",
+})

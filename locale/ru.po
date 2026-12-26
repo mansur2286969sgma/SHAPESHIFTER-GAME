@@ -123,6 +123,9 @@ msgstr "Пещера. Скорее туда!"
 msgid "A child's shirt was drying here. Now there's only the clothes-peg."
 msgstr "Тут сохла детская рубашка. Теперь только прищепка."
 
+msgid "A crystal in the air gives back the jump and the dash."
+msgstr "Кристалл в воздухе возвращает прыжок и рывок."
+
 msgid "A debt is a debt. I taught the king's guard, and I'll teach you. Yard's behind the tents. Don't be late."
 msgstr "Долг есть долг. Королевскую стражу учил, и тебя научу. Площадка за палатками. Не опаздывай."
 
@@ -602,6 +605,9 @@ msgstr "Сумма лучших времён: %d:%02d"
 
 msgid "Best: %s   %s"
 msgstr "Рекорд: %s   %s"
+
+msgid "Between two walls: jump from one to the other."
+msgstr "Между двух стен: прыгай с одной на другую."
 
 msgid "Big Spender"
 msgstr "Транжира"
@@ -2571,6 +2577,9 @@ msgstr "Он проснулся. Уйди. УЙДИ ОТ МЕНЯ!"
 msgid "It's bad for him. Ask the guide, he sees it too."
 msgstr "Плохо ему. Спроси гида, он тоже это видит."
 
+msgid "It's curling up. Over it! Let it hit the wall."
+msgstr "Сворачивается. Через него! Пусть врежется в стену."
+
 msgid "It's dazed. Strike now!"
 msgstr "Он оглушён. Бей!"
 
@@ -2927,6 +2936,9 @@ msgstr "Моховая празднует своего оборотня.\nНо �
 
 msgid "Mountain mint"
 msgstr "Горная мята"
+
+msgid "Mountains: parkour"
+msgstr "Горы: паркур"
 
 msgid "Mouse %d"
 msgstr "Мышь %d"
@@ -4395,6 +4407,9 @@ msgstr "Королевской страже на это нужен был год
 msgid "The last door"
 msgstr "Последняя дверь"
 
+msgid "The light is in its head now. From above!"
+msgstr "Свет теперь в голове. Надо сверху!"
+
 msgid "The light of the towers sweeps the ground. Grass and tall crates hide you from it."
 msgstr "Свет с вышек ходит по земле. От него прячут трава и высокие ящики."
 
@@ -5037,6 +5052,9 @@ msgstr "Вверх / взлёт"
 msgid "Up there everything smells of nothing."
 msgstr "Наверху всё пахнет ничем."
 
+msgid "Up. It's slower up there."
+msgstr "Наверх. Там он медленнее."
+
 msgid "Upgrade Keeper"
 msgstr "Мастер улучшений"
 
@@ -5496,6 +5514,9 @@ msgstr "Ты каждый раз приходишь ободранный, пар
 msgid "You could barely lift your tail!"
 msgstr "Ты же хвост еле поднимал!"
 
+msgid "You could have been a bird."
+msgstr "Тебе бы птицей быть."
+
 msgid "You could have stayed."
 msgstr "Ты могла остаться."
 
@@ -5607,6 +5628,9 @@ msgstr "На время удара руки превращаются в лапы
 msgid "Your hands understand. Now the head."
 msgstr "Руки поняли. Теперь голова."
 
+msgid "[Animal1] again: the girl. Jump, [K] near a rock: swing. [Space]: let go."
+msgstr "Снова [Animal1]: девушка. В прыжке [K] у камня: раскачка. [Space]: отпустить."
+
 msgid "[Animal1] again: the girl. [L]: a hook to the rings."
 msgstr "Снова [Animal1]: девушка. [L]: крюк к кольцам."
 
@@ -5621,6 +5645,9 @@ msgstr "[Animal1]: призвать медведя."
 
 msgid "[Animal1]: the lynx. Run straight up the green wall."
 msgstr "[Animal1]: рысь. Беги прямо вверх по зелёной стене."
+
+msgid "[Animal1]: the lynx. Run straight up the slope."
+msgstr "[Animal1]: рысь. Беги прямо вверх по склону."
 
 msgid "[Block] when the rings meet"
 msgstr "[Block], когда кольца сойдутся"

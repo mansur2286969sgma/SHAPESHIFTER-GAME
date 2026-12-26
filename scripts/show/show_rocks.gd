@@ -26,6 +26,7 @@ func _setup() -> void:
 	ground(520)
 	_packs.append([cx - 160.0, 2])
 	falling(-330)
+	cliffs(-60, 600)
 	gap(560)
 	cx -= 560.0
 	crumbs([[100, -10], [260, -40], [430, -20]])
@@ -33,7 +34,7 @@ func _setup() -> void:
 	ground(300, 20)
 	checkpoint(220)
 	wall(240)
-	ground(130)
+	ground(170)
 	wall(240)
 	ground(560)
 	falling(-420)
@@ -42,12 +43,10 @@ func _setup() -> void:
 	gap(280)
 	ground(420, 60)
 	_packs.append([cx - 180.0, 3])
+	cliffs(-60, 660, -330)
+	hook(165)
+	hook(440)
 	gap(620)
-	cx -= 620.0
-	ring(150, -120)
-	ring(330, -150)
-	ring(500, -120)
-	cx += 620.0
 	ground(360, 30)
 	checkpoint(280)
 	ground(280, 80)

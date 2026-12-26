@@ -126,6 +126,37 @@ func _let_go(pause: float) -> void:
 	_cd = pause
 	_p._last_wall_jump_dir = 0
 
+# ------------------------------------------------------------------ the rope over a rock
+
+var _last_hook: RockHook
+var _last_hook_t := 0
+
+func throw_hook() -> bool:
+	if not enabled or state != "" or not _can():
+		return false
+	var best: RockHook = null
+	var best_d := RockHook.REACH
+	for r in _p.get_tree().get_nodes_in_group("rock_hooks"):
+		var d: Vector2 = r.global_position - _p.global_position
+		if d.y > -20.0 or d.length() > best_d or d.x * _p.facing_direction < -60.0:
+			continue
+		if r == _last_hook and Time.get_ticks_msec() - _last_hook_t < 700:
+			continue
+		best = r
+		best_d = d.length()
+	if best == null:
+		return false
+	vine = best
+	best.catch(_p.global_position + Vector2(0, -14), _p.velocity, _p.facing_direction)
+	best.rider = _p
+	_along = best.length
+	_last_hook = best
+	state = "vine"
+	_t = 0.0
+	_p.velocity = Vector2.ZERO
+	_p._play_sfx("human_throw")
+	return true
+
 # ------------------------------------------------------------------ vines
 
 func _catch_vine() -> bool:
@@ -155,6 +186,9 @@ func _swing(delta: float) -> void:
 		_p.facing_direction = signf(axis)
 		_p.update_facing_visuals()
 	_along = clampf(_along + PlayerInput.get_axis("move_up", "move_down") * 70.0 * delta, 24.0, vine.length)
+	if vine is RockHook:
+		_along = vine.length
+		_last_hook_t = Time.get_ticks_msec()
 	var to: Vector2 = vine.point(_along) + Vector2(0, 14)
 	_p.velocity = Vector2.ZERO
 	if _p.test_move(_p.global_transform, to - _p.global_position):

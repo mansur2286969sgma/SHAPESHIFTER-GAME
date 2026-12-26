@@ -468,7 +468,7 @@ func _show_presentation(back_to: Button) -> void:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(l)
 	var first: Button = null
-	for spec in [["From the start", "show_forest", 0], ["Rocks: the lynx", "show_rocks", 0], ["Cave: the golem", "show_cave", 1]]:
+	for spec in [["From the start", "show_forest", 0], ["Mountains: parkour", "show_pass", 0], ["Rocks: the lynx", "show_rocks", 0], ["Cave: the golem", "show_cave", 1]]:
 		var stage: String = spec[1]
 		var cp: int = spec[2]
 		var b := GamePopup.button(spec[0], func():

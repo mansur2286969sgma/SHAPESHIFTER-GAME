@@ -43,6 +43,8 @@ func _decorate() -> void:
 		c.z_index = -4
 		if Settings.lighting:
 			Lighting.add_light(c, Color(0.62, 0.5, 0.95), 0.38, 1.0)
+	for x in [LEFT + 130.0, RIGHT - 210.0]:
+		CampProps.planks(self, x, x + 84.0, FLOOR - 84.0)
 	_slab = Slab.new()
 	_slab.position = Vector2(TRAP, FLOOR)
 	_slab.width = TRAP_W
@@ -67,6 +69,7 @@ func _put_boss() -> void:
 	boss.facing = -1.0
 	add_child(boss)
 	boss.beaten.connect(_beaten)
+	boss.part_changed.connect(_part)
 
 func _after_fall() -> void:
 	super._after_fall()
@@ -145,6 +148,12 @@ func _wake() -> void:
 	PlayerInput.locked = false
 	_busy = false
 	_hint("When its fists are stuck, the light is open: strike!", func(): return boss == null or not is_instance_valid(boss) or boss.current_health < boss.max_health)
+
+func _part(n: int) -> void:
+	if n == 2:
+		line("It's curling up. Over it! Let it hit the wall.", HER, 3.0)
+	elif n == 3:
+		line("The light is in its head now. From above!", HER, 3.0)
 
 func _beaten(_b: StoryBoss) -> void:
 	act = 2

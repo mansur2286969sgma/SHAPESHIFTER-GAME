@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 # ------------------------------------------------------------------ world
 
 func _build_ground() -> void:
-	if background in ["forest", "heaven"]:
+	if background in ["forest", "heaven", "mountains"]:
 		Backdrop.apply(self, background, time, ground_y)
 		if biome == "forest" and time != "day":
 			biome = "forest_" + time

@@ -399,6 +399,7 @@ func start_story(hard: bool = false) -> void:
 ## Story stage -> its level
 const STORY_SCENES := {
 	"show_forest": "res://scenes/levels/show_forest.tscn",
+	"show_pass": "res://scenes/levels/show_pass.tscn",
 	"show_rocks": "res://scenes/levels/show_rocks.tscn",
 	"show_cave": "res://scenes/levels/show_cave.tscn",
 	"demo_lair": "res://scenes/levels/dragon_lair.tscn",

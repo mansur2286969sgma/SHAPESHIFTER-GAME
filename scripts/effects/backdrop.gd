@@ -15,6 +15,7 @@ const HORIZON := 268.0      # where the foot of the scenery is while the hero st
 const STRIPS := [
 	["clouds", 0.04, 0.03, 2.5, 258.0],
 	["sea", 0.08, 0.1, -3.0, 60.0],
+	["peaks", 0.08, 0.06, 0.0, 286.0],
 	["far", 0.12, 0.08, 0.0, 158.0],
 	["mid", 0.22, 0.14, 0.0, 210.0],
 	["near", 0.36, 0.22, 0.0, 266.0],

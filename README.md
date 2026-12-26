@@ -101,6 +101,15 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v47: the presentation grows a mountain
+
+- **The pendulum**: instead of rings there are knobs of rock. Dash in the air near one: the rope catches, then you swing; forward pumps, jump lets go.
+- **A new part, the pass**: pure parkour. Rope, a chimney between two walls, crystals that give back the jump and the dash, springs, riding stones, then everything together. A fall costs only time.
+- **Slopes**: the lynx runs up steep slopes instead of hanging on flat walls, with a new animation.
+- **Mountains** stand behind the way wherever there are ropes and breaking stones.
+- **The golem** is weaker and has three short parts: stuck fists, a rolling ball that must hit the wall, a light in its head to jump on.
+- The dark is slower.
+
 ## v46: the presentation
 
 A separate short story in the main menu: **Presentation**. It is meant to be shown in a few minutes and never touches the save of the main story.

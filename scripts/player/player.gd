@@ -2289,6 +2289,8 @@ func _land_slam() -> void:
 func try_grapple() -> bool:
 	if current_form == null or current_form.form_id != "human" or _grappling:
 		return false
+	if holds.throw_hook():
+		return true
 	var best: Node2D = null
 	var best_d := GRAPPLE_RANGE * (1.6 if _has_upg("human_hookmaster") else 1.0)
 	for r in get_tree().get_nodes_in_group("grapple_rings"):

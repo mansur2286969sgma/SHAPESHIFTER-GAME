@@ -38,6 +38,7 @@ func _setup() -> void:
 	ground(360, -170)
 	gap(250)
 	ground(200, 20)
+	cliffs(-60, 700)
 	gap(640)                          # stones that break
 	cx -= 640.0
 	crumbs([[90, -8], [235, -34], [385, -6], [535, -40]])
@@ -60,12 +61,10 @@ func _setup() -> void:
 	ground(300, -10)
 	checkpoint(220)
 	_hook_x = cx
-	gap(700)                          # rings
-	cx -= 700.0
-	ring(150, -120)
-	ring(350, -140)
-	ring(550, -120)
-	cx += 700.0
+	cliffs(-60, 660, -330)
+	hook(170)
+	hook(455)
+	gap(640)                          # the rope and the rocks
 	ground(300, 30)
 	gap(230)
 	ground(240, -40)
@@ -103,13 +102,13 @@ func _tick(delta: float) -> void:
 		line("You are fast.", VOICE)
 	if x > _wall_x - 330.0 and once("wall"):
 		line("All right. The other way, then.")
-		_hint("[Animal1]: the lynx. Run straight up the green wall.", func(): return player.global_position.x > _wall_x + 60.0, true)
+		_hint("[Animal1]: the lynx. Run straight up the slope.", func(): return player.global_position.x > _wall_x + 60.0, true)
 	if x > _root_x - 260.0 and x < _root_x and once("roots"):
 		_hint("[J]: claws tear the roots.", func(): return player.global_position.x > _root_x, true)
 	if x > _hook_x - 300.0 and once("hook"):
-		_hint("[Animal1] again: the girl. [L]: a hook to the rings.", func(): return player.global_position.x > _hook_x + 640.0, true)
+		_hint("[Animal1] again: the girl. Jump, [K] near a rock: swing. [Space]: let go.", func(): return player.global_position.x > _hook_x + 600.0, true)
 	if x > level_end - 700.0 and once("almost"):
 		line("Faster. I like it.", VOICE)
 	if x > level_end - 60.0 and not finished:
 		finished = true
-		go_to_stage("show_rocks")
+		go_to_stage("show_pass")

@@ -83,7 +83,10 @@ def frame(a, i, n):
     w = i / n * math.tau; s, c = math.sin(w), math.cos(w)
     if a == "idle":
         b = .55 * (1 - c) / 2 * 1.6; return lynx(sh=(38, 34 + b), head=(47, 24.5 + b * 1.4), sag=b * .6, tail=-1.2 * s, eye=0 if i == n - 1 else 1)
-    if a in ("run", "climb"):            # gallop: gathers under itself, then stretches out
+    if a == "climb":                     # up a steep slope (the game turns her along it): paws dig in, one side after the other
+        st = lambda o: (8.5 * math.cos(w + o), max(0.0, -math.sin(w + o)) * 5.0); f0, f1, h0, h1 = st(0), st(math.pi * .8), st(math.pi * 1.05), st(math.pi * 1.85); y = abs(s) * 1.2
+        return lynx(hip=(18 + s, 36.5 + y), sh=(38 - s, 37.5 - y), head=(50.5 - s * .6, 34 - y), hinds=((15 + h0[0], G - h0[1]), (18 + h1[0], G - h1[1])), fores=((44 + f0[0], G - f0[1]), (45 + f1[0], G - f1[1])), sag=.8 - y, tail=2 + s, tilt=.16, ears=.6)
+    if a in ("run",):            # gallop: gathers under itself, then stretches out
         g = c; k = .72 if a == "climb" else 1; st = lambda o: (12.5 * k * math.cos(w + o), max(0.0, -math.sin(w + o)) * 6.0)
         f0, f1, h0, h1 = st(0), st(.55), st(math.pi + .2), st(math.pi + .75); y = -1.6 * math.sin(w + .6)
         return lynx(hip=(18 + 1.8 * -g, 32.5 + y - .8 * g), sh=(38 + 1.6 * g, 33.8 + y + .8 * g), head=(47.5 + 2.2 * g, 26 + y + .6 * g), sag=-2.6 * (1 - g) / 2 + .6, hinds=((17 + h0[0], G - h0[1]), (19 + h1[0], G - h1[1])), fores=((40 + f0[0], G - f0[1]), (42 + f1[0], G - f1[1])), tail=-1.5 + 1.5 * s, ears=.35 if a == "run" else .15)
@@ -100,9 +103,5 @@ def frame(a, i, n):
 ANIMS = {"idle": 6, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 5, "cut": 5, "hurt": 4, "climb": 8, "transform_intro": 6}
 
 
-def climb(im):          # up a wall that is on the right: the same gallop turned on its side
-    q = im.transpose(Image.ROTATE_90); b = q.getbbox(); q = q.crop(b); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); o.alpha_composite(q.crop((0, max(0, q.height - H), q.width, q.height)), (49 - q.width, max(0, H - q.height))); return o
-
-
 if __name__ == "__main__":
-    for a, n in ANIMS.items(): save(sheet([climb(frame(a, i, n)) if a == "climb" else frame(a, i, n) for i in range(n)]), "lynx/%s.png" % a)
+    for a, n in ANIMS.items(): save(sheet([frame(a, i, n) for i in range(n)]), "lynx/%s.png" % a)

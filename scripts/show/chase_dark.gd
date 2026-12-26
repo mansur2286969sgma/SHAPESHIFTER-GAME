@@ -9,8 +9,8 @@ signal caught()
 var player: Player
 var edge := -600.0                 # everything left of this is dark
 var on := false
-var pace := 225.0
-var far := 400.0                   # never further behind than this
+var pace := 165.0
+var far := 480.0                   # never further behind than this
 var _t := 0.0
 var _beat := 0.0
 
@@ -31,9 +31,9 @@ func _physics_process(delta: float) -> void:
 	var dist := player.global_position.x - edge
 	var v := pace
 	if dist > far:
-		v += (dist - far) * 3.0
-	elif dist < 170.0:
-		v *= 0.72
+		v += (dist - far) * 1.6
+	elif dist < 190.0:
+		v *= 0.6
 	edge += v * delta
 	_beat -= delta
 	if dist < 260.0 and _beat <= 0.0:

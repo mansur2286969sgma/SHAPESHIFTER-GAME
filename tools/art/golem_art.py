@@ -61,10 +61,18 @@ def frame(a, i, n):
 ANIMS = {"idle": 4, "walk": 8, "raise": 3, "slam": 1, "stuck": 4, "lift": 3, "throw": 1, "sweep": 4, "rise": 8}
 
 
+def ball():
+    """curled up: this is how it rolls (turned by the game)"""
+    im, d = new(96, 96)
+    for i in range(7): a = i / 7 * math.tau; rock(d, 48 + math.cos(a) * 27, 48 + math.sin(a) * 27, 18, 16, 30 + i, .8 + .06 * (i % 3), a, True)
+    rock(d, 48, 48, 24, 23, 8, 1.0, .2, True); d.line([(34, 40), (48, 50), (44, 62)], fill=GLOW, width=3); d.line([(48, 50), (62, 44)], fill=GLOW, width=3); d.rectangle([46, 48, 50, 52], fill=CORE); return outline(im)
+
+
 def boulder():
     im, d = new(40, 36); rock(d, 20, 18, 17, 15, 90, 1.1, crack=True); return outline(im)
 
 
 if __name__ == "__main__":
     for a, n in ANIMS.items(): save(sheet([frame(a, i, n) for i in range(n)]), "enemies/golem/%s.png" % a)
+    save(ball(), "objects/golem_ball.png")
     save(boulder(), "objects/golem_rock.png")

@@ -9,7 +9,6 @@ const RUN_SPEED := 340.0
 const JUMP := -480.0
 const HER := Color(1.0, 0.88, 0.7)
 const VOICE := Color(0.92, 0.8, 1.0)
-const WallScene = preload("res://scenes/objects/climbable_wall.tscn")
 
 var cx := 0.0                      # the cursor: end of the way laid so far
 var cy := 300.0
@@ -17,6 +16,8 @@ var things: Array = []             # Callables that build the objects once the g
 var dark: ChaseDark
 var pits: Array = []               # [x from, x to, y]: a fall here costs a heart, not the way
 var gates: Array = []
+var highs: Array = []              # where the mountains stand behind the way
+var _far: Backdrop
 var _sub: Label
 var _sub_tween: Tween
 
@@ -38,18 +39,58 @@ func block(back: float, w: float, h: float) -> void:
 func ledge(x: float, y: float, w: float) -> void:
 	solids.append([Vector2(x, y), Vector2(x + w, y + 14.0), true])
 
-## A cliff only the lynx can climb; the way goes on from its top
+## A steep slope only the lynx can run up; the way goes on from its top
 func wall(h: float) -> void:
-	var at := Vector2(cx + 14.0, cy - h * 0.5)
-	things.append(func():
-		var w: ClimbableWall = WallScene.instantiate()
-		w.wall_size = Vector2(28, h)
-		w.position = at
-		add_child(w))
-	solids.append([Vector2(cx + 28.0, cy - h), Vector2(cx + 60.0, world_bottom), false])
-	solids.append([Vector2(cx, cy), Vector2(cx + 28.0, world_bottom), false])
-	cx += 60.0
+	var dx := roundf(h * 0.78)
+	var at := Vector2(cx, cy)
+	things.append(func(): add_child(LynxSlope.make(at, Vector2(dx, h), biome)))
+	solids.append([Vector2(cx, cy), Vector2(cx + dx, world_bottom), false])
+	cx += dx
 	cy -= h
+
+## Two walls close together: jump from one to the other. The way goes on at the top.
+func shaft(h: float, width := 128.0) -> void:
+	solids.append([Vector2(cx - width - 34.0, cy - h), Vector2(cx - width, cy - 92.0), false])
+	cy -= h
+
+func hook(dx: float, dy := -190.0) -> void:
+	add_at(RockHook.new(), cx + dx, cy + dy)
+
+func crystal(dx: float, dy: float) -> void:
+	# big ones, a pair one over the other: hard to miss
+	for y in [dy + 32.0, dy - 32.0]:
+		var c := DashCrystal.new()
+		c.scale = Vector2(1.7, 1.7)
+		add_at(c, cx + dx, cy + y)
+
+func mover(dx: float, dy: float, travel: Vector2, period: float) -> void:
+	var m := MovingPlatform.new()
+	m.size = Vector2(76, 12)
+	m.travel = travel
+	m.period = period
+	add_at(m, cx + dx, cy + dy)
+
+## Rock pillars behind this part of the way; the mountains rise over the trees there
+func cliffs(from: float, to: float, top := -300.0) -> void:
+	var a := cx + from
+	var b := cx + to
+	var y := cy + top
+	highs.append([a, b])
+	things.append(func():
+		var x := a
+		var i := 0
+		while x < b + 120.0:
+			var s := Sprite2D.new()
+			s.texture = SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/cliff_%s_%d.png" % ["night" if time == "night" else "evening", i % 2])
+			s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			s.centered = false
+			s.position = Vector2(x - 150.0, y + float((i * 53) % 90))
+			s.flip_h = i % 3 == 1
+			s.z_index = -7
+			s.light_mask = 0         # lamps and crystals are far in front of them
+			add_child(s)
+			x += 270.0
+			i += 1)
 
 func checkpoint(back := 60.0) -> void:
 	spawns.append(Vector2(cx - back, cy - 30.0))
@@ -94,6 +135,9 @@ func falling(dx: float, top := 260.0) -> void:
 func _decorate() -> void:
 	for t in things:
 		t.call()
+	if background == "forest" and not highs.is_empty():
+		_far = Backdrop.apply(self, "mountains", time, ground_y)
+		_far.set_alpha(0.0)
 
 func _begin() -> void:
 	# the girl: her own look, the legs of a hare, the lynx in the place of the tiger
@@ -124,15 +168,30 @@ func _after_fall() -> void:
 
 func _tick(_delta: float) -> void:
 	var at := player.global_position
+	if _far:
+		var k := 0.0
+		for h in highs:
+			k = maxf(k, 1.0 - clampf(maxf(h[0] - 260.0 - at.x, at.x - h[1] - 160.0) / 260.0, 0.0, 1.0))
+		_far.set_alpha(move_toward(_far.alpha, k, _delta * 1.5))
 	for q in pits:
 		if at.x > q[0] and at.x < q[1] and at.y > q[2]:
-			player.hazard_hit(1)
-			if player.current_hp > 0:
-				# always on the near bank: the stones may be gone already
-				player.global_position = Vector2(q[0] - 46.0, q[2] - 150.0 - 40.0)
-				player.velocity = Vector2.ZERO
-				dark.place(minf(dark.edge, player.global_position.x - 300.0))
+			_slip(Vector2(q[0] - 46.0, q[2] - 190.0))
 			break
+
+## A fall costs only time: back to the edge at once
+func _slip(to: Vector2) -> void:
+	if player.holds.busy():
+		player.holds._let_go(0.2)
+	if player.is_dashing:
+		player._end_dash()
+	player.global_position = to
+	player.velocity = Vector2.ZERO
+	player.invuln_timer = 0.8
+	player._wall_jump_lock = 0.2
+	player.refill_air_actions()
+	AudioManager.play_sfx("bounce")
+	ShockRing.spawn(self, to, Color(1.0, 0.8, 0.5), 40.0, 0.3, 3.0)
+	dark.place(minf(dark.edge, to.x - 420.0))
 
 # ------------------------------------------------------------------ short lines at the bottom, the game goes on
 
@@ -142,8 +201,8 @@ func _build_subtitles() -> void:
 	add_child(layer)
 	_sub = GamePopup.label("", 12, HER)
 	_sub.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_sub.offset_top = -40.0
-	_sub.offset_bottom = -22.0
+	_sub.offset_top = -66.0
+	_sub.offset_bottom = -48.0
 	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sub.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.08))
 	_sub.add_theme_constant_override("outline_size", 6)
