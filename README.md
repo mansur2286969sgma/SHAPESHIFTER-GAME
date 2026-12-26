@@ -101,6 +101,18 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v46: the presentation
+
+A separate short story in the main menu: **Presentation**. It is meant to be shown in a few minutes and never touches the save of the main story.
+
+- **Another heroine**, another vessel: a girl who runs. **Hare legs** make her faster and carry her higher; her animal is a full **lynx** with its own art: it runs straight up walls, claws and pounces.
+- **The dark** is always right behind. It never shows what is inside.
+- **Forest**: speed, vines, stones that break, rings for the hook. **Rocks**: climbing as the lynx, falling stones, shadow wolves. **Cave**: the stone golem.
+- **The stone golem**: only when its fists are stuck in the floor is the light in its chest open.
+- Lines are short and never stop the game.
+- The menu can start it from the beginning, from the rocks, or right at the golem.
+- The green combo and refund numbers are gone from the story: they stay in Test Mode.
+
 ## v45: quieter tips
 
 - A tip is shown once in a whole game and leaves by itself in 5 seconds. Before, the map and the vines were explained again after every return to the world.

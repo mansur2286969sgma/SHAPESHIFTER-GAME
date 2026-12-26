@@ -525,6 +525,8 @@ MARK = C("7df0ff")
 HERO = dict(skin=SKIN, hair=C("5a3626"), top=C("3a72c8"), trim=C("e9c46a"), sleeve=C("e8e0cf"), wrap=C("8a5a3a"), pants=C("4a4258"),
             boots=C("6b432c"), belt=C("5b3a28"), strap=C("5b3a28"), scarf=C("d8453e"), mark=MARK)
 HERO_F = dict(HERO, hair=C("c98a3a"), long=True, top=C("b8437e"), scarf=C("3fb6a8"))
+# the girl of the chase: silver hair, a dark jacket, a long orange scarf that flies behind her
+RUNNER = dict(HERO, skin=C("e9b48c"), hair=C("cfd2e2"), long=True, top=C("2f4a58"), trim=C("7fb0a8"), sleeve=C("26343f"), wrap=C("e08a3c"), pants=C("33303f"), boots=C("8a5a3a"), belt=C("e08a3c"), strap=C("1f2a33"), scarf=C("f07a2c"))
 PEOPLE = {
     "guide": dict(skin=C("e8b48a"), hair=C("d9d6cf"), beard=C("e4e1da"), beard_len=4, top=C("5d7f4a"), sleeve=C("cdbf9c"), wrap=C("cdbf9c"), pants=C("6a5540"),
                   boots=C("4f3726"), belt=C("4f3726"), cloak=C("7a5c3a"), hat=C("c9a35c"), band=C("a03c34"), pack=C("8a5f3c"), weapon="staff"),
@@ -599,7 +601,7 @@ def save(img, rel):
 def main():
     from characters_v2 import sparkles
     count = 0
-    for folder, c in (("human", HERO), ("human_female", HERO_F)):
+    for folder, c in (("human", HERO), ("human_female", HERO_F), ("runner", RUNNER)):
         for a, n in HERO_ANIMS.items():
             f = lambda i: sparkles(person(c, a, i, n, HERO_SIZE), i, n) if a == "transform_intro" else person(c, a, i, n, HERO_SIZE)
             if a == "shell":     # he turns his back to the enemy

@@ -117,6 +117,9 @@ msgstr "Кабан! Он бежит только прямо. Перепрыгн�
 msgid "A cat with a mark? Touch it: [E]."
 msgstr "Кот с меткой? Прикоснись: [E]."
 
+msgid "A cave. In, quickly!"
+msgstr "Пещера. Скорее туда!"
+
 msgid "A child's shirt was drying here. Now there's only the clothes-peg."
 msgstr "Тут сохла детская рубашка. Теперь только прищепка."
 
@@ -279,6 +282,9 @@ msgstr "Все удары Крота наносят на 30% больше и о�
 msgid "All right. Quietly now. In the daytime I'm a master here. At night I'm a bird in a cage."
 msgstr "Ладно. Только тихо. Днём я тут мастер. Ночью птица в клетке."
 
+msgid "All right. The other way, then."
+msgstr "Ладно. Тогда по-другому."
+
 msgid "All your weapons break, I see. Mine did too."
 msgstr "Смотрю, у тебя всё оружие ломается. У меня тоже ломалось."
 
@@ -422,6 +428,9 @@ msgstr "Зверь 3"
 
 msgid "Animation Viewer"
 msgstr "Просмотр анимаций"
+
+msgid "Another girl, another story. Your save is safe."
+msgstr "Другая девушка, другая история. Твоё сохранение не тронется."
 
 msgid "Answer? You still don't understand anything. And you, eagle... We'll meet again. In the sky there are few roads."
 msgstr "Ответить? Ты так ничего и не понял. А ты, орёл... Ещё встретимся. В небе дорог мало."
@@ -836,6 +845,9 @@ msgstr "Пещера"
 
 msgid "Cave draft: no flying!\nFox dash [K] or Squirrel glide across."
 msgstr "Пещерный сквозняк: летать нельзя!\nПерескочи рывком Лисы [K] или спланируй Белкой."
+
+msgid "Cave: the golem"
+msgstr "Пещера: голем"
 
 msgid "Cellar"
 msgstr "Подвал"
@@ -1407,6 +1419,9 @@ msgstr "Быстрый таран [K] под водой."
 msgid "Fast. Air dash [K] across wide gaps. Fits through low tunnels."
 msgstr "Быстрая. Рывок в воздухе [K] через широкие пропасти. Пролезает в низкие туннели."
 
+msgid "Faster. I like it."
+msgstr "Ещё быстрее. Мне нравится."
+
 msgid "Father smiled today. I'd forgotten he could."
 msgstr "Отец сегодня улыбнулся. Я и забыла, что он умеет."
 
@@ -1527,6 +1542,9 @@ msgstr "Удар кулаком"
 msgid "Fists"
 msgstr "Кулаки"
 
+msgid "Fists won't do. Claws!"
+msgstr "Руками не взять. Нужны когти!"
+
 msgid "Flesh is weak. Flesh is always somebody's."
 msgstr "Плоть слаба. Плоть всегда чья-то."
 
@@ -1631,6 +1649,9 @@ msgstr "Лягушка"
 
 msgid "From behind or out of the grass one blow is enough. If you're noticed, you'll have to fight."
 msgstr "Со спины или из травы хватит одного удара. Если заметят, придётся драться."
+
+msgid "From the start"
+msgstr "С начала"
 
 msgid "Frozen lake! Fish [Q]: swim down\nand hit the gate to open the door."
 msgstr "Замёрзшее озеро! Рыба [Q]: плыви вниз\nи ударь ворота, чтобы открыть дверь."
@@ -1764,6 +1785,9 @@ msgstr "Хорошо. Теперь запоминай, парень. Это вс
 msgid "Good. The shaft is jammed with old logs. Knock them out, and I'll patch the roof. From below!"
 msgstr "Хорошо. Вал забит старыми брёвнами. Выбей их, а я залатаю крышу. Снизу!"
 
+msgid "Got away..."
+msgstr "Оторвалась..."
+
 msgid "Grab 10 sparks in a row."
 msgstr "Собери 10 искр подряд."
 
@@ -1826,6 +1850,9 @@ msgstr "Сложная"
 
 msgid "Hardened"
 msgstr "Закалённый"
+
+msgid "Hare Legs"
+msgstr "Заячьи лапы"
 
 msgid "Have you found every crystal? The totem says there are 31 of them!"
 msgstr "Ты нашёл все кристаллы? Тотем говорит, их 31!"
@@ -2271,11 +2298,17 @@ msgstr "Я всегда был рядом."
 msgid "I was his pupil. I carried the glass. I thought we were making a medicine."
 msgstr "Я был его учеником. Носил стекло. Думал, мы делаем лекарство."
 
+msgid "I was leading you."
+msgstr "Я тебя вёл."
+
 msgid "I was sent by the guide. Teach me to hold the beast."
 msgstr "Меня послал проводник. Научи меня сдерживать зверя."
 
 msgid "I was the one who was supposed to stay with you. Me with you, not the other way round!"
 msgstr "Это я должен был остаться с тобой. Я с тобой, а не наоборот!"
+
+msgid "I wasn't chasing you."
+msgstr "Я за тобой не гнался."
 
 msgid "I'd build it myself. But then it would have to be built again."
 msgstr "Я бы и сам построил. Но потом пришлось бы строить заново."
@@ -2616,6 +2649,9 @@ msgstr "Прыгни, держа блок: панцирь подбросит в�
 msgid "Just came to say hello"
 msgstr "Просто зашёл поздороваться"
 
+msgid "Just don't look back."
+msgstr "Только не оборачиваться."
+
 msgid "Just once. The whole time."
 msgstr "Всего раз. Всю дорогу."
 
@@ -2810,6 +2846,9 @@ msgstr "Низкий туннель (пролезет Лиса; 1/2 нет)"
 
 msgid "Lunge"
 msgstr "Выпад"
+
+msgid "Lynx"
+msgstr "Рысь"
 
 msgid "MMB"
 msgstr "СКМ"
@@ -3207,6 +3246,9 @@ msgstr "На стойке: %s"
 msgid "Once More"
 msgstr "Ещё разок"
 
+msgid "Once more"
+msgstr "Ещё раз"
+
 msgid "Once more!"
 msgstr "Ещё раз!"
 
@@ -3254,6 +3296,9 @@ msgstr "Наши метки... они светятся!"
 
 msgid "Our village burned down. We need houses."
 msgstr "Наша деревня сгорела. Нужны дома."
+
+msgid "Out. I see the light!"
+msgstr "Выход. Вижу свет!"
 
 msgid "Outpost"
 msgstr "Аванпост"
@@ -3335,6 +3380,9 @@ msgstr "Прыжок-атака [L] восстанавливается на 25% 
 
 msgid "Power"
 msgstr "Сила"
+
+msgid "Presentation"
+msgstr "Презентация"
 
 msgid "Press and hold jump in the air: wings open and you glide. Uses stamina. This is not flight: only the full Bird can climb."
 msgstr "Нажми и держи прыжок в воздухе: раскроются крылья, и ты планируешь. Тратят выносливость. Это не полёт: набирать высоту может только птица."
@@ -3420,6 +3468,9 @@ msgstr "Тихо, как мышь. Рассчитывал на тебя, и не
 msgid "Quiet, boy. You walk like a cow. How are you still alive?"
 msgstr "Тише, парень. Топаешь, как корова. Как ты ещё жив?"
 
+msgid "Quiet. Too quiet."
+msgstr "Тихо. Слишком тихо."
+
 msgid "Quietly, son. She went for water. She always comes back."
 msgstr "Тише, сынок. Она за водой ушла. Она всегда возвращается."
 
@@ -3498,6 +3549,9 @@ msgstr "Рёв"
 msgid "Rock Claws"
 msgstr "Каменные когти"
 
+msgid "Rocks: the lynx"
+msgstr "Скалы: рысь"
+
 msgid "Rope holds a bridge! Cut it with Tiger claws [J]!"
 msgstr "Верёвка держит мост! Перережь её когтями Тигра [J]!"
 
@@ -3512,6 +3566,9 @@ msgstr "Руины"
 
 msgid "Run! Everyone runs!"
 msgstr "Беги! Все бегут!"
+
+msgid "Run! [Space] twice: a double jump. [K]: dash."
+msgstr "Беги! [Space] дважды: двойной прыжок. [K]: рывок."
 
 msgid "Run... please..."
 msgstr "Беги... прошу..."
@@ -3876,6 +3933,9 @@ msgstr "Бросок палки"
 msgid "Still needed: %d stone, %d wood"
 msgstr "Ещё нужно: камень %d, дерево %d"
 
+msgid "Still there."
+msgstr "Не отстаёт."
+
 msgid "Stomp"
 msgstr "Прыжок на голову"
 
@@ -3885,11 +3945,17 @@ msgstr "Прыгни врагу на голову."
 msgid "Stone"
 msgstr "Камень"
 
+msgid "Stone Golem"
+msgstr "Каменный голем"
+
 msgid "Stone Strike"
 msgstr "Удар камнем"
 
 msgid "Stone Throw"
 msgstr "Бросок камня"
+
+msgid "Stones don't breathe... do they?"
+msgstr "Камни же не дышат... правда?"
 
 msgid "Stop!.."
 msgstr "Остановись!.."
@@ -4332,6 +4398,9 @@ msgstr "Последняя дверь"
 msgid "The light of the towers sweeps the ground. Grass and tall crates hide you from it."
 msgstr "Свет с вышек ходит по земле. От него прячут трава и высокие ящики."
 
+msgid "The lynx: [J] claws, [L] a pounce."
+msgstr "Рысь: [J] когти, [L] бросок."
+
 msgid "The mark is burning. I'm afraid the bear will come back."
 msgstr "Метка горит. Боюсь, медведь вернётся."
 
@@ -4626,6 +4695,9 @@ msgstr "У нас в деревне есть мальчик. Сын волчиц
 msgid "There's a cave under the road. Dark. I went in once and came out very quickly."
 msgstr "Под дорогой есть пещера. Тёмная. Я зашёл туда однажды и очень быстро вышел."
 
+msgid "There's nobody behind."
+msgstr "Сзади никого."
+
 msgid "There's one more thing. A saw for two. It has hung on the wall for years. There was nobody to hold the other end."
 msgstr "Есть ещё одна вещь. Двуручная пила. Годами на стене висит. Некому было взяться за второй конец."
 
@@ -4709,6 +4781,9 @@ msgstr "Осталось шипов: %d"
 
 msgid "Those were the pups, boy. Behind you."
 msgstr "Это были щенки, парень. Обернись."
+
+msgid "Those who run are easy to find."
+msgstr "Бегущих легко найти."
 
 msgid "Those with torches run to the houses. Catch them first. The rest will come to you by themselves."
 msgstr "Те, кто с факелами, бегут к домам. Лови их первыми. Остальные сами к тебе придут."
@@ -5208,6 +5283,9 @@ msgstr "Когда рухнет, бей вместе со мной! И не ст
 msgid "When it scrapes the ground, get up on a ledge. When it leaps, jump over the waves."
 msgstr "Роет землю: заберись на уступ. Прыгает: перепрыгни волны."
 
+msgid "When its fists are stuck, the light is open: strike!"
+msgstr "Когда кулаки застрянут, свет открыт: бей!"
+
 msgid "When the light is on the left, press as the ring closes"
 msgstr "Подсвечено слева: жми, когда кольцо сомкнётся"
 
@@ -5360,6 +5438,9 @@ msgstr "Снова ты. Садись. Редко бывает гость, ко�
 
 msgid "You are afraid of me!"
 msgstr "Ты меня боишься!"
+
+msgid "You are fast."
+msgstr "Быстрая."
 
 msgid "You are not hungry"
 msgstr "Ты не голоден"
@@ -5526,6 +5607,9 @@ msgstr "На время удара руки превращаются в лапы
 msgid "Your hands understand. Now the head."
 msgstr "Руки поняли. Теперь голова."
 
+msgid "[Animal1] again: the girl. [L]: a hook to the rings."
+msgstr "Снова [Animal1]: девушка. [L]: крюк к кольцам."
+
 msgid "[Animal1]: become the Bear and break all four straw men. Then [Animal1] again: be a man before the red bar is full."
 msgstr "[Animal1]: стань медведем и сломай все четыре чучела. Потом снова [Animal1]: вернись в человека, пока красная полоса не заполнилась."
 
@@ -5534,6 +5618,9 @@ msgstr "[Animal1]: стань медведем. Он вырвется. Жми [B
 
 msgid "[Animal1]: call the Bear."
 msgstr "[Animal1]: призвать медведя."
+
+msgid "[Animal1]: the lynx. Run straight up the green wall."
+msgstr "[Animal1]: рысь. Беги прямо вверх по зелёной стене."
 
 msgid "[Block] when the rings meet"
 msgstr "[Block], когда кольца сойдутся"
@@ -5675,6 +5762,9 @@ msgstr "[J], когда кольцо коснётся гвоздя"
 
 msgid "[J] when the rings meet"
 msgstr "[J], когда кольца сойдутся"
+
+msgid "[J]: claws tear the roots."
+msgstr "[J]: когти рвут корни."
 
 msgid "[L] is a heavy strike with both paws. Try [J] [J] [L]!"
 msgstr "[L] — тяжёлый удар двумя лапами. Попробуй [J] [J] [L]!"

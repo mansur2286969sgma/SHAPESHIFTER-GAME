@@ -148,10 +148,22 @@ def turtle_shell(layer, anim, i, n):
     return outline(im)
 
 
+def hare_legs(layer, anim, i, n):
+    """Hind legs of a hare instead of her own: a round thigh, a thin shank, a very long foot"""
+    im, d = blank(); j = joints(anim, i, n)
+    for q in "bf":
+        m = .72 if q == "b" else 1.0; fur, li, tip = mul(C("b49a7c"), m), mul(C("f3e8d4"), m), mul(C("7a624c"), m); t, k, f = j[q + "t"], j[q + "k"], j[q + "f"]
+        kn = (k[0] + 1.0, k[1]); hock = (kn[0] + (f[0] - kn[0]) * .7 - 2.6, kn[1] + (f[1] - kn[1]) * .7); fy = min(f[1] + 1.0, OY + 43)
+        bone(d, (t[0], t[1] + 1), kn, 5, fur); bone(d, kn, hock, 3, fur); bone(d, hock, (f[0], fy - 1.5), 3, fur); d.rounded_rectangle([f[0] - 3, fy - 3, f[0] + 6, fy], 1, fill=li); d.line([f[0] - 2, fy - 3, f[0] + 3, fy - 3], fill=fur); d.point((round(f[0] + 6), round(fy) - 1), fill=tip)
+    x, y = j["ft"][0] - 6, j["ft"][1]; d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=C("f3e8d4"))
+    return outline(im)
+
+
 PARTS = {
     "tiger_claws": (tiger_claws, ("front", "back"), ("claw_r", "claw_l", "claw_heavy")),
     "eagle_wings": (eagle_wings, ("back",), ("glide",)),
     "croc_jaws": (croc_jaws, ("front",), ("bite", "bite_hold")),
+    "hare_legs": (hare_legs, ("front",), ("run", "jump", "fall", "land")),
     "turtle_shell": (turtle_shell, ("front",), ("shell", "shell_slam")),
 }
 

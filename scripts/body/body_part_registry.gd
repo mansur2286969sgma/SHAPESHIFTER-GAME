@@ -59,7 +59,19 @@ static func _add(p: BodyPart) -> void:
 	_parts[p.id] = p
 
 static func get_part(id: String) -> BodyPart:
-	return all().get(id)
+	return hare() if id == "hare_legs" else all().get(id)
+
+static var _hare: BodyPart
+
+## The legs of the girl from the presentation. Not in all(): the hero never gets them.
+static func hare() -> BodyPart:
+	if _hare == null:
+		_hare = BodyPart.new()
+		_hare.id = "hare_legs"
+		_hare.slot = "legs"
+		_hare.display_name = "Hare Legs"
+		_hare.color = Color(0.9, 0.85, 0.75)
+	return _hare
 
 static func for_slot(slot: String) -> Array:
 	return all().values().filter(func(p): return p.slot == slot)

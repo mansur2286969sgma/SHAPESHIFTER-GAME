@@ -219,6 +219,8 @@ func update_form(form: Resource) -> void:
 func update_chain_window(active: bool, time_left: float, max_time: float) -> void:
 	if not chain_status_label or not chain_progress_bar:
 		return
+	if GameState.story_stage != "" and not GameState.test_mode:
+		active = false      # numbers for testing, not for the story
 	
 	if active and time_left > 0.0:
 		chain_status_label.visible = true
@@ -233,7 +235,7 @@ func update_chain_window(active: bool, time_left: float, max_time: float) -> voi
 		chain_progress_bar.visible = false
 
 func show_refund(amount: float, source: String) -> void:
-	if not refund_label:
+	if not refund_label or (GameState.story_stage != "" and not GameState.test_mode):
 		return
 	
 	if refund_tween and refund_tween.is_valid():

@@ -1256,3 +1256,14 @@ RU.update({
 })
 RU.update({"Before the door in the tree: find your Eagle (the birdman)": "Перед дверью в дереве: найди своего Орла (человек-птица)"})
 RU.update({"Tips": "Подсказки"})
+
+# ---- v46: the presentation
+RU.update({
+"Presentation": "Презентация", "Another girl, another story. Your save is safe.": "Другая девушка, другая история. Твоё сохранение не тронется.", "From the start": "С начала", "Rocks: the lynx": "Скалы: рысь", "Cave: the golem": "Пещера: голем", "Once more": "Ещё раз",
+"Lynx": "Рысь", "Hare Legs": "Заячьи лапы", "Stone Golem": "Каменный голем",
+"Just don't look back.": "Только не оборачиваться.", "Run! [Space] twice: a double jump. [K]: dash.": "Беги! [Space] дважды: двойной прыжок. [K]: рывок.", "You are fast.": "Быстрая.", "All right. The other way, then.": "Ладно. Тогда по-другому.",
+"[Animal1]: the lynx. Run straight up the green wall.": "[Animal1]: рысь. Беги прямо вверх по зелёной стене.", "[J]: claws tear the roots.": "[J]: когти рвут корни.", "[Animal1] again: the girl. [L]: a hook to the rings.": "Снова [Animal1]: девушка. [L]: крюк к кольцам.", "Faster. I like it.": "Ещё быстрее. Мне нравится.",
+"Still there.": "Не отстаёт.", "The lynx: [J] claws, [L] a pounce.": "Рысь: [J] когти, [L] бросок.", "Those who run are easy to find.": "Бегущих легко найти.", "A cave. In, quickly!": "Пещера. Скорее туда!", "Quiet. Too quiet.": "Тихо. Слишком тихо.",
+"Stones don't breathe... do they?": "Камни же не дышат... правда?", "When its fists are stuck, the light is open: strike!": "Когда кулаки застрянут, свет открыт: бей!", "Out. I see the light!": "Выход. Вижу свет!",
+"Got away...": "Оторвалась...", "There's nobody behind.": "Сзади никого.", "I wasn't chasing you.": "Я за тобой не гнался.", "I was leading you.": "Я тебя вёл.", "Fists won't do. Claws!": "Руками не взять. Нужны когти!",
+})

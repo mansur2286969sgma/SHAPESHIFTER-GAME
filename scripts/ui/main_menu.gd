@@ -16,6 +16,7 @@ func _ready() -> void:
 	if am and am.has_method("set_music_state"):
 		am.set_music_state("menu")
 	GameState.leave_test_mode()
+	GameState.leave_show()
 	_add_menu_background()
 	_add_extra_buttons()
 	if continue_btn:
@@ -273,6 +274,13 @@ func _add_extra_buttons() -> void:
 			vbox.add_child(ng_btn)
 			vbox.move_child(ng_btn, continue_btn.get_index() + 1 if continue_btn else 1)
 			ng_btn.pressed.connect(_show_ng_plus_panel)
+	var show_btn: Button = quit_btn.duplicate()
+	show_btn.name = "ShowButton"
+	show_btn.text = "Presentation"
+	show_btn.add_theme_color_override("font_color", Color(1.0, 0.72, 0.4))
+	vbox.add_child(show_btn)
+	vbox.move_child(show_btn, continue_btn.get_index() + 1 if continue_btn else 1)
+	show_btn.pressed.connect(func(): _show_presentation(show_btn))
 	var test_btn: Button = quit_btn.duplicate()
 	test_btn.name = "TestModeButton"
 	test_btn.text = "Test Mode"
@@ -436,3 +444,43 @@ func _show_stats(return_focus: Button) -> void:
 	add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	back.grab_focus()
+
+## The presentation: from the start or right to a part
+func _show_presentation(back_to: Button) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	var veil := ColorRect.new()
+	veil.color = Color(0.03, 0.02, 0.05, 0.75)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(veil)
+	var cc := CenterContainer.new()
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(cc)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UIStyle.sign_board(16, 10))
+	cc.add_child(panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 5)
+	panel.add_child(vb)
+	for spec in [["Presentation", 12, Color(1.0, 0.88, 0.5)], ["Another girl, another story. Your save is safe.", 8, Color(0.95, 0.9, 0.8)]]:
+		var l := GamePopup.label(spec[0], spec[1], spec[2])
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vb.add_child(l)
+	var first: Button = null
+	for spec in [["From the start", "show_forest", 0], ["Rocks: the lynx", "show_rocks", 0], ["Cave: the golem", "show_cave", 1]]:
+		var stage: String = spec[1]
+		var cp: int = spec[2]
+		var b := GamePopup.button(spec[0], func():
+			GameState.start_show(stage, cp)
+			SceneLoader.change_scene(GameState.story_scene(stage)))
+		b.custom_minimum_size = Vector2(170, 20)
+		vb.add_child(b)
+		if first == null:
+			first = b
+	var cancel := GamePopup.button("Back", func():
+		layer.queue_free()
+		back_to.grab_focus())
+	cancel.custom_minimum_size = Vector2(170, 20)
+	vb.add_child(cancel)
+	first.grab_focus.call_deferred()

@@ -398,6 +398,9 @@ func start_story(hard: bool = false) -> void:
 
 ## Story stage -> its level
 const STORY_SCENES := {
+	"show_forest": "res://scenes/levels/show_forest.tscn",
+	"show_rocks": "res://scenes/levels/show_rocks.tscn",
+	"show_cave": "res://scenes/levels/show_cave.tscn",
 	"demo_lair": "res://scenes/levels/dragon_lair.tscn",
 	"demo_dragon": "res://scenes/levels/dragon_sky.tscn",
 	"demo_cave": "res://scenes/levels/sea_cave.tscn",
@@ -553,7 +556,32 @@ func leave_test_mode() -> void:
 	else:
 		reset_runtime_state()
 
+## The presentation (ChaseLevel): another heroine, nothing is saved, the story save waits untouched
+var show_mode := false
+
+func start_show(stage: String, checkpoint := 0) -> void:
+	reset_runtime_state()
+	show_mode = true
+	story_stage = stage
+	story_checkpoint = checkpoint
+	story_forms = ["tiger"]          # her lynx takes the tiger's place
+	set_quick_slot(2, "tiger")
+	body_parts = ["hare_legs"]
+	body_equipped = {"legs": "hare_legs"}
+	body_changed.emit()
+
+func leave_show() -> void:
+	if not show_mode:
+		return
+	show_mode = false
+	if SaveManager.has_save():
+		continue_game()
+	else:
+		reset_runtime_state()
+
 func save_progress() -> void:
+	if show_mode:
+		return
 	var data = {
 		"unlocked_levels": unlocked_levels,
 		"completed_levels": completed_levels,
@@ -830,7 +858,7 @@ func has_achievement(id: String) -> bool:
 	return id in achievements
 
 func unlock_achievement(id: String) -> void:
-	if test_mode or id in achievements or not ACHIEVEMENTS.has(id):
+	if test_mode or show_mode or id in achievements or not ACHIEVEMENTS.has(id):
 		return
 	achievements.append(id)
 	var title: String = ACHIEVEMENTS[id][0]
