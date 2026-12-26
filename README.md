@@ -1,6 +1,21 @@
-# Shapeshifter (Godot 4)
+# Shapeshifter
 
-A pixel-art 2D platformer about **shapeshifting**: switch between 8 forms (Human, Bear, Fox, Bird, Fish, Tiger, Mole, Squirrel) to get through five levels, find secrets, buy upgrades in the village and beat a boss at the end of every level. Chaining transformations smartly refunds stamina.
+A 2D pixel-art adventure made in **Godot 4** about people who carry animals inside them. Run up cliffs as a lynx, smash through as a bear, fly as an eagle, and in the end become a dragon.
+
+![The girl turns into a lynx, runs up a slope and crosses an avalanche](docs/chase.gif)
+
+| | |
+| :---: | :---: |
+| ![Two dragons fight over the clouds](docs/dragons.png) | ![The stone golem](docs/golem.png) |
+| The last battle: two dragons, a rider on each | The stone golem: three parts, each beaten in its own way |
+| ![A lynx runs up a slope at night](docs/lynx.png) | ![The village](docs/village.png) |
+| The chase: the lynx runs straight up the slope | The village that you rebuild with your friends |
+
+- **A finished story**, about an hour long: a burnt village, friends to save, bosses, choices and an ending that depends on you
+- **Presentation**: a separate chase of a few minutes with the best of the movement, in the main menu
+- **Movement**: double jumps, wall jumps, rope swings, gliding, climbing, swimming, flying
+- **A free world** in one piece: a village to rebuild, hunting, a blacksmith, islands in the sky, a cave under the sea
+- English and Russian, keyboard, mouse and gamepad, every key can be changed
 
 ## How to start the game, step by step
 
