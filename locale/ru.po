@@ -5503,7 +5503,7 @@ msgid "You're your own. Only the drop is mine. It doesn't put a beast in. It wak
 msgstr "Ты свой собственный. Моя только капля. Она не вселяет зверя. Она будит того, кто всегда там спал."
 
 msgid "You've come to give it back. Don't, I can see it in your eyes."
-msgstr "Возвращать пришёл. Не надо, по глазам вижу."
+msgstr "Возвращать пришёл, по глазам вижу. Не надо."
 
 msgid "You've seen one like it?"
 msgstr "Ты видела такую?"

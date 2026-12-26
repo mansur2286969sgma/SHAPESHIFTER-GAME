@@ -208,12 +208,12 @@ func _sky(delta: float, p: Player, to: Vector2) -> void:
 	match state:
 		S.HOVER:
 			facing = signf(to.x) if to.x != 0.0 else facing
-			_to(p.global_position + Vector2(-facing * 270.0, sin(Time.get_ticks_msec() * 0.0021) * 70.0), 270.0, delta)
+			_to(p.global_position + Vector2(-facing * 228.0, sin(Time.get_ticks_msec() * 0.0021) * 70.0), 270.0, delta)
 			if _t <= 0.0:
 				_choose(4)
 		S.FAN, S.RING:
 			facing = signf(to.x) if to.x != 0.0 else facing
-			_to(p.global_position + Vector2(-facing * 290.0, 0), 150.0, delta)
+			_to(p.global_position + Vector2(-facing * 240.0, 0), 150.0, delta)
 			_shot_t -= delta
 			if _shot_t < 0.25:
 				_glow()
@@ -232,7 +232,7 @@ func _sky(delta: float, p: Player, to: Vector2) -> void:
 				_go(S.HOVER, 1.0)
 		S.WARN_BEAM:
 			facing = signf(to.x) if absf(to.x) > 40.0 else facing
-			_to(Vector2(p.global_position.x - facing * 300.0, p.global_position.y + 26.0), 330.0 if _t > 0.45 else 0.0, delta)
+			_to(Vector2(p.global_position.x - facing * 255.0, p.global_position.y + 26.0), 330.0 if _t > 0.45 else 0.0, delta)
 			_glow()
 			if _t <= 0.0:
 				_go(S.BEAM, 1.0)

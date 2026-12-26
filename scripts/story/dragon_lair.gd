@@ -286,8 +286,10 @@ func _thrown_down() -> void:
 	if player.current_form.form_id != "human":
 		player.request_transformation_by_id("human")
 	girl.off = true
-	var mid := (LEFT + RIGHT) * 0.5
-	await create_tween().tween_property(boss, "position", Vector2(mid + 130.0, 120.0), 0.8).finished
+	var mid := clampf(player.global_position.x, LEFT + 80.0, RIGHT - 300.0)
+	player.global_position.x = mid
+	player.focus_camera_on(Vector2(mid + 100.0, 200.0), 60.0)
+	await create_tween().tween_property(boss, "position", Vector2(mid + 200.0, 160.0), 0.8).finished
 	boss.facing = -1.0
 	await DialogueBox.say(self, [["red_dragon", "Red Dragon", "Enough. I promised him not to kill you. I'll explain it to him later."]])
 	PlayerInput.locked = true
@@ -319,7 +321,7 @@ func _thrown_down() -> void:
 	boss._jet.power = 0.0
 	AudioManager.play_sfx("bear_smash")
 	player.trigger_screen_shake(14.0, 0.6)
-	create_tween().tween_property(boss, "position", Vector2(RIGHT - 90.0, 60.0), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(boss, "position", Vector2(minf(RIGHT - 60.0, mid + 330.0), 90.0), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await create_tween().tween_property(blue, "position", player.global_position + Vector2(-30, -70), 0.9).finished
 	girl.sprite.play("idle")
 	await DialogueBox.say(self, [

@@ -49,11 +49,15 @@ def hand(k):
     """a hand of stone lying on the ground; k = 1: the fingers have closed a little"""
     im, d = new(180, 84); s, hi, dk = C("5a5668"), C("8a8698"), C("34313f"); G = 83
     d.polygon([(0, G), (6, 58), (40, 44), (84, 42), (96, 60), (92, G)], fill=s); d.polygon([(6, 58), (40, 44), (84, 42), (70, 52), (30, 56)], fill=hi); d.polygon([(0, G), (92, G), (94, 72), (4, 74)], fill=dk)
-    for q in range(4):
-        x, y = 82 + q * 5, 46 + q * 8; b = -.35 - q * .05 if not k else -1.0 + q * .1; p = [(x, y)]; a = b
-        for l, da in ((26, .75), (22, .8), (16, .6)): p.append((p[-1][0] + math.cos(a) * l, p[-1][1] + math.sin(a) * l)); a += da * (1.25 if k else 1)
-        for m, (u, v) in enumerate(zip(p, p[1:])): d.line([u, v], fill=mul(s, 1.1 - q * .1), width=15 - m * 3); d.line([(u[0], u[1] - 4), (v[0], v[1] - 4)], fill=mul(hi, 1.0 - q * .08), width=2)
-        for u in p[1:-1]: d.ellipse([u[0] - 6, u[1] - 6, u[0] + 6, u[1] + 6], fill=mul(s, 1.18 - q * .1))
+    for q in range(4):          # from the far finger to the near one, each with its own dark edge
+        x, y = 78 + q * 3, 46 + q * 9; b = (-.62 + q * .17) if not k else (-1.15 + q * .13); p = [(x, y)]; a = b
+        for l, da in ((34 - q * 2, .62), (26, .62), (20, .5)): p.append((p[-1][0] + math.cos(a) * l, min(G - 7, p[-1][1] + math.sin(a) * l))); a += da * (1.45 if k else 1)
+        t = .74 + q * .1
+        for w, c in ((17, C("16141f")), (13, mul(s, t))):
+            for m, (u, v) in enumerate(zip(p, p[1:])): d.line([u, v], fill=c, width=w - m * 2)
+            for m, u in enumerate(p[1:]): r = (w - m * 2) / 2 + (1 if m < 2 else 0); d.ellipse([u[0] - r, u[1] - r, u[0] + r, u[1] + r], fill=c)
+        for m, (u, v) in enumerate(zip(p, p[1:])): d.line([(u[0], u[1] - 4 + m), (v[0], v[1] - 4 + m)], fill=mul(hi, t + .06), width=2)
+        for u in p[1:3]: d.ellipse([u[0] - 3, u[1] - 4, u[0] + 2, u[1]], fill=mul(hi, t + .12))
     for a in (((20, 60), (34, 70), (30, 80)), ((56, 50), (62, 64)), ((74, 56), (70, 74))): d.line(a, fill=C("c86aff" if k else "221f2c"), width=2)
     return outline(im)
 
