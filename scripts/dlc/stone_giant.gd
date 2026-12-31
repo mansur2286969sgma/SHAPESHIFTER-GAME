@@ -448,6 +448,10 @@ class Fist extends StaticBody2D:
 		if d.x < half.x and d.y < half.y:
 			_hit = true
 			p.take_enemy_hit(dmg, position, "Stone Giant", null)
+			if p.guard.just_parried():       # even this can be parried
+				take_damage(9, "Parry")
+				if not is_dead:
+					_turn(F.STUCK, 2.2)
 
 	func _physics_process(delta: float) -> void:
 		if boss.state == StoneGiant.S.DEAD:

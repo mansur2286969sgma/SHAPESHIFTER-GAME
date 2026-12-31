@@ -10,6 +10,7 @@ const LIST := {
 	"crowns": {"name": "Crowns", "text": "Through the crowns, against the clock", "stage": "chapter3_canopy", "gold": 42.0, "silver": 52.0, "bronze": 75.0},
 	"pass": {"name": "Pass", "text": "Over the mountain, against the clock", "stage": "chapter3_pass", "gold": 58.0, "silver": 70.0, "bronze": 100.0},
 	"eagle": {"name": "The eagle", "text": "Through all the rings of cloud", "stage": "run_eagle", "gold": 28.0, "silver": 36.0, "bronze": 55.0, "form": "bird"},
+	"chain": {"name": "The dance", "text": "Seven animals, one road", "stage": "run_chain", "gold": 38.0, "silver": 50.0, "bronze": 80.0},
 	"arena": {"name": "The circle", "text": "Four old enemies, one after another", "stage": "run_arena", "gold": 100.0, "silver": 140.0, "bronze": 220.0},
 	"fox": {"name": "The trail of the fox", "stage": "trial_fox", "gold": 24.0, "silver": 32.0, "bronze": 55.0, "spirit": "fox"},
 	"tiger": {"name": "The mountain of the tiger", "stage": "trial_tiger", "gold": 34.0, "silver": 44.0, "bronze": 75.0, "spirit": "tiger"},

@@ -115,6 +115,13 @@ func _leave() -> void:
 
 var _bitten: Array = []
 
+## The strike of the fish that arrives in the water
+func ram() -> void:
+	_burst = 0.26
+	_burst_cd = 0.4
+	_bitten.clear()
+	_p._play_sfx("fish_swim_burst")
+
 ## The fish in its burst goes through enemies
 func _ram() -> void:
 	for e in _p.get_tree().get_nodes_in_group("enemies"):

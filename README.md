@@ -14,6 +14,7 @@ A 2D pixel-art adventure made in **Godot 4** about people who carry animals insi
 - **A finished story**, about an hour long: a burnt village, friends to save, bosses, choices and an ending that depends on you
 - **Presentation**: a separate chase of a few minutes with the best of the movement, in the main menu
 - **Movement**: double jumps, wall jumps, rope swings, gliding, climbing, swimming, flying
+- **Fights**: combos, parries, and a strike of its own for every animal that you turn into
 - **A free world** in one piece: a village to rebuild, hunting, a blacksmith, islands in the sky, a cave under the sea
 - English and Russian, keyboard, mouse and gamepad, every key can be changed
 
@@ -157,6 +158,14 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 - Water & Climb room: the two-way climbing wall had a gap narrower than the Tiger; moved it so it can be climbed.
 
 ---
+
+## v51: parry, arrive, leap
+
+- **Parry.** Press block at the very last moment: no damage, time slows down, the enemy stands open and the next hit is twice as strong. Arrows and magic fly back. Bosses and the fists of the stone giant can be parried too.
+- **Every animal arrives with a strike.** Change next to an enemy: the bear drops from above, the fox flies through, the eagle throws them up, the tiger leaps with two claws, the mole comes from under their feet. After a hit or a parry the change is free, so animals follow one another.
+- **One leap, many animals.** Each new animal in the air brings its own jump, dash or wings.
+- **Gates of light** turn the hero into an animal as he flies through. They stand in "Heart of Stone" and in a new run on the board in the village: **The dance**, seven animals on one road.
+- Ordinary enemies wait less between their attacks.
 
 ## v50: five animals and "Heart of Stone"
 

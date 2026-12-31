@@ -15,6 +15,7 @@ func _setup() -> void:
 	lend = ["tiger"]
 	_part("dlc_crag")
 	ground(460)
+	gate(-70, -44, "tiger")
 	_tip("[Animal1] the tiger: slopes, claws, long leaps.", 420.0)
 	wall(210)
 	ground(280)

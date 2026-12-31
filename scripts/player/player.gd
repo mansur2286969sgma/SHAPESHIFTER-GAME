@@ -86,6 +86,7 @@ var holds: Holds = null
 var _swim_anim: String = ""
 var _shell_slam := false          # the slam that is on is the turtle's, not the Bear's
 var weapons: WeaponHands = null
+var arrival := Arrival.new(self)
 var beast: BeastRage = null
 ## Story scenes: a pose to hold, no strength to fight, no harm from anything
 var story_anim: String = ""
@@ -338,6 +339,10 @@ func _physics_process(delta: float) -> void:
 	if _hitstop_timer > 0.0:
 		_hitstop_timer -= unscaled_delta
 		if _hitstop_timer <= 0.0 and not is_transform_intro and not Input.is_action_pressed("form_wheel"):
+			Engine.time_scale = 0.35 if _slow_t > 0.0 else 1.0
+	elif _slow_t > 0.0:              # after a parry the world is slow for a moment
+		_slow_t -= unscaled_delta
+		if _slow_t <= 0.0 and not is_transform_intro and not Input.is_action_pressed("form_wheel"):
 			Engine.time_scale = 1.0
 	if _shake_timer > 0.0:
 		_shake_timer -= unscaled_delta
@@ -370,6 +375,8 @@ func _physics_process(delta: float) -> void:
 			return
 	
 	guard.update(delta)
+	arrival.tick(delta)
+	_riposte = maxf(0.0, _riposte - delta)
 	weapons.update()
 	if bite.busy():
 		bite.step(delta)
@@ -400,6 +407,7 @@ func _physics_process(delta: float) -> void:
 		_air_dash_used = false
 		_last_wall_jump_dir = 0
 		_air_jumps_left = _max_air_jumps()
+		_air_forms.clear()
 		_last_ring = null
 		if _slamming:
 			_land_slam()
@@ -939,6 +947,9 @@ func request_transformation_by_id(form_id: String) -> bool:
 	# FORM CHAIN: switching in the middle of a string costs half
 	if cost > 0.0 and _combo_step_timer > 0.0 and not _string.is_empty():
 		cost *= 0.5
+	var in_air := not is_on_floor() and not in_deep_water and not swim.active and not is_climbing
+	if in_air:
+		cost *= 0.5
 	if current_stamina < cost:
 		_show_feedback("NOT ENOUGH STAMINA!", Color(1.0, 0.3, 0.3))
 		transformation_refused.emit(tr("NOT ENOUGH STAMINA (%d needed)") % int(cost))
@@ -986,8 +997,11 @@ func request_transformation_by_id(form_id: String) -> bool:
 		held_item = null
 		update_held_item_visual()
 	
+	if in_air:
+		_air_change(previous_form_id)
 	if cancel_switch:
 		_on_switch_cancel(previous_form_id, target_form.form_id)
+	arrival.strike(target_form.form_id)
 	_on_transform_in_string()
 	
 	# Start Chain Window for Stamina Refund
@@ -998,6 +1012,54 @@ func request_transformation_by_id(form_id: String) -> bool:
 		pending_refund_eligible = true
 		chain_window_updated.emit(true, chain_window_timer, chain_window_duration)
 	
+	return true
+
+## Changing in the air: every animal that has not been in this leap yet brings its own jump, dash or
+## wings, and a small push up. The leap ends on the ground.
+var _air_forms: Array = []
+
+func _air_change(from_id: String) -> void:
+	if _air_forms.is_empty():
+		_air_forms.append(from_id)
+	if current_form.form_id in _air_forms:
+		return
+	_air_forms.append(current_form.form_id)
+	refill_air_actions()
+	velocity.y = minf(velocity.y, -190.0)
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	var n := _air_forms.size() - 1
+	if get_parent():
+		ShockRing.spawn(get_parent(), global_position, current_form.form_color.lightened(0.35), 24.0 + n * 7.0, 0.3, 2.0 + n * 0.5)
+	if n >= 2:
+		current_stamina = minf(max_stamina, current_stamina + 6.0 * n)
+		stamina_changed.emit(current_stamina, max_stamina)
+		_show_feedback(tr("LEAP x%d") % n, Color(0.7, 0.95, 1.0))
+		_play_sfx("spark")
+		GameState.stats["best_leap"] = maxi(int(GameState.stats.get("best_leap", 0)), n)
+
+## A gate in the air (FormGate) turns the hero into its animal: free, at once, with all the speed
+func through_gate(form_id: String) -> bool:
+	if not available_forms.has(form_id) or is_transform_intro:
+		return false
+	var f: Resource = available_forms[form_id]
+	if current_form != f:
+		var feet: float = global_position.y + current_form.collider_size.y * 0.5
+		var at := Vector2(global_position.x, feet - f.collider_size.y * 0.5)
+		if not can_fit_form_at(f, at):
+			at.y = global_position.y
+			if not can_fit_form_at(f, at):
+				return false
+		var v := velocity
+		global_position = at
+		previous_form_id = current_form.form_id
+		GameState.mark_form_seen(form_id)
+		apply_form(f, true)
+		velocity = v
+	refill_air_actions()
+	if not is_on_floor():
+		velocity.y = minf(velocity.y, -210.0)
+	_air_forms = [form_id]
 	return true
 
 func can_fit_form_at(form: Resource, test_pos: Vector2) -> bool:
@@ -1279,6 +1341,20 @@ func trigger_hitstop(duration: float = 0.055) -> void:
 	_hitstop_timer = duration
 	Engine.time_scale = 0.08
 
+var _slow_t := 0.0
+
+func slow(time: float) -> void:
+	if enable_hitstop and not is_transform_intro:
+		_slow_t = time
+
+## After a parry: the next hit is twice as strong and the change of the animal is free
+var _riposte := 0.0
+
+func open_riposte() -> void:
+	_riposte = 1.7
+	_cancel_window = 1.4
+	attack_cooldown_timer = 0.0
+
 func trigger_screen_shake(intensity: float = 4.5, duration: float = 0.16) -> void:
 	if not enable_screen_shake or GameState.reduce_screen_shake:
 		return
@@ -1301,6 +1377,8 @@ func _show_feedback(text: String, text_color: Color) -> void:
 		return
 	feedback_label.text = text
 	feedback_label.add_theme_color_override("font_color", text_color)
+	feedback_label.add_theme_constant_override("outline_size", 4)
+	feedback_label.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.08, 0.9))
 	feedback_label.visible = true
 	feedback_label.position = Vector2(-80.0, -current_form.collider_size.y / 2.0 - 32.0)
 	var tween = create_tween()
@@ -1650,9 +1728,15 @@ func _on_dash_body_entered(body: Node2D) -> void:
 	if not is_dashing or body == self or body in dash_hit_enemies:
 		return
 	# Without the "Dash Strike" upgrade the dash passes through enemies safely but deals no damage
-	if body.has_method("take_damage") and _has_upg("fox_dash_strike"):
+	if body.has_method("take_damage") and (arrival.fox or _has_upg("fox_dash_strike")):
 		dash_hit_enemies.append(body)
-		body.take_damage(_form_val("dash_damage", 1), "Fox Dash")
+		body.take_damage(_form_val("dash_damage", 1) + (2 if arrival.fox else 0), "Fox Dash")
+		if arrival.fox:
+			if body.has_method("stagger"):
+				body.stagger(0.8)
+			trigger_hitstop(0.06)
+			_play_sfx("attack_hit")
+			_register_style_hit(false, true)
 		situation_changed.emit("damaged_enemy")
 		if _has_upg("fox_phantom"):
 			# Phantom: slipping through an enemy readies a boosted strike
@@ -1735,6 +1819,12 @@ func _trigger_attack_hitbox(reach: float, height: float, damage: int, hit_name: 
 		_show_feedback(tr("SWITCH STRIKE!"), Color(0.45, 1.0, 1.0))
 		if get_parent():
 			ShockRing.spawn(get_parent(), global_position + Vector2(facing_direction * 14.0, 0), Color(0.5, 1.0, 1.0), 22.0, 0.2, 2.0)
+	if _riposte > 0.0:
+		_riposte = 0.0
+		mult *= 2.0
+		finisher = true
+		col = Color(1.0, 0.95, 0.6, 0.95)
+		_show_feedback(tr("RIPOSTE!"), Color(1.0, 0.95, 0.6))
 	mult *= STYLE_DAMAGE_MULT[style_rank()]
 	mult *= _skill_damage_mult(kind)
 	mult *= GameState.cheat_value("damage")
@@ -1894,7 +1984,7 @@ const COMBO_STEP_MULT := [1.0, 1.2, 2.0]
 ## Time after a swing to continue the string
 const COMBO_CONTINUE_TIME := 0.6
 ## After a confirmed hit: window for a free, instant animal switch
-const CANCEL_WINDOW := 0.55
+const CANCEL_WINDOW := 0.8
 ## After a switch-cancel: time to land the boosted SWITCH STRIKE
 const SWITCH_STRIKE_TIME := 1.0
 ## Style rank thresholds (points) and damage bonus per rank: D C B A S

@@ -744,6 +744,9 @@ msgstr "Кузнец"
 msgid "Block (hold)"
 msgstr "Блок (держать)"
 
+msgid "Block at the very last moment: a parry. The enemy is open and the change is free."
+msgstr "Блок в последний момент: парирование. Враг открыт, а превращение бесплатное."
+
 msgid "Block: turn your back and hide behind the shell, blocks cost far less stamina, but you can't walk. In the air, down + attack: crash down on the shell."
 msgstr "Блок: закрываешься панцирем, сил уходит мало, но стоишь на месте. В воздухе вниз + атака: удар о землю."
 
@@ -2991,6 +2994,9 @@ msgstr "ФОНАРИ\nВ воздухе держи ВНИЗ и жми [J] — у
 msgid "LAUNCHER"
 msgstr "ПОДБРОС"
 
+msgid "LEAP x%d"
+msgstr "ПРЫЖОК x%d"
+
 msgid "LEARNED!"
 msgstr "ИЗУЧЕНО!"
 
@@ -3444,6 +3450,9 @@ msgstr "Гостя не выдают. Прячь его, парень. Живо!
 msgid "Nobody has carried a man to the islands before. Tell me when you're ready. And don't look down."
 msgstr "Ещё никто не носил человека на острова. Скажи, когда будешь готов. И не смотри вниз."
 
+msgid "Nobody has ever run this road as one animal."
+msgstr "Одним зверем эту дорогу ещё никто не прошёл."
+
 msgid "Nobody will finish anybody. You can stay. You can answer for it. Together with everyone."
 msgstr "Никто никого не добьёт. Можешь остаться. И ответить за всё. Вместе со всеми."
 
@@ -3518,6 +3527,9 @@ msgstr "Ничего. Деревня, которая строится занов
 
 msgid "Nothing... Well, at least it's honest. Here they promise me something every day."
 msgstr "Ничего... Зато честно. Тут мне каждый день что-нибудь обещают."
+
+msgid "Now by yourself: [Animal1] [Animal2] [Animal3]. Each new animal in one leap brings its own jump and dash."
+msgstr "Теперь сам: [Animal1] [Animal2] [Animal3]. Каждый новый зверь в одном прыжке приносит свой прыжок и рывок."
 
 msgid "Now choosing for key %d. Click an animal (or arrows + Enter)."
 msgstr "Выбираем для клавиши %d. Нажми на зверя (или стрелки + Enter)."
@@ -3683,6 +3695,9 @@ msgstr "Перезаписать"
 
 msgid "Owned"
 msgstr "Есть"
+
+msgid "PARRY!"
+msgstr "ПАРИРОВАНИЕ!"
 
 msgid "PAUSED"
 msgstr "ПАУЗА"
@@ -3870,6 +3885,9 @@ msgstr "ВОЗРОЖДЕНИЕ"
 msgid "RING RUN (Human)\nHook the rings with [K] and fly from ring to ring.\nDon't touch the spikes!"
 msgstr "КОЛЬЦА (Человек)\nЦепляйся крюком [K] за кольца и лети от кольца к кольцу.\nНе касайся шипов!"
 
+msgid "RIPOSTE!"
+msgstr "ОТВЕТ!"
+
 msgid "RMB"
 msgstr "ПКМ"
 
@@ -4046,6 +4064,9 @@ msgstr "Семечко"
 
 msgid "Settings"
 msgstr "Настройки"
+
+msgid "Seven animals, one road"
+msgstr "Семь зверей, одна дорога"
 
 msgid "Shadow"
 msgstr "Тень"
@@ -4662,6 +4683,9 @@ msgstr "Медведем был ты. Ты ранил волшебника и у
 msgid "The bear who broke the sword"
 msgstr "Медведь, который сломал меч"
 
+msgid "The bear: [S] + [J] in the air breaks the floor."
+msgstr "Медведь: [S] + [J] в воздухе проламывает пол."
+
 msgid "The beast eats fear, guilt and anger."
 msgstr "Зверь кормится страхом, виной и злостью."
 
@@ -4760,6 +4784,9 @@ msgstr "Укус крокодила: коготь, коготь, потом тя
 
 msgid "The crystals give the dash back."
 msgstr "Кристаллы возвращают рывок."
+
+msgid "The dance"
+msgstr "Пляска зверей"
 
 msgid "The daughter. Where?"
 msgstr "Дочь. Где?"

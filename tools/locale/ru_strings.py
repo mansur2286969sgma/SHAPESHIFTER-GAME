@@ -1391,3 +1391,9 @@ RU.update({
 "It's warm. And there's nobody under it.": "Тёплая. А под ней никого.", "Was that him? Or his right hand? They all wear the same one.": "Это был он? Или правая рука? Они все носят одинаковые.", "\"One is gone. It doesn't matter.\"": "«Одного нет. Неважно».", "\"Friend, are you coming? The fire's going out.\"": "«Друг, ты идёшь? Костёр гаснет».", "The end?": "Конец?",
 "Trials": "Испытания", "Road": "Дорога", "Chapel": "Часовня", "Burrows": "Норы", "Crag": "Утёс", "Giant": "Великан", "Mask": "Маска", "Stone fist": "Каменный кулак",
 })
+
+RU.update({
+"PARRY!": "ПАРИРОВАНИЕ!", "RIPOSTE!": "ОТВЕТ!", "LEAP x%d": "ПРЫЖОК x%d", "Block at the very last moment: a parry. The enemy is open and the change is free.": "Блок в последний момент: парирование. Враг открыт, а превращение бесплатное.",
+"The dance": "Пляска зверей", "Seven animals, one road": "Семь зверей, одна дорога", "Nobody has ever run this road as one animal.": "Одним зверем эту дорогу ещё никто не прошёл.",
+"The bear: [S] + [J] in the air breaks the floor.": "Медведь: [S] + [J] в воздухе проламывает пол.", "Now by yourself: [Animal1] [Animal2] [Animal3]. Each new animal in one leap brings its own jump and dash.": "Теперь сам: [Animal1] [Animal2] [Animal3]. Каждый новый зверь в одном прыжке приносит свой прыжок и рывок.",
+})

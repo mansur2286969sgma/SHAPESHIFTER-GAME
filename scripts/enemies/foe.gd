@@ -219,7 +219,7 @@ func _physics_process(delta: float) -> void:
 			if _t <= 0.0:
 				dazed = false
 				_enter(State.CHASE)
-				_t = randf_range(0.1, 0.45)   # not everyone swings on the same beat
+				_t = randf_range(0.05, 0.3)   # not everyone swings on the same beat
 	velocity.x = want if state in [State.PATROL, State.CHASE, State.ATTACK] else move_toward(velocity.x, 0.0, 900.0 * delta)
 	if _kb != Vector2.ZERO:
 		velocity.x = _kb.x
@@ -314,6 +314,16 @@ func on_blocked() -> void:
 	velocity.x = 0.0
 	_kb = Vector2(-facing * 150.0, 0.0)
 	_enter(State.STUNNED, 0.7)
+
+## The Player parried: wide open for a while, every hit hurts more
+func on_parried() -> void:
+	if is_dead:
+		return
+	_hit_done = true
+	dazed = true
+	velocity.x = 0.0
+	_kb = Vector2(-facing * 170.0, -60.0)
+	_enter(State.STUNNED, 1.6)
 
 func apply_knockback(v: Vector2) -> void:
 	if is_dead:

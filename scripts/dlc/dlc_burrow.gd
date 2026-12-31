@@ -24,6 +24,7 @@ func _setup() -> void:
 	checkpoint(330)
 	falling(-250, 146)
 	falling(-150, 146)
+	gate(70, -60, "fox")
 	_chasm(330)
 	tunnel(120, 150)
 	_chasm(340)

@@ -102,6 +102,16 @@ func _number(amount: int) -> void:
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(l.queue_free)
 
+## The Player parried this boss: as after a block, only longer. Who can't be blocked is hurt by his own blow
+func on_parried() -> void:
+	var before = get("_s")
+	if has_method("on_blocked"):
+		call("on_blocked")
+	if before != null and get("_s") != before:
+		_t = maxf(_t, 1.7)
+	elif not shielded:
+		take_damage(4, "Parry")
+
 ## Hurt the hero if he is inside a box in front of / around the boss
 func hit_box(offset: Vector2, size: Vector2, damage: int) -> bool:
 	var p := hero()

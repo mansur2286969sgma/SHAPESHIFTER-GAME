@@ -64,23 +64,30 @@ func pool(width: float, depth: float) -> void:
 	solids.append([Vector2(cx, cy + depth), Vector2(cx + width, world_bottom), false])
 	var r := Rect2(cx, cy + 12.0, width, depth - 12.0)
 	_waters.append(r)
-	things.append(func():
-		var w := CampProps.picture("water_deep", r.get_center(), 2)
-		w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-		w.region_enabled = true
-		w.region_rect = Rect2(Vector2.ZERO, r.size)
-		w.modulate = Color(0.45, 0.8, 0.9, 0.55)
-		add_child(w)
-		var fx := WaterSurfaceFX.new()
-		fx.size = r.size
-		fx.position = r.get_center()
-		add_child(fx)
-		fx.z_index = 3
-		for i in int(width / 130.0):
-			var weed := CampProps.picture("sea_weed" if i % 3 else "coral_%d" % (i % 2), Vector2.ZERO, -2)
-			weed.position = Vector2(r.position.x + 60.0 + i * 130.0 + (i * 37) % 50, r.end.y - weed.texture.get_height() * 0.5 + 2.0)
-			add_child(weed))
+	things.append(func(): fill(self, r))
 	cx += width
+
+## Water with its waves, weeds and corals
+static func fill(level: Node, r: Rect2) -> void:
+	var w := CampProps.picture("water_deep", r.get_center(), 2)
+	w.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	w.region_enabled = true
+	w.region_rect = Rect2(Vector2.ZERO, r.size)
+	w.modulate = Color(0.45, 0.8, 0.9, 0.55)
+	level.add_child(w)
+	var fx := WaterSurfaceFX.new()
+	fx.size = r.size
+	fx.position = r.get_center()
+	level.add_child(fx)
+	fx.z_index = 3
+	for i in int(r.size.x / 130.0):
+		var weed := CampProps.picture("sea_weed" if i % 3 else "coral_%d" % (i % 2), Vector2.ZERO, -2)
+		weed.position = Vector2(r.position.x + 60.0 + i * 130.0 + (i * 37) % 50, r.end.y - weed.texture.get_height() * 0.5 + 2.0)
+		level.add_child(weed)
+
+## A gate in the air that turns the hero into an animal
+func gate(dx: float, dy: float, id: String) -> void:
+	add_at(FormGate.make(id, Vector2.ZERO), cx + dx, cy + dy)
 
 ## A wall of rock across the pool that was laid last, with a window in it
 func window(back: float, w: float, from: float, to: float, depth: float) -> void:

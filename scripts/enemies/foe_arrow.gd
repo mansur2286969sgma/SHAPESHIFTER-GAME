@@ -8,6 +8,7 @@ var damage := 1
 var shooter: Node = null
 var _life := 3.0
 var _stuck := false
+var _mine := false                 # parried: it flies for the hero now
 
 func _ready() -> void:
 	z_index = 5
@@ -25,11 +26,27 @@ func _physics_process(delta: float) -> void:
 	var from := global_position
 	global_position += velocity * delta
 	var p := get_tree().get_first_node_in_group("player") as Player
-	if p and p.current_form:
+	if _mine:
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if e is Node2D and e.has_method("take_damage") and not ("is_dead" in e and e.is_dead):
+				var size: Vector2 = e.enemy_size if "enemy_size" in e else Vector2(20, 40)
+				var off: Vector2 = (e.global_position - global_position).abs()
+				if off.x < size.x * 0.5 + 8.0 and off.y < size.y * 0.5 + 10.0:
+					e.take_damage(4, "Parry")
+					AudioManager.play_sfx("attack_hit")
+					queue_free()
+					return
+	elif p and p.current_form:
 		var half: Vector2 = p.current_form.collider_size * 0.5 + Vector2(4, 0)
 		var d := (p.global_position - global_position).abs()
 		if d.x < half.x and d.y < half.y:
 			p.take_enemy_hit(damage, global_position - velocity.normalized() * 24.0, "Arrow")
+			if p.guard.just_parried():          # back to where it came from
+				_mine = true
+				velocity = -velocity * 1.5
+				global_position += velocity * delta
+				_life = 2.5
+				return
 			queue_free()
 			return
 	var q := PhysicsRayQueryParameters2D.create(from, global_position, 2)

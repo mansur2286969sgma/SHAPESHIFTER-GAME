@@ -426,6 +426,7 @@ const STORY_SCENES := {
 	"trial_squirrel": "res://scenes/levels/trial_squirrel.tscn",
 	"trial_mole": "res://scenes/levels/trial_mole.tscn",
 	"trial_fish": "res://scenes/levels/trial_fish.tscn",
+	"run_chain": "res://scenes/levels/run_chain.tscn",
 	"run_boar": "res://scenes/levels/run_boar.tscn",
 	"run_river": "res://scenes/levels/run_river.tscn",
 	"run_eagle": "res://scenes/levels/run_eagle.tscn",
