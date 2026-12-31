@@ -21,6 +21,14 @@ func grow_tree(look := "", flip := false) -> SwingVine:
 	s.position = Vector2(-(420.0 - 106.0) if flip else -106.0, -126.0)
 	s.z_index = -3
 	add_child(s)
+	# the trunk goes on down, out of sight
+	for k in 3:
+		var t: Sprite2D = s.duplicate()
+		t.region_enabled = true
+		t.region_rect = Rect2(0, 500, 420, 150)
+		t.position.y += 650.0 + k * 148.0
+		t.z_index = -4
+		add_child(t)
 	return self
 
 static func make(x: float, y: float, long: float) -> SwingVine:

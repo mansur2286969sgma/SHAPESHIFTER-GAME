@@ -60,6 +60,9 @@ msgstr "...Прости, мальчик. Она прижилась только 
 msgid "...Keep the gold. It's found better hands."
 msgstr "...Золото оставь себе. Оно нашло руки получше."
 
+msgid "...Oh. He saw me."
+msgstr "...Ой. Заметил."
+
 msgid "1. Forest"
 msgstr "1. Лес"
 
@@ -216,6 +219,9 @@ msgstr "Осколок кулона: 3 из 3"
 msgid "A sky pool! Fish: hit the gate at the bottom\nto open the door."
 msgstr "Небесный пруд! Рыба: ударь ворота на дне,\nчтобы открыть дверь."
 
+msgid "A steep slope: just run up. The claws will hold."
+msgstr "Крутой склон: просто беги вверх. Когти удержат."
+
 msgid "A tree. It grows as much as I remember. Three leaves for one shard. Put them where you like, and your beasts will learn."
 msgstr "Дерево. Растёт настолько, насколько я вспоминаю. За осколок три листа. Вешай их куда хочешь, и твои звери научатся."
 
@@ -281,6 +287,9 @@ msgstr "Жив. И я тебя не виню. Я знаю, каково это �
 
 msgid "All Mole hits deal 30% more and knock enemies further."
 msgstr "Все удары Крота наносят на 30% больше и отбрасывают дальше."
+
+msgid "All right, all right! Phew. Are you a goat?"
+msgstr "Всё, всё! Фух. Ты козёл горный, что ли?"
 
 msgid "All right. Quietly now. In the daytime I'm a master here. At night I'm a bird in a cage."
 msgstr "Ладно. Только тихо. Днём я тут мастер. Ночью птица в клетке."
@@ -541,7 +550,7 @@ msgid "Back to the village"
 msgstr "Вернуться в деревню"
 
 msgid "Bandit"
-msgstr "Разбойник"
+msgstr "Бандит"
 
 msgid "Bandit Camp"
 msgstr "Лагерь разбойников"
@@ -849,6 +858,9 @@ msgstr "Глаза кота"
 msgid "Catapult"
 msgstr "Катапульта"
 
+msgid "Catch me first!"
+msgstr "Сначала догони!"
+
 msgid "Cave"
 msgstr "Пещера"
 
@@ -1034,6 +1046,9 @@ msgstr "Пасть крокодила"
 
 msgid "Crooked. Father would have laughed. And I like it: you can see that two people sawed it."
 msgstr "Криво. Отец бы посмеялся. А мне нравится: сразу видно, что пилили двое."
+
+msgid "Crowns"
+msgstr "Кроны"
 
 msgid "Crystal Hoarder"
 msgstr "Собиратель кристаллов"
@@ -1950,6 +1965,9 @@ msgstr "Мечом он владеет хорошо. Не бей в защиту
 msgid "He's never left first before."
 msgstr "Он ещё никогда не уходил первым."
 
+msgid "He's still there?!"
+msgstr "Он ещё тут?!"
+
 msgid "He's worried. Do you sleep at all?"
 msgstr "Он волнуется. Ты вообще спишь?"
 
@@ -2466,6 +2484,9 @@ msgstr "В Пещерах копай ВВЕРХ в земляном лабири
 msgid "In the Caves, dig UP in the dirt maze. Trust me."
 msgstr "В Пещерах копай ВВЕРХ в земляном лабиринте. Поверь мне."
 
+msgid "In the air, near a rock: [K] throws the rope."
+msgstr "В прыжке у камня: [K] бросает верёвку."
+
 msgid "In the cellar I threw a spoon at a knot in the wall. Eleven hundred times. Your turn."
 msgstr "В подвале я кидала ложку в сучок на стене. Тысячу сто раз. Твоя очередь."
 
@@ -2645,6 +2666,9 @@ msgstr "Прыгни и держи [Space] в воздухе:\nпланируй 
 
 msgid "Jump once more in the air."
 msgstr "Ещё один прыжок в воздухе."
+
+msgid "Jump onto the vine. Forward swings it, jump lets go."
+msgstr "Прыгай на лиану. «Вперёд» раскачивает, прыжок отпускает."
 
 msgid "Jump out of the water 35% higher."
 msgstr "Выпрыгиваешь из воды на 35% выше."
@@ -3342,6 +3366,9 @@ msgstr "ФАНТОМ!"
 msgid "Parts work while you are Human. Full animals are on the form wheel."
 msgstr "Части работают, пока ты человек. Полные звери — на колесе форм."
 
+msgid "Pass"
+msgstr "Перевал"
+
 msgid "Pause"
 msgstr "Пауза"
 
@@ -3972,6 +3999,9 @@ msgstr "Бросок камня"
 msgid "Stones don't breathe... do they?"
 msgstr "Камни же не дышат... правда?"
 
+msgid "Stop!"
+msgstr "Стой!"
+
 msgid "Stop!.."
 msgstr "Остановись!.."
 
@@ -4103,6 +4133,9 @@ msgstr "Таверна"
 
 msgid "Tavern games"
 msgstr "Игры в таверне"
+
+msgid "Teaching ours to fight. That smoke, see? I never told you."
+msgstr "Учит наших драться. Вон дым, видишь? Я тебе не говорил."
 
 msgid "Tell her nobody will take you away. And that she can come for soup too. Only without stealing."
 msgstr "Скажи ей, что тебя никто не заберёт. И что ей тоже можно приходить за супом. Только без воровства."
@@ -4494,6 +4527,9 @@ msgstr "Река. А башня на той стороне."
 msgid "The road is quiet again."
 msgstr "На дороге снова тихо."
 
+msgid "The road is watched. Over the mountain, then."
+msgstr "Дорогу стерегут. Значит, через гору."
+
 msgid "The roof is burnt. But everyone's alive. I counted three times."
 msgstr "Крыша обгорела. Но все живы. Я три раза пересчитал."
 
@@ -4725,6 +4761,9 @@ msgstr "Есть одно, которое не ломается. Стоит в �
 msgid "There. A tavern. It even stands straight, look."
 msgstr "Вот. Таверна. Даже ровно стоит, смотри."
 
+msgid "There. The tower. And the river."
+msgstr "Вон башня. И река."
+
 msgid "These are not shadows..."
 msgstr "Это не тени..."
 
@@ -4775,6 +4814,9 @@ msgstr "Тонкий лёд... ПРОБИВНОЕ ПИКЕ Птицы\nего р
 
 msgid "Thirty men. Thirty! I send thirty men to a village of ten old folks, and I have to come myself."
 msgstr "Тридцать человек. Тридцать! Посылаю тридцать человек в деревню на десять стариков, и всё равно приходится идти самому."
+
+msgid "This cart again. Third time."
+msgstr "Опять эта телега. Третий раз."
 
 msgid "This cart again... I've passed it three times already."
 msgstr "Опять эта телега... Я прохожу мимо неё уже третий раз."
@@ -5030,6 +5072,9 @@ msgstr "Два оврага ведут вниз, в пещеры. Волки, г
 
 msgid "Two towers with sentries."
 msgstr "Две вышки с дозорными."
+
+msgid "Two walls close together: jump from one to the other."
+msgstr "Две стены рядом: прыгай с одной на другую."
 
 msgid "Two-storey house"
 msgstr "Двухэтажный дом"
@@ -5336,6 +5381,9 @@ msgstr "Где она?"
 
 msgid "Where is the old man's daughter?"
 msgstr "Где дочь старика?"
+
+msgid "Where is the old warrior?"
+msgstr "Где старый воин?"
 
 msgid "Where to hide him?"
 msgstr "Куда его спрятать?"
@@ -5891,18 +5939,3 @@ msgstr "★ финиш   ★ все кристаллы   ★ быстрее %d:%
 
 msgid "✿ %d tokens"
 msgstr "✿ %d жетонов"
-
-msgid "The Chase"
-msgstr "Погоня"
-
-msgid "Choose a part"
-msgstr "Выбрать часть"
-
-msgid "Want the full game? Tell me in the comments!"
-msgstr "Нужна полная игра? Напиши в комментариях!"
-
-msgid "Move: A D   Jump: Space   Dash: Shift"
-msgstr "Бег: A D   Прыжок: Space   Рывок: Shift"
-
-msgid "Attack: LMB   Heavy: RMB   Lynx: 4   Pause: Esc"
-msgstr "Удар: ЛКМ   Сильный: ПКМ   Рысь: 4   Пауза: Esc"

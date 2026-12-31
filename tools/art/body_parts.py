@@ -13,7 +13,7 @@ from people import HERO, HERO_SIZE, HERO_ANIMS, ROOT, C, bone, mul, outline, pos
 
 W, H, OX, OY = 80, 56, 20, 12
 # how far the paw has grown in every frame of a strike: it bursts out, then melts away
-GROW = {"claw_r": [0.55, 1, 1.1, 1, 0.5], "claw_l": [0.55, 1, 1.1, 1, 0.5], "claw_heavy": [0.6, 1.1, 1.25, 1.25, 1, 0.5]}
+GROW = {"claw_r": [0.55, 1, 1.1, 1, 0.5], "claw_l": [0.55, 1, 1.1, 1, 0.5], "claw_heavy": [0.6, 1.1, 1.25, 1.25, 1, 0.5], "scramble": [1.0] * 8}
 
 
 def joints(anim, i, n):
@@ -55,6 +55,9 @@ def tiger_claws(layer, anim, i, n):
     im, d = blank()
     j = joints(anim, i, n)
     g = GROW[anim][i]
+    if anim == "scramble":
+        if layer == "front": tiger_paw(d, j["be"], j["bh"], .9, True); tiger_paw(d, j["fe"], j["fh"], 1.0, False)
+        return outline(im)
     if layer == "front" and anim != "claw_l":
         tiger_paw(d, j["fe"], j["fh"], g, False)
     # the far arm: behind the body while it winds up, across it when it strikes
@@ -160,7 +163,7 @@ def hare_legs(layer, anim, i, n):
 
 
 PARTS = {
-    "tiger_claws": (tiger_claws, ("front", "back"), ("claw_r", "claw_l", "claw_heavy")),
+    "tiger_claws": (tiger_claws, ("front", "back"), ("claw_r", "claw_l", "claw_heavy", "scramble")),
     "eagle_wings": (eagle_wings, ("back",), ("glide",)),
     "croc_jaws": (croc_jaws, ("front",), ("bite", "bite_hold")),
     "hare_legs": (hare_legs, ("front",), ("run", "jump", "fall", "land")),

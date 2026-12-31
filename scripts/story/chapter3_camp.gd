@@ -70,8 +70,8 @@ func _decorate() -> void:
 	CampProps.planks(self, 720.0, 810.0, 236.0, 300.0)
 	CampProps.planks(self, 860.0, 980.0, 176.0, 300.0)
 	CampProps.planks(self, 1560.0, 1680.0, 226.0, 300.0)
-	CampProps.planks(self, 2480.0, 2540.0, 236.0)
-	CampProps.planks(self, 2560.0, 2640.0, 172.0)
+	RockShelf.add(self, 2480.0, 2540.0, 236.0, 0, 300.0)
+	RockShelf.add(self, 2560.0, 2640.0, 172.0, 0, 300.0)
 	for sp in [[570.0, false], [1095.0, true], [1395.0, false], [1850.0, true], [3390.0, false]]:
 		CampProps.sleeper(self, sp[0], 300.0, sp[1])
 	for x in [370.0, 850.0, 1290.0, 1960.0, 3150.0, 3500.0]:
@@ -315,7 +315,7 @@ func _captain_down() -> void:
 		["captain", "Commander", "Why are you looking at me like that? What's wrong with your eyes?.."],
 		["hero", "Hero", "Tell your men to let the old man go. Or I'll be back. And not alone: with the bear."],
 	])
-	end_chapter("chapter3_tower", "Chapter three, part two", GameState.STORY_SCENES["chapter3_tower"])
+	end_chapter("chapter3_pass", "Chapter three, part two", GameState.STORY_SCENES["chapter3_pass"])
 
 func _after_fall() -> void:
 	_ring._drop_walls()

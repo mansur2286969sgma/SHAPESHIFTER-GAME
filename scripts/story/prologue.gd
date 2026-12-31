@@ -14,8 +14,7 @@ const SOLIDS := [
 	[Vector2(1300, 300), Vector2(1420, 380), false],
 	[Vector2(1420, 352), Vector2(1510, 420), false],      # washed-out ditch
 	[Vector2(1510, 300), Vector2(2400, 380), false],      # wolf meadow
-	[Vector2(2400, 256), Vector2(2480, 380), false],      # up to the cliff
-	[Vector2(2480, 210), Vector2(2560, 380), false],
+	[Vector2(2400, 300), Vector2(2560, 380), false],      # a slope up to the cliff
 	[Vector2(2560, 164), Vector2(2700, 380), false],
 	[Vector2(3240, 290), Vector2(4520, 380), false],      # bandit road, after the chasm
 	[Vector2(4250, 238), Vector2(4350, 250), true],       # archer's ledge
@@ -64,6 +63,7 @@ func _decorate() -> void:
 	_guide.flip_h = true
 	_cage = _prop("cage", 5240.0, 291.0)
 	_cage.z_index = 2
+	add_child(LynxSlope.make(Vector2(2454, 300), Vector2(106, 136), "forest_evening"))
 	add_child(WeaponChest.make("prologue_ditch", "short_sword", Vector2(1466, 352)))
 
 func _begin() -> void:
@@ -86,6 +86,8 @@ func _after_fall() -> void:
 		_wing_hint()
 
 func _tick(_delta: float) -> void:
+	if player.global_position.x > 2330.0 and player.global_position.x < 2540.0:
+		_hint("A steep slope: just run up. The claws will hold.", func(): return player.global_position.x > 2560.0)
 	if _camp_won and not _talking and absf(player.global_position.x - _cage.position.x) < 56.0 and PlayerInput.is_action_just_pressed("interact"):
 		_free_guide()
 

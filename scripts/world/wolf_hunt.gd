@@ -92,7 +92,7 @@ func _ready() -> void:
 		level.add_child(WorldSpot.make(CLUES[i], "[E] look closer", _look_at.bind(i), func(): return step_of() == 1 and clue() == i and not _busy, 70.0))
 	# the den: straw, bones, a way back up
 	for p in [[7622, 7664, 505], [7664, 7704, 455]]:
-		CampProps.planks(level, p[0], p[1], p[2])
+		RockShelf.add(level, p[0], p[1], p[2], -1 if p[0] == 7622 else 0, 0.0 if p[0] == 7622 else 560.0)
 	var nest := CampProps.picture("wolf_nest", Vector2(NEST_X, FLOOR - 10.0), -2)
 	level.add_child(nest)
 	if Settings.lighting:

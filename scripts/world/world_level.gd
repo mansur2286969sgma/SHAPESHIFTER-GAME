@@ -83,7 +83,7 @@ const TOWERS := [[12750.0, 12500.0, 12900.0, -1.0], [13200.0, 13000.0, 13480.0, 
 const MILL_WOLVES := [8310.0, 8400.0, 8620.0, 8700.0]
 const PINES := [1800, 1980, 2120, 2790, 3130, 3640, 3760, 3980, 4180, 4390, 4700, 6400, 6560, 6730, 6860, 7040, 7360, 7690, 7990, 8080, 8170, 8230, 8800, 8860, 8980, 9210, 9340, 9470, 13760, 14220, 14340, 14480]
 const STONES := [[1300, 70], [1470, 170], [880, -290], [590, -520], [2300, 250], [2680, 250], [2470, 520], [2640, 520], [4060, 640], [4200, 640], [7540, 430], [10770, 130], [11200, -20], [10920, 640], [11080, 640], [11330, 640], [11560, 640], [11760, 300], [14700, 330], [14900, 350]]
-const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6480, 6590, 6702, 6830, 6900, 7060, 7330, 7660, 7860, 8130, 8930, 9060, 9380, 9540, 10050, 10640, 11740, 12380, 12860, 13540, 14180, 14380]
+const BIG_TREES := [1770, 2830, 3230, 3700, 4080, 4330, 4660, 6330, 6470, 6606, 6702, 6826, 7052, 7292, 7388, 7646, 7870, 8130, 8930, 9060, 9380, 9540, 10050, 10640, 11740, 12380, 12860, 13540, 14180, 14380]
 
 var sky: WorldSky
 var ui: WorldHud
@@ -181,7 +181,7 @@ func _setup() -> void:
 	solids.append([Vector2(-60, -1400), Vector2(0, DEEP), false])
 	solids.append([Vector2(WIDTH, -1400), Vector2(WIDTH + 60, DEEP), false])
 	# grassy ledges on the way up the mountain
-	for l in [[1724, 255, 46], [1408, 120, 40], [1100, -98, 46], [975, -225, 46], [530, -580, 46]]:
+	for l in [[1724, 255, 46]]:
 		solids.append([Vector2(l[0], l[1]), Vector2(l[0] + l[2], l[1] + 12), true])
 	var at := int(w["fire"])
 	if at < 0 or at >= FIRES.size():
@@ -245,6 +245,7 @@ func _decorate() -> void:
 		f.reached.connect(_fire_reached)
 		f.rest.connect(_sleep)
 		_fires.append(f)
+	_slopes()
 	_mountain_and_ruins()
 	_cave_ways()
 	_village()
@@ -287,8 +288,31 @@ func _water(x0: float, x1: float, top: float, bed: float, waves := true) -> void
 	add_child(fx)
 	fx.z_index = 3
 
+## A shelf of rock; what stands under the open sky changes its colour with the light
+func _shelf(x0: float, x1: float, y: float, side := 0, pillar := 0.0, outside := false) -> void:
+	var s := RockShelf.add(self, x0, x1, y, side, pillar, WorldSky.BIOMES[time] if outside else "caves")
+	if outside:
+		s.add_to_group("sky_lit")
+
+func _bough(x0: float, x1: float, y: float, side: int) -> void:
+	var s := RockShelf.add(self, x0, x1, y, side, 0.0, "bough")
+	s.set_phase(time)
+	s.add_to_group("boughs")
+
+## [lower corner x, its height, how high, 1 up to the right / -1 up to the left]
+const SLOPES := [[1400, 170, 100, -1], [1240, 70, 110, -1], [1090, -40, 120, -1], [960, -160, 130, -1], [780, -290, 110, -1], [640, -400, 120, -1], [520, -520, 120, -1],
+	[10850, 130, 90, 1], [11050, 40, 60, 1], [11350, 40, 60, -1], [11550, 130, 90, -1]]
+
+func _slopes() -> void:
+	for q in SLOPES:
+		var dx := roundf(q[2] * 0.72)
+		var s := LynxSlope.make(Vector2(q[0] - dx * q[3], q[1]), Vector2(dx, q[2]), WorldSky.BIOMES[time], q[3])
+		s.add_to_group("sky_lit")
+		add_child(s)
+
 func _ring(x: float, y: float) -> void:
 	var r := GrappleRing.new()
+	r.rock = "_moss"
 	r.position = Vector2(x, y)
 	add_child(r)
 
@@ -303,6 +327,8 @@ func _mountain_and_ruins() -> void:
 	_prop("mine_gate", 1716.0, 300.0, true)
 	for r in [[1470, 60], [1300, -70], [1160, -160], [1020, -290], [860, -420], [700, -540], [560, -680]]:
 		_ring(r[0], r[1])
+		var n := _timed("needle_%s", r[0], r[1] + 474.0, -8)
+		n.light_mask = 0
 	_list([["standing_stone_0", 210], ["standing_stone_2", 470], ["signpost", 1740], ["standing_stone_1", 1300]])
 	add_child(WeaponChest.make("world_summit", "greatsword", Vector2(400, -640)))
 	_list([["stone_arch", 2060], ["standing_stone_0", 2240], ["standing_stone_1", 2380], ["standing_stone_2", 2540], ["standing_stone_0", 2660], ["stone_arch", 2880, true], ["standing_stone_1", 3080], ["barrel", 2985]])
@@ -311,9 +337,9 @@ func _cave_ways() -> void:
 	# two ravines with steps, and the road over them
 	CampProps.planks(self, 3420.0, 3480.0, 300.0)
 	for p in [[3342, 3410, 418], [3490, 3558, 366], [3342, 3410, 322], [4482, 4530, 418], [4550, 4598, 366], [4484, 4535, 336], [4540, 4600, 300]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+		_shelf(p[0], p[1], p[2], -1 if p[0] in [3342, 4482, 4484] else 1)
 	for p in [[4250, 4345, 590], [4120, 4200, 540], [4240, 4345, 496], [3905, 3980, 590], [4010, 4080, 540], [3905, 3985, 500]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+		_shelf(p[0], p[1], p[2], 1 if p[0] > 4200 else (-1 if p[0] < 4000 else 0), 640.0 if p[0] in [4120, 4010] else 0.0)
 	for x in [2850.0, 3100.0, 3650.0, 3820.0]:
 		_prop("mine_support", x, 471.0)
 	add_child(WeaponChest.make("world_cave", "axe", Vector2(2440, 520)))
@@ -347,10 +373,10 @@ func _village() -> void:
 	_people["cat"] = cat
 
 func _forest_and_mill() -> void:
-	CampProps.planks(self, 7440.0, 7500.0, 300.0)
-	CampProps.planks(self, 7570.0, 7630.0, 300.0)
-	CampProps.planks(self, 7452.0, 7515.0, 378.0)
-	CampProps.planks(self, 7560.0, 7618.0, 336.0)
+	_shelf(7450.0, 7500.0, 300.0, -1, 0.0, true)
+	_shelf(7570.0, 7620.0, 300.0, 1, 0.0, true)
+	_shelf(7452.0, 7515.0, 378.0, -1)
+	_shelf(7560.0, 7618.0, 336.0, 1)
 	for x in [6440.0, 6980.0, 7400.0, 8020.0]:
 		_grass(x, 1 + int(x) % 2)
 	_list([["signpost", 7820], ["log_pile", 8265], ["log_pile", 8318, true], ["broken_cart", 8760], ["barrel", 8640], ["crate", 8245], ["signpost", 9110]])
@@ -385,11 +411,13 @@ func _camp_and_mine() -> void:
 		_prop("mine_support", x, 302.0)
 	# over the hill
 	for p in [[10640, 10702, 250], [10600, 10660, 200], [10650, 10702, 165], [11698, 11760, 250], [11740, 11800, 200], [11698, 11750, 165], [10790, 10850, 85], [11000, 11050, 10], [11350, 11400, 10], [11550, 11610, 85]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+		if p[0] in [10790, 11000, 11350, 11550]:
+			continue               # slopes are there now
+		_shelf(p[0], p[1], p[2], 1 if p[1] == 10702 else (-1 if p[0] == 11698 else 0), 0.0 if p[1] == 10702 or p[0] == 11698 else 300.0, true)
 	# down the shaft
-	CampProps.planks(self, 11192.0, 11230.0, 300.0)
+	_shelf(11192.0, 11230.0, 300.0, 1)
 	for p in [[11150, 11188, 352], [11192, 11230, 404], [11150, 11188, 456], [11192, 11230, 508], [11150, 11188, 556], [11160, 11222, 604]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+		_shelf(p[0], p[1], p[2], 0 if p[2] == 604 else (-1 if p[0] == 11150 else 1), 640.0 if p[2] == 604 else 0.0)
 	add_child(WeaponChest.make("world_mine", "mace", Vector2(11540, 640)))
 
 func _east() -> void:
@@ -426,20 +454,14 @@ func _spikes(x: float, y: float, w: float, angle := 0.0) -> void:
 func _crumble(x: float, y: float, w := 48.0) -> void:
 	var c := CrumblePlatform.new()
 	c.platform_size = Vector2(w, 12)
+	c.skin = "shelf_cave_62"
 	c.position = Vector2(x, y + 6.0)
 	add_child(c)
-
-func _mover(x: float, y: float, travel: Vector2, period := 4.0) -> void:
-	var m := MovingPlatform.new()
-	m.size = Vector2(56, 12)
-	m.travel = travel
-	m.period = period
-	m.position = Vector2(x, y + 6.0)
-	add_child(m)
 
 func _spring(x: float, y: float, force: float) -> void:
 	var s := SpringPad.new()
 	s.launch_velocity = force
+	s.look = "steam" if y < 0.0 else "mushroom"
 	s.position = Vector2(x, y)
 	add_child(s)
 
@@ -459,12 +481,15 @@ func _heart_of_the_mountain() -> void:
 		_spikes(x, 420.0, 56.0)
 	_crumble(1180, 292)
 	add_child(SwingVine.make(1068, 62, 196))
-	_mover(970, 280, Vector2(-90, 0), 3.6)
+	var knob := RockHook.new()          # the rope over a knob in the ceiling
+	knob.look = "_bare"
+	knob.position = Vector2(924, 92)
+	add_child(knob)
 	add_child(SwingVine.make(778, 62, 180))
 	CampProps.lantern(self, 640.0, 300.0)
 	# 2. the chimney: from wall to wall, with places to breathe
 	for q in [[620, 648, 228], [672, 700, 156], [620, 650, 84], [670, 700, -62], [620, 648, -132], [672, 700, -196]]:
-		CampProps.planks(self, q[0], q[1], q[2])
+		_shelf(q[0], q[1], q[2], -1 if q[0] < 640 else 1)
 	# 3. the crystal hall: jump, dash, and again
 	_spikes(425, -172, 184)
 	_crystal(456, -282)
@@ -474,20 +499,20 @@ func _heart_of_the_mountain() -> void:
 	add_child(WeaponChest.make("world_heart", "axe", Vector2(318, -230)))
 	# 4. up and out
 	_spring(262, -230, 660)
-	CampProps.planks(self, 280.0, 310.0, -392.0)
-	CampProps.planks(self, 230.0, 262.0, -462.0)
-	CampProps.planks(self, 280.0, 310.0, -532.0)
-	CampProps.planks(self, 230.0, 258.0, -590.0)
-	CampProps.planks(self, 230.0, 310.0, -640.0)
+	_shelf(280.0, 310.0, -392.0, 1)
+	_shelf(230.0, 262.0, -462.0, -1)
+	_shelf(280.0, 310.0, -532.0, 1)
+	_shelf(230.0, 258.0, -590.0, -1)
+	_shelf(230.0, 310.0, -640.0, 0, 0.0, true)
 
 ## A road in the crowns over the boar forest
 func _treetops() -> void:
-	for p in [[6392, 6440, 236], [6440, 6486, 172], [6520, 6600, 118], [6800, 6862, 104], [7210, 7262, 84], [7410, 7480, 70], [7650, 7740, 84], [7752, 7796, 150], [7800, 7846, 222]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+	# every bough grows out of the big tree beside it
+	for p in [[6400, 6450, 236, 1], [6496, 6544, 172, -1], [6520, 6584, 118, 1], [6848, 6900, 104, -1], [7076, 7130, 96, -1], [7210, 7270, 84, 1], [7410, 7480, 70, -1], [7672, 7740, 84, -1], [7752, 7846, 150, 1], [7790, 7850, 222, 1]]:
+		_bough(p[0], p[1], p[2], p[3])
 	add_child(SwingVine.make(6700, -70, 176).grow_tree("_day"))
-	_crumble(6918, 92, 56.0)
-	CampProps.planks(self, 6972.0, 7036.0, 78.0)       # a place to wait for the moving one
-	_mover(7072, 72, Vector2(84, 0), 3.4)
+	_crumble(6990, 100, 56.0)
+	RockShelf.add(self, 6964.0, 7016.0, 118.0, 0, 304.0, WorldSky.BIOMES[time]).add_to_group("sky_lit")
 	add_child(SwingVine.make(7336, -100, 172).grow_tree("_day"))
 	_crystal(7566, 26)
 	add_child(WeaponChest.make("world_treetop", "greatsword", Vector2(7694, 84)))

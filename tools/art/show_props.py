@@ -6,8 +6,9 @@ from people import C, mul, outline
 from prologue_art import save
 from mountains_art import WALL
 
-CAP = {"night": ("f4faff", "b8cfea"), "evening": ("fff0e0", "e0b4ae"), "cave": ("7fd08a", "3f7a55"), "forest": ("b4e098", "4a8c60")}
-ROCK = {"night": [C(x) for x in ("8490b8", "5c6890", "404c74", "2a3358")], "evening": [C(x) for x in ("c49cb0", "946e92", "6c5078", "46345c")], "cave": [C(x) for x in ("8a8698", "625e74", "464256", "2b2836")], "forest": [C(x) for x in ("8c9cb4", "64708c", "4c5878", "303a58")]}
+CAP = {"night": ("f4faff", "b8cfea"), "evening": ("fff0e0", "e0b4ae"), "cave": ("7fd08a", "3f7a55"), "forest": ("b4e098", "4a8c60"), "day": ("b8e070", "5f9a48"), "gold": ("ffd470", "a08a48"), "lair": ("c07a52", "7a3c34"), "heaven": ("d2ea9a", "6fa860")}
+ROCK = {"night": [C(x) for x in ("8490b8", "5c6890", "404c74", "2a3358")], "evening": [C(x) for x in ("c49cb0", "946e92", "6c5078", "46345c")], "cave": [C(x) for x in ("8a8698", "625e74", "464256", "2b2836")], "forest": [C(x) for x in ("8c9cb4", "64708c", "4c5878", "303a58")],
+        "day": [C(x) for x in ("b4b0a0", "8f8a80", "6c6664", "443c40")], "gold": [C(x) for x in ("b498a4", "8a6c80", "664c68", "402f4c")], "lair": [C(x) for x in ("7c4a44", "5a3034", "3e2028", "1e0f16")], "heaven": [C(x) for x in ("f4eddc", "d2c8b8", "a89ca4", "746880")]}
 
 
 def shelf(theme, w, seed):
@@ -52,7 +53,7 @@ def pillar(theme, w, H, seed):
         d.line([(mx, y), (mx + q.uniform(-7, 3), y + 11)], fill=e)
     im = outline(im, C("161a30") if theme != "evening" else C("2a1c38"))
     if H > 200:                      # lost in the haze below
-        px = im.load(); hz = C({"night": "5890a4", "evening": "d88c8c", "cave": "1a1828", "forest": "5890a4"}[theme])
+        px = im.load(); hz = C({"night": "5890a4", "evening": "d88c8c", "cave": "1a1828", "forest": "5890a4", "day": "a4d0c0", "gold": "d88c8c", "lair": "3a1418", "heaven": "cfe4f4"}[theme])
         for y in range(H):
             u = max(0, (y - H * .3) / (H * .7)) * .85
             for x in range(im.width):
@@ -60,10 +61,20 @@ def pillar(theme, w, H, seed):
     return im
 
 
+def lava_slab(k):
+    """a crust of cold stone riding on the river of fire: glowing cracks, a hot edge"""
+    q = random.Random(80 + k); w = 104; im = Image.new("RGBA", (w + 6, 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im); T, M, D = C("6a4644"), C("452a30"), C("2a161e"); hot, core = C("ff8a2c"), C("ffd35a")
+    body = [(4, 6), (w + 1, 5), (w + 3, 13), (w - 8, 25), (w - 28, 28), (w * .5, 32), (24, 28), (9, 22), (3, 13)]; d.polygon(body, fill=M); d.polygon([(w * .5, 12), (w + 2, 11), (w + 3, 13), (w - 8, 25), (w - 28, 28), (w * .5, 32)], fill=D); d.rectangle([4, 4, w + 1, 8], fill=T)
+    for x in range(6, w, 9): d.rectangle([x, 4, x + q.randint(2, 6), 5], fill=C("8f625a"))
+    for _ in range(4): x = q.randint(12, w - 14); p = [(x, 9), (x + q.randint(-5, 5), 16), (x + q.randint(-7, 7), 25)]; d.line(p, fill=hot, width=2); d.point((round(p[1][0]), round(p[1][1])), fill=core)
+    d.line([(9, 23), (24, 29), (w * .5, 33), (w - 28, 29), (w - 8, 26)], fill=hot, width=2); return outline(im, C("160a10"))
+
+
 def tree(theme):
+    GOLD = theme == "evening"
     """grows out of the ravine; its bough holds a vine. The place for the vine: (106, 126)"""
     W, H = 420, 680; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d0 = ImageDraw.Draw(im); d = Shift(d0, 30, 30); q = random.Random(9)
-    dk, md, lt, rim = [C(x) for x in (("241c34", "3c3048", "584660", "9cc4c8") if theme == "night" else ("4f3434", "74503e", "9a7048", "e0b77c"))]; L = [C(x) for x in (("1c4450", "2c6460", "438a72", "8cc890") if theme == "night" else ("24583f", "3a7d49", "66ab52", "b4d968"))]; X = 214
+    dk, md, lt, rim = [C(x) for x in (("241c34", "3c3048", "584660", "9cc4c8") if theme == "night" else (("3a2438", "5c3a44", "8c5c50", "ffc890") if GOLD else ("4f3434", "74503e", "9a7048", "e0b77c")))]; L = [C(x) for x in (("1c4450", "2c6460", "438a72", "8cc890") if theme == "night" else (("4a3a48", "74505a", "b07a5a", "f0b86c") if GOLD else ("24583f", "3a7d49", "66ab52", "b4d968")))]; X = 214
     def leaf(x, y, r, n):
         for i in range(n): a = q.uniform(0, math.tau); k = q.uniform(0, 1) ** .6; u, v = x + math.cos(a) * r * k * 1.35, y + math.sin(a) * r * k * .72; s = q.uniform(5, 10); c = L[0] if v > y + r * .2 else (L[1] if v > y - r * .15 else (L[2] if v > y - r * .45 or q.random() < .6 else L[3])); d.ellipse([u - s * 1.2, v - s * .6, u + s * 1.2, v + s * .6], fill=c)
     leaf(X - 10, 42, 74, 190)
@@ -87,5 +98,5 @@ if __name__ == "__main__":
         for k, w in enumerate((62, 84)): save(shelf(t, w, 5 + k), "objects/shelf_%s_%d.png" % (t, w))
         if t != "cave": save(pillar(t, 62, 460, 7), "objects/pillar_%s.png" % t)
     save(pillar("cave", 84, 84, 9), "objects/pillar_cave.png")
-    for k in range(2): save(slab(k), "objects/snow_slab_%d.png" % k)
-    save(tree("night"), "objects/vine_tree.png"); save(tree("day"), "objects/vine_tree_day.png")
+    for k in range(2): save(slab(k), "objects/snow_slab_%d.png" % k); save(lava_slab(k), "objects/lava_slab_%d.png" % k)
+    save(tree("night"), "objects/vine_tree.png"); save(tree("day"), "objects/vine_tree_day.png"); save(tree("evening"), "objects/vine_tree_evening.png")

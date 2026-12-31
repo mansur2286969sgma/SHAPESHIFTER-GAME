@@ -73,9 +73,9 @@ func _decorate() -> void:
 	for r in POOLS:
 		_water(r)
 	for p in [[1500.0, 1566.0, 228.0], [1590.0, 1650.0, 156.0], [1480.0, 1540.0, 84.0], [1570.0, 1624.0, 14.0]]:
-		CampProps.planks(self, p[0], p[1], p[2])
+		RockShelf.add(self, p[0], p[1], p[2], 0, 300.0)
 	for q in [[2236.0, 2276.0, 560.0], [2520.0, 2558.0, 480.0], [2236.0, 2270.0, 400.0], [860.0, 898.0, 420.0]]:
-		CampProps.planks(self, q[0], q[1], q[2])
+		RockShelf.add(self, q[0], q[1], q[2], -1 if q[0] == 2236.0 else 1)
 	for c in [["sea_crystal_0", 180, 300], ["sea_crystal_1", 330, 300], ["coral_0", 480, 560], ["sea_weed", 540, 560], ["coral_1", 780, 560], ["sea_weed", 830, 560], ["sea_crystal_1", 1010, 300], ["coral_2", 1100, 300],
 			["sea_crystal_0", 1240, 300], ["sea_crystal_0", 1700, 300], ["coral_0", 1790, 300], ["sea_crystal_1", 2180, 300], ["sea_weed", 2300, 640], ["coral_2", 2350, 640], ["sea_weed", 2480, 640], ["coral_1", 2520, 640], ["sea_crystal_0", 2610, 300], ["sea_crystal_1", 2960, 300]]:
 		var s := _prop(c[0], c[1], c[2])

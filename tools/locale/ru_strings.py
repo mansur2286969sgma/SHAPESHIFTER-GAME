@@ -1274,3 +1274,11 @@ RU.update({
 "It's curling up. Over it! Let it hit the wall.": "Сворачивается. Через него! Пусть врежется в стену.", "The light is in its head now. From above!": "Свет теперь в голове. Надо сверху!",
 })
 RU.update({"An avalanche! Jump on the blocks of snow, they ride down.": "Лавина! Прыгай на глыбы снега, они едут вниз."})
+
+# ---- v49: the campaign moves like the presentation
+RU.update({
+"A steep slope: just run up. The claws will hold.": "Крутой склон: просто беги вверх. Когти удержат.", "Jump onto the vine. Forward swings it, jump lets go.": "Прыгай на лиану. «Вперёд» раскачивает, прыжок отпускает.", "In the air, near a rock: [K] throws the rope.": "В прыжке у камня: [K] бросает верёвку.",
+"Catch me first!": "Сначала догони!", "He's still there?!": "Он ещё тут?!", "All right, all right! Phew. Are you a goat?": "Всё, всё! Фух. Ты козёл горный, что ли?", "Where is the old warrior?": "Где старый воин?", "Teaching ours to fight. That smoke, see? I never told you.": "Учит наших драться. Вон дым, видишь? Я тебе не говорил.",
+"This cart again. Third time.": "Опять эта телега. Третий раз.", "...Oh. He saw me.": "...Ой. Заметил.", "Stop!": "Стой!", "Bandit": "Бандит",
+"The road is watched. Over the mountain, then.": "Дорогу стерегут. Значит, через гору.", "There. The tower. And the river.": "Вон башня. И река.", "Two walls close together: jump from one to the other.": "Две стены рядом: прыгай с одной на другую.", "Crowns": "Кроны", "Pass": "Перевал",
+})

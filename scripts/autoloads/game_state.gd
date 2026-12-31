@@ -413,6 +413,8 @@ const STORY_SCENES := {
 	"chapter2_ruins": "res://scenes/levels/chapter2_ruins.tscn",
 	"chapter2_done": "res://scenes/levels/chapter3.tscn",
 	"chapter3": "res://scenes/levels/chapter3.tscn",
+	"chapter3_canopy": "res://scenes/levels/chapter3_canopy.tscn",
+	"chapter3_pass": "res://scenes/levels/chapter3_pass.tscn",
 	"chapter3_ambush": "res://scenes/levels/chapter3_ambush.tscn",
 	"chapter3_camp": "res://scenes/levels/chapter3_camp.tscn",
 	"chapter3_tower": "res://scenes/levels/chapter3_outpost.tscn",

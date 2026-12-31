@@ -1146,7 +1146,7 @@ func _update_animation(delta: float) -> void:
 	elif is_diving:
 		target_anim = "dive"
 	elif is_climbing:
-		target_anim = "climb"
+		target_anim = "scramble" if current_form.form_id == "human" else "climb"
 	elif _anim_attack_timer > 0.0:
 		target_anim = _anim_attack_name
 	elif _slamming and _shell_slam:
@@ -2033,8 +2033,10 @@ func _touching_wall_dir() -> int:
 	return 0
 
 func _can_wall_jump_form() -> bool:
-	if current_form == null or in_deep_water or is_digging or is_climbing:
+	if current_form == null or in_deep_water or is_digging or is_climbing or climb_detach_timer > 0.0:
 		return false
+	if SlopeRun.near(self):
+		return false               # a slope is no wall to kick off
 	return not (current_form.form_id in ["bird", "fish", "dragon"])
 
 ## Wall slide (hold toward a wall while falling) and wall jump (jump next to a wall).

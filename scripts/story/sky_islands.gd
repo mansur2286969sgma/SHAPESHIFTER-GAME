@@ -2,7 +2,7 @@ class_name SkyIslands
 extends StoryLevel
 
 ## The islands of the winged people. The way up: warm air for the wings, clouds that sink,
-## rings, guards. Then the square: the white-winged one fights too, and loses. The hero is thrown
+## the rope, guards. Then the square: the white-winged one fights too, and loses. The hero is thrown
 ## down, lets go and comes back as an eagle.
 
 const FLOOR := 100.0
@@ -44,14 +44,11 @@ func _decorate() -> void:
 		z.zone_size = Vector2(150, u[2])
 		z.position = Vector2(u[0], u[1])
 		add_child(z)
-	var m := MovingPlatform.new()
-	m.size = Vector2(64, 12)
-	m.travel = Vector2(150, -20)
-	m.period = 4.4
-	m.position = Vector2(1850, 170)
-	add_child(m)
-	for r in [[2090, 60], [2190, 40]]:
-		var g := GrappleRing.new()
+	add_child(Cloud.make(Vector2(1880, 160), 0))
+	# broken pieces of the islands hang in the air: throw the rope over them
+	for r in [[2060, 0]]:
+		var g := RockHook.new()
+		g.look = "_moss"
 		g.position = Vector2(r[0], r[1])
 		add_child(g)
 	for q in [["sky_pillar_0", 60, 300], ["sky_pillar_1", 380, 300], ["sky_pillar_1", 690, 180], ["sky_pillar_0", 1310, 200], ["sky_pillar_0", 1610, 200], ["sky_pillar_1", 1470, 200], ["sky_pillar_0", 2250, 160], ["sky_pillar_1", 2400, 160], ["sky_pillar_0", 2530, 160], ["sky_pillar_1", 2970, -160], ["sky_pillar_0", 3200, -120],

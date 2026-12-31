@@ -39,6 +39,7 @@ func _init() -> void:
 		"block": {"frames": 2, "fps": 3.0, "loop": true},
 		"bite": {"frames": 5, "fps": 15.0, "loop": false}, "bite_hold": {"frames": 2, "fps": 6.0, "loop": true},
 		"swim": {"frames": 6, "fps": 8.0, "loop": true}, "tread": {"frames": 4, "fps": 5.0, "loop": true},
+		"scramble": {"frames": 8, "fps": 15.0, "loop": true},
 		"hang": {"frames": 4, "fps": 3.0, "loop": true}, "pull_up": {"frames": 3, "fps": 13.0, "loop": false},
 		"shell": {"frames": 2, "fps": 3.0, "loop": true}, "shell_slam": {"frames": 2, "fps": 12.0, "loop": true},
 	}
@@ -51,6 +52,19 @@ func _init() -> void:
 	stamina_cost = 15.0
 	max_hp = 5
 	power = 1
+
+var _slope := SlopeRun.new()
+
+func on_exit(player: CharacterBody2D) -> void:
+	_slope.stop(player)
+
+## The claws of the tiger carry him up a steep slope
+func handle_movement(player: CharacterBody2D, delta: float) -> bool:
+	var arms: BodyPart = player.body.part_in("arms") if player.body else null
+	if arms == null or arms.id != "tiger_claws" or player.held_item != null or player.guard.active:
+		_slope.stop(player)
+		return false
+	return _slope.move(player, delta, 235.0, move_speed, 3.0)
 
 func attack(player: CharacterBody2D) -> void:
 	if player.has_method("perform_human_punch"):

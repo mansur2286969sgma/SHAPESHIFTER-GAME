@@ -4,6 +4,9 @@ extends Node2D
 ## A ring the Human can hook with the grapple (RMB) and zip to, then fling past it.
 ## Glows when the Human is close enough to use it.
 
+## A knob of rock instead of the iron ring: "" (snow), "_moss", "_bare", "_lair"
+var rock := "-"
+var _pic: Sprite2D
 var _t := 0.0
 var _flash := 0.0
 var _in_reach := false
@@ -11,6 +14,13 @@ var _in_reach := false
 func _ready() -> void:
 	add_to_group("grapple_rings")
 	z_index = 3
+	if rock != "-":
+		z_index = -1
+		_pic = Sprite2D.new()
+		_pic.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/rock_hook%s.png" % rock)
+		_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_pic.position = Vector2(-1, -12)
+		add_child(_pic)
 
 func on_grapple() -> void:
 	_flash = 1.0
@@ -27,6 +37,11 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if _pic:
+		_pic.modulate = Color.WHITE.lerp(Color(1.5, 1.35, 1.05), 1.0 if _in_reach else _flash)
+		if _in_reach:
+			draw_arc(Vector2(0, 2), 17.0 + sin(_t * 6.0) * 2.0, 0.0, TAU, 20, Color(1.0, 0.85, 0.5, 0.75), 2.0)
+		return
 	var c := Color(0.75, 0.7, 0.6)
 	if _in_reach:
 		c = Color(1.0, 0.9, 0.45).lerp(Color.WHITE, 0.5 + 0.5 * sin(_t * 8.0))

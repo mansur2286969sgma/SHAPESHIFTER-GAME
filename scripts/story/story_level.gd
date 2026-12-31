@@ -115,7 +115,21 @@ func _build_ground() -> void:
 		terrain.add_child(body)
 	TerrainArt.build(self, biome, world_bottom, not biome in ["sky", "heaven"])
 	TerrainArt.skin_ledges(self, terrain, biome)
+	if biome.begins_with("forest"):
+		_ledge_pillars()
 	AmbientFX.add_to(self, "fireflies", 20)
+
+## A ledge in the air stands on a pillar of rock that comes up from the ground
+func _ledge_pillars() -> void:
+	for s in solids:
+		if not s[2]:
+			continue
+		var mid: float = (s[0].x + s[1].x) * 0.5
+		var foot := world_bottom + 200.0
+		for q in solids:
+			if not q[2] and mid > q[0].x and mid < q[1].x and q[0].y > s[0].y:
+				foot = minf(foot, q[0].y)
+		RockShelf.column(self, s[0].x, s[1].x, s[0].y + 6.0, foot + 2.0, biome)
 
 func _old_background() -> void:
 	var pb := ParallaxBackground.new()

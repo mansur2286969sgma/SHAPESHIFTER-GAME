@@ -163,8 +163,8 @@ func _lost() -> void:
 	_clear_hints()
 	await _wait(0.5)
 	await DialogueBox.say(self, [
-		["hero", "Hero", "This cart again... I've passed it three times already."],
-		["hero", "Hero", "It's getting dark. Looks like I'm lost."],
-		["hero", "Hero", "Wait. Is that smoke, over there behind the trees?"],
+		["hero", "Hero", "This cart again. Third time."],
+		["rogue", "Bandit", "...Oh. He saw me."],
+		["hero", "Hero", "Stop!"],
 	])
-	go_to_stage("chapter3_ambush")
+	go_to_stage("chapter3_canopy")

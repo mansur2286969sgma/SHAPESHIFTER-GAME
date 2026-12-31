@@ -4,12 +4,14 @@ extends Node2D
 ## A river of snow running down a slope, blocks of old snow ride on it. The blocks can be stood
 ## on: ride one or jump from one to the next. The loose snow itself swallows, that is a fall.
 
-const SPEED := 120.0
+var speed := 120.0
 const SPACE := 158.0
 
 var width := 800.0
 var drop := 160.0
-var level: ChaseLevel
+var kind := "snow"                 # or "lava": crusts of cold stone on a slow river of fire
+var failed := Callable()           # what a fall means here; without it PathLevel._slip
+var level: StoryLevel
 var _t := 0.0
 var _blocks: Array = []
 var _balls: Array = []
@@ -31,7 +33,7 @@ func _ready() -> void:
 		cs.one_way_collision = true
 		b.add_child(cs)
 		var s := Sprite2D.new()
-		s.texture = StoryLevel.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/snow_slab_%d.png" % (i % 2))
+		s.texture = StoryLevel.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/%s_slab_%d.png" % [kind, i % 2])
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		s.position.y = 18.0
 		s.z_index = 1
@@ -40,7 +42,7 @@ func _ready() -> void:
 		_blocks.append(b)
 		b.position = _place(i)
 		add_child(b)
-	for i in 26:
+	for i in 26 if kind == "snow" else 0:
 		_balls.append([randf() * width, randf_range(-8.0, 16.0), randf_range(2.0, 7.0), randf_range(0.9, 1.5)])
 
 func _line(x: float) -> float:
@@ -48,7 +50,7 @@ func _line(x: float) -> float:
 
 func _place(i: int) -> Vector2:
 	var way := _blocks.size() * SPACE
-	var x := fposmod(_t * SPEED + i * SPACE, maxf(way, width + 160.0)) - 80.0
+	var x := fposmod(_t * speed + i * SPACE, maxf(way, width + 160.0)) - 80.0
 	return Vector2(x, _line(x) - 2.0)
 
 func _physics_process(delta: float) -> void:
@@ -56,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	for i in _blocks.size():
 		_blocks[i].position = _place(i)
 	for b in _balls:
-		b[0] += SPEED * b[3] * delta
+		b[0] += speed * b[3] * delta
 		if b[0] > width:
 			b[0] = 0.0
 	queue_redraw()
@@ -67,21 +69,28 @@ func _physics_process(delta: float) -> void:
 	_rumble -= delta
 	if _rumble <= 0.0 and at.x > -420.0 and at.x < width + 200.0:
 		_rumble = 0.9
+		if kind == "lava":
+			return
 		AudioManager.play_sfx_pitch("wall_break", 0.45, -9.0)
 		p.trigger_screen_shake(1.5, 0.3)
 		ParticleBurst.spawn_at(level, global_position + Vector2(10.0, 10.0), 14, Color.WHITE, Color("d4e6f8"), 40.0, 150.0, 1.0, 4, 120.0)
 	var foot: float = at.y + p.current_form.collider_size.y * 0.5
-	if at.x > 0.0 and at.x < width and foot > _line(at.x) + 36.0:
+	if kind == "snow" and at.x > 0.0 and at.x < width and foot > _line(at.x) + 36.0:
 		ParticleBurst.spawn_at(level, p.global_position, 24, Color.WHITE, Color("d4e6f8"), 40.0, 160.0, 0.7, 4, 200.0)
-		level._slip(global_position + Vector2(-46.0, -40.0))
+		if failed.is_valid():
+			failed.call()
+		else:
+			level._slip(global_position + Vector2(-46.0, -40.0))
 
 func _draw() -> void:
+	if kind == "lava":
+		return                     # the river itself is drawn by Lava
 	for q in [[22.0, Color("9cbce0")], [27.0, Color("d4e6f8")], [36.0, Color("b4cfec")], [60.0, Color("8fb0d8")], [110.0, Color("6f93c0")], [190.0, Color("5a80ac")]]:
 		var y: float = q[0]
 		draw_colored_polygon(PackedVector2Array([Vector2(0, y), Vector2(width, drop + y), Vector2(width, drop + 700.0), Vector2(0, 700)]), q[1])
 	# streaks run down with the snow
 	for i in 34:
-		var x := fposmod(i * 71.0 + _t * SPEED * (1.0 + (i % 3) * 0.18), width)
+		var x := fposmod(i * 71.0 + _t * speed * (1.0 + (i % 3) * 0.18), width)
 		var y := _line(x) + 32.0 + float((i * 37) % 120)
 		var w := minf(26.0 + (i % 4) * 9.0, width - x)
 		draw_line(Vector2(x, y), Vector2(x + w, y + w * drop / width), Color(1, 1, 1, 0.75 - (i * 37 % 120) * 0.005), 2.0)

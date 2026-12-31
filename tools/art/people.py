@@ -209,6 +209,10 @@ def pose(anim, i, n):
     if anim == "hang":
         q = [0, 1, 1, 0][i]
         return P(hip=(0, -2), lean=1, fh=(6, -9), bh=(5, -9), ff=(2 + q, 1), bf=(-2 + q, 2 + q), wind=-0.3 + 0.1 * s, head=(1, -1))
+    if anim == "scramble":  # on all fours, up a slope (the game turns the picture along it)
+        r = lambda o, x, y, w: (x + w * math.cos(t * math.tau + o), y - max(0.0, -math.sin(t * math.tau + o)) * 4.5)
+        fh, bh, ff, bf = r(0, 11, 11, 4.5), r(math.pi, 9, 11, 4.5), r(math.pi * .9, 0, 0, 5.0), r(math.pi * 1.9, -3, 0, 5.0)
+        return P(hip=(-7, 5 + abs(s)), lean=13, head=(2, 2), fh=fh, bh=bh, ff=ff, bf=bf, wind=1.4 + .2 * s, look=0)
     if anim == "pull_up":
         return [P(hip=(0, -3), lean=2, fh=(6, -6), bh=(5, -6), ff=(4, 4), bf=(-2, 2), wind=0.4),
                 P(hip=(1, -2), lean=4, fh=(6, 1), bh=(4, 2), ff=(6, 9), bf=(-3, 3), wind=0.7),
@@ -567,7 +571,7 @@ PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("
 PEOPLE["wizard_free"] = dict(PEOPLE["wizard"], pendant=None, eye=C("2a1c24"), orb=C("a87a4c"), weapon=None, blink=True)
 PEOPLE["bear_man_tied"] = dict(PEOPLE["bear_man"], ropes=True)
 HERO_ANIMS = {"idle": 4, "run": 8, "jump": 4, "fall": 4, "land": 4, "attack": 4, "hurt": 4, "punch": 4, "pickup": 4, "throw": 4, "transform_intro": 6,
-              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4, "bite": 5, "bite_hold": 2, "shell": 2, "shell_slam": 2, "swim": 6, "tread": 4, "hang": 4, "pull_up": 3,
+              "claw_r": 5, "claw_l": 5, "claw_heavy": 6, "glide": 4, "block": 2, "kneel": 4, "bite": 5, "bite_hold": 2, "shell": 2, "shell_slam": 2, "swim": 6, "tread": 4, "hang": 4, "pull_up": 3, "scramble": 8,
               "sw_1": 4, "sw_2": 4, "sw_3": 4, "gs_1": 6, "gs_2": 6, "gs_heavy": 6, "spin": 7}
 NPC_ANIMS = {"idle": 4, "talk": 4}
 FOE_ANIMS = {"idle": 4, "run": 8, "windup": 3, "attack": 4, "hurt": 3}

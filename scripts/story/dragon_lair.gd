@@ -50,19 +50,27 @@ func _decorate() -> void:
 	CampProps.wall(self, "lair_wall", Rect2(0, -80, 4360, 520))
 	for r in LAVA:
 		add_child(Lava.make(r))
-	# over the first river: stones that crumble; over the second: moving ones, a hook, a spring of fire
+	# over the first river: stones that crumble; over the second: crusts of stone that float
 	for q in [[580.0, 286.0], [690.0, 250.0], [800.0, 276.0], [910.0, 236.0], [1000.0, 270.0]]:
 		var c := CrumblePlatform.new()
 		c.platform_size = Vector2(54, 12)
 		c.position = Vector2(q[0], q[1])
+		c.skin = "shelf_lair_62"
 		add_child(c)
-	for q in [[1360.0, 280.0, Vector2(110, 0), 3.4], [1590.0, 246.0, Vector2(0, -70), 3.0], [1700.0, 230.0, Vector2(130, 30), 3.6]]:
-		var m := MovingPlatform.new()
-		m.size = Vector2(58, 12)
-		m.position = Vector2(q[0], q[1])
-		m.travel = q[2]
-		m.period = q[3]
-		add_child(m)
+		var col := _prop("pillar_lair", q[0], 0.0)
+		col.region_enabled = true
+		col.region_rect = Rect2(0, 0, col.texture.get_width(), 344.0 - q[1])
+		col.position.y = (q[1] + 8.0 + 344.0) * 0.5
+		col.z_index = -4
+	# the second river carries crusts of cold stone: ride them
+	var river := Avalanche.new()
+	river.kind = "lava"
+	river.speed = 85.0
+	river.width = 620.0
+	river.drop = 0.0
+	river.level = self
+	river.position = Vector2(1300, 318)
+	add_child(river)
 	for x in [740.0, 960.0, 1500.0, 1780.0]:
 		_geysers.append([x, 330.0, randf_range(0.5, 2.0)])
 	for g in [["gold_0", 200, 300], ["gold_1", 380, 300], ["gold_0", 1180, 300], ["gold_0", 2960, 300], ["gold_1", 3200, 300], ["gold_1", 3500, 300], ["gold_0", 3660, 300], ["gold_1", 4060, 300], ["gold_1", 4240, 300]]:
@@ -75,9 +83,9 @@ func _decorate() -> void:
 			Lighting.add_light(v, Color(0.5, 0.85, 1.0), 0.9, 0.9)
 	for x in [60.0, 470.0, 1240.0, 1980.0, 2760.0, 3060.0, 3380.0, 4330.0]:
 		_fire(x, 300.0, 16.0, 30.0, -3)
-	CampProps.planks(self, 3560.0, 3640.0, 212.0)
-	CampProps.planks(self, 3830.0, 3910.0, 212.0)
-	CampProps.planks(self, 4100.0, 4180.0, 212.0)
+	RockShelf.add(self, 3560.0, 3640.0, 212.0, 0, 300.0, "lair")
+	RockShelf.add(self, 3830.0, 3910.0, 212.0, 0, 300.0, "lair")
+	RockShelf.add(self, 4100.0, 4180.0, 212.0, 0, 300.0, "lair")
 
 func _begin() -> void:
 	AudioManager.set_music_state("exploration", "caves")

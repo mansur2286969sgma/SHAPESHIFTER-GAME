@@ -10,8 +10,9 @@ from prologue_art import save
 BG = os.path.join(ROOT, "assets", "backgrounds"); TW = 960
 #            far range (light, mid, dark, snow), near range, haze at the foot
 PAL = {"night": (("4a6690", "3a5580", "2f4874", "b8d2ea"), ("34507c", "2a4270", "213660", "9cbcdc"), "3f6f96"),
+       "day": (("a8cfd6", "8fbcc8", "7aa9ba", "f6fbf4"), ("86b2be", "6d9aac", "5a8599", "e6f3ec"), "b4dccb"),
        "evening": (("b87a98", "9a6490", "7c5084", "ffe0c4"), ("8f5a8c", "744a80", "5a3c70", "ffc8a8"), "e09a84")}
-WALL = {"night": ("56648c", "404c74", "2f3860", "20284a"), "evening": ("a07a94", "7c5c80", "5c446c", "3e3056")}
+WALL = {"day": ("a3a9a4", "7f8a8c", "5f6b74", "3f4a58"), "night": ("56648c", "404c74", "2f3860", "20284a"), "evening": ("a07a94", "7c5c80", "5c446c", "3e3056")}
 
 
 def ridge(seed, lo, hi, step, w):
@@ -43,6 +44,21 @@ def peaks(name):
     Image.fromarray(a, "RGBA").save(os.path.join(BG, "mountains", name, "peaks.png"))
 
 
+def hills():
+    """a quiet range behind the trees of every forest: only its heads look out"""
+    import re
+    src = {"day": ("93c3c4", "7fb2b8", "d9ecdf", "b9dcc6"), "evening": ("a884ac", "8f6f9e", "f0c0b0", "e8a890"), "night": ("35608a", "2b5079", "8fb8d4", "3f7a9c")}
+    for n, (lit, dk, snow, haze) in src.items():
+        L, D, S, hz = [np.array(C(c)[:3], float) for c in (lit, dk, snow, haze)]; H, foot = 250, 226; a = np.zeros((H, TW, 4), np.uint8); h, shade = ridge(21, 120, 214, 120, TW)
+        for x in range(TW):
+            top = int(foot - h[x])
+            for y in range(max(0, top), H):
+                d = y - top; c = D if shade[x] else L
+                if d < max(0, h[x] - 150) * .55 + math.sin(x * .3 + y * .15) * 3: c = S if not shade[x] else S * .55 + D * .45
+                t = min(1, max(0, d / 150)); t = round(t * 8 + ((x + y) % 2) * .5) / 8.5; c = c * (1 - t) + hz * t; a[y, x] = (*np.clip(c, 0, 255).astype(np.uint8), 255)
+        Image.fromarray(a, "RGBA").save(os.path.join(BG, "forest", n, "hills.png"))
+
+
 def sets():
     for n in PAL:
         d = os.path.join(BG, "mountains", n); os.makedirs(d, exist_ok=True)
@@ -50,10 +66,11 @@ def sets():
         peaks(n)
 
 
-def cliff(name, k, W, H):
+def cliff(name, k, W, H, one=False):
     """a group of rock pillars behind a gap: a light side, a dark side, snow on the heads"""
-    c = [C(x) for x in WALL[name]]; q = random.Random(40 + k); im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sn, sd = (C("dfeefc"), C("8fa8d0")) if name == "night" else (C("ffe9d2"), C("c898ac"))
+    c = [C(x) for x in WALL[name]]; q = random.Random(40 + k); im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sn, sd = (C("dfeefc"), C("8fa8d0")) if name == "night" else ((C("a9d47e"), C("5f9a58")) if name == "day" else (C("ffe9d2"), C("c898ac")))
     n = 3 + k; spires = [(W * (.2 + .6 * i / (n - 1)) + q.uniform(-14, 14), q.uniform(10, 120) if i % 2 else q.uniform(60, 190), q.uniform(.20, .27) * W) for i in range(n)]
+    if one: spires = [(W / 2, 26, W * .30)]
     for z, (x, y0, w) in enumerate(sorted(spires, key=lambda v: v[1])):
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); f = 1.0 - .1 * (n - 1 - z) / n
         L, R, M, y = [(x - 9, y0 + 5)], [(x + 8, y0 + 3)], [(x + 2, y0)], y0 + 6
@@ -68,7 +85,7 @@ def cliff(name, k, W, H):
         t = y0 + q.randint(20, 32); d.polygon([L[0], M[0], R[0], (x + 13, y0 + 15), (x + 7, y0 + 11), (x + 3, t), (x - 4, y0 + 14), (x - 10, t - 4), (x - 15, y0 + 15)], fill=sn); d.polygon([M[0], R[0], (x + 13, y0 + 15), (x + 7, y0 + 11), (x + 3, t)], fill=sd)
         im.alpha_composite(outline(lay, c[3]))
     px = im.load()                            # the foot is lost in the haze
-    hz = C({"night": "5890a4", "evening": "d88c8c"}[name])
+    hz = C({"night": "5890a4", "evening": "d88c8c", "day": "a4d0c0"}[name])
     for y in range(H):
         t = max(0, (y - H * .42) / (H * .5)); 
         for x in range(W):
@@ -76,16 +93,19 @@ def cliff(name, k, W, H):
     return im
 
 
-def hook():
+def hook(snow=True, mossy=False, warm=False):
     """a knob of rock to throw the rope over"""
     from golem_art import rock
     im = Image.new("RGBA", (72, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im); rock(d, 36, 22, 31, 17, 5, 1.25, .3); rock(d, 38, 42, 12, 13, 17, 1.1); rock(d, 16, 26, 12, 10, 23, 1.05)
-    for x in range(12, 60, 5): y = 7 + abs(x - 36) ** 2 * .009; d.rectangle([x, y, x + 5, y + 3 + (x * 7) % 4], fill=C("eef5ff"))
+    if warm: im = Image.fromarray(np.uint8(np.clip(np.array(im) * np.array([1.15, .8, .8, 1]), 0, 255))); d = ImageDraw.Draw(im)
+    if snow or mossy:
+        for x in range(12, 60, 5): y = 7 + abs(x - 36) ** 2 * .009; d.rectangle([x, y, x + 5, y + 3 + (x * 7) % 4], fill=C("eef5ff" if snow else "8fc46a"))
     for y in (35, 38): d.line([(29, y), (48, y + 1)], fill=C("e0b060"), width=2)
     return outline(im)
 
 
 if __name__ == "__main__":
-    sets(); save(hook(), "objects/rock_hook.png")
+    sets(); hills(); save(hook(), "objects/rock_hook.png"); save(hook(False, True), "objects/rock_hook_moss.png"); save(hook(False), "objects/rock_hook_bare.png"); save(hook(False, False, True), "objects/rock_hook_lair.png")
     for n in WALL:
+        save(cliff(n, 5, 150, 520, True), "objects/needle_%s.png" % n)
         for k, (w, h) in enumerate(((300, 640), (420, 720))): save(cliff(n, k, w, h), "objects/cliff_%s_%d.png" % (n, k))

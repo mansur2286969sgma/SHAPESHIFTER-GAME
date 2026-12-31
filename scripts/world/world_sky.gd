@@ -125,9 +125,14 @@ func _apply() -> void:
 		if art:
 			for key in _to:
 				var v = (_from[key] as Color).lerp(_to[key], _k) if _to[key] is Color else _to[key]
+				for q in get_tree().get_nodes_in_group("sky_lit"):
+					if q.pal.is_empty():
+						q.pal = _from.duplicate()
+					q.pal[key] = v
 				for c in art.get_children():
 					if c is ColorRect:
 						(c.material as ShaderMaterial).set_shader_parameter(key, v)
+		get_tree().call_group("sky_lit", "queue_redraw")
 		if s >= 10:
 			_swap()
 	if _k >= 1.0:
@@ -140,6 +145,7 @@ func _swap() -> void:
 	for p in _props:
 		if is_instance_valid(p[0]):
 			p[0].texture = CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/%s.png" % (p[1] % phase))
+	get_tree().call_group("boughs", "set_phase", phase)
 	var deco := level.get_node_or_null("GroundDeco")
 	var tex := CampProps.SpriteLoaderClass.load_texture_safe("res://assets/sprites/objects/plants_%s.png" % phase)
 	if deco and tex:

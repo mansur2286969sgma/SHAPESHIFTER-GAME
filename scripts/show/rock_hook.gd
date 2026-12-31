@@ -7,6 +7,7 @@ extends SwingVine
 const REACH := 235.0
 const WANT := 108.0                # the rope is pulled to this length
 
+var look := ""                     # "" snow, "_moss", "_bare", "_lair"
 var _lit := 0.0
 var _s: Sprite2D
 
@@ -14,7 +15,7 @@ func _ready() -> void:
 	add_to_group("rock_hooks")
 	z_index = -1
 	_s = Sprite2D.new()
-	_s.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/rock_hook.png")
+	_s.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/rock_hook%s.png" % look)
 	_s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_s.position = Vector2(-1, -12)
 	add_child(_s)

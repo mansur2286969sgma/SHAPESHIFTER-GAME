@@ -10,6 +10,10 @@ const SFX := "bounce"
 ## Direction in degrees: 0 = up, 45 = up-right, -45 = up-left
 @export var angle_deg: float = 0.0
 
+## "" a metal spring, "mushroom", "steam" (hot air out of a crack in the rock)
+@export var look := ""
+var _pic: Sprite2D
+var _puff := 0.0
 var _cooldown := 0.0
 var _squash := 0.0
 
@@ -27,6 +31,8 @@ func _ready() -> void:
 	add_to_group("springs")
 
 func _physics_process(delta: float) -> void:
+	if look != "":
+		_dress(delta)
 	_squash = maxf(0.0, _squash - delta * 5.0)
 	if _cooldown > 0.0:
 		_cooldown -= delta
@@ -49,7 +55,30 @@ func _fire(p: Node2D) -> void:
 	if am and am.has_method("play_sfx_pitch"):
 		am.play_sfx_pitch(SFX, 1.25, 0.0)
 
+func _dress(delta: float) -> void:
+	if look == "mushroom":
+		if _pic == null:
+			_pic = Sprite2D.new()
+			_pic.texture = load("res://scripts/core/sprite_loader.gd").load_texture_safe("res://assets/sprites/objects/bounce_mushroom.png")
+			_pic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			add_child(_pic)
+		_pic.scale = Vector2(1.0 + _squash * 0.25, 1.0 - _squash * 0.4)
+		_pic.position.y = -_pic.texture.get_height() * 0.5 * _pic.scale.y + 2.0
+	else:
+		_puff -= delta
+		if _puff <= 0.0 and get_parent():
+			_puff = 0.12
+			ParticleBurst.spawn_at(get_parent(), global_position + Vector2(randf_range(-7, 7), -4), 3, Color(1, 1, 1, 0.8), Color(0.8, 0.9, 1.0, 0.6), 60.0, 190.0, 0.8, 4, -60.0, Vector2.UP, 16.0)
+
 func _draw() -> void:
+	if look == "steam":
+		draw_colored_polygon(PackedVector2Array([Vector2(-20, 1), Vector2(-15, -6), Vector2(-7, -7), Vector2(-5, -2), Vector2(5, -2), Vector2(8, -8), Vector2(16, -5), Vector2(21, 1)]), Color("2a3048"))
+		draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-14, -5), Vector2(-8, -5), Vector2(-6, 0)]), Color("7a84a4"))
+		draw_colored_polygon(PackedVector2Array([Vector2(6, 0), Vector2(9, -6), Vector2(15, -4), Vector2(18, 0)]), Color("5a6484"))
+		draw_rect(Rect2(-5, -2, 10, 3), Color("ffcf8a"))
+		return
+	if look != "":
+		return
 	var s := 1.0 - _squash * 0.5
 	var base := Color(0.32, 0.3, 0.36)
 	var coil := Color(0.75, 0.75, 0.82)

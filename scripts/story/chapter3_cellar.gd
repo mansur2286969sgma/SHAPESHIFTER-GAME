@@ -50,7 +50,7 @@ func _build_checkpoints() -> void: pass
 func _decorate() -> void:
 	CampProps.wall(self, "cellar_wall", Rect2(0, 160, 2120, 220))
 	# beams over the heads of the guards
-	CampProps.planks(self, 480.0, 590.0, 300.0)
+	CampProps.planks(self, 480.0, 590.0, 300.0, 360.0)
 	CampProps.planks(self, 700.0, 850.0, 288.0, 360.0)
 	CampProps.planks(self, 960.0, 1080.0, 276.0, 360.0)
 	for x in [340.0, 1460.0, 1640.0]:
