@@ -247,10 +247,7 @@ func trainer_talk() -> bool:
 			if not _can_begin():
 				return false
 			await DialogueBox.say(level, [
-				["trainer", "Old Warrior", "All your weapons break, I see. Mine did too."],
-				["trainer", "Old Warrior", "There's one that doesn't. It stands in a stone, inside the mountain. My grandfather pulled at it. My father did. So did I."],
-				["hero", "Hero", "And?"],
-				["trainer", "Old Warrior", "And we all have bad backs. It's a family thing."],
+				["trainer", "Old Warrior", "All your weapons break. One doesn't. It stands in a stone, inside the mountain. Nobody in my family could move it."],
 				["trainer", "Old Warrior", "Go into the tunnel at the foot, past the spikes. On the left there's a wall in cracks. A draught comes out of it. There was a passage there once."],
 			])
 			_set_step(1)
@@ -258,13 +255,10 @@ func trainer_talk() -> bool:
 		2:
 			await DialogueBox.say(level, [
 				["trainer", "Old Warrior", "You found it! Well? Show me!"],
-				["hero", "Hero", "Here."],
 				["trainer", "Old Warrior", "This is the hilt."],
 				["hero", "Hero", "The bear was pulling. It got carried away."],
 				["trainer", "Old Warrior", "Three generations couldn't move it, and you broke it in one day. I don't even know whether to scold you or be proud."],
-				["trainer", "Old Warrior", "You need a blacksmith. There was a good one, two villages away. They say he's making swords for the bandits now."],
-				["hero", "Hero", "Did they take him? Or did he go himself?"],
-				["trainer", "Old Warrior", "Some say this, some say that. Ask him. But first listen to what they say when they think they're alone."],
+				["trainer", "Old Warrior", "You need a blacksmith. There was a good one. They say he's making swords for the bandits now."],
 			])
 			_set_step(3)
 			return true
@@ -300,7 +294,6 @@ func _pull() -> void:
 		else:
 			_pulled = true
 			await DialogueBox.say(level, [
-				["hero", "Hero", "It doesn't even tremble. As if the stone is holding it with both hands."],
 				["hero", "Hero", "I'm not strong enough. But I know someone who is."],
 			])
 	_busy = false
@@ -361,7 +354,7 @@ func _draw_sword() -> void:
 	p.story_anim = ""
 	var lines: Array = [["hero", "Hero", "It came out. By itself. As if it had only been waiting to be asked."]]
 	if _along:
-		lines += [["smith", "Blacksmith", "I've held a hammer for forty years. I've never seen a blade like this one. It won't get blunt and it won't break."],
+		lines += [
 			["smith", "Blacksmith", "And the gold on the old guard... I melted it, and it came out with scales on it again. I don't like that."]]
 	await DialogueBox.say(level, lines)
 	AudioManager.play_sfx("yeti_roar")
@@ -410,11 +403,7 @@ func _listen() -> void:
 	level.player.focus_camera_on(Vector2(10170, 240), 8.0)
 	await DialogueBox.say(level, [
 		["rogue", "Bandit", "The smith eats better than we do. Meat twice a day!"],
-		["brute", "Brute", "Because his swords don't break. And yours does, and your head too."],
-		["rogue", "Bandit", "So why does he sit in a cage at night, if he's such a guest?"],
-		["brute", "Brute", "Because twice he went out to look at the stars. With his hammer. And a bag."],
-		["rogue", "Bandit", "Ha! And he tells everyone he likes it here."],
-		["brute", "Brute", "Let him tell. As long as he hammers."],
+		["brute", "Brute", "Eats well and sleeps in a cage. Twice he went out to look at the stars. With a bag."],
 	])
 	data()["heard"] = true
 	GameState.save_progress()
@@ -446,7 +435,6 @@ func _ask() -> bool:
 			data()["heard"] = true
 			await DialogueBox.say(level, [
 				["smith", "Blacksmith", "What are you staring at? Never seen a man rest?"],
-				["hero", "Hero", "In a cage?"],
 				["smith", "Blacksmith", "It's... from the draught. Come in the daytime. And I didn't see you."],
 			])
 		elif not _open:
@@ -480,7 +468,7 @@ func _persuade() -> void:
 	a = await ChoiceBox.ask(level, "I'm not a prisoner. I like it here.", third)
 	trust += [1, 0, 2][a]
 	if a == 0:
-		await DialogueBox.say(level, [["smith", "Blacksmith", "Give it here. Wait... this work... it's older than the mountain! What savage broke it?!"], ["hero", "Hero", "A bear."], ["smith", "Blacksmith", "I don't even want to know."]])
+		await DialogueBox.say(level, [["smith", "Blacksmith", "Give it here. Wait... this work... it's older than the mountain! What savage broke it?!"], ["hero", "Hero", "A bear."]])
 	elif a == 1:
 		await DialogueBox.say(level, [["smith", "Blacksmith", "And you're a clever one, are you? Everybody here is brave. Nobody is old."]])
 	else:
@@ -556,11 +544,7 @@ func _freed() -> void:
 	man.play("talk")
 	var good := int(data().get("trust", 0)) >= 2
 	await DialogueBox.say(level, [
-		["smith", "Blacksmith", "Quiet as a mouse. I counted on you, and I counted right." if good else "And I shouted at you. I shouted so that they'd believe me. Well... half of it was true."],
-		["hero", "Hero", "You said you liked it here."],
-		["smith", "Blacksmith", "A man can like the soup and still not like the lock. It took me a year to say that out loud."],
-		["smith", "Blacksmith", "I'm taking the hammer. The rest is theirs. Which way is this village of yours?"],
-		["hero", "Hero", "West. Follow the smell of soup."],
+		["smith", "Blacksmith", "A man can like the soup and still not like the lock."],
 	])
 	man.flip_h = true
 	man.play("walk")
@@ -594,8 +578,6 @@ func _at_home() -> void:
 
 func _forge_hilt() -> void:
 	await DialogueBox.say(level, [
-		["smith", "Blacksmith", "Look at that. A roof. A chimney. And no lock anywhere, I've checked twice."],
-		["smith", "Blacksmith", "Well, show me your cripple."],
 		["smith", "Blacksmith", "The blade isn't mine to touch. But the hilt I'll make so that a bear will break first. Hold the tongs. And hit when I nod."],
 	])
 	var g := RhythmGame.play(level)
@@ -605,14 +587,9 @@ func _forge_hilt() -> void:
 			ParticleBurst.spawn_at(level, Vector2(HOME + 30.0, 278), 10, Color("ffd873"), Color("ff9a3c"), 40.0, 150.0, 0.5, 2, 260.0))
 	var good: int = await g.finished
 	await DialogueBox.say(level, [
-		["smith", "Blacksmith", "Even. Did you learn from the carpenter? It shows. We'll fix it." if good < 6 else "Six out of six! If you get tired of being a hero, come to me."],
 		["smith", "Blacksmith", "Strange gold, though. I melted it three times, and three times it came out with a pattern. Like scales."],
-		["wizard_free", "Wizard", "Ash... It smells of ash here."],
-		["smith", "Blacksmith", "It's a forge, grandfather. Wait. What's that on your cord? A drop of metal?"],
-		["wizard_free", "Wizard", "The pendant hung here. This is all that's left of it."],
-		["smith", "Blacksmith", "My fire wouldn't even warm this one. Only one fire melts it, and I've seen that fire. It burned my house."],
+		["smith", "Blacksmith", "That drop on your cord... Only one fire melts such metal. It burned my house."],
 		["hero", "Hero", "The dragon."],
-		["smith", "Blacksmith", "So whoever made your pendant was sitting right next to it. We'll come back to this. First the sword."],
 	])
 	_set_step(6)
 
@@ -759,8 +736,7 @@ func _dragon_over_village() -> void:
 		["woman", "Townswoman", "Everyone inside! INSIDE!"],
 		["trainer", "Old Warrior", "It didn't burn anything. It just flew over. Low. As if it was looking for something."],
 		["smith", "Blacksmith", "Not looking. Sniffing. Boy, that gold with the scales... it isn't ours. It's his."],
-		["hero", "Hero", "They burned the village because of gold that was stolen."],
-		["smith", "Blacksmith", "And now a piece of it hangs on your belt. I'm not telling you to throw it away. I'm telling you to think."],
+		["smith", "Blacksmith", "And now a piece of it hangs on your belt. Think about it."],
 	])
 	GameState.save_progress()
 	PlayerInput.locked = false

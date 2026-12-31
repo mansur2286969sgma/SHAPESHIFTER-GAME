@@ -108,7 +108,7 @@ func _start() -> void:
 		player.story_anim = ""
 		await DialogueBox.say(self, [
 			["hero", "Hero", "Where is everyone? And why is the sky..."],
-			["trainer", "Old Warrior", "I'm here. That is, my voice is. They'll come one after another. Look at them."],
+			["trainer", "Old Warrior", "They'll come one after another. Look at them."],
 		])
 	else:
 		await _wait(0.6)
@@ -184,7 +184,7 @@ func _wave_done() -> void:
 	var said: Array = [
 		[["trainer", "Old Warrior", "Fear is a wolf. Turn your back and it bites. Look at it, and it's just a wolf."]],
 		[["hero", "Hero", "I did wound him. That won't change."], ["trainer", "Old Warrior", "It won't. But he sits by your fire and eats soup. Think about it."]],
-		[["hero", "Hero", "It's quiet... Is that all of them?"], ["trainer", "Old Warrior", "Those were the pups, boy. Behind you."]],
+		[["trainer", "Old Warrior", "Those were the pups, boy. Behind you."]],
 	][wave]
 	await DialogueBox.say(self, said)
 	if wave < WAVES.size() - 1:
@@ -213,9 +213,7 @@ func _beast_wakes() -> void:
 	await _wait(1.6)
 	await DialogueBox.say(self, [
 		["beast", "???", "Finally. You've stopped hiding."],
-		["hero", "Hero", "You are... the bear?"],
 		["beast", "???", "I am everything you lock up. And I am tired of the cage."],
-		["hero", "Hero", "Then come out."],
 	])
 	_fight = true
 	stage = "chapter3_beast"

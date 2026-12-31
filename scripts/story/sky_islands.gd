@@ -78,9 +78,7 @@ func _arrive() -> void:
 	await _wait(0.8)
 	await DialogueBox.say(self, [
 		["birdman_white", "White-Winged", "We're here. You looked down after all."],
-		["hero", "Hero", "Just once. The whole time."],
-		["birdman_white", "White-Winged", "I can't carry you further, the wing is shaking. But the warm air can. Open your wings over it."],
-		["birdman_white", "White-Winged", "The clouds hold too. For a moment. Don't stand and think on them."],
+		["birdman_white", "White-Winged", "I can't carry you further. But the warm air can. Open your wings over it."],
 	])
 	_hint("[Space] in the air, then hold: wings. Warm air lifts them.", func(): return player.global_position.x > 640.0)
 
@@ -140,10 +138,7 @@ func _meet() -> void:
 	var taken := bool(SkyGuest.data().get("taken", false))
 	await DialogueBox.say(self, [
 		["birdman_black", "Black-Winged", "You came back. And brought an earth child with you."],
-		["birdman_white", "White-Winged", "Let them go. Your quarrel is with me."],
-		["guide", "Guide", "Boy! You look thin. Did you eat?"] if taken else ["birdman_black", "Black-Winged", "I have no quarrel with you. I have an order here. And you break it."],
-		["hero", "Hero", "I'm fine! Hold on, I'll be quick!" if taken else "There are two of us."],
-		["birdman_black", "Black-Winged", "In the sky everyone is alone."],
+		["guide", "Guide", "Boy! You look thin. Did you eat?"] if taken else ["birdman_black", "Black-Winged", "I have an order here. And you break it."],
 	])
 	_busy = false
 	_fight(false)
@@ -220,7 +215,7 @@ func _thrown() -> void:
 	await create_tween().tween_property(white, "position", Vector2(LEFT + 60.0, FLOOR - 51.0), 0.6).set_trans(Tween.TRANS_QUAD).finished
 	white.play("kneel")
 	white.flip_h = false
-	await DialogueBox.say(self, [["birdman_black", "Black-Winged", "Again. How many times do I have to win?"], ["birdman_white", "White-Winged", "Run... please..."], ["birdman_black", "Black-Winged", "And you, earth child. You wear our wings. Let's see if they are yours."]])
+	await DialogueBox.say(self, [["birdman_black", "Black-Winged", "Again. How many times do I have to win?"]])
 	PlayerInput.locked = true
 	# then the hero
 	player.set_physics_process(false)
@@ -288,9 +283,7 @@ func _beaten(_b: StoryBoss) -> void:
 	var taken := bool(SkyGuest.data().get("taken", false))
 	await DialogueBox.say(self, [
 		["birdman_black", "Black-Winged", "Finish it. That's how it's done here."],
-		["hero", "Hero", "Where I live it isn't."],
 		["birdman_white", "White-Winged", "Nobody will finish anybody. You can stay. You can answer for it. Together with everyone."],
-		["birdman_black", "Black-Winged", "Answer? You still don't understand anything. And you, eagle... We'll meet again. In the sky there are few roads."],
 	])
 	PlayerInput.locked = true
 	boss.play("fly")
@@ -302,12 +295,10 @@ func _beaten(_b: StoryBoss) -> void:
 			a.play("idle")
 	AudioManager.play_sfx("achievement")
 	var last: Array = [
-		["birdman_white", "White-Winged", "He flew away. He'll be alone for a long time. I'm even sorry for him."],
-		["birdman_white", "White-Winged", "They ask me to stay. Someone has to teach the young ones not to be afraid. Now I know how."],
 		["birdman_white", "White-Winged", "You are ours now, too. One eagle, one roof. Even if the roof is a cloud."],
 	]
 	if taken:
-		last.append_array([["guide", "Guide", "Cools, warms, binds. You remembered! I'm proud, boy. I'd cry, but the wind dries it."], ["guide", "Guide", "Let's go home. The soup up here smells of nothing."]])
+		last.append(["guide", "Guide", "Let's go home. The soup up here smells of nothing."])
 	else:
 		last.append(["hero", "Hero", "If you get bored, come down. We have soup."])
 	await DialogueBox.say(self, last)

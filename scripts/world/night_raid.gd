@@ -65,7 +65,6 @@ func start() -> void:
 	if int(data().get("wave", 0)) == 0:
 		await DialogueBox.say(level, [
 			["trainer", "Old Warrior", "Torches on the road. From both sides. A lot of them."],
-			["daughter", "Warrior's Daughter", "Good. I was afraid they'd come when I'm asleep."],
 			["trainer", "Old Warrior", "Those with torches run to the houses. Catch them first. The rest will come to you by themselves."],
 		])
 	PlayerInput.locked = false
@@ -237,7 +236,6 @@ func _chief() -> void:
 		data()["met"] = 1
 		await DialogueBox.say(level, [
 			["chief", "Chief", "Thirty men. Thirty! I send thirty men to a village of ten old folks, and I have to come myself."],
-			["hero", "Hero", "There are eleven of us."],
 			["chief", "Chief", "Give back the gold with the scales, and I'll burn only half. The master is generous today."],
 			["daughter", "Warrior's Daughter", "I sat in your cellar for a year. Come closer, I'll tell you what I was thinking about."],
 		])
@@ -270,8 +268,6 @@ func _the_sword() -> void:
 	await DialogueBox.say(level, [
 		["daughter", "Warrior's Daughter", "My sword! Father's sword..."],
 		["hero", "Hero", "Take mine!"],
-		["daughter", "Warrior's Daughter", "And you?"],
-		["hero", "Hero", "I've got claws. And a bear. And I've never really known how to hold it properly."],
 	])
 	PlayerInput.locked = true
 	_take_excalibur()
@@ -291,7 +287,7 @@ func _the_sword() -> void:
 	AudioManager.play_sfx("achievement")
 	p.trigger_screen_shake(5.0, 0.3)
 	ParticleBurst.spawn_at(level, daughter.position + Vector2(0, -26), 40, Color("ffe9a0"), Color("9fe0ff"), 40.0, 200.0, 1.0, 3, -20.0)
-	await DialogueBox.say(level, [["daughter", "Warrior's Daughter", "It's warm... It fits my hand, as if it had been waiting."], ["chief", "Chief", "Are you done with your presents?"]])
+	await DialogueBox.say(level, [["daughter", "Warrior's Daughter", "It's warm... It fits my hand, as if it had been waiting."]])
 	for a in allies:
 		a.off = false
 	p.heal_fraction(0.4)
@@ -374,15 +370,10 @@ func _the_red_one() -> void:
 	hover.tween_property(d, "position:y", 142.0, 0.5).set_trans(Tween.TRANS_SINE)
 	hover.tween_property(d, "position:y", 154.0, 0.5).set_trans(Tween.TRANS_SINE)
 	await DialogueBox.say(level, [
-		["red_dragon", "Red Dragon", "So this is what my gold smells of now. Bear. And soup."],
-		["hero", "Hero", "I didn't steal it. I pulled it out of a stone."],
-		["red_dragon", "Red Dragon", "I don't care whose hands. I care whose gold."],
 		["necromancer", "Necromancer", "Wait, friend. Look at his arm."],
-		["necromancer", "Necromancer", "It didn't burn him out. It took root! Thirty years... Boy, do you even know how long I've been looking for you?"],
-		["daughter", "Warrior's Daughter", "Don't answer him."],
-		["necromancer", "Necromancer", "Come to me. By yourself. I don't want to take you by force, I've had enough of force. Come, and I'll ask him not to touch anyone here."],
+		["necromancer", "Necromancer", "It took root in him! Thirty years I've been looking for you, boy."],
+		["necromancer", "Necromancer", "Come to me. By yourself. And nobody here will be touched."],
 		["red_dragon", "Red Dragon", "Three days. Only because it's you who asks."],
-		["necromancer", "Necromancer", "Thank you, old friend. You've already done so much for me today."],
 	])
 	PlayerInput.locked = true
 	hover.kill()
@@ -392,8 +383,6 @@ func _the_red_one() -> void:
 	await create_tween().tween_property(d, "position", Vector2(p.global_position.x + side * 640.0, -260.0), 1.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).finished
 	d.queue_free()
 	await DialogueBox.say(level, [
-		["hero", "Hero", "He was talking to him the way I talk to you."],
-		["daughter", "Warrior's Daughter", "I noticed. That's what scares me."],
 		["trainer", "Old Warrior", "The chief ran off. But he dropped this. It burns my hand."],
 	])
 	p._show_feedback(tr("A shard of the pendant: 3 of 3"), Color(1.0, 0.7, 0.6))

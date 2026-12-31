@@ -78,10 +78,8 @@ func _scene() -> void:
 	await _wait(0.4)
 	await DialogueBox.say(self, [
 		["hero", "Hero", "It lay down next to me."],
-		["bear_man", "Bear Man", "Just... lay down?"],
 		["hero", "Hero", "It was tired of being afraid too."],
 		["trainer", "Old Warrior", "The king's guard needed a year for that. Don't let it go to your head."],
-		["daughter", "Warrior's Daughter", "Father, that was a compliment. Write down the date."],
 		["woman", "Townswoman", "Sit down, all of you! The soup is getting cold."],
 	])
 	PlayerInput.locked = true

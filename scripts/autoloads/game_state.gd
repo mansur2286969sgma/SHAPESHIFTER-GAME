@@ -413,6 +413,10 @@ const STORY_SCENES := {
 	"chapter2_ruins": "res://scenes/levels/chapter2_ruins.tscn",
 	"chapter2_done": "res://scenes/levels/chapter3.tscn",
 	"chapter3": "res://scenes/levels/chapter3.tscn",
+	"run_boar": "res://scenes/levels/run_boar.tscn",
+	"run_river": "res://scenes/levels/run_river.tscn",
+	"run_eagle": "res://scenes/levels/run_eagle.tscn",
+	"run_arena": "res://scenes/levels/run_arena.tscn",
 	"chapter3_canopy": "res://scenes/levels/chapter3_canopy.tscn",
 	"chapter3_pass": "res://scenes/levels/chapter3_pass.tscn",
 	"chapter3_ambush": "res://scenes/levels/chapter3_ambush.tscn",
@@ -574,6 +578,7 @@ func start_show(stage: String, checkpoint := 0) -> void:
 	body_changed.emit()
 
 func leave_show() -> void:
+	end_run(-1.0, [])
 	if not show_mode:
 		return
 	show_mode = false
@@ -582,8 +587,32 @@ func leave_show() -> void:
 	else:
 		reset_runtime_state()
 
+## A run from the board in the village (Runs): the story waits, nothing of it changes
+var running := ""
+
+func start_run(id: String) -> void:
+	save_progress()
+	running = id
+	story_stage = Runs.LIST[id]["stage"]
+	story_checkpoint = int(Runs.LIST[id].get("cp", 0))
+
+## Back to the story as it was; seconds < 0 = given up. Returns [best before, is it a record]
+func end_run(seconds: float, trace: Array) -> Array:
+	var id := running
+	if id == "":
+		return [0.0, false]
+	running = ""
+	continue_game()
+	var r: Dictionary = Runs.records()
+	var old := float(r.get(id, {}).get("t", 0.0))
+	var better := seconds > 0.0 and (old <= 0.0 or seconds < old)
+	if better:
+		r[id] = {"t": seconds, "ghost": trace}
+		save_progress()
+	return [old, better]
+
 func save_progress() -> void:
-	if show_mode:
+	if show_mode or running != "":
 		return
 	var data = {
 		"unlocked_levels": unlocked_levels,

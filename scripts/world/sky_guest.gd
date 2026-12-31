@@ -151,15 +151,12 @@ func guide_talk() -> bool:
 			await DialogueBox.say(level, [
 				["guide", "Guide", "Good. Now remember, boy, it's always the same, with any herb in the world:"],
 				["guide", "Guide", "First what cools, so the wound stops shouting. Then what warms, so the blood wakes up. And last what binds."],
-				["guide", "Guide", "And don't let the fire run away. Come on, I'll be next to you."],
 			])
 			var g := BrewGame.play(level, ["plantain", "mint", "redleaf"], true)
 			await g.finished
 			level.player.heal_full()
 			await DialogueBox.say(level, [
-				["guide", "Guide", "It smells right! Now you're a healer. A small one."],
 				["hero", "Hero", "Cools, warms, binds."],
-				["guide", "Guide", "Cools, warms, binds. Even if you forget my name, remember that."],
 			])
 			data()["items"] = []
 			_set_step(2)
@@ -241,9 +238,7 @@ func _saved() -> void:
 	await level._wait(0.8)
 	await DialogueBox.say(level, [
 		["birdman_white", "White-Winged", "Don't... come closer. I'm still... dangerous."],
-		["hero", "Hero", "You can't stand up. What are you?"],
-		["birdman_white", "White-Winged", "I'm from up there. From the islands. We don't come down here. I didn't come down. I was thrown."],
-		["hero", "Hero", "By whom?"],
+		["birdman_white", "White-Winged", "I'm from up there. From the islands. I was thrown down."],
 		["birdman_white", "White-Winged", "Black wings. He was the strongest of us. We fought, and I lost. Now he rules there. And he's looking for me."],
 		["hero", "Hero", "Cools, warms, binds... Hold on. I know a man."],
 	])
@@ -265,9 +260,7 @@ func _saved() -> void:
 	await DialogueBox.say(level, [
 		["guide", "Guide", "Wings. Real ones. All my life I thought I'd seen everything."],
 		["guide", "Guide", "The salve will hold him, but the wound is deep. He needs a serum. The same three, only stronger."],
-		["guide", "Guide", "What cools grows in the dark cave. What warms grows on the very top of the mountain. What binds, at the bottom of the sea."],
-		["daughter", "Warrior's Daughter", "And if that black one comes here?"],
-		["guide", "Guide", "Then we'll talk to him. People talk first."],
+		["guide", "Guide", "What cools grows in the dark cave. What warms, on the top of the mountain. What binds, at the bottom of the sea."],
 	])
 	_busy = false
 
@@ -277,7 +270,7 @@ func _ask() -> void:
 	if _busy or PlayerInput.locked or level._busy:
 		return
 	match step_of():
-		3: await DialogueBox.say(level, [["birdman_white", "White-Winged", "You smell of earth and smoke here. It's... not bad. Warm."], ["birdman_white", "White-Winged", "Up there everything smells of nothing."]])
+		3: await DialogueBox.say(level, [["birdman_white", "White-Winged", "Up there everything smells of nothing."]])
 		4: await _black_wings()
 		5: await _serum()
 		6: await _fly()
@@ -287,7 +280,6 @@ func _black_wings() -> void:
 	_busy = true
 	PlayerInput.locked = true
 	await DialogueBox.say(level, [
-		["hero", "Hero", "I have everything. Now we'll..."],
 		["woman", "Townswoman", "There! Over the forest! Black wings!"],
 		["birdman_white", "White-Winged", "It's him. Let me go, he'll burn everything here because of me."],
 		["guide", "Guide", "Nobody gives up a guest. Hide him, boy. Quickly!"],
@@ -340,9 +332,7 @@ func _leaves(black: AnimatedSprite2D) -> void:
 	AudioManager.play_sfx("bird_dive")
 	await create_tween().tween_property(black, "position", Vector2(BED - 420.0, -80.0), 1.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).finished
 	await DialogueBox.say(level, [
-		["guide", "Guide", "He believed it. My knees didn't."],
 		["birdman_white", "White-Winged", "I heard everything. The youngest... He will do it. I have to go back. Now."],
-		["guide", "Guide", "With that wing? You'll get as far as the fence."],
 	])
 
 func _taken(black: AnimatedSprite2D) -> void:
@@ -367,7 +357,6 @@ func _taken(black: AnimatedSprite2D) -> void:
 		["daughter", "Warrior's Daughter", "I've been stolen once already. That's enough for me!"],
 		["birdman_black", "Black-Winged", "This one has claws. Then another."],
 		["guide", "Guide", "Leave the young ones. Take me. I'm light."],
-		["hero", "Hero", "No!"],
 	])
 	PlayerInput.locked = true
 	var old: AnimatedSprite2D = level._people["guide"]
@@ -392,7 +381,6 @@ func _taken(black: AnimatedSprite2D) -> void:
 	old.play("sit")
 	await DialogueBox.say(level, [
 		["birdman_white", "White-Winged", "He gave himself up. For me. He doesn't even know my name."],
-		["daughter", "Warrior's Daughter", "He'd do it for anyone. That's the kind of man he is. What do we do?"],
 	])
 
 ## The hero wants to become a bird, and can't
@@ -423,14 +411,12 @@ func _cannot_fly(taken: bool) -> void:
 	await DialogueBox.say(level, [
 		["hero", "Hero", "It doesn't work. I feel it, it's right here. And I fall."],
 		["birdman_white", "White-Winged", "You put wings on. But you hold on to the ground with both hands."],
-		["birdman_white", "White-Winged", "An eagle isn't one who holds himself in the air. An eagle is one who isn't afraid to let go."],
-		["hero", "Hero", "Then first I'll put you on your feet. And you'll carry us both."],
 	])
 
 func _serum() -> void:
 	_busy = true
 	var alone := guide_taken()
-	await DialogueBox.say(level, [["birdman_white", "White-Winged", "Do you know how to make it? The old man isn't here."] if alone else ["guide", "Guide", "No, boy. You do it. I'll just stand here and keep quiet. It'll be hard for me."], ["hero", "Hero", "He taught me. I remember." if alone else "I remember. I think."]])
+	await DialogueBox.say(level, [["birdman_white", "White-Winged", "Do you know how to make it? The old man isn't here."] if alone else ["guide", "Guide", "No, boy. You do it. I'll just stand here and keep quiet. It'll be hard for me."]])
 	var g := BrewGame.play(level, ["searoot", "sunflower", "moonshroom"], false)
 	var bad: int = await g.finished
 	man.play("idle")

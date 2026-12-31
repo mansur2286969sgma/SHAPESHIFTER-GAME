@@ -181,8 +181,6 @@ func _talk() -> void:
 		GameState.set_story_checkpoint(1, stage)
 		await DialogueBox.say(self, [
 			["rogue", "Bandit", "Lost, traveller? What a pity. For you."],
-			["hero", "Hero", "I don't want trouble. I'm looking for an old warrior."],
-			["rogue", "Bandit", "Everybody here is looking for something. Take him, boys!"],
 		])
 	PlayerInput.locked = false
 	_leader.asleep = false
@@ -280,7 +278,6 @@ func _won() -> void:
 	await _wait(0.5)
 	await DialogueBox.say(self, [
 		["hero", "Hero", "I called it. Myself. And it came..."],
-		["hero", "Hero", "A little longer, and it would not have let me go. I need that old man."],
 	])
 	spawn_index = 2
 	GameState.set_story_checkpoint(2, stage)
@@ -321,7 +318,6 @@ func _see_camp() -> void:
 	await DialogueBox.say(self, [
 		["trainer", "Old Warrior", "Shield higher! Again! You swing it like a broom!"],
 		["hero", "Hero", "A bandit camp... And that old man. He fights like a soldier."],
-		["hero", "Hero", "It's him. But why is he teaching bandits?"],
 		["hero", "Hero", "Too many eyes. I'll have to go in quietly."],
 	])
 	_trainer.play("idle")

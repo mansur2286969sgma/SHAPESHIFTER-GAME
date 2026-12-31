@@ -46,6 +46,10 @@ static func before(g: Node, what: String) -> void:
 	i.id = what
 	i.game = g
 	g.add_child.call_deferred(i)
+	var k := SkipKey.new()
+	k.game = g
+	k.process_mode = Node.PROCESS_MODE_PAUSABLE
+	g.add_child.call_deferred(k)
 
 func _ready() -> void:
 	layer = 60
@@ -59,6 +63,49 @@ func _ready() -> void:
 		_count = 1.8
 	else:
 		_open()
+
+## What the game gives when it is skipped: fair work, nothing more
+static func skip(g: Node) -> void:
+	var fair = 0
+	if g is RhythmGame:
+		fair = RhythmGame.NEED
+	elif g is SawGame:
+		fair = 10
+	elif g is ArmGame:
+		fair = false
+	elif g is AxeGame:
+		fair = -1
+	PlayerInput.locked = false
+	g.finished.emit(fair)
+	g.queue_free()
+
+
+## In the corner of every small game: a key that does the work for you
+class SkipKey extends CanvasLayer:
+	var game: Node
+	var _used := false
+
+	func _ready() -> void:
+		layer = 61
+		var l := GamePopup.label("[Backspace] skip", 8, Color(1, 1, 1, 0.75))
+		l.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.08))
+		l.add_theme_constant_override("outline_size", 4)
+		l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		l.offset_left = -110.0
+		l.offset_right = -8.0
+		l.offset_top = -18.0
+		l.offset_bottom = -6.0
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		add_child(l)
+
+	func _input(e: InputEvent) -> void:
+		if _used or not is_instance_valid(game):
+			return
+		if (e is InputEventKey and e.pressed and e.keycode == KEY_BACKSPACE) or (e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_BACK):
+			_used = true
+			get_viewport().set_input_as_handled()
+			GameIntro.skip(game)
+
 
 func _open() -> void:
 	_count = -1.0
@@ -111,6 +158,10 @@ func _open() -> void:
 	_again.button_pressed = id in Settings.skip_intros
 	_again.focus_mode = Control.FOCUS_NONE
 	foot.add_child(_again)
+	var no := GamePopup.button("Skip", func(): GameIntro.skip(game))
+	no.custom_minimum_size = Vector2(70, 18)
+	no.focus_mode = Control.FOCUS_NONE
+	foot.add_child(no)
 	var go := GamePopup.button("Start", _start)
 	go.custom_minimum_size = Vector2(84, 18)
 	go.focus_mode = Control.FOCUS_NONE

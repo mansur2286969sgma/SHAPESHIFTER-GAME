@@ -219,11 +219,8 @@ func woman_talk() -> bool:
 		return false
 	await DialogueBox.say(level, [
 		["woman", "Townswoman", "The soup's getting cold, and there's nobody to eat it. Three people were coming to us. A pedlar with her husband, and an old pilgrim."],
-		["woman", "Townswoman", "They should have been here yesterday. People went to look: the cart is standing on the Guide's Road. Empty."],
-		["hero", "Hero", "Bandits?"],
-		["woman", "Townswoman", "Bandits would have taken the cart. The guide says there are paw prints. Like that. (She shows a frying pan.)"],
+		["woman", "Townswoman", "Their cart is standing on the Guide's Road. Empty. And there are paw prints. Like that. (She shows a frying pan.)"],
 		["wizard_free", "Wizard", "Boy... the drop on my cord is warm today. It has never been warm before."],
-		["wizard_free", "Wizard", "What I've lost is somewhere near. And it's moving."],
 	])
 	_set_step(1)
 	_lay_traces()
@@ -248,12 +245,9 @@ func wizard_talk() -> bool:
 	await DialogueBox.say(level, [
 		["wizard_free", "Wizard", "I see... a hall. Hot. A lot of gold on the floor, nobody even looks at it."],
 		["wizard_free", "Wizard", "A man is putting the pendant on me. His hands are shaking. He says: \"It won't hurt.\" He's lying, and he's ashamed of it."],
-		["hero", "Hero", "Who is he?"],
-		["wizard_free", "Wizard", "I don't see his face. And behind him something breathes. Big. He isn't afraid of it. He's talking to it like to a friend."],
-		["hero", "Hero", "And how did the child get the shard?"],
-		["wizard_free", "Wizard", "I don't know, boy. The pendant broke into three. One of them was carried away by somebody with the same mark as yours."],
-		["hero", "Hero", "His father."],
-		["wizard_free", "Wizard", "Maybe. Two more shards are out there. And I can do a little more than a candle now. Look."],
+		["wizard_free", "Wizard", "Behind him something breathes. Big. He's talking to it like to a friend."],
+		["wizard_free", "Wizard", "The pendant broke into three. One was carried away by somebody with the same mark as yours."],
+		["wizard_free", "Wizard", "Two more shards are out there. And I can do a little more than a candle now. Look."],
 	])
 	_set_step(4)
 	_plant()
@@ -292,13 +286,11 @@ func _look_at(i: int) -> void:
 		0:
 			await DialogueBox.say(level, [
 				["hero", "Hero", "The cart is whole. The bread wasn't touched, the honey wasn't touched. Only a blanket is gone."],
-				["hero", "Hero", "What beast steals a blanket?"],
 				["hero", "Hero", "Prints. Deep ones. She was carrying something heavy, and carrying it carefully. A bear's nose would help here."],
 			])
 		1:
 			await DialogueBox.say(level, [
 				["hero", "Hero", "She came into the village. At night, right between the houses. She walked past everyone."],
-				["hero", "Hero", "And she didn't touch anybody. She stood at this window. For a long time."],
 				["hero", "Hero", "A child's shirt was drying here. Now there's only the clothes-peg."],
 			])
 		2:
@@ -405,9 +397,7 @@ func _enter_den() -> void:
 		await level._wait(0.7)
 		await DialogueBox.say(level, [
 			["pedlar", "Pedlar", "Shh! He's only just fallen asleep!"],
-			["hero", "Hero", "You're alive! Where's the beast? I'll take you out of here."],
 			["pilgrim", "Pilgrim", "Quietly, son. She went for water. She always comes back."],
-			["hero", "Hero", "She?"],
 		])
 		p._cam_focus_timer = 0.0
 	PlayerInput.locked = true
@@ -497,11 +487,9 @@ func _after_fight() -> void:
 	await DialogueBox.say(level, [
 		["wolfchild", "Child", "Don't."],
 		["hero", "Hero", "He... he's a child. And the mark on his arm. Like mine."],
-		["pilgrim", "Pilgrim", "In the morning he's a cub, in the evening a boy. When he's a boy he's cold, he cries and he won't eat raw meat. And she doesn't know what to do with him."],
+		["pilgrim", "Pilgrim", "In the morning he's a cub, in the evening a boy. She doesn't know what to do with him."],
 		["pedlar", "Pedlar", "So she brought us. To help. She sat by the door and listened to me singing to him."],
-		["pedlar", "Pedlar", "My husband didn't understand. He ran. I shouted to him... She didn't bite him. But if it weren't for her, he'd be alive."],
-		["hero", "Hero", "And his father?"],
-		["pilgrim", "Pilgrim", "A man, it seems. The boy says he went away and left him this little stone. Hasn't come back."],
+		["pilgrim", "Pilgrim", "His father went away and left him this little stone. Hasn't come back."],
 	])
 	var a: int = await ChoiceBox.ask(level, "The she-wolf can't get up. She's looking at you.", ["Finish her. A man is dead because of her.", "Put the weapon away and breathe with her."])
 	PlayerInput.locked = true
@@ -535,10 +523,7 @@ func _calm() -> void:
 	await DialogueBox.say(level, [
 		["wolfchild", "Child", "She says you smell of bear. And of soup."],
 		["hero", "Hero", "Tell her nobody will take you away. And that she can come for soup too. Only without stealing."],
-		["wolfchild", "Child", "She says: all right. And she says: the road is yours now. Ours won't touch you."],
 		["wolfchild", "Child", "Here. Papa said it's for somebody good. Papa said: he'll come and he won't hit."],
-		["hero", "Hero", "I did hit."],
-		["wolfchild", "Child", "But then you stopped."],
 	])
 	_got_shard()
 
@@ -558,7 +543,6 @@ func _kill() -> void:
 		["wolfchild", "Child", "..."],
 		["pedlar", "Pedlar", "Come here. Come here, little one. Don't look."],
 		["hero", "Hero", "He took the cord off himself. He put it on the ground in front of me and stepped back."],
-		["pilgrim", "Pilgrim", "Take it, son. You came for it, didn't you?"],
 		["hero", "Hero", "Outside, in the forest, somebody howled. Then somebody else. Then everyone."],
 	])
 	_got_shard()

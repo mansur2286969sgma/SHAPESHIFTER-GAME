@@ -106,7 +106,6 @@ func _opening() -> void:
 		["daughter", "Warrior's Daughter", "A-a-a-a! You're a dragon! You're a real dragon!"],
 		["red_dragon", "Red Dragon", "Two against two. That's fair. I'd forgotten what that's like."],
 		["necromancer", "Necromancer", "Don't let go of me, friend."],
-		["red_dragon", "Red Dragon", "Never."],
 	])
 	player.set_physics_process(true)
 	PlayerInput.locked = false
@@ -233,10 +232,7 @@ func _beaten(_b: StoryBoss) -> void:
 	await _wait(0.6)
 	await DialogueBox.say(self, [
 		["necromancer", "Necromancer", "Get up. Please, get up. You always get up."],
-		["red_dragon", "Red Dragon", "Go away, silly. They'll kill you too."],
-		["necromancer", "Necromancer", "I was the one who was supposed to stay with you. Me with you, not the other way round!"],
-		["daughter", "Warrior's Daughter", "He burned my village. He held the wing over his friend while we were falling. I saw it. He held it over him all the way down."],
-		["daughter", "Warrior's Daughter", "The sword is in my hands. But we flew here together. Tell me."],
+		["daughter", "Warrior's Daughter", "He burned my village. And he held the wing over his friend all the way down. Tell me."],
 	])
 	var a: int = await ChoiceBox.ask(self, "The red dragon looks at the two of you.", ["Finish it. So that nobody ever burns again.", "Let him go. We're not them."])
 	PlayerInput.locked = true
@@ -288,7 +284,6 @@ func _finish_him(girl: Ally, necro: AnimatedSprite2D, red: Sprite2D) -> void:
 	await create_tween().tween_property(veil, "color:a", 0.0, 1.6).finished
 	veil.get_parent().queue_free()
 	await DialogueBox.say(self, [
-		["daughter", "Warrior's Daughter", "That's all. I thought it would be easier."],
 		["necromancer", "Necromancer", "..."],
 		["necromancer", "Necromancer", "He was the only one. In the whole world. You'll find out what that's like. Not today. But you'll find out."],
 	])
@@ -303,8 +298,7 @@ func _let_him_go(_girl_: Ally, necro: AnimatedSprite2D, red: Sprite2D) -> void:
 		["hero", "Hero", "You held the wing over him."],
 		["red_dragon", "Red Dragon", "...Keep the gold. It's found better hands."],
 		["red_dragon", "Red Dragon", "Let's go home, friend. That's enough. You were a good friend for forty years. I didn't need a thousand."],
-		["necromancer", "Necromancer", "You didn't... need it?"],
-		["necromancer", "Necromancer", "No. You're just tired. You don't understand. I'll find another way. You'll see, I'll find one!"],
+		["necromancer", "Necromancer", "You're just tired. I'll find another way. You'll see, I'll find one!"],
 	])
 	PlayerInput.locked = true
 	_run_away(necro)
@@ -348,10 +342,7 @@ func _farewell(girl: Ally) -> void:
 	veil.get_parent().queue_free()
 	await DialogueBox.say(self, [
 		["blue_dragon", "Blue Dragon", "You've come to give it back. Don't, I can see it in your eyes."],
-		["hero", "Hero", "Take it. It's yours."],
 		["blue_dragon", "Blue Dragon", "A gift isn't taken back. Fly sometimes. I like it when somebody flies over the sea."],
-		["blue_dragon", "Blue Dragon", "And I'm going to the bottom. It's soft there, and nobody asks how to live long."],
-		["hero", "Hero", "And how do you?"],
 		["blue_dragon", "Blue Dragon", "Not alone. That's the whole secret. I only understood it today."],
 	])
 	PlayerInput.locked = true

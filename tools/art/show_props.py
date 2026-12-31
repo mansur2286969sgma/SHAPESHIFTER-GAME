@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Things to stand on and hang from, made for their places: rock shelves, blocks of an avalanche, a tree with a bough for a vine."""
-import math, random
+import math, os, random
 from PIL import Image, ImageDraw
-from people import C, mul, outline
+from people import ROOT, C, mul, outline
 from prologue_art import save
 from mountains_art import WALL
 
@@ -61,6 +61,29 @@ def pillar(theme, w, H, seed):
     return im
 
 
+def net():
+    """a rope net thrown over a wolf, pegged to the ground"""
+    w, h = 72, 44; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); top = lambda x: 4 + int(((x - w / 2) / (w / 2)) ** 2 * 26)
+    lines = Image.new("RGBA", (w, h), (0, 0, 0, 0)); q = ImageDraw.Draw(lines)
+    for k in range(-h, w + h, 9): q.line([k, 0, k + h, h], fill=C("a8845a")); q.line([k, h, k + h, 0], fill=C("d8b888"))
+    for x in range(2, w - 2):
+        for y in range(top(x), h - 3): im.putpixel((x, y), lines.getpixel((x, y)))
+        im.putpixel((x, top(x)), C("e8cc9c")); im.putpixel((x, top(x) + 1), C("8a6a44"))
+    for x in (2, w - 7): d.rectangle([x, h - 12, x + 4, h - 1], fill=C("6b4830")); d.line([x, h - 12, x + 4, h - 12], fill=C("b98a5a"))
+    return im
+
+
+def raft(k):
+    """logs tied together, floating down the river"""
+    q = random.Random(90 + k); w = 104; im = Image.new("RGBA", (w + 6, 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a, b, c, e = [C(x) for x in ("b98a5a", "8f6440", "6b4830", "432c24")]
+    d.rounded_rectangle([3, 13, w - 5, 24], 4, fill=c); d.rounded_rectangle([4, 4, w + 1, 16], 5, fill=b); d.line([8, 5, w - 4, 5], fill=a, width=2)
+    for _ in range(9): x = q.randint(8, w - 20); y = q.randint(8, 21); d.line([x, y, x + q.randint(6, 16), y], fill=e if y > 13 else c)
+    for x in (20, 80): d.rectangle([x, 3, x + 4, 24], fill=C("d8b878")); d.line([x + 4, 3, x + 4, 24], fill=C("9a7a48"))
+    d.ellipse([w - 8, 5, w + 2, 15], fill=a); d.ellipse([w - 5, 8, w - 1, 12], outline=c)
+    for x in range(6, w, 12): d.line([x, 26 + q.randint(0, 2), x + 7, 26], fill=C("d8f0f4"))
+    return outline(im, C("2a1c18"))
+
+
 def lava_slab(k):
     """a crust of cold stone riding on the river of fire: glowing cracks, a hot edge"""
     q = random.Random(80 + k); w = 104; im = Image.new("RGBA", (w + 6, 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im); T, M, D = C("6a4644"), C("452a30"), C("2a161e"); hot, core = C("ff8a2c"), C("ffd35a")
@@ -98,5 +121,7 @@ if __name__ == "__main__":
         for k, w in enumerate((62, 84)): save(shelf(t, w, 5 + k), "objects/shelf_%s_%d.png" % (t, w))
         if t != "cave": save(pillar(t, 62, 460, 7), "objects/pillar_%s.png" % t)
     save(pillar("cave", 84, 84, 9), "objects/pillar_cave.png")
-    for k in range(2): save(slab(k), "objects/snow_slab_%d.png" % k); save(lava_slab(k), "objects/lava_slab_%d.png" % k)
+    save(net(), "objects/wolf_net.png")
+    cat = Image.open(os.path.join(ROOT, "assets", "sprites", "npcs/cat/sit.png")).convert("RGBA").crop((0, 0, 32, 26)).crop((3, 0, 29, 26)); save(cat, "portraits/cat.png")
+    for k in range(2): save(slab(k), "objects/snow_slab_%d.png" % k); save(lava_slab(k), "objects/lava_slab_%d.png" % k); save(raft(k), "objects/river_slab_%d.png" % k)
     save(tree("night"), "objects/vine_tree.png"); save(tree("day"), "objects/vine_tree_day.png"); save(tree("evening"), "objects/vine_tree_evening.png")

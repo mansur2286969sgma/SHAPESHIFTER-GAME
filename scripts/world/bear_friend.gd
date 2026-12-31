@@ -93,8 +93,7 @@ func guide_lines() -> Array:
 		return [
 			["guide", "Guide", "Wait, boy. Look over there, by the fence."],
 			["guide", "Guide", "Four nights he hasn't slept. He thinks nobody notices."],
-			["guide", "Guide", "I can bring him soup. But I can't tell him I know what it's like. You can."],
-			["guide", "Guide", "You two are in the same boat. Make friends with him. It will be easier to row."],
+			["guide", "Guide", "You two are in the same boat. Make friends with him."],
 		]
 	return []
 
@@ -105,10 +104,8 @@ func guide_done() -> void:
 func daughter_lines() -> Array:
 	if step_of() in [0, 1] and int(GameState.world["carpenter"]) == 1:
 		if step_of() == 0:
-			return [["daughter", "Warrior's Daughter", "He walks along the fence all night. Back and forth. I counted four hundred steps and fell asleep."], ["daughter", "Warrior's Daughter", "It's bad for him. Ask the guide, he sees it too."]]
+			return [["daughter", "Warrior's Daughter", "He walks along the fence all night. Back and forth. I counted four hundred steps and fell asleep."]]
 		return [
-			["daughter", "Warrior's Daughter", "The guide sent you to him? He's right."],
-			["daughter", "Warrior's Daughter", "I sat in a cellar and knew: the door will open one day. He's locked in with himself. There's no door there."],
 			["daughter", "Warrior's Daughter", "Father teaches him to stand. But somebody has to simply sit beside him."],
 		]
 	return []
@@ -131,9 +128,7 @@ func _ask() -> void:
 			else:
 				await _say([
 					["bear_man", "Bear Man", "I keep dreaming of that post. In the ruins. The chain is short, and it's cold."],
-					["bear_man", "Bear Man", "I want to go there myself. On my own legs. And not alone."],
-					["hero", "Hero", "Then let's go."],
-					["bear_man", "Bear Man", "I'll be there. If I'm not, then I got scared. Come anyway."],
+					["bear_man", "Bear Man", "Let's go there. If I'm not there, then I got scared. Come anyway."],
 				])
 				await _fade_step(5)
 		5: await _say([["bear_man", "Bear Man", "Here it is. I thought it was bigger."], ["bear_man", "Bear Man", "A man won't break it. But there are two bears here. Hit it, and I'll hit it."]])
@@ -177,8 +172,7 @@ func _veil() -> ColorRect:
 func _night_watch() -> void:
 	_busy = true
 	await _say([
-		["bear_man", "Bear Man", "Did they send you? The old man, right?"],
-		["hero", "Hero", "He's worried. Do you sleep at all?"],
+		["hero", "Hero", "Do you sleep at all?"],
 		["bear_man", "Bear Man", "If I fall asleep, it wakes up. So one of us has to be on watch."],
 		["hero", "Hero", "Then tonight there will be two of us."],
 	])
@@ -201,11 +195,7 @@ func _night_watch() -> void:
 	veil.get_parent().queue_free()
 	await level._wait(0.8)
 	await DialogueBox.say(level, [
-		["bear_man", "Bear Man", "Do you hear yours too? At night?"],
-		["hero", "Hero", "Every night. It breathes. I used to think it was the wind."],
-		["bear_man", "Bear Man", "Yes! Like wind, but warm. I thought I was the only one losing my mind."],
-		["hero", "Hero", "Now there are two of us."],
-		["bear_man", "Bear Man", "Ha. That's the first time I've... wait. Quiet."],
+		["hero", "Hero", "I hear mine every night too. It breathes."],
 		["bear_man", "Bear Man", "It's awake. Get away. GET AWAY FROM ME!"],
 	])
 	PlayerInput.locked = true
@@ -285,7 +275,6 @@ func _calm() -> void:
 	await level._wait(0.7)
 	await DialogueBox.say(level, [
 		["hero", "Hero", "Hey. It's me. You didn't touch anyone, hear me?"],
-		["hero", "Hero", "Mine wants out too. Let's do it together. Breathe in."],
 	])
 	var g := RhythmGame.play(level, "Breathe together", "breath")
 	g.struck.connect(func(q): bear.play("idle" if q > 0 else "roar"))
@@ -297,9 +286,7 @@ func _calm() -> void:
 	await level._wait(0.8)
 	await DialogueBox.say(level, [
 		["bear_man", "Bear Man", "I... I heard you. In there. Before, I never heard anyone."],
-		["bear_man", "Bear Man", "I remember all of it. I remember running. For the first time I remember!"],
 		["hero", "Hero", "You ran away from the village. Away from people. You chose that, not it."],
-		["bear_man", "Bear Man", "Hm. Then maybe we aren't that hopeless. The two of us. The four of us."],
 	])
 	await _fade_step(4)
 
@@ -339,9 +326,7 @@ func _freed() -> void:
 	await level._wait(0.6)
 	await DialogueBox.say(level, [
 		["bear_man", "Bear Man", "That's it? Just a stone. I was afraid of a stone."],
-		["hero", "Hero", "You turned and turned back. Did you notice?"],
-		["bear_man", "Bear Man", "I noticed. It asked. It never asked before."],
-		["bear_man", "Bear Man", "Listen. When yours pulls, don't pull back. Stand next to it, like you stood next to me."],
+		["bear_man", "Bear Man", "And it lay down by itself. It never did before."],
 		["bear_man", "Bear Man", "Thanks, brother. If something heavy has to be carried, I'm in."],
 	])
 	GameState.bear_control = minf(1.0, GameState.bear_control + 0.15)

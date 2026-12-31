@@ -565,6 +565,9 @@ PEOPLE["smith"] = dict(skin=C("b87850"), hair=C("b87850"), bald=True, beard=C("5
 PEOPLE["wolfchild"] = dict(skin=C("e6b48c"), hair=C("8c93a6"), long=True, top=C("d8cdb4"), trim=C("a89a7c"), sleeve=C("e6b48c"), wrap=C("e6b48c"), pants=C("6a5a4a"), boots=C("e6b48c"), tall=0.66, arm_mark=MARK)
 PEOPLE["pedlar"] = dict(skin=C("dda27a"), hair=C("6b3a24"), long=True, top=C("3f7f7a"), trim=C("e0b45a"), sleeve=C("e8dcc0"), wrap=C("8a5a3a"), pants=C("5a4038"), boots=C("4a3026"), belt=C("e0b45a"), pack=C("9a6a3c"), scarf=C("e0a43c"))
 PEOPLE["pilgrim"] = dict(skin=C("d9a47c"), hair=C("d8d6d2"), beard=C("d8d6d2"), beard_len=5, top=C("8a7a5a"), sleeve=C("8a7a5a"), wrap=C("6a5a42"), pants=C("5a4a3a"), boots=C("4a3a2a"), robe=True, trim=C("6a5a42"), weapon="staff", orb=C("8a5f3a"))
+# people one meets on the road
+PEOPLE["carter"] = dict(skin=C("cf8f68"), hair=C("c9a35c"), beard=C("b98a48"), beard_len=2, wide=2, top=C("a8483c"), trim=C("e0c890"), sleeve=C("e8dcc0"), wrap=C("6b4a36"), pants=C("4a4a5c"), boots=C("3a2a24"), belt=C("3a2a24"), hat=C("d8b060"), band=C("5a3a2a"))
+PEOPLE["granny"] = dict(skin=C("e0b08c"), hair=C("dcdad4"), long=True, top=C("6a6a9a"), trim=C("e8dcc0"), sleeve=C("8484b0"), wrap=C("8484b0"), pants=C("4a4058"), boots=C("3a2a30"), belt=C("e8dcc0"), robe=True, headscarf=C("c0504a"), tall=0.9)
 # the old warrior's daughter: a grown woman, a fighter like her father
 PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("efe3cc"), wrap=C("4f3a30"), pants=C("3f3a44"),
                           boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), scarf=C("4a4a58"))
@@ -585,7 +588,7 @@ PEOPLE["chief"] = dict(skin=C("c98a62"), hair=C("7a2f22"), beard=C("9a3a26"), be
 # the necromancer: a tired thin man, grey before his time, glass on his belt
 PEOPLE["necromancer"] = dict(skin=C("dcc6b4"), hair=C("9a96a6"), long=True, beard=C("8a8698"), beard_len=1, top=C("23202e"), trim=C("8a2f3a"), sleeve=C("2e2a3c"), wrap=C("4a4458"), pants=C("1f1c28"), boots=C("16141c"), belt=C("6ac8ff"),
                              robe=True, cloak=C("191722"), tall=1.1, weapon="staff", orb=C("6ac8ff"), eye=C("3a5a8a"))
-EXTRA = {"necromancer": {"cast": 4, "hurt": 3, "walk": 8, "kneel": 4}, "chief": {"block": 2, "kneel": 4}, "wolfchild": {"sit": 4, "walk": 8}, "pedlar": {"sit": 4, "walk": 8}, "pilgrim": {"sit": 4}, "smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
+EXTRA = {"carter": {"walk": 8}, "granny": {"walk": 8}, "necromancer": {"cast": 4, "hurt": 3, "walk": 8, "kneel": 4}, "chief": {"block": 2, "kneel": 4}, "wolfchild": {"sit": 4, "walk": 8}, "pedlar": {"sit": 4, "walk": 8}, "pilgrim": {"sit": 4}, "smith": {"sit": 4, "walk": 8, "work": 4}, "carpenter": {"sit": 4, "walk": 8}, "trainer": {"walk": 8}, "daughter": {"sit": 4, "walk": 8}, "captain": {"block": 2, "kneel": 4}, "guide": {"walk": 8, "sit": 4}, "wizard": {"cast": 4, "hurt": 3}, "wizard_free": {"kneel": 4, "sit": 4}, "bear_man": {"kneel": 4, "sit": 4, "walk": 8}, "bear_man_tied": {"sit": 4}, "woman": {"kneel": 4}}
 HERO_SIZE, SIZE, FOE_SIZE = (40, 44), (48, 48), (64, 48)
 
 

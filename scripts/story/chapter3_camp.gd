@@ -143,7 +143,6 @@ func _opening() -> void:
 	await _wait(0.9)
 	await DialogueBox.say(self, [
 		["hero", "Hero", "They're asleep. Only the guards walk around."],
-		["hero", "Hero", "First, the old man. He must be by the fire."],
 	])
 	_hint("The yellow light is what a guard sees. In tall grass you are hidden.", func(): return player.global_position.x > 640.0 or _alarm())
 	_hint("From behind or out of the grass one blow is enough. If you're noticed, you'll have to fight.", func(): return player.global_position.x > 1080.0)
@@ -203,12 +202,9 @@ func _meet_trainer() -> void:
 	await DialogueBox.say(self, [
 		["trainer", "Old Warrior", "Quiet, boy. You walk like a cow. How are you still alive?"],
 		["hero", "Hero", "I was sent by the guide. Teach me to hold the beast."],
-		["trainer", "Old Warrior", "The mark... So it's true. I would. But I'm not leaving."],
-		["hero", "Hero", "They keep you here? I can get you out!"],
-		["trainer", "Old Warrior", "Not me. My daughter. While they have her, I teach these fools to hold a sword."],
+		["trainer", "Old Warrior", "They have my daughter. While they do, I teach these fools to hold a sword."],
 		["hero", "Hero", "Where is she?"],
-		["trainer", "Old Warrior", "Only the commander knows. He sleeps in the outpost, behind the old mine. It's so dark in there that even his men carry lanterns."],
-		["hero", "Hero", "Then I'll ask him."],
+		["trainer", "Old Warrior", "Only the commander knows. He's behind the old mine. It's so dark in there that even his men carry lanterns."],
 		["trainer", "Old Warrior", "He's good with a sword. Don't hit his guard. Wait, or strike hard."],
 	])
 	_trainer.play("idle")
@@ -234,7 +230,6 @@ func _touch_cat() -> void:
 	player.story_anim = ""
 	await DialogueBox.say(self, [
 		["hero", "Hero", "The same mark... On a cat?"],
-		["hero", "Hero", "My eyes sting. And that's all. What did you give me, little one?"],
 	])
 	PlayerInput.locked = true
 	_cat.flip_h = false
@@ -256,7 +251,6 @@ func _see_in_dark() -> void:
 	player.velocity.x = 0.0
 	await DialogueBox.say(self, [
 		["hero", "Hero", "Wait... I can see. In complete darkness!"],
-		["hero", "Hero", "So that's your gift, cat."],
 	])
 	_busy = false
 
@@ -282,7 +276,6 @@ func _meet_captain() -> void:
 		await DialogueBox.say(self, [
 			["captain", "Commander", "Someone came through the mine without a light. Interesting."],
 			["hero", "Hero", "Where is the old man's daughter?"],
-			["captain", "Commander", "So he found himself an errand boy. Beat me, and I'll tell you. One on one."],
 		])
 	PlayerInput.locked = false
 	_ring._wall(ARENA_L - 14.0)
@@ -312,7 +305,6 @@ func _captain_down() -> void:
 		["captain", "Commander", "Enough... You fight like a beast."],
 		["hero", "Hero", "The daughter. Where?"],
 		["captain", "Commander", "The old tower beyond the river. In the cellar. Nobody can see a thing there..."],
-		["captain", "Commander", "Why are you looking at me like that? What's wrong with your eyes?.."],
 		["hero", "Hero", "Tell your men to let the old man go. Or I'll be back. And not alone: with the bear."],
 	])
 	end_chapter("chapter3_pass", "Chapter three, part two", GameState.STORY_SCENES["chapter3_pass"])

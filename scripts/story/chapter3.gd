@@ -127,11 +127,8 @@ func _opening() -> void:
 	await DialogueBox.say(self, [
 		["guide", "Guide", "You slept two days, lad. How is the arm?"],
 		["hero", "Hero", "The mark is burning. I'm afraid the bear will come back."],
-		["guide", "Guide", "It will. So learn to meet it. Beyond the forest lived an old warrior. He trained the king's guard."],
-		["hero", "Hero", "Can he teach me to hold it?"],
-		["guide", "Guide", "If anyone can, it's him. He hasn't been seen for a while, though..."],
+		["guide", "Guide", "It will. So learn to meet it. Beyond the forest lived an old warrior."],
 		["bear_man_tied", "Bear Man", "If he can help you... maybe he can help me too."],
-		["hero", "Hero", "I'll find him. Wait for me here."],
 	])
 	_guide.play("idle")
 	AudioManager.set_music_state("exploration", "forest")

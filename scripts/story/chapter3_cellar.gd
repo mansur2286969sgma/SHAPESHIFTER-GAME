@@ -174,14 +174,9 @@ func _free_her() -> void:
 	await DialogueBox.say(self, [
 		["daughter", "Warrior's Daughter", "Your eyes are glowing. Are you here to rescue me or to eat me?"],
 		["hero", "Hero", "To rescue you. Your father sent me. Well, almost."],
-		["daughter", "Warrior's Daughter", "Father's alive? Then he agreed to teach them. Stubborn old man..."],
-		["hero", "Hero", "He did it for you."],
-		["daughter", "Warrior's Daughter", "I know. That's why I've been filing these bars for a week. One more night and I'd have saved him myself."],
-		["daughter", "Warrior's Daughter", "What's that on your neck? A mark?"],
-		["hero", "Hero", "You've seen one like it?"],
-		["daughter", "Warrior's Daughter", "The bandits talked about them. They were told to look for people with marks. And to bring them alive."],
-		["hero", "Hero", "Told by whom?"],
-		["daughter", "Warrior's Daughter", "They were afraid to say it even when drunk. Let's go. I want to see my father."],
+		["daughter", "Warrior's Daughter", "I've been filing these bars for a week. One more night and I'd have saved him myself."],
+		["daughter", "Warrior's Daughter", "That mark on your neck... They were told to bring people with marks alive."],
+		["daughter", "Warrior's Daughter", "Let's go. I want to see my father."],
 	])
 	PlayerInput.locked = true
 	_girl.flip_h = false

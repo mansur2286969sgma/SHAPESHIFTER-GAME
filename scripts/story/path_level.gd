@@ -15,6 +15,7 @@ var pits: Array = []               # [x from, x to, y]
 var gates: Array = []
 var highs: Array = []              # where the mountains stand behind the way
 var falls := 0
+var _last_flow: Avalanche
 var _far: Backdrop
 var _sub: Label
 var _sub_tween: Tween
@@ -96,6 +97,7 @@ func avalanche(width: float, drop: float, kind := "snow") -> void:
 	a.width = width
 	a.drop = drop
 	a.level = self
+	_last_flow = a
 	add_at(a, cx, cy)
 	cx += width
 	cy += drop

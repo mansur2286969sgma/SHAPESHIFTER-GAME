@@ -85,7 +85,6 @@ func _opening() -> void:
 	_guide.play("talk")
 	await DialogueBox.say(self, [
 		["guide", "Guide", "The wizard lives beyond the forest, in the circle of old stones."],
-		["hero", "Hero", "Stay close to me."],
 		["guide", "Guide", "If it gets hot, I'll hide. I'm no fighter."],
 	])
 	_guide.play("idle")
@@ -238,7 +237,6 @@ func _on_bear_beaten(_b: StoryBoss) -> void:
 	await _wait(0.8)
 	await DialogueBox.say(self, [
 		["hero", "Hero", "It's... a man?!"],
-		["wizard", "Wizard", "Useless beast. I'll finish this myself."],
 	])
 	_talking = false
 	player.heal_full()
@@ -281,10 +279,6 @@ func _on_wizard_beaten(_b: StoryBoss) -> void:
 	await _wait(1.0)
 	await DialogueBox.say(self, [
 		["wizard_free", "Wizard", "Where am I?.. What have I done?"],
-		["hero", "Hero", "You set the bandits on us. You sent a bear at me!"],
-		["wizard_free", "Wizard", "I remember nothing. Only the pendant, and then darkness."],
-		["guide", "Guide", "So the pendant ruled him. And who is this man?"],
-		["wizard_free", "Wizard", "I don't know him. I have never seen him before."],
 		["hero", "Hero", "There is a mark on his arm. I have the same one on my neck!"],
 	])
 	spawn_index = 4

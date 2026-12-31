@@ -139,9 +139,8 @@ func _opening() -> void:
 	player.update_facing_visuals()
 	await DialogueBox.say(self, [
 		["hero", "Hero", "A dragon... The whole village is burning!"],
-		["woman", "Townswoman", "Bandits came right after the fire. They took our old guide!"],
-		["hero", "Hero", "Where did they go?"],
-		["woman", "Townswoman", "Down the forest road. You have the gift, your body can change. Bring him back!"],
+		["woman", "Townswoman", "Then the bandits came. They took our old guide, down the forest road!"],
+		["woman", "Townswoman", "You have the gift. Bring him back!"],
 	])
 	_hint("[Left] / [Right] to run, [Space] to jump. Follow the road to the right.", func(): return player.global_position.x > 1130.0)
 	_hint("Jump up the rubble. In the air you can jump once more.", func(): return player.global_position.x > 1330.0)
@@ -245,10 +244,7 @@ func _free_guide() -> void:
 	_guide.play("talk")
 	await DialogueBox.say(self, [
 		["guide", "Guide", "Thank you, lad! I thought I would never leave that cage."],
-		["hero", "Hero", "Why did they take you?"],
-		["guide", "Guide", "The bandits did not come on their own. A wizard set them on us."],
-		["hero", "Hero", "A wizard? What does he want?"],
-		["guide", "Guide", "I don't know. But something is wrong with him. Will you help me find out?"],
+		["guide", "Guide", "A wizard set the bandits on us. Something is wrong with him. Will you help me find out?"],
 		["hero", "Hero", "Then let's find him."],
 	])
 	_guide.play("idle")

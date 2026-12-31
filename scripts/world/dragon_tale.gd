@@ -113,9 +113,6 @@ func _after(who: String, lines: Array) -> bool:
 func wizard_talk() -> bool:
 	if await _after("wizard", [
 		["wizard_free", "Wizard", "The door closed by itself. So everyone who went in has come out."],
-		["hero", "Hero", "Not everyone. The necromancer ran away."],
-		["wizard_free", "Wizard", "I know. The tree felt it. He's walking north. Very slowly, and all alone."],
-		["wizard_free", "Wizard", "Rest, boy. A man who has nobody left has plenty of time. Luckily, so do we."],
 	]):
 		return true
 	match blue():
@@ -125,8 +122,6 @@ func wizard_talk() -> bool:
 			await DialogueBox.say(level, [
 				["wizard_free", "Wizard", "Look at the tree. All its leaves are turned to one side. To the sea."],
 				["wizard_free", "Wizard", "I feel the second shard. It's cold and it's... breathing. At the very bottom, where the old wreck lies."],
-				["hero", "Hero", "I found a blue scale there."],
-				["wizard_free", "Wizard", "Blue? I remember something blue. In glass. Lots of glass. I didn't like looking at it."],
 			])
 			_set_blue(1)
 			return true
@@ -140,7 +135,7 @@ func wizard_talk() -> bool:
 
 func _second_shard() -> void:
 	_busy = true
-	await DialogueBox.say(level, [["hero", "Hero", "The second one. A dragon kept it. A blue one."], ["wizard_free", "Wizard", "So he's alive. Good. Give it here, quickly, before I change my mind."]])
+	await DialogueBox.say(level, [["hero", "Hero", "The second one. A dragon kept it. A blue one."]])
 	PlayerInput.locked = true
 	var w: AnimatedSprite2D = level._people["wizard_free"]
 	for i in 3:
@@ -150,12 +145,9 @@ func _second_shard() -> void:
 		await level._wait(0.5)
 	await DialogueBox.say(level, [
 		["wizard_free", "Wizard", "I was his pupil. I carried the glass. I thought we were making a medicine."],
-		["wizard_free", "Wizard", "When I understood what was in the glass, I said I was leaving. Then he put the pendant on me. He cried when he did it."],
-		["hero", "Hero", "He cried and still did it."],
-		["wizard_free", "Wizard", "Yes. That's the worst thing about him. He isn't a monster. He's a man who won't stop."],
+		["wizard_free", "Wizard", "When I understood what was in the glass, I tried to leave. Then he put the pendant on me. He cried when he did it."],
+		["wizard_free", "Wizard", "He isn't a monster. He's a man who won't stop."],
 		["wizard_free", "Wizard", "And the pendant isn't only a collar, boy. It's a key. Whoever serves him must be able to come home."],
-		["hero", "Hero", "And the third one?"],
-		["wizard_free", "Wizard", "The third one is hot. It's coming here by itself."],
 	])
 	_set_blue(4)
 	level.hunt._plant()
@@ -178,10 +170,8 @@ func _show_door() -> void:
 func trainer_talk() -> bool:
 	var spared: bool = DragonLair.data().get("end", "") == "spare"
 	if await _after("trainer", [
-		["trainer", "Old Warrior", "She told me everything. Three times. In the third one the dragon was already as big as the sky."],
-		["trainer", "Old Warrior", "She let him go. I wouldn't have been able to. That means I raised her better than myself." if spared else "She hasn't put the sword down since then. She sits and looks at it. I sat like that too, once."],
-		["daughter", "Warrior's Daughter", "Father, I can hear you."],
-		["trainer", "Old Warrior", "That's why I'm saying it so loudly."],
+		["trainer", "Old Warrior", "She told me everything. Three times. The dragon grew every time."],
+		["trainer", "Old Warrior", "She let him go. I wouldn't have. So I raised her better than myself." if spared else "She hasn't put the sword down since then. She sits and looks at it. I sat like that too, once."],
 	]):
 		return true
 	if blue() < 4 or night() > 1 or Blacksmith.step_of() < 7:
@@ -189,10 +179,7 @@ func trainer_talk() -> bool:
 	if night() == 0:
 		await DialogueBox.say(level, [
 			["hero", "Hero", "The red dragon is looking for his gold. And he knows where it is."],
-			["trainer", "Old Warrior", "I know. This morning I counted the birds over the road. There are none."],
-			["trainer", "Old Warrior", "Dragons don't go first. First come those who are cheaper. With torches."],
-			["daughter", "Warrior's Daughter", "We could leave."],
-			["trainer", "Old Warrior", "We could. But who'd build it for the third time?"],
+			["trainer", "Old Warrior", "I know. No birds over the road today. First come those who are cheaper. With torches."],
 		])
 		NightRaid.data()["step"] = 1
 		GameState.save_progress()
@@ -207,8 +194,7 @@ func _third_shard() -> void:
 	var burnt := int(NightRaid.data().get("burnt", 0))
 	await DialogueBox.say(level, [
 		["wizard_free", "Wizard", "Everyone's alive. I counted three times." if burnt == 0 else "The roof is burnt. But everyone's alive. I counted three times."],
-		["hero", "Hero", "I saw him. The one with the shaking hands."],
-		["wizard_free", "Wizard", "And I hid behind a barrel of cabbage and listened to his voice. I thought I'd forgotten it. Give me the third one."],
+		["wizard_free", "Wizard", "I hid behind a barrel of cabbage and listened to his voice. Give me the third one."],
 	])
 	PlayerInput.locked = true
 	var w: AnimatedSprite2D = level._people["wizard_free"]
@@ -220,9 +206,7 @@ func _third_shard() -> void:
 	await DialogueBox.say(level, [
 		["wizard_free", "Wizard", "That's all. All of me is here. It's... crowded."],
 		["wizard_free", "Wizard", "The red one was alone for two hundred years. Then a boy wandered into his cave. And wasn't afraid."],
-		["hero", "Hero", "And they became friends."],
-		["wizard_free", "Wizard", "Truly friends. That's why it will be hard to stop them. He isn't doing it for power. He's afraid that his friend will be alone again."],
-		["daughter", "Warrior's Daughter", "And for that he drains others. My father is old too. I don't drain anyone for him."],
+		["wizard_free", "Wizard", "They're truly friends. He isn't doing it for power. He's afraid that his friend will be alone again."],
 		["wizard_free", "Wizard", "Three shards. The door will open. I'll keep it open from this side. When you're ready, come to the tree."],
 	])
 	NightRaid.data()["step"] = 4

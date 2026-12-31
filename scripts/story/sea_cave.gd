@@ -197,11 +197,7 @@ func _first_look() -> void:
 	await _wait(1.2)
 	await DialogueBox.say(self, [
 		["hero", "Hero", "It was you. Over the sea."],
-		["blue_dragon", "Blue Dragon", "Closer you shouldn't come, little one. They drink from everyone who stands near."],
-		["hero", "Hero", "Who are they?"],
-		["blue_dragon", "Blue Dragon", "Three thorns. One drinks from above, one from the water, one from behind the stone. I got as far as the sea with them. Further I couldn't."],
-		["hero", "Hero", "Then lie still. I'll be quick."],
-		["blue_dragon", "Blue Dragon", "I'm good at lying still. It's nearly everything I can do now."],
+		["blue_dragon", "Blue Dragon", "Three thorns drink from me. One above, one in the water, one behind the stone."],
 	])
 	player._cam_focus_timer = 0.0
 	PlayerInput.locked = false
@@ -274,16 +270,9 @@ func _truth() -> void:
 	player.heal_full()
 	await DialogueBox.say(self, [
 		["blue_dragon", "Blue Dragon", "How quiet. They buzzed for so many years that I took it for my own thoughts."],
-		["hero", "Hero", "Who did this to you?"],
-		["blue_dragon", "Blue Dragon", "A man. He came not with a sword but with a question: \"How do you manage to live so long?\" I was flattered. I answered."],
-		["blue_dragon", "Blue Dragon", "He has a friend. A red one. The friend will live a thousand years, and the man another forty. He couldn't put up with that."],
-		["blue_dragon", "Blue Dragon", "So he drinks my power by drops and pours it into people. He's looking for a vessel he could move into himself. That's what your mark is. A drop."],
-		["hero", "Hero", "So I'm... yours?"],
-		["blue_dragon", "Blue Dragon", "You're your own. Only the drop is mine. It doesn't put a beast in. It wakes the one who has always slept there."],
-		["hero", "Hero", "And those in whom nobody woke up?"],
-		["blue_dragon", "Blue Dragon", "I remember each of them."],
-		["hero", "Hero", "There's a boy in our village. Son of a she-wolf. He was born with a mark."],
-		["blue_dragon", "Blue Dragon", "Born... So it can be passed on. The man doesn't know that. Let him never find out."],
+		["blue_dragon", "Blue Dragon", "A man did it. He asked: \"How do you live so long?\" I was flattered. I answered."],
+		["blue_dragon", "Blue Dragon", "He pours my power into people by drops. He's looking for a vessel to move into. Your mark is such a drop."],
+		["blue_dragon", "Blue Dragon", "You're your own. The drop only wakes the beast who has always slept there."],
 		["blue_dragon", "Blue Dragon", "Here. Someone with a wolf's eyes left this with me. He said: when all three come together, a door will open. And he went to look for that door himself."],
 	])
 	data()["breath"] = true
@@ -294,7 +283,6 @@ func _truth() -> void:
 	await _wait(1.0)
 	await DialogueBox.say(self, [
 		["blue_dragon", "Blue Dragon", "And one more thing. Breathe under water as you like. It's a small thing, but I have no big ones left."],
-		["hero", "Hero", "And you? Come with us."],
 		["blue_dragon", "Blue Dragon", "I can barely lift my tail. But hurry home. The red one is looking for his gold, and he already knows where it smells."],
 	])
 	player._cam_focus_timer = 0.0

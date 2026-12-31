@@ -134,7 +134,6 @@ func _arrive() -> void:
 	await _wait(0.9)
 	await DialogueBox.say(self, [
 		["daughter", "Warrior's Daughter", "So this is your village? I expected... more roofs."],
-		["hero", "Hero", "There used to be more. Come on, someone is waiting for you."],
 	])
 	_hint("Go to the fire.", func(): return _busy or _met)
 
@@ -174,10 +173,7 @@ func _meet() -> void:
 	await DialogueBox.say(self, [
 		["trainer", "Old Warrior", "..."],
 		["daughter", "Warrior's Daughter", "Hello, Father. You've got thinner."],
-		["trainer", "Old Warrior", "And you've got a file up your sleeve. Good girl."],
-		["trainer", "Old Warrior", "Boy. Their commander let me go himself, white as chalk. What did you do to him?"],
-		["hero", "Hero", "I asked politely."],
-		["trainer", "Old Warrior", "A debt is a debt. I taught the king's guard, and I'll teach you. Yard's behind the tents. Don't be late."],
+		["trainer", "Old Warrior", "A debt is a debt. I'll teach you. Behind the tents. Don't be late."],
 	])
 	_met = true
 	_busy = false
@@ -214,8 +210,6 @@ func _train() -> void:
 		await DialogueBox.say(self, [
 			["trainer", "Old Warrior", "Listen, both of you. The beast is not an enemy. It's a dog nobody has walked for a year."],
 			["trainer", "Old Warrior", "Lesson one. Let it out, let it break the straw men. And call it back before it forgets who's in charge."],
-			["bear_man", "Bear Man", "And if it doesn't come back?"],
-			["trainer", "Old Warrior", "Then we'll buy new straw."],
 		])
 		_start_lesson(1)
 	else:
@@ -342,8 +336,7 @@ func _second_done() -> void:
 	_trainer.play("talk")
 	await DialogueBox.say(self, [
 		["trainer", "Old Warrior", "Your hands understand. Now the head."],
-		["hero", "Hero", "What's in my head?"],
-		["trainer", "Old Warrior", "Everything the beast eats. Fear, guilt, anger. As long as it's fed, it will come back stronger."],
+		["trainer", "Old Warrior", "The beast eats fear, guilt and anger."],
 		["trainer", "Old Warrior", "Sit down. Close your eyes. And don't run from what you see."],
 	])
 	PlayerInput.locked = true

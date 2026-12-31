@@ -212,11 +212,8 @@ func talk() -> bool:
 			if not _can_begin():
 				return false
 			await level._say([
-				["carpenter", "Carpenter", "Good house. Only I built it with somebody else's tools. My hands feel it."],
 				["carpenter", "Carpenter", "I had a plane from my father, a grindstone and a blade. A blade as big as a cartwheel!"],
-				["hero", "Hero", "And where is all that?"],
-				["carpenter", "Carpenter", "I left the plane on the roof when I was waiting for you. The grindstone rolled into the forest ravine. The bandits took the blade."],
-				["carpenter", "Carpenter", "I'm not asking. I'm just saying it out loud. Near you."],
+				["carpenter", "Carpenter", "The plane is on the sawmill's roof. The grindstone rolled into the forest ravine. The bandits took the blade."],
 			])
 			_set_step(1)
 			for id in TOOLS:
@@ -227,10 +224,8 @@ func talk() -> bool:
 				return false
 			await level._say([
 				["carpenter", "Carpenter", "That's... yes. That's father's plane. Here's where I chewed it when I was three."],
-				["carpenter", "Carpenter", "You know, I built this whole village. Every roof. And then I watched from far away how they burned."],
-				["carpenter", "Carpenter", "I thought: why build, if it burns. So I just stayed at the sawmill until the wolves came."],
-				["hero", "Hero", "And now?"],
-				["carpenter", "Carpenter", "And now I have a blade. Come to the sawmill. Bring fifteen logs and ten stones."],
+				["carpenter", "Carpenter", "I watched them burn my roofs and thought: why build? But now I have a blade. Come to the sawmill."],
+				["carpenter", "Carpenter", "Bring fifteen logs and ten stones."],
 			])
 			await _move(2)
 			return true
@@ -240,7 +235,6 @@ func talk() -> bool:
 				return false
 			await level._say([
 				["carpenter", "Carpenter", "It's humming! Hear it? No? Well, I hear it from here."],
-				["carpenter", "Carpenter", "There's one more thing. A saw for two. It has hung on the wall for years. There was nobody to hold the other end."],
 				["carpenter", "Carpenter", "Come. I'll be at the sawmill."],
 			])
 			await _move(4)
@@ -313,9 +307,7 @@ func _hammer() -> void:
 	await level._wait(1.4)
 	await DialogueBox.say(level, [
 		["carpenter", "Carpenter", "It turns! Listen how it sings! You don't hear a song? Give it time."],
-		["villager", "Townsman", "Do you need a hand here? I'm strong. Well, I'm free."],
 		["carpenter", "Carpenter", "You're hired. Now there will be fresh wood here every morning. Take it, it's for the village."],
-		["carpenter", "Carpenter", "I thought I'd forgotten how to be glad. Thank you."],
 	])
 	_busy = false
 	await _back()
@@ -343,9 +335,6 @@ func _saw() -> void:
 	await level._wait(0.6)
 	await DialogueBox.say(level, [
 		["carpenter", "Carpenter", "Ha! Straight as a string! Father would have found something to grumble about. But I can't." if clean >= 13 else "Crooked. Father would have laughed. And I like it: you can see that two people sawed it."],
-		["carpenter", "Carpenter", "I kept asking why build if it burns. And now I know. It isn't houses I build. It's the people who live in them."],
-		["hero", "Hero", "If it burns, we'll build it again."],
-		["carpenter", "Carpenter", "We. Good word. Straight, like a board."],
 		["carpenter", "Carpenter", "Oh, boards! From now on there will be boards too. The first thing I'd do is the bridge over the river. Six boards, and no more wet boots."],
 	])
 	_busy = false

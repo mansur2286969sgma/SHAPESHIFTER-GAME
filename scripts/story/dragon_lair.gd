@@ -118,8 +118,7 @@ func _arrive() -> void:
 	await _wait(0.8)
 	await DialogueBox.say(self, [
 		["daughter", "Warrior's Daughter", "It's hot. It smells of ash. And there's so much gold that it's boring to look at."],
-		["hero", "Hero", "You could have stayed."],
-		["daughter", "Warrior's Daughter", "I could have. I've got a sword that's looking for its master, and a friend who holds it like a frying pan. Of course I came."],
+		["daughter", "Warrior's Daughter", "I've got a sword that's looking for its master, and a friend who holds it like a frying pan. Of course I came."],
 		["daughter", "Warrior's Daughter", "Don't touch the lava. I'm serious. I know you."],
 	])
 	PlayerInput.locked = false
@@ -173,9 +172,6 @@ func _glass() -> void:
 	player.velocity.x = 0.0
 	await DialogueBox.say(self, [
 		["hero", "Hero", "Glass. There are names on it. \"Miller's son, 14.\" \"A traveller, no name.\" All of them are empty."],
-		["daughter", "Warrior's Daughter", "And this one is full. There's a date on it. Next week."],
-		["hero", "Hero", "He was already getting ready for the next one."],
-		["daughter", "Warrior's Daughter", "Then we've come just in time."],
 	])
 	_busy = false
 
@@ -195,13 +191,11 @@ func _meet() -> void:
 	player.focus_camera_on(Vector2(HALL + 170.0, 200), 60.0)
 	await _wait(1.0)
 	await DialogueBox.say(self, [
-		["necromancer", "Necromancer", "You came by yourself. Thank you. I made tea. It's stupid, I know. I haven't had guests for so long that I've forgotten how it's done."],
+		["necromancer", "Necromancer", "You came by yourself. Thank you. I made tea. It's stupid, I know."],
 		["hero", "Hero", "How many of them were there? In the glass."],
 		["necromancer", "Necromancer", "A hundred and six. I know them by name. Do you think I sleep at night?"],
-		["daughter", "Warrior's Daughter", "But you get up in the morning and carry on."],
-		["necromancer", "Necromancer", "He'll be alone. Do you understand? A thousand years. When I was nine, he covered me with his wing in the cold. Nobody had ever covered me before. How can I just take and die?"],
+		["necromancer", "Necromancer", "He'll be alone. A thousand years. When I was nine, he covered me with his wing. How can I just take and die?"],
 		["hero", "Hero", "Did you ask him?"],
-		["necromancer", "Necromancer", "What?"],
 		["hero", "Hero", "If he wants that. At such a price."],
 		["necromancer", "Necromancer", "...Forgive me, boy. You're the only one in whom it took root. It won't hurt."],
 	])
@@ -223,7 +217,6 @@ func _meet() -> void:
 	await _wait(0.7)
 	await DialogueBox.say(self, [
 		["necromancer", "Necromancer", "There was no room... You aren't fighting with them. All these years I was looking for an empty one."],
-		["hero", "Hero", "There are no empty ones. You just didn't ask who lives there."],
 		["red_dragon", "Red Dragon", "WHAT HAVE YOU DONE TO HIM?!"],
 	])
 	data()["step"] = 2
@@ -334,10 +327,8 @@ func _thrown_down() -> void:
 	await create_tween().tween_property(blue, "position", player.global_position + Vector2(-30, -70), 0.9).finished
 	girl.sprite.play("idle")
 	await DialogueBox.say(self, [
-		["hero", "Hero", "You could barely lift your tail!"],
-		["blue_dragon", "Blue Dragon", "And I barely flew here. Listen. There's enough strength in me for one good flight. But not enough will. I'm old and I'm tired of being angry."],
-		["blue_dragon", "Blue Dragon", "You have the will. Take the rest. Not a drop. All of it. I'm giving it myself, do you hear? Nobody has ever taken it like that before."],
-		["hero", "Hero", "And you?"],
+		["blue_dragon", "Blue Dragon", "I've strength left for one good flight. But no will. You have the will. Take it all."],
+		["blue_dragon", "Blue Dragon", "I'm giving it myself, hear me? Nobody has ever taken it like that before."],
 		["blue_dragon", "Blue Dragon", "And I'll finally get some sleep. Climb up, girl with the sword. A dragon shouldn't fly alone."],
 		["daughter", "Warrior's Daughter", "I'm scared of heights. Just so you know."],
 	])

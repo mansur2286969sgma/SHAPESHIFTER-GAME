@@ -71,18 +71,25 @@ func _physics_process(delta: float) -> void:
 		_rumble = 0.9
 		if kind == "lava":
 			return
+		if kind == "river":
+			return
 		AudioManager.play_sfx_pitch("wall_break", 0.45, -9.0)
 		p.trigger_screen_shake(1.5, 0.3)
 		ParticleBurst.spawn_at(level, global_position + Vector2(10.0, 10.0), 14, Color.WHITE, Color("d4e6f8"), 40.0, 150.0, 1.0, 4, 120.0)
 	var foot: float = at.y + p.current_form.collider_size.y * 0.5
-	if kind == "snow" and at.x > 0.0 and at.x < width and foot > _line(at.x) + 36.0:
+	if kind != "lava" and at.x > 0.0 and at.x < width and foot > _line(at.x) + 36.0:
 		ParticleBurst.spawn_at(level, p.global_position, 24, Color.WHITE, Color("d4e6f8"), 40.0, 160.0, 0.7, 4, 200.0)
+		if kind == "river":
+			AudioManager.play_sfx("fish_splash")
 		if failed.is_valid():
 			failed.call()
 		else:
 			level._slip(global_position + Vector2(-46.0, -40.0))
 
 func _draw() -> void:
+	if kind == "river":
+		_draw_river()
+		return
 	if kind == "lava":
 		return                     # the river itself is drawn by Lava
 	for q in [[22.0, Color("9cbce0")], [27.0, Color("d4e6f8")], [36.0, Color("b4cfec")], [60.0, Color("8fb0d8")], [110.0, Color("6f93c0")], [190.0, Color("5a80ac")]]:
@@ -100,3 +107,17 @@ func _draw() -> void:
 		var c := Vector2(x, _line(x) + 24.0 + b[1] - hop).round()
 		draw_circle(c + Vector2(1, 1), b[2], Color("8fb0d8"))
 		draw_circle(c, b[2] - 0.5, Color.WHITE)
+
+func _draw_river() -> void:
+	for q in [[14.0, Color("8fd4d8")], [18.0, Color("4aa0b0")], [40.0, Color("3a88a0")], [90.0, Color("2c6c88")], [170.0, Color("20526e")]]:
+		var y: float = q[0]
+		draw_colored_polygon(PackedVector2Array([Vector2(0, y), Vector2(width, drop + y), Vector2(width, drop + 900.0), Vector2(0, 900)]), q[1])
+	var x := 0.0
+	while x < width:               # foam runs along the surface
+		var h := roundf(sin(x * 0.07 - _t * 5.0) * 2.0)
+		draw_rect(Rect2(x, _line(x) + 13.0 + h, minf(6.0, width - x), 3), Color("d8f4f4"))
+		x += 6.0
+	for i in 30:
+		var a := fposmod(i * 83.0 + _t * speed * (0.8 + (i % 3) * 0.2), width)
+		var y := _line(a) + 24.0 + float((i * 41) % 110)
+		draw_line(Vector2(a, y), Vector2(minf(width, a + 18.0 + (i % 4) * 8.0), y), Color(1, 1, 1, 0.4 - (i * 41 % 110) * 0.003), 2.0)

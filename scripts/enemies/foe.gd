@@ -29,8 +29,8 @@ const KINDS := {
 	"brute": {"frame": Vector2i(64, 48), "size": Vector2(26, 44), "hp": 16, "speed": 60.0, "sight": 260.0, "range": 54.0, "keep": 34.0,
 		"windup": 0.8, "attack": 0.3, "recover": 1.1, "dmg": 2, "lunge": Vector2(120, 0), "reach": 36.0, "name": "Brute", "col": Color(0.85, 0.45, 0.3), "armor": true},
 	# charges in a straight line; a wall, a rock or a fallen hero stops it. After a crash it is wide open.
-	"boar": {"frame": Vector2i(64, 40), "size": Vector2(42, 28), "hp": 12, "speed": 85.0, "sight": 260.0, "range": 210.0, "keep": 120.0,
-		"windup": 0.75, "attack": 1.15, "recover": 1.0, "dmg": 2, "lunge": Vector2(330, 0), "reach": 10.0, "name": "Boar", "col": Color(0.6, 0.42, 0.32), "armor": true,
+	"boar": {"frame": Vector2i(64, 40), "size": Vector2(42, 28), "hp": 12, "speed": 110.0, "sight": 330.0, "range": 270.0, "keep": 90.0,
+		"windup": 0.6, "attack": 1.2, "recover": 1.0, "dmg": 2, "lunge": Vector2(390, 0), "reach": 10.0, "name": "Boar", "col": Color(0.6, 0.42, 0.32), "armor": true,
 		"folder": "wild_boar"},
 }
 

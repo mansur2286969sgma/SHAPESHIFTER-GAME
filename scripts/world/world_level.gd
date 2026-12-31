@@ -357,6 +357,8 @@ func _village() -> void:
 	add_child(site)
 	site.changed.connect(_site_changed)
 	site.finished_building.connect(_opening_day)
+	_prop("hub_board", 5930.0, 300.0)
+	add_child(WorldSpot.make(Vector2(5930, 300), "[E] runs", func(): Runs.Board.show_for(self)))
 	for x in [5060.0, 5220.0, 5560.0, 6052.0]:
 		CampProps.lantern(self, x, 300.0)
 	for s in [["guide", 5225.0, "sit", false, 307.0], ["woman", 5262.0, "idle", false, 300.0], ["wizard_free", 5412.0, "sit", true, 307.0], ["villager", 5150.0, "idle", false, 300.0],
@@ -542,6 +544,9 @@ func _begin() -> void:
 	sky.new_day.connect(func(_d): _morning())
 	ui = WorldHud.new()
 	add_child(ui)
+	var road := RoadEvents.new()
+	road.level = self
+	add_child(road)
 	_dark = Darkness.new()
 	_dark.player = player
 	_dark.strength = 0.0
@@ -563,7 +568,7 @@ func _opening() -> void:
 	await _wait(1.0)
 	await DialogueBox.say(self, [
 		["guide", "Guide", "Morning, boy. The ash is gone. And the houses still have no roofs."],
-		["guide", "Guide", "We need a carpenter. The best one lived at the sawmill, east of the forest. Haven't heard from him for a long time."],
+		["guide", "Guide", "We need a carpenter. The best one lived at the sawmill, east of the forest."],
 		["hero", "Hero", "I'll find him."],
 	])
 	PlayerInput.locked = false
@@ -727,8 +732,8 @@ func _opening_day(id: String) -> void:
 		ParticleBurst.spawn_at(self, Vector2(x - 60.0 + i * 40.0, 150.0), 14, Color("ffd873"), Color("ff9a8c"), 30.0, 120.0, 1.2, 3, 70.0)
 	AudioManager.play_sfx("achievement")
 	await DialogueBox.say(self, {
-		"tavern": [["carpenter", "Carpenter", "There. A tavern. It even stands straight, look."], ["guide", "Guide", "The village smelled of smoke for so long. Tonight it will smell of soup."], ["carpenter", "Carpenter", "And I'll put a proper table in. For arms, not for plates."]],
-		"house2": [["carpenter", "Carpenter", "Two floors! I only fell once, and not far."], ["woman", "Townswoman", "A roof. A real one. Take the tents down before I start crying."], ["guide", "Guide", "For now everyone sleeps here. Later we'll see what this house wants to be."]],
+		"tavern": [["carpenter", "Carpenter", "There. A tavern. It even stands straight, look."], ],
+		"house2": [["carpenter", "Carpenter", "Two floors! I only fell once, and not far."], ["woman", "Townswoman", "A roof. A real one. Take the tents down before I start crying."]],
 	}[id])
 	PlayerInput.locked = false
 	_busy = false
@@ -785,7 +790,6 @@ func _saved() -> void:
 	await DialogueBox.say(self, [
 		["carpenter", "Carpenter", "Two days! Two days on that roof! I ate moss, boy."],
 		["hero", "Hero", "Are you the carpenter?"],
-		["carpenter", "Carpenter", "After the wolves, the first thing you ask about is work. I like you."],
 		["hero", "Hero", "Our village burned down. We need houses."],
 		["carpenter", "Carpenter", "Houses I can do. The sawmill's a wreck, but the hands are fine. Bring wood and stone, I'll wait for you there."],
 	])
