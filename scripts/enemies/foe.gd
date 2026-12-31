@@ -35,6 +35,9 @@ const KINDS := {
 }
 
 var kind := "wolf"
+## The same fighter in other clothes (the people of the necromancer): folder, name, colour of the strike
+const SKINS := {"rogue": ["cultist", "Grey Hood"], "archer": ["acolyte", "Whisperer"], "brute": ["zealot", "Believer"]}
+var cult := false
 var stats: Dictionary
 var state: State = State.IDLE
 var is_dead := false
@@ -102,7 +105,9 @@ func _ready() -> void:
 	_home_x = global_position.x
 	_sprite = AnimatedSprite2D.new()
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % stats.get("folder", kind), stats["frame"], ANIMS)
+	if cult:
+		title = SKINS[kind][1]
+	_sprite.sprite_frames = SpriteLoaderClass.build_sprite_frames("res://assets/sprites/enemies/%s" % (SKINS[kind][0] if cult else stats.get("folder", kind)), stats["frame"], ANIMS)
 	_sprite.position.y = enemy_size.y * 0.5 - stats["frame"].y * 0.5 + 1.0
 	if shade:
 		_sprite.modulate = Color(0.09, 0.02, 0.06)
@@ -270,6 +275,14 @@ func _strike() -> void:
 				aim = (p.global_position + Vector2(0, -4) - (global_position + Vector2(facing * 14.0, -6.0))).normalized()
 				if not post:
 					aim.y = clampf(aim.y, -0.45, 0.45)
+			if cult:                       # a bolt instead of an arrow
+				var b := MagicBolt.new()
+				b.position = a.position
+				b.velocity = aim.normalized() * 210.0
+				a.free()
+				get_parent().add_child(b)
+				_sfx("seed_spit")
+				return
 			a.velocity = aim.normalized() * 300.0
 			a.damage = _damage
 			a.shooter = self
@@ -281,7 +294,7 @@ func _strike() -> void:
 			_sfx("bear_push")
 		_:
 			_sfx("tiger_cut" if kind == "rogue" else "bear_smash")
-			SlashFX.spawn(get_parent(), global_position + Vector2(facing * 6.0, -4.0), facing, float(stats["reach"]) + 8.0, stats["col"].lightened(0.4), "heavy" if kind == "brute" else "arc", 0.2)
+			SlashFX.spawn(get_parent(), global_position + Vector2(facing * 6.0, -4.0), facing, float(stats["reach"]) + 8.0, (stats["col"] if not cult else Color("b45cff")).lightened(0.4), "heavy" if kind == "brute" else "arc", 0.2)
 
 func _try_hit(p: Player) -> void:
 	if p == null or p.current_form == null:

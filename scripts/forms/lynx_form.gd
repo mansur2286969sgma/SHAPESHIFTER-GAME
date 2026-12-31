@@ -25,11 +25,3 @@ func _init() -> void:
 	claw_reach = 38.0
 	stamina_cost = 10.0
 	max_hp = 5
-
-var _run := SlopeRun.new()
-
-func on_exit(player: CharacterBody2D) -> void:
-	_run.stop(player)
-
-func handle_movement(player: CharacterBody2D, delta: float) -> bool:
-	return _run.move(player, delta, climb_speed, move_speed * 0.8, 5.0) or super.handle_movement(player, delta)

@@ -23,6 +23,7 @@ var camera_bottom := 392             # lowest line the camera shows
 var world_bottom := 720.0            # the ground is drawn down to here
 var death_y := 520.0
 
+var lend: Array = []                 # animals this level lends to the hero (keys 4, 5, 6)
 var clock: RunClock                  # only in a run from the board (Runs)
 var player: Player
 var hud: CanvasLayer
@@ -47,6 +48,7 @@ func _deep_room() -> bool: return false      # a room below the world is no fall
 
 func _ready() -> void:
 	_setup()
+	GameState.lend(lend)
 	GameState.current_level_id = ""
 	GameState.level_deaths = 0
 	spawn_index = clampi(GameState.story_checkpoint, 0, spawns.size() - 1) if GameState.story_stage == stage else 0

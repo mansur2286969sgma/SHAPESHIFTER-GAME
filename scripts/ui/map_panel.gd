@@ -139,6 +139,10 @@ func _draw_map() -> void:
 		var done: bool = GameState.chests_opened.has(c[0])
 		_map.draw_rect(Rect2(p + Vector2(-4, -6), Vector2(8, 6)), Color("241820"))
 		_map.draw_rect(Rect2(p + Vector2(-3, -5), Vector2(6, 4)), Color("6a6470") if done else GOLD)
+	for k in SpiritStone.PLACES:       # spirits that still wait
+		var sp := _at(SpiritStone.PLACES[k][0], SpiritStone.PLACES[k][1] - 40.0)
+		_map.draw_circle(sp, 4.0, Color("241820"))
+		_map.draw_circle(sp, 3.0, Color("4a5a68") if SpiritStone.won(k) else Color("6fe6ff"))
 	# where to go
 	var q := _at(8500, 110) if int(GameState.world["carpenter"]) == 0 else _at(5900, 210)
 	if int(_t * 2.5) % 2 == 0:

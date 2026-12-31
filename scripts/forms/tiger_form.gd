@@ -10,7 +10,7 @@ extends "res://scripts/forms/base_form.gd"
 @export var claw_cooldown: float = 0.22
 
 @export_group("Tiger Climbing")
-@export var climb_speed: float = 190.0
+@export var climb_speed: float = 215.0
 @export var wall_jump_velocity: Vector2 = Vector2(280.0, -390.0)
 
 func _init() -> void:
@@ -18,20 +18,20 @@ func _init() -> void:
 	display_name = "Tiger"
 	form_color = Color(0.95, 0.6, 0.1) # Amber / Gold-Orange
 	collider_size = Vector2(34, 28)
-	frame_size = Vector2i(36, 28)
+	frame_size = Vector2i(86, 58)
 	animations = {
-		"idle": {"frames": 4, "fps": 6.0, "loop": true},
-		"run": {"frames": 6, "fps": 12.0, "loop": true},
+		"idle": {"frames": 6, "fps": 6.0, "loop": true},
+		"run": {"frames": 8, "fps": 15.0, "loop": true},
 		"jump": {"frames": 4, "fps": 10.0, "loop": false},
 		"fall": {"frames": 4, "fps": 10.0, "loop": true},
 		"land": {"frames": 4, "fps": 12.0, "loop": false},
-		"attack": {"frames": 4, "fps": 14.0, "loop": false},
+		"attack": {"frames": 5, "fps": 19.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
-		"climb": {"frames": 4, "fps": 9.0, "loop": true},
-		"cut": {"frames": 4, "fps": 14.0, "loop": false},
+		"climb": {"frames": 8, "fps": 14.0, "loop": true},
+		"cut": {"frames": 5, "fps": 19.0, "loop": false},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
 	}
-	move_speed = 290.0
+	move_speed = 310.0
 	acceleration = 1800.0
 	friction = 1700.0
 	jump_velocity = -430.0
@@ -42,7 +42,15 @@ func _init() -> void:
 	max_hp = 6
 	power = 2
 
+var _run := SlopeRun.new()
+
+func on_exit(player: CharacterBody2D) -> void:
+	_run.stop(player)
+
 func handle_movement(player: CharacterBody2D, delta: float) -> bool:
+	# up steep slopes at a run
+	if _run.move(player, delta, climb_speed, move_speed * 0.8, 5.0):
+		return true
 	if player.climb_detach_timer > 0.0:
 		player.is_climbing = false
 		return false

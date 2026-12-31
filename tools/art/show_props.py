@@ -73,6 +73,42 @@ def net():
     return im
 
 
+def hollow(k, front):
+    """a fallen hollow tree in three pieces: 0 the left mouth, 1 the middle, 2 the right mouth. The way through it is 30 high."""
+    q = random.Random(70 + k); w, h = 72, 70; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a, b, c, e = [C(x) for x in ("a07a54", "7a5638", "5a3e2c", "3a2822")]; l, r = 6, 66
+    if front:                    # the near rim: the upper half of the bark, and a low lip
+        d.rectangle([l, 6, r, 38], fill=b); d.rectangle([l, 6, r, 10], fill=a); d.rectangle([l, 28, r, 38], fill=c); d.rectangle([l, 62, r, 66], fill=b); d.line([l, 62, r, 62], fill=a)
+        for _ in range(16): x = q.randint(l, r - 14); y = q.randint(11, 35); d.line([x, y, x + q.randint(6, 16), y], fill=e if y > 24 else c)
+        for x in range(l, r, 9): d.ellipse([x, 2 + q.randint(0, 2), x + 11, 9], fill=C("6f9a4e" if q.random() > .4 else "4f7a3e"))
+        if k == 1: d.ellipse([28, 16, 40, 27], fill=c); d.ellipse([31, 18, 38, 25], fill=e)
+        if k != 1:
+            x = l if k == 0 else r; d.ellipse([x - 8, 6, x + 8, 66], fill=C("c49a6c")); d.ellipse([x - 5, 11, x + 6, 61], fill=C("9a7048")); d.ellipse([x - 5, 34, x + 6, 63], fill=(0, 0, 0, 0)); d.rectangle([x - 6, 38, x + 6, 60], fill=(0, 0, 0, 0))
+    else:
+        d.rectangle([l if k else l - 4, 30, r if k != 2 else r + 4, 64], fill=C("241a1c")); d.rectangle([l, 30, r, 36], fill=C("1a1216"))
+        for _ in range(7): x = q.randint(l, r - 16); y = q.randint(38, 60); d.line([x, y, x + 14, y], fill=C("33262a"))
+        return im
+    return im if k == 1 else outline(im, C("2a1c18"))
+
+
+def spirit_stone():
+    q = random.Random(5); w, h = 44, 40; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a, b, c = C("a9b0bc"), C("7d8494"), C("565c6e")
+    d.polygon([(5, 38), (8, 14), (13, 7), (31, 7), (36, 14), (39, 38)], fill=b); d.polygon([(8, 14), (13, 7), (31, 7), (35, 13)], fill=a); d.polygon([(27, 14), (36, 14), (39, 38), (30, 38)], fill=c)
+    for _ in range(18): d.point((q.randint(9, 34), q.randint(12, 36)), fill=c)
+    for p in ([(21, 17), (21, 30)], [(16, 21), (21, 17), (26, 21)], [(17, 30), (25, 30)], [(21, 24), (25, 27)]): d.line(p, fill=C("6fe6ff"), width=1)
+    d.point((21, 17), fill=C("e8ffff")); [d.ellipse([x, 34 + q.randint(0, 2), x + 7, 40], fill=C("5f8a4a" if q.random() > .4 else "4a7040")) for x in range(3, 36, 5)]
+    return outline(im)
+
+
+def soil():
+    """soft earth for the mole: four blocks without edges, so a heap of them is one piece"""
+    q = random.Random(12); im = Image.new("RGBA", (96, 24)); d = ImageDraw.Draw(im); d.rectangle([0, 0, 96, 24], fill=C("7a5236"))
+    for _ in range(150): x, y = q.randint(0, 95), q.randint(0, 23); d.rectangle([x, y, x + q.randint(0, 2), y + q.randint(0, 1)], fill=C(q.choice(["8e6242", "694530", "694530", "9a6c48"])))
+    for k in range(4):
+        x, y = k * 24 + q.randint(4, 14), q.randint(4, 15); d.ellipse([x, y, x + 5, y + 4], fill=C("5a3a2a")); d.ellipse([x, y, x + 4, y + 3], fill=C(q.choice(["a8937a", "8f8076", "b49a76"])))
+        x, y = k * 24 + q.randint(2, 12), q.randint(3, 20); d.line([x, y, x + 5, y + 2, x + 9, y + 1], fill=C("c49a6c"))
+    return im
+
+
 def raft(k):
     """logs tied together, floating down the river"""
     q = random.Random(90 + k); w = 104; im = Image.new("RGBA", (w + 6, 44), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a, b, c, e = [C(x) for x in ("b98a5a", "8f6440", "6b4830", "432c24")]
@@ -121,6 +157,8 @@ if __name__ == "__main__":
         for k, w in enumerate((62, 84)): save(shelf(t, w, 5 + k), "objects/shelf_%s_%d.png" % (t, w))
         if t != "cave": save(pillar(t, 62, 460, 7), "objects/pillar_%s.png" % t)
     save(pillar("cave", 84, 84, 9), "objects/pillar_cave.png")
+    for k in range(3): save(hollow(k, True), "objects/hollow_front_%d.png" % k); save(hollow(k, False), "objects/hollow_back_%d.png" % k)
+    save(spirit_stone(), "objects/spirit_stone.png"); save(soil(), "objects/dirt_block.png")
     save(net(), "objects/wolf_net.png")
     cat = Image.open(os.path.join(ROOT, "assets", "sprites", "npcs/cat/sit.png")).convert("RGBA").crop((0, 0, 32, 26)).crop((3, 0, 29, 26)); save(cat, "portraits/cat.png")
     for k in range(2): save(slab(k), "objects/snow_slab_%d.png" % k); save(lava_slab(k), "objects/lava_slab_%d.png" % k); save(raft(k), "objects/river_slab_%d.png" % k)

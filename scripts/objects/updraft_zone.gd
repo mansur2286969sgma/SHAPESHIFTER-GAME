@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		var top := global_position.y - zone_size.y * 0.5
 		if "is_gliding" in b and b.is_gliding:
 			if b.global_position.y > top + 8.0:
-				b.velocity.y = move_toward(b.velocity.y, -rise_speed, 1400.0 * delta)
+				b.velocity.y = move_toward(b.velocity.y, -rise_speed, 3600.0 * delta)
 			else:
 				b.velocity.y = minf(b.velocity.y, 0.0)
 		elif b.velocity.y > 0.0:

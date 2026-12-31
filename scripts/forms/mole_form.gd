@@ -14,16 +14,16 @@ func _init() -> void:
 	display_name = "Mole"
 	form_color = Color(0.55, 0.42, 0.36)
 	collider_size = Vector2(20, 16)
-	frame_size = Vector2i(28, 18)
+	frame_size = Vector2i(56, 36)
 	animations = {
-		"idle": {"frames": 4, "fps": 6.0, "loop": true},
-		"run": {"frames": 6, "fps": 12.0, "loop": true},
+		"idle": {"frames": 6, "fps": 6.0, "loop": true},
+		"run": {"frames": 8, "fps": 14.0, "loop": true},
 		"jump": {"frames": 4, "fps": 10.0, "loop": false},
 		"fall": {"frames": 4, "fps": 10.0, "loop": true},
 		"land": {"frames": 4, "fps": 12.0, "loop": false},
 		"attack": {"frames": 4, "fps": 16.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
-		"dig": {"frames": 4, "fps": 16.0, "loop": true},
+		"dig": {"frames": 6, "fps": 18.0, "loop": true},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
 	}
 	move_speed = 200.0

@@ -16,14 +16,14 @@ func _init() -> void:
 	display_name = "Fox"
 	form_color = Color(0.95, 0.45, 0.12) # Orange
 	collider_size = Vector2(30, 20)
-	frame_size = Vector2i(32, 24)
+	frame_size = Vector2i(70, 44)
 	animations = {
-		"idle": {"frames": 4, "fps": 7.0, "loop": true},
-		"run": {"frames": 6, "fps": 12.0, "loop": true},
+		"idle": {"frames": 6, "fps": 6.0, "loop": true},
+		"run": {"frames": 8, "fps": 17.0, "loop": true},
 		"jump": {"frames": 4, "fps": 10.0, "loop": false},
 		"fall": {"frames": 4, "fps": 10.0, "loop": true},
 		"land": {"frames": 4, "fps": 12.0, "loop": false},
-		"attack": {"frames": 4, "fps": 14.0, "loop": false},
+		"attack": {"frames": 5, "fps": 20.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
 		"dash": {"frames": 4, "fps": 16.0, "loop": true},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},

@@ -47,18 +47,24 @@ func step(delta: float) -> bool:
 	if PlayerInput.is_action_pressed("jump"):
 		y = -1.0
 	var at_top := _p.global_position.y <= top + 5.0
-	if at_top and PlayerInput.is_action_just_pressed("jump"):
+	if at_top and (PlayerInput.is_action_just_pressed("jump") or _p.current_form.form_id == "fish" and PlayerInput.is_action_just_pressed("move_up")):
 		_jump_out()
 		return false
 	var fish: bool = _p.current_form.form_id == "fish"
-	var speed: float = _p.current_form.move_speed * (1.0 if fish else 0.62)
+	var speed: float = _p.current_form.swim_speed if fish else _p.current_form.move_speed * 0.62
+	if fish and at_top and _p.velocity.y < -230.0 and y < 0.0:      # out of the water in an arc
+		_jump_out(_p.velocity.y * 1.55)
+		return false
 	if PlayerInput.is_action_just_pressed("dash") and _burst_cd <= 0.0:
 		_burst = 0.22
 		_burst_cd = 0.8
 		_p._play_sfx("fish_swim_burst")
+		_bitten.clear()
 	_burst = maxf(0.0, _burst - delta)
 	if _burst > 0.0:
-		speed *= 2.1
+		speed *= 2.1 if not fish else 1.8
+		if fish:
+			_ram()
 		if x == 0.0 and y == 0.0:
 			x = _p.facing_direction
 	if x != 0.0:
@@ -68,14 +74,16 @@ func step(delta: float) -> bool:
 	if want.length() > 1.0:
 		want = want.normalized()
 	want *= speed
-	if y == 0.0:
+	if y == 0.0 and fish:
+		want.y = 0.0
+	elif y == 0.0:
 		want.y = -RISE if _p.global_position.y > top + 1.0 else sin(Time.get_ticks_msec() * 0.004) * 5.0
-	_p.velocity = _p.velocity.move_toward(want, (1500.0 if _burst > 0.0 else 620.0) * delta)
+	_p.velocity = _p.velocity.move_toward(want, (2600.0 if _burst > 0.0 else (1500.0 if fish else 620.0)) * delta)
 	if _p.global_position.y < top and _p.velocity.y < 6.0:
 		_p.velocity.y = (top - _p.global_position.y) * 8.0
 	_p.move_and_slide()
 	_breathe(delta, _p.global_position.y > top + 14.0, fish)
-	_p._swim_anim = "swim" if absf(_p.velocity.x) > 30.0 or absf(_p.velocity.y) > 60.0 else "tread"
+	_p._swim_anim = "swim" if absf(_p.velocity.x) > 30.0 or absf(_p.velocity.y) > 60.0 else ("tread" if not fish else "idle")
 	_p._update_animation(delta)
 	if PlayerInput.is_action_just_pressed("interact"):
 		_p.handle_interact()
@@ -105,9 +113,19 @@ func _leave() -> void:
 		_gauge.queue_redraw()
 	_splash()
 
-func _jump_out() -> void:
+var _bitten: Array = []
+
+## The fish in its burst goes through enemies
+func _ram() -> void:
+	for e in _p.get_tree().get_nodes_in_group("enemies"):
+		if e is Node2D and not e in _bitten and e.has_method("take_damage") and absf(e.global_position.x - _p.global_position.x) < 34.0 and absf(e.global_position.y - _p.global_position.y) < 30.0:
+			_bitten.append(e)
+			e.take_damage(3, "Fish Ram")
+			_p.trigger_hitstop(0.04)
+
+func _jump_out(v := 0.0) -> void:
 	_leap = 0.35
-	_p.velocity.y = _p.current_form.jump_velocity
+	_p.velocity.y = v if v < 0.0 else (_p.current_form.jump_velocity if _p.current_form.form_id != "fish" else -400.0)
 	_p.jump_buffer_timer = 0.0
 	_p.coyote_timer = 0.0
 	_p.refill_air_actions()

@@ -425,6 +425,8 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("transform_%d" % _slot):
 			if Input.is_action_pressed("form_wheel"):
 				var _hud = get_tree().get_first_node_in_group("hud")
+				if _slot > 1 and _hud and "form_wheel" in _hud and _hud.form_wheel and _hud.form_wheel.assign(_slot):
+					break
 				if _hud and "form_wheel" in _hud and _hud.form_wheel and _hud.form_wheel.has_method("cancel_wheel"):
 					_hud.form_wheel.cancel_wheel()
 			# the same animal key again turns back into the human
@@ -1418,6 +1420,13 @@ func perform_squirrel_bite() -> void:
 	attack_cooldown_timer = 0.18
 	_play_sfx("human_punch")
 	_trigger_attack_hitbox(16.0, current_form.collider_size.y, _form_val("bite_damage", 1), "Squirrel Bite", Color(0.8, 0.65, 0.45, 0.85))
+
+func perform_fish_bite() -> void:
+	if attack_cooldown_timer > 0.0:
+		return
+	attack_cooldown_timer = 0.2
+	_play_sfx("human_punch")
+	_trigger_attack_hitbox(24.0, current_form.collider_size.y * 1.3, 2, "Fish Bite", Color(0.6, 0.95, 1.0, 0.85))
 
 ## Tiger Form: Fast Claw Attack & Wall Climb Helper
 func perform_tiger_claw() -> void:

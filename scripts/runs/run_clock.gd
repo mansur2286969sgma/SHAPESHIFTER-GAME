@@ -74,6 +74,7 @@ func finish() -> void:
 	var was := id
 	var r := GameState.end_run(time, _trace)
 	var m := Runs.medal(was, time)
+	var won := GameState.win_spirit(was)
 	AudioManager.play_sfx("level_complete" if m != "" else "checkpoint")
 	var dim := ColorRect.new()
 	dim.color = Color(0.03, 0.02, 0.05, 0.7)
@@ -94,10 +95,15 @@ func finish() -> void:
 		var l := GamePopup.label(spec[0], spec[1], spec[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(l)
+	if won:
+		var l := GamePopup.label(Settings.format_keys(tr("%s is with you now. It waits on the wheel: hold [Q]") % tr(Runs.LIST[was]["spirit"].capitalize())), 8, Color("b8f0ff"))
+		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vb.add_child(l)
 	var first: Button = null
 	for spec in [["Once more", func():
 			GameState.start_run(was)
-			SceneLoader.change_scene(GameState.story_scene(Runs.LIST[was]["stage"]))], ["Back to the village", func(): SceneLoader.change_scene(GameState.continue_scene())]]:
+			SceneLoader.change_scene(GameState.story_scene(Runs.LIST[was]["stage"]))], ["Back", func(): SceneLoader.change_scene(GameState.continue_scene())]]:
 		var go: Callable = spec[1]
 		var b := GamePopup.button(spec[0], func():
 			PlayerInput.locked = false

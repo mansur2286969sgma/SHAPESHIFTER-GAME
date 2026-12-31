@@ -568,6 +568,11 @@ PEOPLE["pilgrim"] = dict(skin=C("d9a47c"), hair=C("d8d6d2"), beard=C("d8d6d2"), 
 # people one meets on the road
 PEOPLE["carter"] = dict(skin=C("cf8f68"), hair=C("c9a35c"), beard=C("b98a48"), beard_len=2, wide=2, top=C("a8483c"), trim=C("e0c890"), sleeve=C("e8dcc0"), wrap=C("6b4a36"), pants=C("4a4a5c"), boots=C("3a2a24"), belt=C("3a2a24"), hat=C("d8b060"), band=C("5a3a2a"))
 PEOPLE["granny"] = dict(skin=C("e0b08c"), hair=C("dcdad4"), long=True, top=C("6a6a9a"), trim=C("e8dcc0"), sleeve=C("8484b0"), wrap=C("8484b0"), pants=C("4a4058"), boots=C("3a2a30"), belt=C("e8dcc0"), robe=True, headscarf=C("c0504a"), tall=0.9)
+# the necromancer's people: grey hoods, white masks
+_CULT = dict(skin=C("e8e4ee"), hair=C("4a4458"), hood=C("4a4458"), top=C("3a3448"), trim=C("b45cff"), sleeve=C("4a4458"), wrap=C("2a2638"), pants=C("2a2638"), boots=C("1c1a26"), belt=C("8a6ac0"), robe=True, eye=C("b45cff"), blink=False)
+PEOPLE["cultist"] = dict(_CULT, weapon="sword", cloak=C("2a2638"))
+PEOPLE["acolyte"] = dict(_CULT, weapon="staff", orb=C("b45cff"), top=C("5a4a7c"), hood=C("6a5a90"))
+PEOPLE["zealot"] = dict(_CULT, weapon="club", wide=7, tall=1.14, robe=False, sleeve=C("c9b8c0"), strap=C("8a6ac0"))
 # the old warrior's daughter: a grown woman, a fighter like her father
 PEOPLE["daughter"] = dict(skin=C("d79c72"), hair=C("2f2028"), long=True, top=C("6e3b34"), trim=C("b98a4c"), sleeve=C("efe3cc"), wrap=C("4f3a30"), pants=C("3f3a44"),
                           boots=C("2f2622"), belt=C("b98a4c"), strap=C("3a2a22"), scarf=C("4a4a58"))
@@ -625,7 +630,7 @@ def main():
             save(sheet(f, n, HERO_SIZE), "%s/%s.png" % (folder, a))
             count += 1
     for name, c in PEOPLE.items():
-        foe = name in ("rogue", "archer", "brute", "captain", "chief", "daughter_sword", "daughter_excalibur", "trainer_sword")
+        foe = name in ("cultist", "acolyte", "zealot", "rogue", "archer", "brute", "captain", "chief", "daughter_sword", "daughter_excalibur", "trainer_sword")
         anims = dict(FOE_ANIMS if foe else NPC_ANIMS)
         anims.update(EXTRA.get(name, {}))
         for a, n in anims.items():

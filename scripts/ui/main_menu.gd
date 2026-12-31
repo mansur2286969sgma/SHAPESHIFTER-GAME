@@ -284,6 +284,16 @@ func _add_extra_buttons() -> void:
 	vbox.add_child(show_btn)
 	vbox.move_child(show_btn, continue_btn.get_index() + 1 if continue_btn else 1)
 	show_btn.pressed.connect(func(): _show_presentation(show_btn))
+	var dlc_btn: Button = quit_btn.duplicate()
+	dlc_btn.name = "DlcButton"
+	dlc_btn.text = "DLC: Heart of Stone"
+	dlc_btn.add_theme_color_override("font_color", Color("c98aff"))
+	vbox.add_child(dlc_btn)
+	vbox.move_child(dlc_btn, show_btn.get_index() + 1)
+	dlc_btn.pressed.connect(func():
+		var t := Dlc.Tab.new()
+		add_child(t)
+		t.closed.connect(func(): dlc_btn.grab_focus()))
 	var test_btn: Button = quit_btn.duplicate()
 	test_btn.name = "TestModeButton"
 	test_btn.text = "Test Mode"

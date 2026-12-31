@@ -15,14 +15,14 @@ func _init() -> void:
 	display_name = "Squirrel"
 	form_color = Color(0.62, 0.48, 0.36)
 	collider_size = Vector2(18, 16)
-	frame_size = Vector2i(24, 20)
+	frame_size = Vector2i(56, 44)
 	animations = {
-		"idle": {"frames": 4, "fps": 7.0, "loop": true},
-		"run": {"frames": 6, "fps": 13.0, "loop": true},
+		"idle": {"frames": 6, "fps": 6.0, "loop": true},
+		"run": {"frames": 8, "fps": 18.0, "loop": true},
 		"jump": {"frames": 4, "fps": 10.0, "loop": false},
 		"fall": {"frames": 4, "fps": 10.0, "loop": true},
 		"land": {"frames": 4, "fps": 12.0, "loop": false},
-		"attack": {"frames": 4, "fps": 14.0, "loop": false},
+		"attack": {"frames": 4, "fps": 18.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
 		"glide": {"frames": 4, "fps": 8.0, "loop": true},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},

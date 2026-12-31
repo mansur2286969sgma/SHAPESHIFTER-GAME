@@ -116,6 +116,16 @@ func _ready() -> void:
 	st = _row("Chapter 3")
 	for spec in [["Forest", "chapter3"], ["Crowns", "chapter3_canopy"], ["Ambush", "chapter3_ambush"], ["Camp", "chapter3_camp"], ["Pass", "chapter3_pass"], ["Outpost", "chapter3_tower"], ["Cellar", "chapter3_cellar"], ["Village", "chapter3_home"], ["Inner world", "chapter3_inner"], ["Beast", "chapter3_beast"], ["Finale", "chapter3_end"], ["World", "demo_world"], ["Sky", "demo_sky"], ["Under the sea", "demo_cave"], ["Lair", "demo_lair"], ["Two dragons", "demo_dragon"]]:
 		st.add_child(button(spec[0], _go_story.bind(spec[1])))
+	for row in ["Runs", "Trials"]:
+		st = _row(row)
+		for id: String in Runs.LIST:
+			if Runs.LIST[id].has("spirit") == (row == "Trials"):
+				st.add_child(button(id.capitalize() if row == "Trials" else str(Runs.LIST[id]["name"]), func():
+					GameState.start_run(id)
+					_go(GameState.story_scene(Runs.LIST[id]["stage"]))))
+	st = _row("DLC")
+	for i in Dlc.PARTS.size():
+		st.add_child(button(["Road", "Chapel", "Burrows", "Crag", "Giant", "Mask"][i], _go_story.bind(Dlc.PARTS[i][0])))
 	st = _row("World")
 	st.add_child(button("Building", _go_world.bind({"carpenter": 1, "wood": 60, "stone": 40})))
 	st.add_child(button("Bear man", _go_world.bind({"carpenter": 1, "friends": {"bear_man": {"step": 1, "day": 1}}})))

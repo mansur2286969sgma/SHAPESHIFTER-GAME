@@ -203,9 +203,9 @@ func bough(dx: float, dy: float, w := 74.0, trunk := 1) -> void:
 		t.region_enabled = true
 		t.region_rect = Rect2(0, 8, t.texture.get_width(), 150)
 		t.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
-		for k in 9:
+		for k in 13:
 			var c: Sprite2D = t.duplicate()
-			c.position = Vector2(x + (w + 40.0 if trunk > 0 else -40.0), y - 150.0 + k * 150.0)
+			c.position = Vector2(x + (w + 40.0 if trunk > 0 else -40.0), y - 750.0 + k * 150.0)
 			c.z_index = -7
 			add_child(c)
 		t.free())

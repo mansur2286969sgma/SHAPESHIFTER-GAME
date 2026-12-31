@@ -18,16 +18,16 @@ func _init() -> void:
 	display_name = "Fish"
 	form_color = Color(0.2, 0.85, 0.8) # Teal
 	collider_size = Vector2(26, 16)
-	frame_size = Vector2i(28, 16)
+	frame_size = Vector2i(60, 36)
 	animations = {
-		"idle": {"frames": 4, "fps": 6.0, "loop": true},
-		"run": {"frames": 4, "fps": 8.0, "loop": true},
+		"idle": {"frames": 6, "fps": 7.0, "loop": true},
+		"run": {"frames": 6, "fps": 10.0, "loop": true},
 		"jump": {"frames": 4, "fps": 8.0, "loop": false},
 		"fall": {"frames": 4, "fps": 8.0, "loop": true},
 		"land": {"frames": 4, "fps": 10.0, "loop": false},
-		"attack": {"frames": 4, "fps": 10.0, "loop": false},
+		"attack": {"frames": 4, "fps": 16.0, "loop": false},
 		"hurt": {"frames": 4, "fps": 10.0, "loop": false},
-		"swim": {"frames": 6, "fps": 10.0, "loop": true},
+		"swim": {"frames": 8, "fps": 13.0, "loop": true},
 		"flop": {"frames": 4, "fps": 8.0, "loop": true},
 		"transform_intro": {"frames": 6, "fps": 8.0, "loop": false},
 	}
@@ -43,6 +43,15 @@ func _init() -> void:
 	power = 2
 
 func handle_movement(player: CharacterBody2D, delta: float) -> bool:
+	if not player.in_deep_water and "swim" in player and not player.swim.pools.is_empty() and not player.is_on_floor():
+		# out of the water in an arc: the speed stays
+		var dir := PlayerInput.get_axis("move_left", "move_right")
+		player.velocity.y = minf(player.velocity.y + 1050.0 * delta, 620.0)
+		player.velocity.x = move_toward(player.velocity.x, dir * 250.0, (900.0 if dir != 0.0 else 60.0) * delta)
+		if dir != 0.0:
+			player.facing_direction = signf(dir)
+			player.update_facing_visuals()
+		return true
 	if not player.in_deep_water:
 		# On land: fall back to standard movement (slow flop + tiny hop)
 		return false
@@ -63,6 +72,10 @@ func handle_movement(player: CharacterBody2D, delta: float) -> bool:
 		player.velocity = player.velocity.move_toward(Vector2.ZERO, swim_deceleration * delta)
 	
 	return true
+
+func attack(player: CharacterBody2D) -> void:
+	if player.has_method("perform_fish_bite"):
+		player.perform_fish_bite()
 
 ## [K] underwater: Turbo Swim burst (needs the "Turbo Swim" upgrade)
 func special_action(player: CharacterBody2D) -> void:

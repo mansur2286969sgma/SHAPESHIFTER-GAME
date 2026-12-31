@@ -206,6 +206,18 @@ func _open_wheel() -> void:
 		tw.tween_property(center, "modulate:a", 1.0, 0.06)
 	_update_visuals()
 
+## A number key while an animal is chosen puts it on that key. False = nothing chosen
+func assign(slot: int) -> bool:
+	if not is_open or selected_index < 0 or selected_index >= unlocked_forms.size() or not GameState.lent.is_empty():
+		return false
+	var id: String = unlocked_forms[selected_index].form_id
+	if id == "human":
+		return false
+	GameState.set_quick_slot(slot, id)
+	_refresh_slot_badges()
+	_update_visuals()
+	return true
+
 ## Close without transforming (used when a number key is pressed while the wheel is open).
 func cancel_wheel() -> void:
 	if is_open:

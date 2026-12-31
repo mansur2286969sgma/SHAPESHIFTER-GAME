@@ -158,6 +158,16 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v50: five animals and "Heart of Stone"
+
+![The stone giant](docs/giant.png)
+
+- **Fox, tiger, flying squirrel, mole and fish are drawn anew**, in the style of the bear and the lynx, and move better: the tiger runs up slopes, the fish leaps out of the water in an arc and rams enemies, the squirrel rises on warm air.
+- **They are in the main game now.** Five stones with spirits stand in the free world (blue dots on the map). Run after the spirit through its own short level, and the animal is yours for good. There are medals and a ghost of your best try, too.
+- Hold the wheel key to choose any animal. Press 4, 5 or 6 while it is chosen to put it on that key.
+- **DLC: "Heart of Stone"**, a new tab in the main menu, opens after the finale. The necromancer has found those who believe him, and a hill has stood up. Six parts: the road, three seals (water and air, under the ground, the crag), the stone giant, and the mask.
+- **The stone giant**: as big as the screen. Break a fist, it bows, the mask opens, strike the heart.
+
 ## v49: the campaign moves like the presentation
 
 - **Slopes, ropes, avalanches in the main story.** With the tiger claws the hero runs up steep slopes. Knobs of rock catch the rope, vines hang from real trees, ledges stand on pillars. Platforms that moved by themselves are gone.

@@ -3,6 +3,7 @@ class_name Runs
 ## The board of runs in the village: movement against the clock, with a ghost of the best try.
 ## Nothing here is needed for the story.
 
+## Those with "spirit" are the trials of the animals (SpiritTrial): they start at the stones in the free world.
 const LIST := {
 	"boar": {"name": "The boar", "text": "Catch it before the forest ends", "stage": "run_boar", "gold": 32.0, "silver": 40.0, "bronze": 60.0},
 	"river": {"name": "The river", "text": "Down the river on loose rafts", "stage": "run_river", "gold": 36.0, "silver": 44.0, "bronze": 65.0},
@@ -10,6 +11,11 @@ const LIST := {
 	"pass": {"name": "Pass", "text": "Over the mountain, against the clock", "stage": "chapter3_pass", "gold": 58.0, "silver": 70.0, "bronze": 100.0},
 	"eagle": {"name": "The eagle", "text": "Through all the rings of cloud", "stage": "run_eagle", "gold": 28.0, "silver": 36.0, "bronze": 55.0, "form": "bird"},
 	"arena": {"name": "The circle", "text": "Four old enemies, one after another", "stage": "run_arena", "gold": 100.0, "silver": 140.0, "bronze": 220.0},
+	"fox": {"name": "The trail of the fox", "stage": "trial_fox", "gold": 24.0, "silver": 32.0, "bronze": 55.0, "spirit": "fox"},
+	"tiger": {"name": "The mountain of the tiger", "stage": "trial_tiger", "gold": 34.0, "silver": 44.0, "bronze": 75.0, "spirit": "tiger"},
+	"squirrel": {"name": "The wind of the squirrel", "stage": "trial_squirrel", "gold": 31.0, "silver": 40.0, "bronze": 70.0, "spirit": "squirrel"},
+	"mole": {"name": "The burrow of the mole", "stage": "trial_mole", "gold": 36.0, "silver": 46.0, "bronze": 80.0, "spirit": "mole"},
+	"fish": {"name": "The river of the pike", "stage": "trial_fish", "gold": 25.0, "silver": 34.0, "bronze": 60.0, "spirit": "fish"},
 }
 const MEDALS := {"gold": Color("ffd24a"), "silver": Color("d4dce8"), "bronze": Color("d8935a")}
 
@@ -62,12 +68,15 @@ class Board extends CanvasLayer:
 		vb.add_child(head)
 		var first: Button = null
 		for id: String in Runs.LIST:
+			if Runs.LIST[id].has("spirit"):
+				continue
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 8)
 			vb.add_child(row)
 			var open_now := Runs.open(id)
 			var b := GamePopup.button(Runs.LIST[id]["name"], func():
 				PlayerInput.locked = false
+				GameState.run_from = Vector2(5930, 300)
 				GameState.start_run(id)
 				SceneLoader.change_scene(GameState.story_scene(Runs.LIST[id]["stage"])))
 			b.custom_minimum_size = Vector2(92, 18)

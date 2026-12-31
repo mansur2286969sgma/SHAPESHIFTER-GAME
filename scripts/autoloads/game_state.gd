@@ -49,6 +49,8 @@ const LEVEL_PAR_TIMES: Dictionary = {
 const ACHIEVEMENTS: Dictionary = {
 	"first_stomp": ["Boing!", "Stomp an enemy by landing on its head."],
 	"spark_chain": ["Spark Chain", "Grab 10 sparks in a row."],
+	"heart_of_stone": ["Heart of Stone", "Finish the story of the stone giant."],
+	"spirits": ["Five Voices", "Win the trials of all five animals."],
 	"all_forms": ["True Shapeshifter", "Unlock every form."],
 	"forest_done": ["Into the Woods", "Finish the Forest."],
 	"coast_done": ["Sea Legs", "Finish the Coast."],
@@ -413,6 +415,17 @@ const STORY_SCENES := {
 	"chapter2_ruins": "res://scenes/levels/chapter2_ruins.tscn",
 	"chapter2_done": "res://scenes/levels/chapter3.tscn",
 	"chapter3": "res://scenes/levels/chapter3.tscn",
+	"dlc_road": "res://scenes/levels/dlc_road.tscn",
+	"dlc_chapel": "res://scenes/levels/dlc_chapel.tscn",
+	"dlc_burrow": "res://scenes/levels/dlc_burrow.tscn",
+	"dlc_crag": "res://scenes/levels/dlc_crag.tscn",
+	"dlc_giant": "res://scenes/levels/dlc_giant.tscn",
+	"dlc_mask": "res://scenes/levels/dlc_mask.tscn",
+	"trial_fox": "res://scenes/levels/trial_fox.tscn",
+	"trial_tiger": "res://scenes/levels/trial_tiger.tscn",
+	"trial_squirrel": "res://scenes/levels/trial_squirrel.tscn",
+	"trial_mole": "res://scenes/levels/trial_mole.tscn",
+	"trial_fish": "res://scenes/levels/trial_fish.tscn",
 	"run_boar": "res://scenes/levels/run_boar.tscn",
 	"run_river": "res://scenes/levels/run_river.tscn",
 	"run_eagle": "res://scenes/levels/run_eagle.tscn",
@@ -455,8 +468,10 @@ func set_story_checkpoint(index: int, for_stage: String) -> void:
 
 ## In the new campaign the full animals open one by one; everywhere else all are available
 func is_form_unlocked(form_id: String) -> bool:
-	if form_id == "dragon":
-		return form_id in story_forms
+	if form_id == "dragon":          # he sleeps while the hero is under the mountain
+		return form_id in story_forms and not story_stage.begins_with("dlc_")
+	if form_id in lent:
+		return true
 	return test_mode or story_stage == "" or form_id == "human" or form_id in story_forms
 
 ## Open a full animal for good and put it on its key (the Bear is key 4)
@@ -578,6 +593,8 @@ func start_show(stage: String, checkpoint := 0) -> void:
 	body_changed.emit()
 
 func leave_show() -> void:
+	only_form = ""
+	lend([])
 	end_run(-1.0, [])
 	if not show_mode:
 		return
@@ -589,6 +606,7 @@ func leave_show() -> void:
 
 ## A run from the board in the village (Runs): the story waits, nothing of it changes
 var running := ""
+var run_from := Vector2.ZERO        # where in the world it was started
 
 func start_run(id: String) -> void:
 	save_progress()
@@ -596,12 +614,31 @@ func start_run(id: String) -> void:
 	story_stage = Runs.LIST[id]["stage"]
 	story_checkpoint = int(Runs.LIST[id].get("cp", 0))
 
+## A trial is won: the animal stays with the hero. It takes a free key, otherwise it is on the wheel. True = it is new
+func win_spirit(id: String) -> bool:
+	var form: String = Runs.LIST[id].get("spirit", "")
+	if form == "" or form in story_forms:
+		return false
+	story_forms.append(form)
+	for slot in [4, 3, 2]:
+		if not get_slot_form_id(slot) in story_forms:
+			set_quick_slot(slot, form)
+			break
+	if SPIRITS.all(func(f): return f in story_forms):
+		unlock_achievement("spirits")
+	save_progress()
+	return true
+
+const SPIRITS := ["fox", "squirrel", "mole", "fish", "tiger"]
+
 ## Back to the story as it was; seconds < 0 = given up. Returns [best before, is it a record]
 func end_run(seconds: float, trace: Array) -> Array:
 	var id := running
 	if id == "":
 		return [0.0, false]
 	running = ""
+	only_form = ""
+	lend([])
 	continue_game()
 	var r: Dictionary = Runs.records()
 	var old := float(r.get(id, {}).get("t", 0.0))
@@ -737,9 +774,29 @@ func story_slots() -> void:
 	set_quick_slot(2, "bear")
 	set_quick_slot(3, "bird")
 
+## Animals that a level lends: they come first on the keys, the hero's own ones after them. Never saved.
+var lent: Array = []
+
+func lend(list: Array) -> void:
+	if list.is_empty() and lent.is_empty():
+		return
+	lent = list.duplicate()
+	quick_slots_changed.emit(quick_slots)
+
+func _lent_slots() -> Array:
+	var a := lent.duplicate()
+	for f in quick_slots:
+		if f != "human" and not f in a and is_form_unlocked(f):
+			a.append(f)
+	a.resize(3)
+	return a
+
 func get_slot_form_id(slot_index: int) -> String:
 	if only_form != "":
 		return only_form if slot_index == 2 else ""
+	if not lent.is_empty() and slot_index > 1:
+		var f = _lent_slots()[slot_index - 2] if slot_index < 5 else null
+		return f if f != null else ""
 	var idx = slot_index - 1
 	if idx >= 0 and idx < quick_slots.size():
 		return quick_slots[idx]

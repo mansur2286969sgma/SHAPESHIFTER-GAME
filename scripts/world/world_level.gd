@@ -187,6 +187,9 @@ func _setup() -> void:
 	if at < 0 or at >= FIRES.size():
 		at = HOME_FIRE
 	spawns = [FIRES[at] + Vector2(26, -26)]
+	if GameState.run_from != Vector2.ZERO:        # back from a run: to the place where it began
+		spawns = [GameState.run_from + Vector2(0, -26)]
+		GameState.run_from = Vector2.ZERO
 
 func _build_checkpoints() -> void: pass
 func _deep_room() -> bool: return tavern != null and tavern.inside
@@ -544,6 +547,7 @@ func _begin() -> void:
 	sky.new_day.connect(func(_d): _morning())
 	ui = WorldHud.new()
 	add_child(ui)
+	SpiritStone.place_all(self)
 	var road := RoadEvents.new()
 	road.level = self
 	add_child(road)

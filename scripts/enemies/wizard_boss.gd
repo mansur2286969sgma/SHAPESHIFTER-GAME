@@ -10,6 +10,9 @@ signal half()
 enum S { APPEAR, AIM, CAST, TIRED, VANISH, WAIT }
 
 var second_phase := false
+var folder := "wizard"
+var title := "Wizard"
+var strength := 44
 var _s: S = S.WAIT
 var _spell := 0
 var _hits := 0
@@ -18,11 +21,11 @@ var _spot := Vector2.ZERO
 var _bob := 0.0
 
 func _ready() -> void:
-	boss_name = "Wizard"
-	max_health = 44
-	current_health = 22 if second_phase else 44
+	boss_name = title
+	max_health = strength
+	current_health = strength / 2 if second_phase else strength
 	_called = second_phase
-	setup_body("res://assets/sprites/npcs/wizard", Vector2i(48, 48), {
+	setup_body("res://assets/sprites/npcs/" + folder, Vector2i(48, 48), {
 		"idle": {"frames": 4, "fps": 5.0, "loop": true}, "talk": {"frames": 4, "fps": 6.0, "loop": true},
 		"cast": {"frames": 4, "fps": 10.0, "loop": true}, "hurt": {"frames": 3, "fps": 8.0, "loop": false}}, Vector2(22, 44))
 	play("idle")
