@@ -2241,6 +2241,9 @@ msgstr "Я сам попросил. Я боюсь себя. Вдруг он сн
 msgid "I asked politely."
 msgstr "Вежливо попросил."
 
+msgid "I asked them to tie me up. We have the same mark, you and I. What if it wakes again?"
+msgstr "Я сам попросил связать меня. У нас с тобой одна метка. Вдруг он снова проснётся?"
+
 msgid "I called it. Myself. And it came..."
 msgstr "Я позвал его. Сам. И он пришёл..."
 
@@ -5492,6 +5495,9 @@ msgstr "Нужен плотник. Лучший жил на лесопилке, 
 
 msgid "We need a carpenter. The best one lived at the sawmill, east of the forest. Haven't heard from him for a long time."
 msgstr "Нам нужен плотник. Лучший жил на лесопилке, к востоку от леса. Давно о нём ничего не слышно."
+
+msgid "We'll find out where it comes from. First we have a village to rebuild."
+msgstr "Узнаем, откуда она. Сначала деревню отстроим."
 
 msgid "We'll find out. First we have a village to rebuild."
 msgstr "Разберёмся. А сначала надо отстроить деревню."

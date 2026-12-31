@@ -77,15 +77,11 @@ func _meet() -> void:
 	_guide.play("talk")
 	await DialogueBox.say(self, [
 		["guide", "Guide", "Lad... We thought we had lost you."],
-		["hero", "Hero", "What happened? I remember only the bear."],
 		["guide", "Guide", "The bear was you. You wounded the wizard and ran off into the forest."],
 		["hero", "Hero", "No... Is he alive?"],
 		["wizard_free", "Wizard", "Alive. And I don't blame you. I know what it is not to own yourself."],
-		["hero", "Hero", "And him? Why is he tied up?"],
-		["bear_man_tied", "Bear Man", "I asked for it. I fear myself. What if it wakes again and hurts them?"],
-		["hero", "Hero", "We have the same mark. Where does it come from?"],
-		["bear_man_tied", "Bear Man", "I don't know. I don't even remember who I am."],
-		["guide", "Guide", "We'll find out. First we have a village to rebuild."],
+		["bear_man_tied", "Bear Man", "I asked them to tie me up. We have the same mark, you and I. What if it wakes again?"],
+		["guide", "Guide", "We'll find out where it comes from. First we have a village to rebuild."],
 	])
 	_guide.play("idle")
 	end_chapter("chapter3", "End of chapter two", GameState.STORY_SCENES["chapter3"])

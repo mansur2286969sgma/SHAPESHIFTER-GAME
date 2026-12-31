@@ -1359,3 +1359,4 @@ RU.update({
 "Careful! Claws will do": "Осторожно! Тут нужны когти", "A wolf in a net. Claws would cut it.": "Волк в сети. Когти бы её разрезали.", "The wolves will remember this": "Волки это запомнят", "It rolled down at night. A mace would do. A bear would do better.": "Ночью скатился. Булавой можно. Медведем лучше.", "Too hard for this": "Этим не разбить",
 })
 RU.update({"Carter": "Возчик", "Granny": "Бабушка"})
+RU.update({"I asked them to tie me up. We have the same mark, you and I. What if it wakes again?": "Я сам попросил связать меня. У нас с тобой одна метка. Вдруг он снова проснётся?", "We'll find out where it comes from. First we have a village to rebuild.": "Узнаем, откуда она. Сначала деревню отстроим."})

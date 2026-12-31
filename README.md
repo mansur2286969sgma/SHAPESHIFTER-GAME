@@ -158,6 +158,17 @@ godot --headless --export-release "Windows Desktop" builds/Shapeshifter.exe
 
 ---
 
+## v49: the campaign moves like the presentation
+
+- **Slopes, ropes, avalanches in the main story.** With the tiger claws the hero runs up steep slopes. Knobs of rock catch the rope, vines hang from real trees, ledges stand on pillars. Platforms that moved by themselves are gone.
+- **Two new parts**: a chase through the crowns of the trees, and a night pass over the mountain.
+- **The free world is rebuilt**: slopes up the Lonely Mountain, a road through the treetops, a rope inside the mountain, a river of lava with crusts to jump on.
+- **Runs**: a board in the village. Catch the boar, ride rafts down the river, fly the eagle through rings, run the crowns and the pass against the clock, or fight four old enemies in a row. Gold, silver, bronze, and a ghost of your best try.
+- **Meetings on the road**: two every day. A stuck cart, a cat up a tree, robbers who want a toll, a wolf in a net, a boulder. Most can be solved in more than one way, and the animals open the best ones.
+- **Talks are much shorter.** Most scenes are two to four lines now.
+- **Every small game can be skipped** with a button or [Backspace].
+- Boars see further and charge faster.
+
 ## v48: everything belongs to its place
 
 - Breaking stones are shelves on pillars of rock now, and the shelves in the golem's cave stand on stone.

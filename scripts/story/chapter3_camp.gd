@@ -203,7 +203,6 @@ func _meet_trainer() -> void:
 		["trainer", "Old Warrior", "Quiet, boy. You walk like a cow. How are you still alive?"],
 		["hero", "Hero", "I was sent by the guide. Teach me to hold the beast."],
 		["trainer", "Old Warrior", "They have my daughter. While they do, I teach these fools to hold a sword."],
-		["hero", "Hero", "Where is she?"],
 		["trainer", "Old Warrior", "Only the commander knows. He's behind the old mine. It's so dark in there that even his men carry lanterns."],
 		["trainer", "Old Warrior", "He's good with a sword. Don't hit his guard. Wait, or strike hard."],
 	])
